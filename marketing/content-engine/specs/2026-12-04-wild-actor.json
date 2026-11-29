@@ -1,0 +1,733 @@
+{
+  "id": "2026-12-04-wild-actor",
+  "look": "collage",
+  "music": {
+    "style": "pizzicato",
+    "volume": 0.22,
+    "drop": "trick"
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "Here, in the audition hallway, the wild actor prepares.",
+        "say": "[hushed] Here, in the audition hallway, the wild actor prepares.",
+        "sub": false,
+        "at": 0.462,
+        "words": [
+          {
+            "w": "Here,",
+            "s": 0.0,
+            "e": 0.359
+          },
+          {
+            "w": "in",
+            "s": 0.379,
+            "e": 0.417
+          },
+          {
+            "w": "the",
+            "s": 0.446,
+            "e": 0.533
+          },
+          {
+            "w": "audition",
+            "s": 0.572,
+            "e": 0.881
+          },
+          {
+            "w": "hallway,",
+            "s": 0.917,
+            "e": 1.461
+          },
+          {
+            "w": "the",
+            "s": 1.475,
+            "e": 1.519
+          },
+          {
+            "w": "wild",
+            "s": 1.588,
+            "e": 1.867
+          },
+          {
+            "w": "actor",
+            "s": 1.916,
+            "e": 2.157
+          },
+          {
+            "w": "prepares.",
+            "s": 2.208,
+            "e": 2.678
+          }
+        ],
+        "dur": 2.787
+      },
+      {
+        "text": "Note the herd. They warm up as one, very loudly.",
+        "say": "[whispers] Note the herd. They warm up as one, very loudly.",
+        "sub": false,
+        "at": 3.917,
+        "words": [
+          {
+            "w": "Note",
+            "s": 0.0,
+            "e": 0.035
+          },
+          {
+            "w": "the",
+            "s": 0.064,
+            "e": 0.151
+          },
+          {
+            "w": "herd.",
+            "s": 0.232,
+            "e": 0.817
+          },
+          {
+            "w": "They",
+            "s": 0.87,
+            "e": 1.078
+          },
+          {
+            "w": "warm",
+            "s": 1.125,
+            "e": 1.31
+          },
+          {
+            "w": "up",
+            "s": 1.349,
+            "e": 1.426
+          },
+          {
+            "w": "as",
+            "s": 1.464,
+            "e": 1.542
+          },
+          {
+            "w": "one,",
+            "s": 1.614,
+            "e": 2.006
+          },
+          {
+            "w": "very",
+            "s": 2.041,
+            "e": 2.18
+          },
+          {
+            "w": "loudly.",
+            "s": 2.238,
+            "e": 2.962
+          }
+        ],
+        "dur": 3.071
+      },
+      {
+        "text": "And there, the sixth Juliet of the morning. Very common in this habitat.",
+        "say": "And there, the sixth Juliet of the morning. Very common in this habitat.",
+        "sub": false,
+        "at": 6.974,
+        "words": [
+          {
+            "w": "And",
+            "s": 0.0,
+            "e": 0.283
+          },
+          {
+            "w": "there,",
+            "s": 0.331,
+            "e": 0.63
+          },
+          {
+            "w": "the",
+            "s": 0.645,
+            "e": 0.688
+          },
+          {
+            "w": "sixth",
+            "s": 0.736,
+            "e": 0.978
+          },
+          {
+            "w": "Juliet",
+            "s": 1.036,
+            "e": 1.384
+          },
+          {
+            "w": "of",
+            "s": 1.404,
+            "e": 1.442
+          },
+          {
+            "w": "the",
+            "s": 1.457,
+            "e": 1.5
+          },
+          {
+            "w": "morning.",
+            "s": 1.543,
+            "e": 2.08
+          },
+          {
+            "w": "Very",
+            "s": 2.172,
+            "e": 2.543
+          },
+          {
+            "w": "common",
+            "s": 2.586,
+            "e": 2.833
+          },
+          {
+            "w": "in",
+            "s": 2.853,
+            "e": 2.891
+          },
+          {
+            "w": "this",
+            "s": 2.914,
+            "e": 3.007
+          },
+          {
+            "w": "habitat.",
+            "s": 3.058,
+            "e": 3.471
+          }
+        ],
+        "dur": 3.58
+      },
+      {
+        "text": "Our actor pretends not to listen. He is listening.",
+        "say": "[amused] Our actor pretends not to listen. He is listening.",
+        "sub": false,
+        "at": 11.112,
+        "words": [
+          {
+            "w": "Our",
+            "s": 0.0,
+            "e": 0.029
+          },
+          {
+            "w": "actor",
+            "s": 0.067,
+            "e": 0.261
+          },
+          {
+            "w": "pretends",
+            "s": 0.296,
+            "e": 0.609
+          },
+          {
+            "w": "not",
+            "s": 0.652,
+            "e": 0.783
+          },
+          {
+            "w": "to",
+            "s": 0.801,
+            "e": 0.841
+          },
+          {
+            "w": "listen.",
+            "s": 0.882,
+            "e": 1.42
+          },
+          {
+            "w": "He",
+            "s": 1.594,
+            "e": 1.942
+          },
+          {
+            "w": "is",
+            "s": 2.02,
+            "e": 2.174
+          },
+          {
+            "w": "listening.",
+            "s": 2.209,
+            "e": 2.58
+          }
+        ],
+        "dur": 2.688
+      },
+      {
+        "text": "Then, the predator. A clipboard. The herd freezes.",
+        "say": "[tense] Then, the predator. A clipboard. The herd freezes.",
+        "sub": false,
+        "at": 14.643,
+        "words": [
+          {
+            "w": "Then,",
+            "s": 0.0,
+            "e": 0.093
+          },
+          {
+            "w": "the",
+            "s": 0.122,
+            "e": 0.209
+          },
+          {
+            "w": "predator.",
+            "s": 0.254,
+            "e": 0.846
+          },
+          {
+            "w": "A",
+            "s": 0.962,
+            "e": 1.078
+          },
+          {
+            "w": "clipboard.",
+            "s": 1.119,
+            "e": 1.542
+          },
+          {
+            "w": "The",
+            "s": 1.658,
+            "e": 2.006
+          },
+          {
+            "w": "herd",
+            "s": 2.064,
+            "e": 2.296
+          },
+          {
+            "w": "freezes.",
+            "s": 2.346,
+            "e": 2.991
+          }
+        ],
+        "dur": 3.1
+      },
+      {
+        "text": "And his scarf is caught on the fire extinguisher.",
+        "say": "[whispers] And his scarf is caught on the fire extinguisher.",
+        "sub": false,
+        "at": 18.075,
+        "words": [
+          {
+            "w": "And",
+            "s": 0.0,
+            "e": 0.022
+          },
+          {
+            "w": "his",
+            "s": 0.051,
+            "e": 0.138
+          },
+          {
+            "w": "scarf",
+            "s": 0.196,
+            "e": 0.486
+          },
+          {
+            "w": "is",
+            "s": 0.505,
+            "e": 0.543
+          },
+          {
+            "w": "caught",
+            "s": 0.593,
+            "e": 0.891
+          },
+          {
+            "w": "on",
+            "s": 0.91,
+            "e": 0.949
+          },
+          {
+            "w": "the",
+            "s": 0.964,
+            "e": 1.007
+          },
+          {
+            "w": "fire",
+            "s": 1.054,
+            "e": 1.239
+          },
+          {
+            "w": "extinguisher.",
+            "s": 1.283,
+            "e": 1.819
+          }
+        ],
+        "dur": 1.928
+      },
+      {
+        "text": "But the wild actor has one survival trick.",
+        "say": "[hushed] But the wild actor has one survival trick.",
+        "sub": false,
+        "at": 20.522,
+        "words": [
+          {
+            "w": "But",
+            "s": 0.0,
+            "e": 0.012
+          },
+          {
+            "w": "the",
+            "s": 0.04,
+            "e": 0.127
+          },
+          {
+            "w": "wild",
+            "s": 0.186,
+            "e": 0.417
+          },
+          {
+            "w": "actor",
+            "s": 0.475,
+            "e": 0.764
+          },
+          {
+            "w": "has",
+            "s": 0.793,
+            "e": 0.881
+          },
+          {
+            "w": "one",
+            "s": 0.923,
+            "e": 1.055
+          },
+          {
+            "w": "survival",
+            "s": 1.099,
+            "e": 1.46
+          },
+          {
+            "w": "trick.",
+            "s": 1.509,
+            "e": 2.04
+          }
+        ],
+        "dur": 2.149
+      },
+      {
+        "text": "He typed The Acts of Life into Ghost Light, and up came Paul, by Jonathan Rand.",
+        "say": "[excited] He typed The Acts of Life into Ghost Light, and up came Paul, by Jonathan Rand.",
+        "sub": false,
+        "at": 22.897,
+        "words": [
+          {
+            "w": "He",
+            "s": 0.0,
+            "e": 0.013
+          },
+          {
+            "w": "typed",
+            "s": 0.062,
+            "e": 0.303
+          },
+          {
+            "w": "The",
+            "s": 0.346,
+            "e": 0.477
+          },
+          {
+            "w": "Acts",
+            "s": 0.535,
+            "e": 0.767
+          },
+          {
+            "w": "of",
+            "s": 0.805,
+            "e": 0.883
+          },
+          {
+            "w": "Life",
+            "s": 0.929,
+            "e": 1.114
+          },
+          {
+            "w": "into",
+            "s": 1.149,
+            "e": 1.288
+          },
+          {
+            "w": "Ghost",
+            "s": 1.327,
+            "e": 1.52
+          },
+          {
+            "w": "Light,",
+            "s": 1.558,
+            "e": 1.984
+          },
+          {
+            "w": "and",
+            "s": 2.013,
+            "e": 2.1
+          },
+          {
+            "w": "up",
+            "s": 2.138,
+            "e": 2.216
+          },
+          {
+            "w": "came",
+            "s": 2.262,
+            "e": 2.448
+          },
+          {
+            "w": "Paul,",
+            "s": 2.529,
+            "e": 2.97
+          },
+          {
+            "w": "by",
+            "s": 3.008,
+            "e": 3.086
+          },
+          {
+            "w": "Jonathan",
+            "s": 3.117,
+            "e": 3.375
+          },
+          {
+            "w": "Rand.",
+            "s": 3.457,
+            "e": 4.1
+          }
+        ],
+        "dur": 4.209
+      },
+      {
+        "text": "And nobody else in the hallway brought it.",
+        "say": "[whispers] And nobody else in the hallway brought it.",
+        "sub": false,
+        "at": 27.364,
+        "words": [
+          {
+            "w": "And",
+            "s": 0.0,
+            "e": 0.012
+          },
+          {
+            "w": "nobody",
+            "s": 0.061,
+            "e": 0.359
+          },
+          {
+            "w": "else",
+            "s": 0.405,
+            "e": 0.591
+          },
+          {
+            "w": "in",
+            "s": 0.61,
+            "e": 0.649
+          },
+          {
+            "w": "the",
+            "s": 0.664,
+            "e": 0.706
+          },
+          {
+            "w": "hallway",
+            "s": 0.749,
+            "e": 1.055
+          },
+          {
+            "w": "brought",
+            "s": 1.091,
+            "e": 1.344
+          },
+          {
+            "w": "it.",
+            "s": 1.383,
+            "e": 1.518
+          }
+        ],
+        "dur": 1.627
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "say": "[warmly] That's Ghost Light. Built by a working actor.",
+        "sub": false,
+        "at": 29.786,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.081
+          },
+          {
+            "w": "Ghost",
+            "s": 0.12,
+            "e": 0.313
+          },
+          {
+            "w": "Light.",
+            "s": 0.351,
+            "e": 0.806
+          },
+          {
+            "w": "Built",
+            "s": 0.849,
+            "e": 1.067
+          },
+          {
+            "w": "by",
+            "s": 1.105,
+            "e": 1.183
+          },
+          {
+            "w": "a",
+            "s": 1.212,
+            "e": 1.241
+          },
+          {
+            "w": "working",
+            "s": 1.277,
+            "e": 1.53
+          },
+          {
+            "w": "actor.",
+            "s": 1.588,
+            "e": 1.936
+          }
+        ],
+        "dur": 2.045
+      }
+    ],
+    "takes": [
+      {
+        "audio": "voice/2026-12-04-wild-actor/take00.mp3",
+        "at": 0.3,
+        "voice": "narrator"
+      }
+    ],
+    "take_at": 0.3,
+    "speed": 1.38
+  },
+  "scenes": [
+    {
+      "type": "wild",
+      "beat": "hook",
+      "seconds": 3.817,
+      "line": "Here, in the audition hallway, the wild actor prepares.",
+      "hook": [
+        "Here, in the",
+        "audition hallway,",
+        "the wild actor",
+        "prepares."
+      ],
+      "red": [
+        1
+      ]
+    },
+    {
+      "type": "wild",
+      "beat": "herd",
+      "seconds": 3.057,
+      "in": "whip",
+      "line": "Warming up as one.",
+      "accent": "as one.",
+      "hitAt": 10
+    },
+    {
+      "type": "wild",
+      "beat": "juliet",
+      "seconds": 4.138,
+      "in": "whip",
+      "line": "The sixth Juliet.",
+      "accent": "sixth Juliet.",
+      "hitAt": 36
+    },
+    {
+      "type": "wild",
+      "beat": "listen",
+      "seconds": 3.531,
+      "in": "whip",
+      "line": "Pretending not to listen.",
+      "accent": "not to listen.",
+      "hitAt": 64
+    },
+    {
+      "type": "wild",
+      "beat": "predator",
+      "seconds": 3.432,
+      "in": "punch",
+      "line": "The predator.",
+      "accent": "predator.",
+      "hitAt": 72
+    },
+    {
+      "type": "wild",
+      "beat": "snag",
+      "seconds": 2.447,
+      "in": "punch",
+      "line": "The scarf.",
+      "accent": "scarf.",
+      "hitAt": 21
+    },
+    {
+      "type": "wild",
+      "beat": "trick",
+      "seconds": 2.375,
+      "in": "punch",
+      "line": "One survival trick.",
+      "accent": "survival trick.",
+      "hitAt": 30
+    },
+    {
+      "type": "screens",
+      "seconds": 4.467,
+      "in": "cut",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2026-12-04-wild-actor/typed.png",
+          "at": 0,
+          "tap": {
+            "x": 0.856,
+            "y": 0.312,
+            "at": 30
+          }
+        },
+        {
+          "src": "story/2026-12-04-wild-actor/results.png",
+          "at": 42,
+          "tap": {
+            "x": 0.5,
+            "y": 0.3,
+            "at": 72
+          }
+        },
+        {
+          "src": "story/2026-12-04-wild-actor/open.png",
+          "at": 86
+        }
+      ]
+    },
+    {
+      "type": "wild",
+      "beat": "last",
+      "seconds": 2.372,
+      "in": "whip",
+      "line": "Nobody else brought it.",
+      "accent": "brought it.",
+      "find": {
+        "name": "Paul",
+        "play": "The Acts of Life",
+        "author": "Jonathan Rand",
+        "len": "1:56"
+      },
+      "hitAt": 6
+    }
+  ],
+  "source": {
+    "plan": "Callboard row 2026-12-04 (storyhowto, story-howto, Canberk's priority 2 nature documentary), the earliest planned row dated today or later on 2026-11-29; look collage; canberk_1126 note: hallway documentary is the whole film, the app a 2 to 3 second glimpse, no numbered taps",
+    "project": "ppvqmbzuqvzpiuqaiqfy",
+    "sql": "select m.id, m.character_name, m.estimated_duration_seconds, m.overdone_score, p.id, p.title, p.author, p.copyright_status from monologues m join plays p on p.id=m.play_id where p.author ilike '%Jonathan Rand%'",
+    "checked": "2026-11-29: Jonathan Rand's five in the library: 46171 Paul (The Acts of Life, play 4599) 116s = 1:56, 46173 Detective H.D. 3:05, 46174 Matt 2:36, 46175 Detective Itsy 1:33, 46176 Todd 2:51, all overdone 0, copyrighted, licensed by Rand's written permission. The row's described search ('a funny audition monologue nobody else brings, written recently') returns film and TV cards first and no Rand piece, so the film types the play's title, The Acts of Life; Paul comes up first as BEST PICK, 1:56, 20s, male.",
+    "screens": "real Ghost Light web preview built from apps/mobile on main with ghostlight-web/web-preview.patch, demo account; flows/search-wild-actor.json. Blurred: the speech text (Paul's snippet and the open page, in copyright), the other results' snippets, and the 'what others are working on' list. Only the play, the character, Rand's name and the length are readable."
+  },
+  "captions": {
+    "tiktok": "see Buffer draft 6b0bcf745e276ead9f0a73ce",
+    "instagram": "see Buffer draft 6b0bcf7464285fb3376eff98",
+    "youtube_title": "Here, in the audition hallway, the wild actor prepares.",
+    "youtube": "see Buffer draft 6b0bcf7564285fb3376effe1"
+  },
+  "cover_ms": 300
+}

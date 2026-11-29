@@ -1,0 +1,70 @@
+{
+  "start": "/search",
+  "lead": 600,
+  "note": "2026-12-04 nature documentary: the described search returns film cards first, so the play's title is typed (The Acts of Life, Jonathan Rand, Paul, monologue 46171, licensed by written permission).",
+  "steps": [
+    {
+      "wait": 6000
+    },
+    {
+      "goto": "/saves"
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "click": {
+        "css": "a[href='/search']"
+      }
+    },
+    {
+      "wait": 3500
+    },
+    {
+      "shot": "search"
+    },
+    {
+      "type": "The Acts of Life",
+      "into": {
+        "css": "input"
+      },
+      "delay": 30
+    },
+    {
+      "blur": true
+    },
+    {
+      "wait": 500
+    },
+    {
+      "shot": "typed"
+    },
+    {
+      "click": {
+        "css": "[aria-label='Search']"
+      }
+    },
+    {
+      "waitFor": "monologues."
+    },
+    {
+      "wait": 3000
+    },
+    {
+      "shot": "results"
+    },
+    {
+      "click": "Paul"
+    },
+    {
+      "wait": 4500
+    },
+    {
+      "shot": "open"
+    },
+    {
+      "wait": 400
+    }
+  ],
+  "tail": 300
+}

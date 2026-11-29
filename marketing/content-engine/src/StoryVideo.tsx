@@ -10,6 +10,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
   Easing,
+  Freeze,
 } from "remotion";
 import { evolvePath } from "@remotion/paths";
 import { loadFont } from "@remotion/fonts";
@@ -128,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -5713,6 +5714,250 @@ const SaysScene: React.FC<{ s: Says }> = ({ s }) => {
   );
 };
 
+// ---------- 2026-12-04: the nature documentary of the audition hallway (collage) ----------
+/** A wildlife film of the audition hallway: a documentary viewfinder over the collage sheet, ferns in the
+ *  foreground like the camera is hiding in the bushes. beats: hook (the long shot), herd (warming up as one),
+ *  juliet (the sixth of the morning), listen (pretending not to listen), predator (a clipboard; the herd freezes),
+ *  snag (the scarf on the fire extinguisher), trick (one survival trick: the phone), last (nobody else brought it). */
+type Wild = { type: "wild"; beat: "hook" | "herd" | "juliet" | "listen" | "predator" | "snag" | "trick" | "last"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  hook?: string[]; red?: number[]; hitAt?: number; label?: string; find?: { name: string; play: string; author: string; len?: string } };
+const WD = { wall: "#2f6b66", wallDeep: "#24524f", floor: "#a9502f", door: "#6b3b24", doorDark: "#4a2817", fern: "#3f7a3a", fern2: "#2f5e2c", sign: "#f3ead8", ext: "#c8361b" };
+const W_FL = 1330;
+/** The hallway: wall, skirting, doors with little signs, the fire extinguisher, a row of chairs. */
+const WHall: React.FC<{ dark?: number; ext?: number; doorOpen?: number }> = ({ dark = 0, ext = 900, doorOpen = 0 }) => (
+  <g>
+    <rect width={1080} height={1920} fill={WD.wall} filter="url(#fibre)" />
+    <rect x={-30} y={W_FL - 40} width={1140} height={44} fill={WD.wallDeep} filter="url(#tornS)" />
+    {[150, 560].map((dx, k) => (
+      <g key={k}>
+        <rect x={dx} y={W_FL - 560} width={210} height={524} fill={WD.doorDark} filter="url(#torn)" />
+        <rect x={dx + 10} y={W_FL - 550} width={190} height={514} fill={WD.door} filter="url(#tornS)" transform={k === 1 && doorOpen > 0 ? `translate(${dx + 10} 0) scale(${1 - doorOpen * 0.75} 1) translate(${-(dx + 10)} 0)` : undefined} />
+        <g transform={`rotate(${k ? 2 : -2} ${dx + 105} ${W_FL - 620})`}><rect x={dx + 5} y={W_FL - 660} width={200} height={70} fill={WD.sign} filter="url(#tornS)" />
+          <text x={dx + 105} y={W_FL - 612} textAnchor="middle" fontFamily="ArchivoBlack" fontSize={30} fill={CP.ink}>{k ? "AUDITIONS" : "STUDIO B"}</text></g>
+      </g>
+    ))}
+    {/* the fire extinguisher on its bracket */}
+    <g transform={`translate(${ext} ${W_FL - 330})`} filter="url(#torn)">
+      <rect x={-10} y={-20} width={20} height={30} fill={CP.ink} />
+      <rect x={-36} y={0} width={72} height={190} rx={30} fill={WD.ext} />
+      <rect x={-30} y={70} width={60} height={50} fill={CP.cream} />
+      <path d="M 20 10 q 50 20 30 90" fill="none" stroke={CP.ink} strokeWidth={12} strokeLinecap="round" />
+    </g>
+    <rect x={-30} y={W_FL} width={1140} height={700} fill={WD.floor} filter="url(#torn)" />
+    {dark > 0 && <rect width={1080} height={1920} fill="#0d1414" opacity={dark} />}
+  </g>
+);
+/** The ferns in front of the lens and the documentary viewfinder (corners, a blinking REC). */
+const WFerns: React.FC<{ sway?: number }> = ({ sway = 0 }) => {
+  const f = useCurrentFrame();
+  const leaf = (x: number, y: number, r: number, c: string, k: number) => (
+    <g key={k} transform={`translate(${x} ${y}) rotate(${r + Math.sin((f + k * 13) / 11) * (3 + sway)})`}>
+      <path d="M0 0 C -30 -160, -10 -330, 0 -420 C 10 -330, 30 -160, 0 0 Z" fill={c} filter="url(#torn)" />
+    </g>);
+  return <g>{[[-20, 1990, 24, WD.fern2], [40, 1990, 8, WD.fern], [110, 2000, -10, WD.fern2], [1100, 1990, -24, WD.fern2], [1040, 1990, -6, WD.fern], [970, 2010, 14, WD.fern2]].map(([x, y, r, c], k) => leaf(x as number, y as number, r as number, c as string, k))}</g>;
+};
+const WFinder: React.FC = () => {
+  const f = useCurrentFrame();
+  const c = "rgba(251,247,238,0.85)", L = 70, m = 56, top = 150, bot = 1500;
+  return (
+    <g>
+      {[[m, top, 1, 1], [1080 - m, top, -1, 1], [m, bot, 1, -1], [1080 - m, bot, -1, -1]].map(([x, y, sx, sy], k) => (
+        <path key={k} d={`M${x} ${y + sy * L} L${x} ${y} L${x + sx * L} ${y}`} fill="none" stroke={c} strokeWidth={7} />))}
+      {Math.floor(f / 15) % 2 === 0 && <circle cx={m + 40} cy={top + 44} r={13} fill={CP.red} />}
+      <text x={m + 64} y={top + 56} fontFamily="ArchivoBlack" fontSize={32} fill={c}>REC</text>
+    </g>
+  );
+};
+/** A field guide tag: Archivo heading, Caveat note, on a torn card. */
+const WTag: React.FC<{ x: number; y: number; head: string; note?: string; at?: number; rot?: number; w?: number }> = ({ x, y, head, note, at = 0, rot = -3, w = 420 }) => (
+  <Place at={at} x={x} y={y}>
+    <g transform={`rotate(${rot})`}>
+      <rect x={-w / 2} y={-62} width={w} height={note ? 150 : 100} fill={CP.cream} filter="url(#torn)" />
+      <text x={0} y={-2} textAnchor="middle" fontFamily="ArchivoBlack" fontSize={40} fill={CP.red}>{head}</text>
+      {note && <text x={0} y={60} textAnchor="middle" fontFamily="Caveat" fontSize={50} fill={CP.ink}>{note}</text>}
+    </g>
+  </Place>
+);
+const WildScene: React.FC<{ s: Wild }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const N = Math.round(s.seconds * fps);
+  const b = s.beat;
+  const hit = s.hitAt ?? ({ hook: 30, herd: 10, juliet: 34, listen: 30, predator: 26, snag: 14, trick: 10, last: 16 } as Record<string, number>)[b];
+  const talk = 0.35 + 0.4 * Math.abs(Math.sin(f / 2.4));
+  const crowd = [
+    { dress: "#7b3f6a", hair: CP.hair2, skin: CP.skin, hs: "long" as const, outfit: "dress" as const },
+    { dress: CP.green, hair: CP.hair, skin: CP.skin3, hs: "short" as const, outfit: "trousers" as const },
+    { dress: CP.mustard, hair: "#8a3b1e", skin: CP.skin2, hs: "bun" as const, outfit: "dress" as const },
+    { dress: CP.navy, hair: CP.hair, skin: CP.skin2, hs: "curly" as const, outfit: "trousers" as const },
+    { dress: CP.pink, hair: CP.hair2, skin: CP.skin3, hs: "long" as const, outfit: "dress" as const },
+  ];
+  const title = s.line ? <CTitle text={s.line} accent={s.accent} y={262} /> : null;
+  const frame = (inner: React.ReactNode, opts?: { dark?: number; doorOpen?: number; ext?: number }) => (
+    <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+      <WHall dark={opts?.dark} doorOpen={opts?.doorOpen} ext={opts?.ext} />
+      {inner}
+      <WFerns />
+      <WFinder />
+    </svg>
+  );
+  if (b === "hook") {
+    const lf = f - PREROLL;
+    const px = 880 + Math.sin(f / 10) * 60;
+    return (
+      <AbsoluteFill>
+        <Sfx name="cine/room" at={PREROLL} vol={0.25} />
+        <Sfx name="cine/plink" at={PREROLL + 3} vol={0.35} />
+        {frame(<>
+          {crowd.map((p, k) => <CPerson key={k} x={110 + k * 140} y={W_FL + 60 + (k % 2) * 10} s={0.46} dress={p.dress} hair={p.hair} skin={p.skin} hairStyle={p.hs} outfit={p.outfit} arms={k % 2 ? "script" : "wave"} seed={k} talk={0.3 + 0.4 * Math.abs(Math.sin((f + k * 7) / 2.6))} />)}
+          <CMilo x={px} y={W_FL + 80} s={0.5} panic={0.25} flip={Math.cos(f / 10) < 0} talk={lf > 4 ? 0 : 0} />
+        </>)}
+        <CHook lines={s.hook ?? [s.line]} red={s.red} y={262} size={74} />
+      </AbsoluteFill>
+    );
+  }
+  if (b === "herd") {
+    // four actors warming up in sync: arms up, arms on hips, on the beat ("as one")
+    const up = Math.floor(f / 9) % 2 === 0;
+    return (
+      <AbsoluteFill>
+        {Array.from({ length: Math.floor(N / 9) }).map((_, k) => <Sfx key={k} name="pop" at={k * 9 + 1} vol={0.22} />)}
+        {frame(<>
+          {crowd.slice(0, 4).map((p, k) => (
+            <g key={k} transform={`translate(0 ${up ? -14 : 0})`}>
+              <CPerson x={170 + k * 230} y={W_FL + 130} s={0.66} dress={p.dress} hair={p.hair} skin={p.skin} hairStyle={p.hs} outfit={p.outfit} arms={up ? "wave" : "hip"} seed={0} talk={up ? 0.9 : 0.2} />
+            </g>))}
+          <WTag x={540} y={720} head="THE HERD" note="very loud, very together" at={hit} rot={-2} w={560} />
+        </>)}
+        {title}
+      </AbsoluteFill>
+    );
+  }
+  if (b === "juliet") {
+    return (
+      <AbsoluteFill>
+        <Sfx name="pop" at={6} vol={0.35} />
+        <Sfx name="punch" at={hit} vol={0.7} />
+        {frame(<>
+          {/* five Juliets behind, all on the same page */}
+          {crowd.map((p, k) => <CPerson key={k} x={110 + k * 210} y={W_FL + 40} s={0.42} dress={p.dress} hair={p.hair} skin={p.skin} hairStyle="long" outfit="dress" arms="script" seed={k + 2} talk={0.3 + 0.4 * Math.abs(Math.sin((f + k * 5) / 2.4))} />)}
+          {/* the sixth, up front */}
+          <Place at={4} x={0} y={0}><CPerson x={560} y={W_FL + 230} s={0.86} dress={CP.red} hair={CP.hair2} skin={CP.skin} hairStyle="long" outfit="dress" arms="script" seed={9} talk={talk} /></Place>
+          <WTag x={560} y={720} head="COMMON JULIET" note="sixth sighting today" at={hit} rot={3} w={600} />
+        </>)}
+        {title}
+      </AbsoluteFill>
+    );
+  }
+  if (b === "listen") {
+    const lean = 6 * cease(f, 4, 20) + Math.sin(f / 5) * 1.5;
+    return (
+      <AbsoluteFill>
+        <Sfx name="cine/tick" at={hit} vol={0.4} />
+        {frame(<>
+          {/* two actors gossiping on the right; little sound arcs fly left to Milo's ear */}
+          <CPerson x={760} y={W_FL + 180} s={0.68} dress={crowd[0].dress} hair={crowd[0].hair} skin={crowd[0].skin} hairStyle="bun" outfit="dress" arms="hip" seed={3} talk={talk} />
+          <CPerson x={940} y={W_FL + 190} s={0.68} dress={crowd[3].dress} hair={crowd[3].hair} skin={crowd[3].skin} hairStyle="curly" outfit="trousers" arms="down" seed={4} talk={0.3 + 0.4 * Math.abs(Math.sin((f + 4) / 2.2))} />
+          {[0, 1, 2].map((k) => { const t = ((f + k * 8) % 24) / 24; return <path key={k} d={`M${640 - t * 260} ${1020 - k * 4} q 18 30 0 60`} fill="none" stroke={CP.cream} strokeWidth={8} opacity={1 - t} strokeLinecap="round" />; })}
+          <g transform={`rotate(${lean} 300 ${W_FL + 200})`}><CMilo x={300} y={W_FL + 200} s={0.78} panic={0.1} flip tote={false} /></g>
+                    <CNote text="(listening)" x={430} y={860} rot={5} size={60} at={hit} />
+        </>)}
+        {title}
+      </AbsoluteFill>
+    );
+  }
+  if (b === "predator") {
+    const open = cease(f, 20, 32);
+    const enter = cease(f, 28, 42);
+    const frozen = f >= hit;
+    const shake = frozen && f - hit < 8 ? Math.sin((f - hit) * 2.6) * (8 - (f - hit)) * 1.4 : 0;
+    const herd = crowd.slice(0, 3).map((p, k) => (
+      <CPerson key={k} x={110 + k * 170} y={W_FL + 150} s={0.6} dress={p.dress} hair={p.hair} skin={p.skin} hairStyle={p.hs} outfit={p.outfit} arms={k === 1 ? "wave" : "script"} seed={k} talk={frozen ? 0 : talk} />));
+    return (
+      <AbsoluteFill style={{ transform: `translate(${shake}px, 0)` }}>
+        <Sfx name="cine/switch" at={22} vol={0.4} />
+        <Sfx name="punch" at={hit} vol={0.85} />
+        {frame(<>
+          {frozen ? <Freeze frame={hit}>{herd}</Freeze> : herd}
+          <g transform={`translate(${(1 - enter) * 140} 0)`}>
+            <CPerson x={700} y={W_FL + 120} s={0.74} dress={CP.ink} top="#3b3b3b" hair={CP.hair} skin={CP.skin} hairStyle="short" outfit="trousers" arms="script" seed={6} talk={f > hit - 8 && f < hit + 10 ? 0.9 : 0} />
+            {/* the clipboard */}
+            <g transform={`translate(700 ${W_FL + 120 - 0.74 * 250}) rotate(-4)`} filter="url(#torn)">
+              <rect x={-62} y={-72} width={124} height={150} fill="#8a5a3c" />
+              <rect x={-50} y={-56} width={100} height={124} fill={CP.white} />
+              <rect x={-22} y={-84} width={44} height={22} fill="#b8b8b8" />
+            </g>
+          </g>
+          {frozen && <CNote text="Next!" x={720} y={860} rot={-4} size={78} at={hit} />}
+          <WTag x={300} y={760} head="CASTING" note="the herd freezes" at={hit + 6} rot={-3} w={500} />
+        </>, { doorOpen: open })}
+        {frozen && f - hit < 5 && <AbsoluteFill style={{ background: `rgba(255,255,255,${(1 - (f - hit) / 5) * 0.4})` }} />}
+        {title}
+      </AbsoluteFill>
+    );
+  }
+  if (b === "snag") {
+    const MX = 640, MY = W_FL + 190, MS = 0.78;
+    const tug = cease(f, hit, hit + 8), wob = f >= hit ? Math.sin(f / 2.2) * 2.5 : 0;
+    const lean = 10 * tug + wob;
+    const rad = (lean * Math.PI) / 180, nx0 = -62 * MS, ny0 = -392 * MS;
+    const nx = MX + nx0 * Math.cos(rad) - ny0 * Math.sin(rad), ny = MY + nx0 * Math.sin(rad) + ny0 * Math.cos(rad);
+    const EX = 250, EY = W_FL - 330 + 90;
+    return (
+      <AbsoluteFill>
+        <Sfx name="cine/toing" at={hit} vol={0.55} />
+        <Sfx name="thud" at={hit + 6} vol={0.4} />
+        {frame(<>
+          <path d={`M${nx} ${ny} Q ${(nx + EX) / 2} ${ny - 30 + 40 * (1 - tug)} ${EX + 30} ${EY - 60}`} fill="none" stroke={CP.mustard} strokeWidth={30} strokeLinecap="round" filter="url(#tornS)" />
+          <g transform={`rotate(${lean} ${MX} ${MY})`}><CMilo x={MX} y={MY} s={MS} panic={f >= hit ? 0.9 : 0.3} talk={f >= hit ? talk : 0} /></g>
+          <CNote text="snag." x={300} y={840} rot={-6} size={64} at={hit + 4} />
+        </>, { ext: EX })}
+        {title}
+      </AbsoluteFill>
+    );
+  }
+  if (b === "trick") {
+    const glow = cease(f, hit, hit + 16);
+    return (
+      <AbsoluteFill>
+        <Sfx name="riser" at={0} vol={0.5} />
+        <Sfx name="cine/ping" at={hit + 8} vol={0.45} />
+        {frame(<>
+          <circle cx={430} cy={W_FL - 230} r={90 + glow * 220} fill="#f6d9a0" opacity={0.35 * glow} />
+          {[0, 1, 2, 3, 4, 5].map((k) => { const a = (k / 6) * Math.PI * 2 + f / 12, r = 160 + 40 * Math.sin(f / 6 + k);
+            return <path key={k} d="M0 -16 L4 -4 L16 0 L4 4 L0 16 L-4 4 L-16 0 L-4 -4 Z" fill={CP.mustard} opacity={glow} transform={`translate(${430 + Math.cos(a) * r} ${W_FL - 230 + Math.sin(a) * r}) scale(${1 + 0.3 * Math.sin(f / 3 + k)})`} />; })}
+          <CMilo x={560} y={W_FL + 200} s={0.8} phone={1} panic={0.1} />
+        </>, { dark: 0.45 })}
+        {title}
+      </AbsoluteFill>
+    );
+  }
+  // last: back in the hallway, the herd on Juliet, Milo with the one nobody else brought
+  const fd = s.find;
+  return (
+    <AbsoluteFill>
+      <Sfx name="pop" at={hit} vol={0.4} />
+      <Sfx name="cine/chime" at={hit + 10} vol={0.35} />
+      {frame(<>
+        {crowd.slice(0, 4).map((p, k) => <CPerson key={k} x={100 + k * 150} y={W_FL + 110} s={0.5} dress={p.dress} hair={p.hair} skin={p.skin} hairStyle="long" outfit={p.outfit} arms="script" seed={k} talk={0.3 + 0.4 * Math.abs(Math.sin((f + k * 6) / 2.4))} />)}
+        <CMilo x={850} y={W_FL + 200} s={0.72} panic={0} talk={0} />
+        {fd && (
+          <Place at={hit} x={540} y={760}>
+            <g transform="rotate(-2)">
+              <rect x={-330} y={-120} width={660} height={260} fill={CP.cream} filter="url(#torn)" />
+              <text x={0} y={-46} textAnchor="middle" fontFamily="ArchivoBlack" fontSize={34} fill={CP.red}>RARE SPECIES</text>
+              <text x={0} y={22} textAnchor="middle" fontFamily="ArchivoBlack" fontSize={60} fill={CP.ink}>{fd.name.toUpperCase()}</text>
+              <text x={0} y={80} textAnchor="middle" fontFamily="Caveat" fontSize={48} fill={CP.ink}>{fd.play}, {fd.author}</text>
+              <text x={0} y={126} textAnchor="middle" fontFamily="Caveat" fontSize={40} fill={CP.ink}>{fd.len ? `${fd.len}, ` : ""}seen in this hallway: once</text>
+            </g>
+          </Place>
+        )}
+      </>)}
+      {title}
+    </AbsoluteFill>
+  );
+};
+
 const StoryCaptions: React.FC<{ lines: StoryVoice["lines"]; until: number }> = ({ lines, until }) => {
   const f = useCurrentFrame();
   const t = f / FPS;
@@ -5829,6 +6074,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "piano" ? <PianoScene s={sc} /> :
       sc.type === "tier" ? <TierScene s={sc} /> :
       sc.type === "types" ? <TypesScene s={sc} /> :
+      sc.type === "wild" ? <WildScene s={sc} /> :
       sc.type === "says" ? <SaysScene s={sc} /> :
       <EndScene s={sc} />;
   };
