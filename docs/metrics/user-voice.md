@@ -372,3 +372,17 @@ Replies to ActorRise emails, quoted exactly, newest at the bottom. No names, no 
 **Account:** free actor, UK
 **They said:** "Thanks so much for sending these over, they're really great options. Appreciate your help!"
 **Heard as:** happy
+
+## 2026-11-28
+
+**Replying to:** an educator offer
+**Account:** none yet, a private audition coach (Zoom)
+**They said:** she will share the site with her private students once she has access; she cannot share their emails, and asked that actors sent her way mention the referral for her discount.
+**Heard as:** yes, wants a two-way referral
+
+## 2026-11-29
+
+**Replying to:** the day-10 email
+**Account:** free actor, came in from Google
+**They said:** "It looks like it will be very useful for future auditions, it's the best site I found when looking for one like this."
+**Heard as:** happy, no audition yet
