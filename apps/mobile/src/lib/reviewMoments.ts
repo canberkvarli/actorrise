@@ -214,7 +214,14 @@ export function recordSave(): Promise<void> {
   });
 }
 
-/** A speech read to its last line, with real time spent on it. */
+/**
+ * A speech read to its last line, with real time spent on it.
+ *
+ * Readers far outnumber savers (30 days to 2026-11-30: 39 people read a piece
+ * to the end, 15 saved one, and Apple's sheet had been asked for twice in 60
+ * days), so the third finished read asks for Apple's sheet too, under the same
+ * once-per-install rule as the third save.
+ */
 export function recordFinishedRead(): Promise<void> {
   const now = Date.now();
   return update((s) => {
@@ -224,9 +231,21 @@ export function recordFinishedRead(): Promise<void> {
       s.lastReadDay = today;
       s.readDays += 1;
     }
-    return s.readDays >= 2 && eligible(s, now);
+    if (s.readDays >= 2 && eligible(s, now)) return 'note' as const;
+    if (!s.reviewPrompted && s.finishedReads >= 3 && !suppressed) {
+      s.reviewPrompted = true;
+      return 'review' as const;
+    }
+    return null;
   }).then((fire) => {
-    if (fire) request('read', AFTER_MOMENT_MS);
+    if (fire === 'note') request('read', AFTER_MOMENT_MS);
+    if (fire === 'review') {
+      setTimeout(() => {
+        if (suppressed) return;
+        track('app_review_prompted', { from: 'third_read' });
+        void rateGhostLight({ inApp: true });
+      }, AFTER_MOMENT_MS);
+    }
   });
 }
 
