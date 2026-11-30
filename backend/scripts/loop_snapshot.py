@@ -41,6 +41,9 @@ def store(kind: str, body: str, day: date | None = None) -> None:
 
     from app.core.database import engine
 
+    # take() can spend minutes in the RevenueCat and Stripe scripts first; a pooled
+    # connection left idle that long has been dropped by the pooler (2026-12-01).
+    engine.dispose()
     with engine.begin() as conn:
         conn.execute(
             text(
@@ -86,7 +89,7 @@ def last(kind: str) -> tuple[date | None, str | None]:
 def _script(*argv: str) -> str:
     """Another loop script's output, run as its own process the way the loop runs it."""
     p = subprocess.run([sys.executable, str(backend_dir / "scripts" / argv[0]), *argv[1:]],
-                       cwd=backend_dir, capture_output=True, text=True, timeout=120)
+                       cwd=backend_dir, capture_output=True, text=True, timeout=300)
     if p.returncode != 0:
         raise RuntimeError((p.stderr or p.stdout).strip()[-300:] or f"exit {p.returncode}")
     return p.stdout

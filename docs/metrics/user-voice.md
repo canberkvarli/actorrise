@@ -386,3 +386,10 @@ Replies to ActorRise emails, quoted exactly, newest at the bottom. No names, no 
 **Account:** free actor, came in from Google
 **They said:** "It looks like it will be very useful for future auditions, it's the best site I found when looking for one like this."
 **Heard as:** happy, no audition yet
+
+## 2026-12-01
+
+**Replying to:** day10
+**Account:** voice and acting teacher, runs a studio, free
+**They said:** "I'm a voice and acting teacher, and I am hoping for your website to be another useful resource for monologues for my students. I haven't gotten to explore it too much, but I look forward to exploring it more in the future!"
+**Heard as:** happy, educator; offered the educator month and a student link
