@@ -2,7 +2,7 @@ subject: you hit the limit yesterday
 
 hey {name},
 
-you ran into the free limit on actorrise yesterday, right in the middle of something.
+you ran into the free limit on {brand} yesterday, right in the middle of something.
 
 if you want to keep going, plus is free for {span}. nothing is charged until that's up, and you can cancel before then: {link}
 
