@@ -1,0 +1,654 @@
+{
+  "id": "2026-12-05-off-book-stages",
+  "look": "midnight",
+  "music": {
+    "style": "beat",
+    "volume": 0.24,
+    "drop": "stages"
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "The five stages of getting off book.",
+        "say": "[amused] The five stages of getting off book.",
+        "sub": false,
+        "at": 0.354,
+        "words": [
+          {
+            "w": "The",
+            "s": 0.0,
+            "e": 0.01
+          },
+          {
+            "w": "five",
+            "s": 0.074,
+            "e": 0.33
+          },
+          {
+            "w": "stages",
+            "s": 0.402,
+            "e": 0.842
+          },
+          {
+            "w": "of",
+            "s": 0.863,
+            "e": 0.906
+          },
+          {
+            "w": "getting",
+            "s": 0.946,
+            "e": 1.226
+          },
+          {
+            "w": "off",
+            "s": 1.274,
+            "e": 1.418
+          },
+          {
+            "w": "book.",
+            "s": 1.469,
+            "e": 1.738
+          }
+        ],
+        "dur": 1.858
+      },
+      {
+        "text": "Stage one, denial. I'll learn it on the train.",
+        "say": "[playful] Stage one, denial. I'll learn it on the train.",
+        "sub": false,
+        "at": 3.062,
+        "words": [
+          {
+            "w": "Stage",
+            "s": 0.0,
+            "e": 0.054
+          },
+          {
+            "w": "one,",
+            "s": 0.118,
+            "e": 0.502
+          },
+          {
+            "w": "denial.",
+            "s": 0.566,
+            "e": 1.142
+          },
+          {
+            "w": "I'll",
+            "s": 1.238,
+            "e": 1.398
+          },
+          {
+            "w": "learn",
+            "s": 1.43,
+            "e": 1.59
+          },
+          {
+            "w": "it",
+            "s": 1.611,
+            "e": 1.654
+          },
+          {
+            "w": "on",
+            "s": 1.696,
+            "e": 1.782
+          },
+          {
+            "w": "the",
+            "s": 1.798,
+            "e": 1.846
+          },
+          {
+            "w": "train.",
+            "s": 1.899,
+            "e": 2.23
+          }
+        ],
+        "dur": 2.35
+      },
+      {
+        "text": "Stage two, the highlighters, until every line in the script is a different colour.",
+        "say": "Stage two, the highlighters, until every line in the script is a different colour.",
+        "sub": false,
+        "at": 5.442,
+        "words": [
+          {
+            "w": "Stage",
+            "s": 0.0,
+            "e": 0.746
+          },
+          {
+            "w": "two,",
+            "s": 0.826,
+            "e": 1.13
+          },
+          {
+            "w": "the",
+            "s": 1.194,
+            "e": 1.386
+          },
+          {
+            "w": "highlighters,",
+            "s": 1.425,
+            "e": 2.122
+          },
+          {
+            "w": "until",
+            "s": 2.16,
+            "e": 2.346
+          },
+          {
+            "w": "every",
+            "s": 2.389,
+            "e": 2.602
+          },
+          {
+            "w": "line",
+            "s": 2.666,
+            "e": 2.922
+          },
+          {
+            "w": "in",
+            "s": 2.944,
+            "e": 2.986
+          },
+          {
+            "w": "the",
+            "s": 3.002,
+            "e": 3.05
+          },
+          {
+            "w": "script",
+            "s": 3.106,
+            "e": 3.434
+          },
+          {
+            "w": "is",
+            "s": 3.477,
+            "e": 3.562
+          },
+          {
+            "w": "a",
+            "s": 3.594,
+            "e": 3.626
+          },
+          {
+            "w": "different",
+            "s": 3.652,
+            "e": 3.882
+          },
+          {
+            "w": "colour.",
+            "s": 3.928,
+            "e": 4.266
+          }
+        ],
+        "dur": 4.386
+      },
+      {
+        "text": "Stage three, the shower, giving the whole speech to a very supportive shampoo.",
+        "say": "Stage three, the shower, giving the whole speech to a very supportive shampoo.",
+        "sub": false,
+        "at": 9.878,
+        "words": [
+          {
+            "w": "Stage",
+            "s": 0.0,
+            "e": 0.854
+          },
+          {
+            "w": "three,",
+            "s": 0.918,
+            "e": 1.43
+          },
+          {
+            "w": "the",
+            "s": 1.462,
+            "e": 1.558
+          },
+          {
+            "w": "shower,",
+            "s": 1.613,
+            "e": 2.198
+          },
+          {
+            "w": "giving",
+            "s": 2.234,
+            "e": 2.454
+          },
+          {
+            "w": "the",
+            "s": 2.47,
+            "e": 2.518
+          },
+          {
+            "w": "whole",
+            "s": 2.56,
+            "e": 2.774
+          },
+          {
+            "w": "speech",
+            "s": 2.819,
+            "e": 3.094
+          },
+          {
+            "w": "to",
+            "s": 3.136,
+            "e": 3.222
+          },
+          {
+            "w": "a",
+            "s": 3.254,
+            "e": 3.286
+          },
+          {
+            "w": "very",
+            "s": 3.324,
+            "e": 3.478
+          },
+          {
+            "w": "supportive",
+            "s": 3.518,
+            "e": 3.926
+          },
+          {
+            "w": "shampoo.",
+            "s": 3.99,
+            "e": 4.566
+          }
+        ],
+        "dur": 4.686
+      },
+      {
+        "text": "Stage four. Line?",
+        "say": "Stage four. Line?",
+        "sub": false,
+        "at": 14.604,
+        "words": [
+          {
+            "w": "Stage",
+            "s": 0.0,
+            "e": 0.8
+          },
+          {
+            "w": "four.",
+            "s": 0.877,
+            "e": 1.568
+          },
+          {
+            "w": "Line?",
+            "s": 1.645,
+            "e": 2.016
+          }
+        ],
+        "dur": 2.136
+      },
+      {
+        "text": "And stage five, off book, until someone says from the top, and it all flies out of your head.",
+        "say": "And stage five, off book, until someone says from the top, and it all flies out of your head.",
+        "sub": false,
+        "at": 16.796,
+        "words": [
+          {
+            "w": "And",
+            "s": 0.0,
+            "e": 0.528
+          },
+          {
+            "w": "stage",
+            "s": 0.582,
+            "e": 0.848
+          },
+          {
+            "w": "five,",
+            "s": 0.925,
+            "e": 1.36
+          },
+          {
+            "w": "off",
+            "s": 1.424,
+            "e": 1.616
+          },
+          {
+            "w": "book,",
+            "s": 1.693,
+            "e": 2.256
+          },
+          {
+            "w": "until",
+            "s": 2.298,
+            "e": 2.512
+          },
+          {
+            "w": "someone",
+            "s": 2.544,
+            "e": 2.768
+          },
+          {
+            "w": "says",
+            "s": 2.819,
+            "e": 3.024
+          },
+          {
+            "w": "from",
+            "s": 3.05,
+            "e": 3.152
+          },
+          {
+            "w": "the",
+            "s": 3.168,
+            "e": 3.216
+          },
+          {
+            "w": "top,",
+            "s": 3.296,
+            "e": 3.664
+          },
+          {
+            "w": "and",
+            "s": 3.696,
+            "e": 3.792
+          },
+          {
+            "w": "it",
+            "s": 3.834,
+            "e": 3.92
+          },
+          {
+            "w": "all",
+            "s": 3.952,
+            "e": 4.048
+          },
+          {
+            "w": "flies",
+            "s": 4.102,
+            "e": 4.368
+          },
+          {
+            "w": "out",
+            "s": 4.4,
+            "e": 4.496
+          },
+          {
+            "w": "of",
+            "s": 4.518,
+            "e": 4.56
+          },
+          {
+            "w": "your",
+            "s": 4.586,
+            "e": 4.688
+          },
+          {
+            "w": "head.",
+            "s": 4.752,
+            "e": 5.072
+          }
+        ],
+        "dur": 5.192
+      },
+      {
+        "text": "So run it in the app with the lines hidden, and tap when you need one back.",
+        "say": "[upbeat] So run it in the app with the lines hidden, and tap when you need one back.",
+        "sub": false,
+        "at": 22.87,
+        "words": [
+          {
+            "w": "So",
+            "s": 0.0,
+            "e": 0.022
+          },
+          {
+            "w": "run",
+            "s": 0.054,
+            "e": 0.15
+          },
+          {
+            "w": "it",
+            "s": 0.192,
+            "e": 0.278
+          },
+          {
+            "w": "in",
+            "s": 0.32,
+            "e": 0.406
+          },
+          {
+            "w": "the",
+            "s": 0.422,
+            "e": 0.47
+          },
+          {
+            "w": "app",
+            "s": 0.55,
+            "e": 0.79
+          },
+          {
+            "w": "with",
+            "s": 0.828,
+            "e": 0.982
+          },
+          {
+            "w": "the",
+            "s": 0.998,
+            "e": 1.046
+          },
+          {
+            "w": "lines",
+            "s": 1.099,
+            "e": 1.366
+          },
+          {
+            "w": "hidden,",
+            "s": 1.411,
+            "e": 1.878
+          },
+          {
+            "w": "and",
+            "s": 1.91,
+            "e": 2.006
+          },
+          {
+            "w": "tap",
+            "s": 2.07,
+            "e": 2.262
+          },
+          {
+            "w": "when",
+            "s": 2.287,
+            "e": 2.39
+          },
+          {
+            "w": "you",
+            "s": 2.406,
+            "e": 2.454
+          },
+          {
+            "w": "need",
+            "s": 2.492,
+            "e": 2.646
+          },
+          {
+            "w": "one",
+            "s": 2.678,
+            "e": 2.774
+          },
+          {
+            "w": "back.",
+            "s": 2.85,
+            "e": 3.222
+          }
+        ],
+        "dur": 3.342
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "say": "[warmly] That's Ghost Light. Built by a working actor.",
+        "sub": false,
+        "at": 26.898,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.026
+          },
+          {
+            "w": "Ghost",
+            "s": 0.079,
+            "e": 0.346
+          },
+          {
+            "w": "Light.",
+            "s": 0.388,
+            "e": 0.89
+          },
+          {
+            "w": "Built",
+            "s": 0.938,
+            "e": 1.178
+          },
+          {
+            "w": "by",
+            "s": 1.242,
+            "e": 1.37
+          },
+          {
+            "w": "a",
+            "s": 1.402,
+            "e": 1.434
+          },
+          {
+            "w": "working",
+            "s": 1.474,
+            "e": 1.754
+          },
+          {
+            "w": "actor.",
+            "s": 1.807,
+            "e": 2.202
+          }
+        ],
+        "dur": 2.322
+      }
+    ],
+    "take_at": 0.3,
+    "takes": [
+      {
+        "audio": "voice/2026-12-05-off-book-stages/take00.mp3",
+        "at": 0.3,
+        "voice": "narrator"
+      }
+    ],
+    "speed": 1.25
+  },
+  "scenes": [
+    {
+      "type": "stages",
+      "beat": "hook",
+      "seconds": 2.962,
+      "line": "The 5 stages of getting off book.",
+      "accent": "off book."
+    },
+    {
+      "type": "stages",
+      "beat": "denial",
+      "seconds": 2.38,
+      "in": "punch",
+      "line": "",
+      "n": 1,
+      "name": "Denial",
+      "quote": "I'll learn it on the train.",
+      "hitAt": 48
+    },
+    {
+      "type": "stages",
+      "beat": "highlight",
+      "seconds": 4.436,
+      "in": "punch",
+      "line": "",
+      "n": 2,
+      "name": "Highlighters",
+      "hitAt": 110
+    },
+    {
+      "type": "stages",
+      "beat": "shower",
+      "seconds": 4.726,
+      "in": "punch",
+      "line": "",
+      "n": 3,
+      "name": "The shower",
+      "hitAt": 120
+    },
+    {
+      "type": "stages",
+      "beat": "line",
+      "seconds": 2.192,
+      "in": "punch",
+      "line": "",
+      "n": 4,
+      "name": "",
+      "hitAt": 60
+    },
+    {
+      "type": "stages",
+      "beat": "offbook",
+      "seconds": 6.074,
+      "in": "punch",
+      "line": "",
+      "n": 5,
+      "name": "Off book",
+      "hitAt": 95
+    },
+    {
+      "type": "screens",
+      "seconds": 3.978,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2026-12-05-off-book-stages/hidden.png",
+          "at": 0,
+          "tap": {
+            "x": 0.5,
+            "y": 0.3365,
+            "at": 66
+          }
+        },
+        {
+          "src": "story/2026-12-05-off-book-stages/shown.png",
+          "at": 72,
+          "fade": true
+        }
+      ]
+    }
+  ],
+  "source": {
+    "plan": "Callboard row 2026-12-05 (wildcard, drawn-life, the 5 stages of getting off book), the earliest planned row dated today or later on 2026-12-01 Istanbul; look midnight",
+    "project": "ppvqmbzuqvzpiuqaiqfy",
+    "sql": "select m.id, m.character_name, p.title, p.author, m.estimated_duration_seconds, m.overdone_score from monologues m join plays p on p.id=m.play_id where p.copyright_status='public_domain' and m.estimated_duration_seconds between 40 and 80 and m.overdone_score < 0.15 and p.author ilike any(array['%Wilde%','%Sheridan%','%Goldsmith%','%Chekhov%','%Ibsen%'])",
+    "checked": "2026-12-01: 23692 Arkadina (The Sea-Gull, Anton Chekhov, public domain) 1:15, overdone 0; opened at /read/23692, Run it, hide the lines, tap the lit line",
+    "truth": "The row said Ghost Light feeds you a line when you say 'line'. The app does not: with the lines hidden, the lit line is dots until you tap it (apps/mobile/app/run/[id].tsx). The film says 'tap when you need one back'.",
+    "app": "Ghost Light web preview built from actorrise main apps/mobile plus ghostlight-web/web-preview.patch (git am), demo account, 2026-12-01",
+    "flow": "flows/run-off-book-stages.json",
+    "voice": "George, one take at stability 0.5, sped up with fit_take.py; AI voice, labelled on every platform",
+    "new_scene_types": "stages (midnight look): STAGE n / 5 tag and name; night window hook with five numbered rings; denial on a night train with the script shut on his lap; a page highlighted line by line in five colours; the shower with three shampoo bottles watching (bravo!); LINE? on a blank face then a cut to black on a thud; off book under a spotlight until 'From the top!' and twelve pages fly out of his head, the name struck through",
+    "motifs": "stage-counter,night-train-window,closed-script-on-lap,five-colour-highlighter-page,shampoo-audience,line-blank-to-black,spotlight-from-the-top,pages-fly-out",
+    "end": "specs/2026-12-05-off-book-stages-end.json, joined with scripts/join.sh",
+    "feature": "run-lines (hide the lines, tap for one)",
+    "buffer": {
+      "tiktok": "6b0e70510da1630b29d04b51",
+      "instagram": "6b0e7052ea667602cb9697a2",
+      "youtube": "6b0e7052d9c179bf355ff1c6",
+      "status": "draft",
+      "media": "https://raw.githubusercontent.com/canberkvarli/actorrise/social-media/2026-12-05-off-book-stages.mp4"
+    }
+  },
+  "cover_ms": 300,
+  "captions": {
+    "tiktok": "see Buffer draft 6b0e70510da1630b29d04b51",
+    "youtube_title": "The 5 stages of getting off book. #shorts",
+    "instagram": "see Buffer draft 6b0e7052ea667602cb9697a2"
+  }
+}

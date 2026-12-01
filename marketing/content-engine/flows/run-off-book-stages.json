@@ -1,0 +1,22 @@
+{
+  "start": "/saves",
+  "lead": 600,
+  "note": "Ghost Light, Run it with the lines hidden, tap the lit line to bring it back: Arkadina (The Sea-Gull, Chekhov, monologue 23692, public domain). 2026-12-05 the 5 stages of getting off book.",
+  "steps": [
+    {"wait": 2500},
+    {"goto": "/read/23692"},
+    {"wait": 3500},
+    {"shot": "open"},
+    {"click": "RUN IT"},
+    {"wait": 3500},
+    {"shot": "run"},
+    {"click": {"css": "[aria-label='hide the lines']"}},
+    {"wait": 1500},
+    {"shot": "hidden"},
+    {"click": {"css": "[aria-label='This line']"}},
+    {"wait": 1500},
+    {"shot": "shown"},
+    {"wait": 400}
+  ],
+  "tail": 300
+}
