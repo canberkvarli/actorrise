@@ -36,15 +36,34 @@ KINDS = ("best_move", "brief", "money", "revenuecat", "class_links", "marketing_
 KEPT_BY_HAND = ("best_move", "marketing_week")
 
 
+def _engine():
+    """A connection of the script's own that cannot wait forever.
+
+    The app engine has no connect timeout and no TCP keepalives, so when the
+    pooler's socket went quiet, `take` sat in a read for two hours (2026-12-02,
+    10:28 to 12:37) and the 12-01 dispose() fix did not help. No pool here: every
+    call opens a fresh connection, fails inside 15 s if the pooler does not answer,
+    and a dead socket is noticed within about a minute.
+    """
+    from sqlalchemy import create_engine
+    from sqlalchemy.pool import NullPool
+
+    from app.core.config import settings
+
+    return create_engine(
+        settings.database_url,
+        poolclass=NullPool,
+        connect_args={"connect_timeout": 15, "keepalives": 1, "keepalives_idle": 30,
+                      "keepalives_interval": 10, "keepalives_count": 3},
+    )
+
+
 def store(kind: str, body: str, day: date | None = None) -> None:
     from sqlalchemy import text
 
-    from app.core.database import engine
-
-    # take() can spend minutes in the RevenueCat and Stripe scripts first; a pooled
-    # connection left idle that long has been dropped by the pooler (2026-12-01).
-    engine.dispose()
+    engine = _engine()
     with engine.begin() as conn:
+        conn.execute(text("SET LOCAL statement_timeout = '30s'"))
         conn.execute(
             text(
                 "INSERT INTO loop_snapshots (day, kind, body) VALUES (:d, :k, :b) "
@@ -60,8 +79,7 @@ def read(ago: int | None = None) -> tuple[date | None, dict[str, str]]:
     """The rows for one day: `ago` days back, or the newest day before today."""
     from sqlalchemy import text
 
-    from app.core.database import engine
-
+    engine = _engine()
     with engine.connect().execution_options(postgresql_readonly=True) as conn:
         if ago is None:
             day = conn.execute(text("SELECT max(day) FROM loop_snapshots WHERE day < :t"),
@@ -78,8 +96,7 @@ def last(kind: str) -> tuple[date | None, str | None]:
     """The newest day `kind` was stored, and what was stored. Read-only."""
     from sqlalchemy import text
 
-    from app.core.database import engine
-
+    engine = _engine()
     with engine.connect().execution_options(postgresql_readonly=True) as conn:
         row = conn.execute(text("SELECT day, body FROM loop_snapshots WHERE kind = :k "
                                 "ORDER BY day DESC LIMIT 1"), {"k": kind}).first()
@@ -138,6 +155,15 @@ def main() -> None:
     args = ap.parse_args()
 
     if args.cmd == "take":
+        # The whole take gets 15 minutes. Each part has its own limit, but a hang
+        # anywhere else must end as an error the checkup sees, not a silent wait.
+        import signal
+
+        def _too_long(*_):
+            raise SystemExit("take: stopped after 15 minutes; rerun it")
+
+        signal.signal(signal.SIGALRM, _too_long)
+        signal.alarm(900)
         for kind, body in take().items():
             state = body[:80] if body.startswith("unavailable") else f"{len(body.splitlines())} lines"
             print(f"{kind}: {state}")
