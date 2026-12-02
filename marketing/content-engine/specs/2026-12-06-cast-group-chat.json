@@ -1,0 +1,750 @@
+{
+  "id": "2026-12-06-cast-group-chat",
+  "look": "paper",
+  "music": {
+    "style": "pizzicato",
+    "volume": 0.24,
+    "drop": "chat"
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "The cast group chat, the night before opening.",
+        "say": "[amused] The cast group chat, the night before opening.",
+        "sub": false,
+        "at": 0.354,
+        "words": [
+          {
+            "w": "The",
+            "s": 0.0,
+            "e": 0.01
+          },
+          {
+            "w": "cast",
+            "s": 0.074,
+            "e": 0.33
+          },
+          {
+            "w": "group",
+            "s": 0.372,
+            "e": 0.586
+          },
+          {
+            "w": "chat,",
+            "s": 0.65,
+            "e": 1.034
+          },
+          {
+            "w": "the",
+            "s": 1.05,
+            "e": 1.098
+          },
+          {
+            "w": "night",
+            "s": 1.119,
+            "e": 1.226
+          },
+          {
+            "w": "before",
+            "s": 1.271,
+            "e": 1.546
+          },
+          {
+            "w": "opening.",
+            "s": 1.594,
+            "e": 2.378
+          }
+        ],
+        "dur": 2.498
+      },
+      {
+        "text": "The stage manager. Call is five thirty. Not five thirty one.",
+        "say": "The stage manager. Call is five thirty. Not five thirty one.",
+        "sub": false,
+        "at": 2.844,
+        "words": [
+          {
+            "w": "The",
+            "s": 0.0,
+            "e": 0.336
+          },
+          {
+            "w": "stage",
+            "s": 0.39,
+            "e": 0.656
+          },
+          {
+            "w": "manager.",
+            "s": 0.704,
+            "e": 1.104
+          },
+          {
+            "w": "Call",
+            "s": 1.232,
+            "e": 1.744
+          },
+          {
+            "w": "is",
+            "s": 1.786,
+            "e": 1.872
+          },
+          {
+            "w": "five",
+            "s": 1.91,
+            "e": 2.064
+          },
+          {
+            "w": "thirty.",
+            "s": 2.119,
+            "e": 2.576
+          },
+          {
+            "w": "Not",
+            "s": 2.656,
+            "e": 2.896
+          },
+          {
+            "w": "five",
+            "s": 2.96,
+            "e": 3.216
+          },
+          {
+            "w": "thirty",
+            "s": 3.243,
+            "e": 3.408
+          },
+          {
+            "w": "one.",
+            "s": 3.488,
+            "e": 4.176
+          }
+        ],
+        "dur": 4.296
+      },
+      {
+        "text": "The lead. Quick question, what's my first line?",
+        "say": "[playful] The lead. Quick question, what's my first line?",
+        "sub": false,
+        "at": 7.518,
+        "words": [
+          {
+            "w": "The",
+            "s": 0.0,
+            "e": 0.016
+          },
+          {
+            "w": "lead.",
+            "s": 0.093,
+            "e": 0.464
+          },
+          {
+            "w": "Quick",
+            "s": 0.56,
+            "e": 1.04
+          },
+          {
+            "w": "question,",
+            "s": 1.082,
+            "e": 1.68
+          },
+          {
+            "w": "what's",
+            "s": 1.706,
+            "e": 1.809
+          },
+          {
+            "w": "my",
+            "s": 1.872,
+            "e": 2.0
+          },
+          {
+            "w": "first",
+            "s": 2.032,
+            "e": 2.192
+          },
+          {
+            "w": "line?",
+            "s": 2.256,
+            "e": 2.64
+          }
+        ],
+        "dur": 2.76
+      },
+      {
+        "text": "Ensemble. Who took my shoes?",
+        "say": "Ensemble. Who took my shoes?",
+        "sub": false,
+        "at": 10.293,
+        "words": [
+          {
+            "w": "Ensemble.",
+            "s": 0.0,
+            "e": 1.145
+          },
+          {
+            "w": "Who",
+            "s": 1.305,
+            "e": 1.785
+          },
+          {
+            "w": "took",
+            "s": 1.823,
+            "e": 1.977
+          },
+          {
+            "w": "my",
+            "s": 2.041,
+            "e": 2.169
+          },
+          {
+            "w": "shoes?",
+            "s": 2.222,
+            "e": 2.617
+          }
+        ],
+        "dur": 2.737
+      },
+      {
+        "text": "The director. One small note. It is not small.",
+        "say": "The director. One small note. [deadpan] It is not small.",
+        "sub": false,
+        "at": 13.118,
+        "words": [
+          {
+            "w": "The",
+            "s": 0.0,
+            "e": 0.624
+          },
+          {
+            "w": "director.",
+            "s": 0.674,
+            "e": 1.136
+          },
+          {
+            "w": "One",
+            "s": 1.248,
+            "e": 1.584
+          },
+          {
+            "w": "small",
+            "s": 1.626,
+            "e": 1.84
+          },
+          {
+            "w": "note.",
+            "s": 1.904,
+            "e": 2.224
+          },
+          {
+            "w": "It",
+            "s": 2.851,
+            "e": 2.866
+          },
+          {
+            "w": "is",
+            "s": 2.908,
+            "e": 2.994
+          },
+          {
+            "w": "not",
+            "s": 3.042,
+            "e": 3.186
+          },
+          {
+            "w": "small.",
+            "s": 3.26,
+            "e": 4.114
+          }
+        ],
+        "dur": 4.234
+      },
+      {
+        "text": "And me. Running it now.",
+        "say": "[cheerfully] And me. Running it now.",
+        "sub": false,
+        "at": 17.81,
+        "words": [
+          {
+            "w": "And",
+            "s": 0.0,
+            "e": 0.032
+          },
+          {
+            "w": "me.",
+            "s": 0.118,
+            "e": 0.352
+          },
+          {
+            "w": "Running",
+            "s": 0.4,
+            "e": 0.736
+          },
+          {
+            "w": "it",
+            "s": 0.778,
+            "e": 0.864
+          },
+          {
+            "w": "now.",
+            "s": 0.944,
+            "e": 1.632
+          }
+        ],
+        "dur": 1.752
+      },
+      {
+        "text": "In Ghost Light, lines hidden, and tap when I need one.",
+        "say": "In Ghost Light, lines hidden, and tap when I need one.",
+        "sub": false,
+        "at": 19.591,
+        "words": [
+          {
+            "w": "In",
+            "s": 0.0,
+            "e": 0.298
+          },
+          {
+            "w": "Ghost",
+            "s": 0.352,
+            "e": 0.618
+          },
+          {
+            "w": "Light,",
+            "s": 0.65,
+            "e": 0.938
+          },
+          {
+            "w": "lines",
+            "s": 1.002,
+            "e": 1.322
+          },
+          {
+            "w": "hidden,",
+            "s": 1.359,
+            "e": 1.642
+          },
+          {
+            "w": "and",
+            "s": 1.722,
+            "e": 1.962
+          },
+          {
+            "w": "tap",
+            "s": 2.026,
+            "e": 2.218
+          },
+          {
+            "w": "when",
+            "s": 2.244,
+            "e": 2.346
+          },
+          {
+            "w": "I",
+            "s": 2.378,
+            "e": 2.41
+          },
+          {
+            "w": "need",
+            "s": 2.449,
+            "e": 2.602
+          },
+          {
+            "w": "one.",
+            "s": 2.666,
+            "e": 3.274
+          }
+        ],
+        "dur": 3.394
+      },
+      {
+        "text": "And the stage manager. Milo is the only one I trust.",
+        "say": "[amused] And the stage manager. Milo is the only one I trust.",
+        "sub": false,
+        "at": 23.334,
+        "words": [
+          {
+            "w": "And",
+            "s": 0.0,
+            "e": 0.012
+          },
+          {
+            "w": "the",
+            "s": 0.044,
+            "e": 0.14
+          },
+          {
+            "w": "stage",
+            "s": 0.182,
+            "e": 0.396
+          },
+          {
+            "w": "manager.",
+            "s": 0.444,
+            "e": 0.908
+          },
+          {
+            "w": "Milo",
+            "s": 1.049,
+            "e": 1.612
+          },
+          {
+            "w": "is",
+            "s": 1.654,
+            "e": 1.74
+          },
+          {
+            "w": "the",
+            "s": 1.756,
+            "e": 1.804
+          },
+          {
+            "w": "only",
+            "s": 1.842,
+            "e": 1.996
+          },
+          {
+            "w": "one",
+            "s": 2.028,
+            "e": 2.124
+          },
+          {
+            "w": "I",
+            "s": 2.188,
+            "e": 2.252
+          },
+          {
+            "w": "trust.",
+            "s": 2.326,
+            "e": 2.701
+          }
+        ],
+        "dur": 2.821
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "say": "[warmly] That's Ghost Light. Built by a working actor.",
+        "sub": false,
+        "at": 27.032,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.09
+          },
+          {
+            "w": "Ghost",
+            "s": 0.122,
+            "e": 0.282
+          },
+          {
+            "w": "Light.",
+            "s": 0.324,
+            "e": 0.794
+          },
+          {
+            "w": "Built",
+            "s": 0.836,
+            "e": 1.05
+          },
+          {
+            "w": "by",
+            "s": 1.092,
+            "e": 1.178
+          },
+          {
+            "w": "a",
+            "s": 1.242,
+            "e": 1.306
+          },
+          {
+            "w": "working",
+            "s": 1.338,
+            "e": 1.562
+          },
+          {
+            "w": "actor.",
+            "s": 1.626,
+            "e": 2.074
+          }
+        ],
+        "dur": 2.194
+      }
+    ],
+    "take_at": 0.3,
+    "takes": [
+      {
+        "audio": "voice/2026-12-06-cast-group-chat/take00.mp3",
+        "at": 0.3,
+        "voice": "narrator"
+      }
+    ],
+    "speed": 1.25
+  },
+  "scenes": [
+    {
+      "type": "chat",
+      "beat": "hook",
+      "seconds": 2.744,
+      "line": "The cast group chat the night before opening.",
+      "accent": "the night before opening.",
+      "msgs": [
+        {
+          "who": "Director",
+          "text": "Get some sleep tonight, everyone."
+        }
+      ],
+      "fresh": 1,
+      "hitAt": 22
+    },
+    {
+      "type": "chat",
+      "beat": "sm",
+      "seconds": 4.674,
+      "in": "punch",
+      "line": "",
+      "msgs": [
+        {
+          "who": "Director",
+          "text": "Get some sleep tonight, everyone."
+        },
+        {
+          "who": "Stage manager",
+          "text": "Call is 5:30. Not 5:31."
+        }
+      ],
+      "time": "11:47 PM",
+      "tag": "Stage manager",
+      "hitAt": 14
+    },
+    {
+      "type": "chat",
+      "beat": "lead",
+      "seconds": 2.775,
+      "in": "cut",
+      "line": "",
+      "msgs": [
+        {
+          "who": "Director",
+          "text": "Get some sleep tonight, everyone."
+        },
+        {
+          "who": "Stage manager",
+          "text": "Call is 5:30. Not 5:31."
+        },
+        {
+          "who": "Lead",
+          "text": "quick question what's my first line"
+        }
+      ],
+      "time": "11:58 PM",
+      "tag": "The lead",
+      "hitAt": 12
+    },
+    {
+      "type": "chat",
+      "beat": "ensemble",
+      "seconds": 2.825,
+      "in": "cut",
+      "line": "",
+      "msgs": [
+        {
+          "who": "Director",
+          "text": "Get some sleep tonight, everyone."
+        },
+        {
+          "who": "Stage manager",
+          "text": "Call is 5:30. Not 5:31."
+        },
+        {
+          "who": "Lead",
+          "text": "quick question what's my first line"
+        },
+        {
+          "who": "Ensemble",
+          "text": "who took my shoes"
+        }
+      ],
+      "time": "12:20 AM",
+      "tag": "Ensemble",
+      "hitAt": 10
+    },
+    {
+      "type": "chat",
+      "beat": "director",
+      "seconds": 4.692,
+      "in": "punch",
+      "line": "",
+      "msgs": [
+        {
+          "who": "Director",
+          "text": "Get some sleep tonight, everyone."
+        },
+        {
+          "who": "Stage manager",
+          "text": "Call is 5:30. Not 5:31."
+        },
+        {
+          "who": "Lead",
+          "text": "quick question what's my first line"
+        },
+        {
+          "who": "Ensemble",
+          "text": "who took my shoes"
+        },
+        {
+          "who": "Director",
+          "text": "one small note"
+        },
+        {
+          "who": "Director",
+          "wall": true
+        }
+      ],
+      "fresh": 2,
+      "time": "12:41 AM",
+      "tag": "The director",
+      "hitAt": 14
+    },
+    {
+      "type": "chat",
+      "beat": "milo",
+      "seconds": 1.781,
+      "in": "cut",
+      "line": "",
+      "msgs": [
+        {
+          "who": "Director",
+          "text": "Get some sleep tonight, everyone."
+        },
+        {
+          "who": "Stage manager",
+          "text": "Call is 5:30. Not 5:31."
+        },
+        {
+          "who": "Lead",
+          "text": "quick question what's my first line"
+        },
+        {
+          "who": "Ensemble",
+          "text": "who took my shoes"
+        },
+        {
+          "who": "Director",
+          "text": "one small note"
+        },
+        {
+          "who": "Director",
+          "wall": true
+        },
+        {
+          "who": "Milo",
+          "me": true,
+          "text": "running it now",
+          "img": "story/2026-12-06-cast-group-chat/hidden.png",
+          "read": "Read by 11"
+        }
+      ],
+      "time": "1:03 AM",
+      "tag": "Milo",
+      "hitAt": 10
+    },
+    {
+      "type": "screens",
+      "seconds": 3.743,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2026-12-06-cast-group-chat/hidden.png",
+          "at": 0,
+          "tap": {
+            "x": 0.5,
+            "y": 0.3335,
+            "at": 40
+          }
+        },
+        {
+          "src": "story/2026-12-06-cast-group-chat/shown.png",
+          "at": 46,
+          "fade": true
+        }
+      ]
+    },
+    {
+      "type": "chat",
+      "beat": "trust",
+      "seconds": 3.648,
+      "in": "whip",
+      "line": "",
+      "msgs": [
+        {
+          "who": "Director",
+          "text": "Get some sleep tonight, everyone."
+        },
+        {
+          "who": "Stage manager",
+          "text": "Call is 5:30. Not 5:31."
+        },
+        {
+          "who": "Lead",
+          "text": "quick question what's my first line"
+        },
+        {
+          "who": "Ensemble",
+          "text": "who took my shoes"
+        },
+        {
+          "who": "Director",
+          "text": "one small note"
+        },
+        {
+          "who": "Director",
+          "wall": true
+        },
+        {
+          "who": "Milo",
+          "me": true,
+          "text": "running it now",
+          "img": "story/2026-12-06-cast-group-chat/hidden.png",
+          "read": "Read by 11"
+        },
+        {
+          "who": "Stage manager",
+          "text": "Milo is the only one I trust."
+        }
+      ],
+      "time": "1:04 AM",
+      "tag": "",
+      "milo": true,
+      "hitAt": 14
+    }
+  ],
+  "source": {
+    "plan": "Callboard row 2026-12-06 (wildcard, backstage, the cast group chat the night before opening), the earliest planned row dated today or later on 2026-12-02 Istanbul; look paper",
+    "project": "ppvqmbzuqvzpiuqaiqfy",
+    "sql": "select m.id, m.character_name, p.title, p.author, m.estimated_duration_seconds, m.overdone_score from monologues m join plays p on p.id=m.play_id where p.copyright_status='public_domain' and m.estimated_duration_seconds between 40 and 75 and m.overdone_score < 0.1 and p.author ilike any(array['%Wilde%','%Shaw%','%Sheridan%','%Goldsmith%'])",
+    "checked": "2026-12-02: 23749 Higgins (Pygmalion, Bernard Shaw, public domain) 0:52, overdone 0; opened at /read/23749, Run it, hide the lines, tap the lit line ('Oh, lots of things.')",
+    "app": "Ghost Light web preview built from actorrise main apps/mobile (32e3cf5) plus ghostlight-web/web-preview.patch (git am), demo account, 2026-12-02",
+    "flow": "flows/run-cast-group-chat.json",
+    "voice": "George, one take at stability 0.5, sped up with fit_take.py; AI voice, labelled on every platform",
+    "people": "every name in the chat is a role (stage manager, lead, ensemble, director) plus Milo, our drawn actor; no real people",
+    "new_scene_types": "chat (paper look): a drawn phone group chat 'Opening night cast', messages pop in after typing dots, the clock in the tag climbs from 11:47 PM to 1:04 AM, the director's note is a wall of text that scrolls past the top, Milo's message carries the real Ghost Light screenshot with a read receipt, Milo's grin over the last message",
+    "motifs": "group-chat-phone,typing-dots,clock-climbs-past-midnight,get-some-sleep-tonight,wall-of-text-note,screenshot-in-a-bubble,read-by-11,milo-grins",
+    "end": "specs/2026-12-06-cast-group-chat-end.json, joined with scripts/join.sh",
+    "feature": "run-lines (hide the lines, tap for one)",
+    "buffer": {
+      "tiktok": "6b10276467b1ec9202825d00",
+      "instagram": "6b102771f0480a8d700a7b7c",
+      "youtube": "6b102772baad57de51682d01",
+      "status": "draft",
+      "media": "https://raw.githubusercontent.com/canberkvarli/actorrise/social-media/2026-12-06-cast-group-chat.mp4"
+    }
+  },
+  "cover_ms": 1000,
+  "captions": {
+    "tiktok": "see Buffer draft 6b10276467b1ec9202825d00",
+    "youtube_title": "The cast group chat the night before opening.",
+    "instagram": "see Buffer draft 6b102771f0480a8d700a7b7c"
+  }
+}

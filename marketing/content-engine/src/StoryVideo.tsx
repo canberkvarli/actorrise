@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -5958,6 +5958,100 @@ const WildScene: React.FC<{ s: Wild }> = ({ s }) => {
   );
 };
 
+// ---------- the cast group chat (2026-12-06, wildcard fake text conversation, paper look) ----------
+/** A shareable fake group chat the night before opening: a drawn phone, messages pop in one by one with
+ *  typing dots first, the chat scrolls as it fills, the director's "one small note" is a wall of text,
+ *  Milo's own message carries a real Ghost Light screenshot, read receipts tick up. The people are roles,
+ *  never real people. Original drawings; the only real image is the app screenshot. */
+type ChatMsg = { who: string; text?: string; me?: boolean; wall?: boolean; img?: string; read?: string };
+type Chat = { type: "chat"; beat: string; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  /** every message in the chat so far; the last `fresh` ones arrive in this scene */ msgs: ChatMsg[]; fresh?: number;
+  /** the clock in the phone's status bar */ time?: string; /** the big tag above the phone (who is typing) */ tag?: string;
+  /** scene frame the (first) fresh message lands */ hitAt?: number; /** Milo's face beside the tag, grinning */ milo?: boolean };
+const CHAT_WALL = "1. Act one. More energy. 2. Act two. Less energy. 3. Whoever keeps touching the sofa, stop. 4. The pause before the kiss is now a pause. 5. Everyone in the dance, smile with your eyes, not your teeth. 6. Act three is fine. 7. Actually act three. 8. Projection. 9. Remember why we do this. 10. Bring the energy back from act one. 11. Call is still 5:30. 12. Love you all, sleep.";
+const ChatBubble: React.FC<{ m: ChatMsg; at: number; fresh: boolean }> = ({ m, at, fresh }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (fresh && f < at) return null;
+  const p = fresh ? spring({ frame: f - at, fps, config: { damping: 12, mass: 0.5 } }) : 1;
+  const bg = m.me ? C_PAPER.orange : "#ffffff";
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: m.me ? "flex-end" : "flex-start", margin: "0 0 18px", transform: `scale(${0.6 + 0.4 * p})`, transformOrigin: m.me ? "right bottom" : "left bottom", opacity: Math.min(1, p * 1.6) }}>
+      {!m.me && <div style={{ fontFamily: F_PAPER.sans, fontWeight: 700, fontSize: 26, letterSpacing: 2, color: C_PAPER.orange, margin: "0 0 6px 18px" }}>{m.who.toUpperCase()}</div>}
+      {m.text && (
+        <div style={{ maxWidth: m.wall ? 560 : 520, background: bg, border: `5px solid ${C_PAPER.ink}`, borderRadius: 34, borderBottomLeftRadius: m.me ? 34 : 8, borderBottomRightRadius: m.me ? 8 : 34,
+          padding: m.wall ? "22px 28px" : "18px 28px", fontFamily: m.wall ? F_PAPER.sans : F_PAPER.serif, fontWeight: m.wall ? 500 : 600, fontSize: m.wall ? 30 : 46, lineHeight: m.wall ? 1.38 : 1.15, color: m.me ? "#ffffff" : C_PAPER.ink }}>
+          {m.text}
+        </div>
+      )}
+      {m.img && (
+        <div style={{ marginTop: 10, border: `5px solid ${C_PAPER.ink}`, borderRadius: 26, overflow: "hidden", width: 230, height: 498, background: "#120d0b" }}>
+          <Img src={staticFile(m.img)} style={{ width: 230, height: 498, objectFit: "cover", objectPosition: "top" }} />
+        </div>
+      )}
+      {m.read && <div style={{ fontFamily: F_PAPER.sans, fontSize: 24, color: C_PAPER.inkSoft, margin: "6px 12px 0" }}>{m.read}</div>}
+    </div>
+  );
+};
+const ChatScene: React.FC<{ s: Chat }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const fresh = s.fresh ?? 1;
+  const hit = s.hitAt ?? 16;
+  const n = s.msgs.length;
+  const firstFresh = n - fresh;
+  const at = (i: number) => hit + (i - firstFresh) * 26;
+  const typing = fresh > 0 && f < hit && s.beat !== "hook";
+  const hook = s.beat === "hook";
+  // the director's wall scrolls up past the top of the phone
+  const wallIdx = s.msgs.findIndex((m) => m.wall);
+  const wallFresh = wallIdx >= firstFresh && wallIdx >= 0;
+  const scroll = wallFresh && f >= at(wallIdx) ? interpolate(f, [at(wallIdx) + 4, at(wallIdx) + 70], [520, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) }) : 0;
+  const tagP = spring({ frame: f - 2, fps, config: { damping: 11, mass: 0.5 } });
+  const PH_TOP = 640, PH_L = 110, PH_W = 790, PH_H = 860;
+  return (
+    <AbsoluteFill>
+      {fresh > 0 && s.msgs.slice(firstFresh).map((m, k) => <Sfx key={k} name="pop" at={at(firstFresh + k)} vol={0.6} />)}
+      {typing && <Sfx name="typing" at={1} vol={0.3} frames={Math.max(4, hit - 2)} />}
+      {wallFresh && <Sfx name="thud" at={at(wallIdx) + 2} vol={0.5} />}
+      {hook ? (
+        <AbsoluteFill style={{ alignItems: "center", padding: "280px 70px 0" }}><Headline text={s.line} accent={s.accent ?? ""} color={C.ink} size={96} /></AbsoluteFill>
+      ) : (
+        <div style={{ position: "absolute", top: 300, left: 0, right: 0, textAlign: "center" }}>
+          <div style={{ fontFamily: F.type, fontSize: 40, letterSpacing: 6, color: C.orange }}>{s.time ?? ""}</div>
+          <div style={{ fontFamily: F.serif, fontWeight: 600, fontSize: 104, lineHeight: 1.05, color: C.ink, transform: `scale(${1.25 - 0.25 * tagP})`, opacity: Math.min(1, tagP * 1.5) }}>{s.milo ? "" : s.tag}</div>
+        </div>
+      )}
+      {s.milo && (
+        <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+          <Milo x={540} y={478} r={78} hope={1} tilt={Math.sin(f / 9) * 6} start={0} />
+        </svg>
+      )}
+      {/* the phone */}
+      <div style={{ position: "absolute", left: PH_L, top: PH_TOP, width: PH_W, height: PH_H, background: PAPER_FILL, border: `8px solid ${C.ink}`, borderRadius: 64, overflow: "hidden", boxShadow: "0 18px 40px rgba(33,26,21,0.18)" }}>
+        <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 128, borderBottom: `5px solid ${C.ink}`, background: "#ffffff", zIndex: 2, display: "flex", alignItems: "center", padding: "0 34px", gap: 22 }}>
+          <div style={{ width: 70, height: 70, borderRadius: 35, background: C_PAPER.orange, border: `5px solid ${C.ink}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F.serif, fontWeight: 600, fontSize: 34, color: "#ffffff" }}>OC</div>
+          <div>
+            <div style={{ fontFamily: F_PAPER.sans, fontWeight: 700, fontSize: 34, color: C_PAPER.ink }}>Opening night cast</div>
+            <div style={{ fontFamily: F_PAPER.sans, fontSize: 24, color: C_PAPER.inkSoft }}>{typing ? `${s.msgs[firstFresh]?.who ?? ""} is typing...` : "14 people"}</div>
+          </div>
+        </div>
+        <div style={{ position: "absolute", left: 26, right: 26, top: 128, bottom: 24, display: "flex", flexDirection: "column", justifyContent: "flex-end", overflow: "hidden" }}>
+          <div style={{ transform: `translateY(${scroll}px)` }}>
+            {s.msgs.map((m, i) => (
+              <ChatBubble key={i} m={m.wall ? { ...m, text: CHAT_WALL } : m} at={at(i)} fresh={i >= firstFresh} />
+            ))}
+            {typing && (
+              <div style={{ display: "inline-flex", gap: 12, background: "#ffffff", border: `5px solid ${C_PAPER.ink}`, borderRadius: 34, padding: "22px 30px", marginBottom: 18 }}>
+                {[0, 1, 2].map((k) => <div key={k} style={{ width: 18, height: 18, borderRadius: 9, background: C_PAPER.ink, opacity: 0.3 + 0.7 * Math.max(0, Math.sin((f - k * 4) / 3)) }} />)}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
 // ---------- the 5 stages of getting off book (2026-12-05, wildcard stages list, midnight look) ----------
 /** One stage per beat: a small "STAGE n / 5" tag and the stage's name at the top, its moment drawn below.
  *  denial (the closed script on the night train), highlighters (the page turns every colour), the shower
@@ -6258,6 +6352,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "wild" ? <WildScene s={sc} /> :
       sc.type === "says" ? <SaysScene s={sc} /> :
       sc.type === "stages" ? <StagesScene s={sc} /> :
+      sc.type === "chat" ? <ChatScene s={sc} /> :
       <EndScene s={sc} />;
   };
 

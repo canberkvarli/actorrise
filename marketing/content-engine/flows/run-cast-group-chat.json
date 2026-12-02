@@ -1,0 +1,22 @@
+{
+  "start": "/saves",
+  "lead": 600,
+  "note": "Ghost Light, Run it with the lines hidden, tap the lit line to bring it back: Higgins (Pygmalion, Bernard Shaw, monologue 23749, public domain). 2026-12-06 the cast group chat.",
+  "steps": [
+    {"wait": 2500},
+    {"goto": "/read/23749"},
+    {"wait": 3500},
+    {"shot": "open"},
+    {"click": "RUN IT"},
+    {"wait": 3500},
+    {"shot": "run"},
+    {"click": {"css": "[aria-label='hide the lines']"}},
+    {"wait": 1500},
+    {"shot": "hidden"},
+    {"click": {"css": "[aria-label='This line']"}},
+    {"wait": 1500},
+    {"shot": "shown"},
+    {"wait": 400}
+  ],
+  "tail": 300
+}
