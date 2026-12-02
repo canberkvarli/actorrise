@@ -84,6 +84,15 @@ export function useTrialText(): TrialText {
     };
   }
 
+  if (words.noTrial) {
+    return {
+      ...words,
+      cta: t("appAccountTrial.getPlusCta"),
+      short: t("appAccountTrial.tastedShort", { monthly: PLUS_MONTHLY }),
+      terms: t("appAccountTrial.tastedTerms", { monthly: PLUS_MONTHLY, annual: PLUS_ANNUAL }),
+    };
+  }
+
   const d = words.days;
   const short =
     d === 7

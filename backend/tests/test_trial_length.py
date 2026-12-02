@@ -69,13 +69,13 @@ class Fixture(unittest.TestCase):
 
 
 class TrialLengthTests(Fixture):
-    def test_default_is_a_week(self):
-        self.assertEqual(trial_length.trial_days_for(self.db, self.user.id), 3)
+    def test_default_is_no_trial(self):
+        self.assertEqual(trial_length.trial_days_for(self.db, self.user.id), 0)
         self.assertFalse(trial_length.has_finished_a_scene(self.db, self.user.id))
 
     def test_a_finished_scene_earns_nothing_longer(self):
         self._session(self.user, "completed")
-        self.assertEqual(trial_length.trial_days_for(self.db, self.user.id), 3)
+        self.assertEqual(trial_length.trial_days_for(self.db, self.user.id), 0)
         self.assertTrue(trial_length.has_finished_a_scene(self.db, self.user.id))
 
     def _alex_line_indexes(self) -> list[int]:
@@ -129,14 +129,14 @@ class TrialLengthTests(Fixture):
     def test_a_scene_left_early_does_not(self):
         for status in ("in_progress", "abandoned", "timed_out"):
             self._session(self.user, status)
-        self.assertEqual(trial_length.trial_days_for(self.db, self.user.id), 3)
+        self.assertEqual(trial_length.trial_days_for(self.db, self.user.id), 0)
 
     def test_someone_elses_scene_does_not(self):
         other = User(email="other@example.com", supabase_id="s2")
         self.db.add(other)
         self.db.commit()
         self._session(other, "completed")
-        self.assertEqual(trial_length.trial_days_for(self.db, self.user.id), 3)
+        self.assertEqual(trial_length.trial_days_for(self.db, self.user.id), 0)
 
     def test_the_browser_cannot_claim_it(self):
         # guided_scene_finished arrives over POST /api/events, which any
@@ -147,20 +147,46 @@ class TrialLengthTests(Fixture):
             UserEvent(user_id=self.user.id, event_name="guided_scene_finished", properties={})
         )
         self.db.commit()
-        self.assertEqual(trial_length.trial_days_for(self.db, self.user.id), 3)
+        self.assertEqual(trial_length.trial_days_for(self.db, self.user.id), 0)
 
     def test_a_failed_lookup_gives_the_week(self):
         broken = mock.Mock()
         broken.query.side_effect = RuntimeError("db gone")
-        self.assertEqual(trial_length.trial_days_for(broken, self.user.id), 3)
+        self.assertEqual(trial_length.trial_days_for(broken, self.user.id), 0)
 
     def test_the_two_lengths(self):
-        self.assertEqual(trial_length.BASE_TRIAL_DAYS, 3)
-        self.assertEqual(trial_length.EARNED_TRIAL_DAYS, 3)
+        # No web trial since 2026-12-02; the app's 3 days are Apple's.
+        self.assertEqual(trial_length.BASE_TRIAL_DAYS, 0)
+        self.assertEqual(trial_length.EARNED_TRIAL_DAYS, 0)
 
 
 class CheckoutAndMeTests(Fixture):
-    """The length reaches Stripe and the client from the one place that decides it."""
+    """The length reaches Stripe and the client from the one place that decides it.
+
+    These test the trial plumbing, so they pin a 3-day trial; the web runs none
+    since 2026-12-02, which the two tests at the end hold."""
+
+    def setUp(self):
+        super().setUp()
+        for name in ("BASE_TRIAL_DAYS", "EARNED_TRIAL_DAYS"):
+            p = mock.patch.object(trial_length, name, 3)
+            p.start()
+            self.addCleanup(p.stop)
+
+    def _no_web_trial(self):
+        return mock.patch.multiple(trial_length, BASE_TRIAL_DAYS=0, EARNED_TRIAL_DAYS=0)
+
+    def test_with_no_web_trial_a_trial_request_charges_today(self):
+        with self._no_web_trial():
+            sent = self._checkout(trial=True, billing_period="monthly")
+        self.assertNotIn("trial_period_days", sent["subscription_data"])
+        self.assertNotIn("custom_text", sent)
+        self.assertEqual(sent["metadata"]["trial_days"], "0")
+
+    def test_with_no_web_trial_me_says_zero(self):
+        with self._no_web_trial():
+            me = asyncio.run(subscriptions.get_my_subscription(current_user=self.user, db=self.db))
+        self.assertEqual((me.trial_days, me.trial_earned), (0, False))
 
     def _checkout(self, **overrides):
         fields = {

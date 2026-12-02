@@ -19,9 +19,17 @@ describe("trialWords", () => {
     expect(w.earned).toBe(true);
   });
 
-  it("falls back to 3 days while /me has not loaded", () => {
-    expect(trialWords(undefined).days).toBe(3);
-    expect(trialWords(0).days).toBe(3);
+  it("offers no trial at 0 days or before /me loads (the web, since 2026-12-02)", () => {
+    for (const w of [trialWords(undefined), trialWords(0)]) {
+      expect(w.days).toBe(0);
+      expect(w.noTrial).toBe(true);
+      expect(w.tasted).toBe(false);
+      expect(w.cta).toBe("Get Plus");
+      expect(w.cta + w.short + w.terms).not.toMatch(/free/i);
+      expect(w.overTitle).toBe("");
+    }
+    expect(trialWords(3).noTrial).toBe(false);
+    expect(trialWords(0, false, true).noTrial).toBe(true);
   });
 
   it("says days for any other length", () => {

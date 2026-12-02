@@ -13,6 +13,7 @@ export const appAccount = {
     cta: "Start {short}",
     terms: "Card on file, cancel before it renews.",
     termsNoCard: "No card needed. Add one before it ends to keep Plus.",
+    getPlusCta: "Get Plus",
     tastedCta: "Keep Plus",
     tastedShort: "{monthly} a month",
     tastedTerms: "{monthly} a month or {annual} a year. Cancel any time.",

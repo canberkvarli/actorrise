@@ -185,8 +185,8 @@ export function LandingPricing() {
             Your craft, your plan.
           </h2>
           <p className="stage-direction mt-4 text-sm text-muted-foreground">
-            (new here? <span className="text-foreground">plus starts with a 3-day free trial.</span>{" "}
-            $0 today, cancel anytime.)
+            (new here? <span className="text-foreground">plus is $12 a month or $99 a year.</span>{" "}
+            cancel anytime.)
           </p>
           <p className="stage-direction mt-1.5 text-sm text-muted-foreground">
             (teaching? your class gets a month free through your link.)

@@ -92,22 +92,22 @@ export const WALL_VARIANT = "wall_monthly_b";
 
 export function plusOffer(
   from: string,
-  words: Pick<TrialWords, "days" | "tasted" | "short">,
+  words: Pick<TrialWords, "days" | "tasted" | "noTrial" | "short">,
   now: Date,
 ): PlusOffer {
   const gate = encodeURIComponent(from);
-  const trial = words.tasted ? 0 : 1;
+  const trial = words.noTrial ? 0 : 1;
   const href = `/checkout?tier=plus&period=monthly&trial=${trial}&from=${gate}`;
   const annualHref = `/checkout?tier=plus&period=annual&trial=${trial}&from=${gate}`;
   const perMonth = PLUS_MONTHLY;
   const perMonthNote = "a month, cancel any time";
   const annualLabel = `or ${PLUS_ANNUAL} a year, ${PLUS_PER_MONTH_ON_ANNUAL} a month`;
 
-  if (words.tasted) {
+  if (words.noTrial) {
     return {
       href,
       annualHref,
-      cta: `Keep Plus, ${PLUS_MONTHLY} a month`,
+      cta: `${words.tasted ? "Keep" : "Get"} Plus, ${PLUS_MONTHLY} a month`,
       perMonth,
       perMonthNote,
       rows: [["Today", PLUS_MONTHLY]],

@@ -262,7 +262,7 @@ function CueWall() {
       </p>
       <div className="t-wall__foot">
         <Link
-          href={plusHref("cue", words.tasted)}
+          href={plusHref("cue", words.noTrial)}
           className="t-wall__cta"
           onClick={() => trackPaywallCtaClicked("cue", "wall", tier)}
         >

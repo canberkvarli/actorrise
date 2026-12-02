@@ -34,6 +34,11 @@ class Fixture(unittest.TestCase):
             [Organization, User, UserEvent, EmailDoNotContact, LifecycleEmailSend,
              PricingTier, UserSubscription]
         )
+        # Who would get these when a trial exists; the web has none since
+        # 2026-12-02 (NoTrialNoEmail below), so a 3-day one is pinned here.
+        trial = mock.patch.object(triggered, "trial_days_for_user", lambda db, uid: 3)
+        trial.start()
+        self.addCleanup(trial.stop)
         self.patches = [
             mock.patch.object(lifecycle, "_paid_user_ids", lambda db: set()),
             mock.patch.object(triggered, "trial_span_for", lambda db, uid: "a week"),
@@ -99,6 +104,14 @@ class CheckoutAbandoned(Fixture):
         (person,) = triggered.select_candidates(self.db, "checkout_abandoned", now=NOW)
         self.assertEqual(person["link"], "https://ghostlight.actor/trial?e=checkout_abandoned")
         self.assertEqual(person["span"], "a week")
+
+
+class NoTrialNoEmail(Fixture):
+    def test_neither_trial_email_goes_when_there_is_no_trial(self):
+        self._event(self._user("due@x.com"), "checkout_started", 3, tier="plus", trial=True)
+        with mock.patch.object(triggered, "trial_days_for_user", lambda db, uid: 0):
+            self.assertEqual(self._emails("checkout_abandoned"), [])
+            self.assertEqual(self._emails("paywall_seen_no_trial"), [])
 
 
 class PaywallSeenNoTrial(Fixture):

@@ -66,14 +66,16 @@ export function PlusOffer({ feature, lead, onDismiss, dismissLabel }: PlusOfferP
     perMonthNote: t("appAccountPlusOffer.perMonthNoteMonthly"),
     cta: words.tasted
       ? t("appAccountPlusOffer.keepPlusMonth", { monthly: PLUS_MONTHLY })
-      : t("appAccountTrial.cta", { short: words.short }),
-    rows: (words.tasted
+      : words.noTrial
+        ? t("appAccountBilling.getPlusMonthly", { price: PLUS_MONTHLY })
+        : t("appAccountTrial.cta", { short: words.short }),
+    rows: (words.noTrial
       ? [[t("appAccountPlusOffer.today"), PLUS_MONTHLY]]
       : [
           [t("appAccountPlusOffer.today"), "$0"],
           [on, thenMonthly],
         ]) as [string, string][],
-    fine: words.tasted
+    fine: words.noTrial
       ? t("appAccountPlusOffer.fineTasted")
       : subscription?.no_card_trial
         ? t("appAccountPlusOffer.fineNoCard", { date: on })

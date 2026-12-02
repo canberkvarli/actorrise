@@ -2,7 +2,8 @@
  * A trial length as the words the product prints.
  *
  * The length is decided on the server (backend/app/services/trial_length.py):
- * 3 days for everyone since 2026-11-24. It arrives on
+ * no trial on the web since 2026-12-02 (3 days from 2026-11-24; the app keeps its
+ * 3 days through Apple). It arrives on
  * /api/subscriptions/me as trial_days. Nothing in the client carries its own
  * number. Twelve surfaces used to say "2 weeks" by hand, which is how a changed
  * offer goes on being quoted at the old length.
@@ -25,6 +26,12 @@ export type TrialWords = {
    * trial left: checkout charges today and the words say so.
    */
   tasted: boolean;
+  /**
+   * True when there is no free stretch to offer: after the taste, or when the
+   * server says 0 days (the web, since 2026-12-02). Checkout charges today.
+   * `tasted` alone decides the "your Plus ended" headings; this decides money.
+   */
+  noTrial: boolean;
   /** The line under a wall's button. */
   terms: string;
   /**
@@ -72,14 +79,15 @@ export function tasteOverTitle(days: number | null): string {
 export const TASTE_OVER_BODY =
   "You had every piece, every search and every run. Keep all of it.";
 
-/** Where a wall's button goes. No trial after the taste; the server agrees. */
-export function plusHref(from: string, tasted: boolean): string {
-  return tasted
+/** Where a wall's button goes. No trial to offer: trial=0; the server agrees. */
+export function plusHref(from: string, noTrial: boolean): string {
+  return noTrial
     ? `/checkout?tier=plus&period=monthly&trial=0&from=${from}`
     : `/checkout?tier=plus&period=monthly&trial=1&from=${from}`;
 }
 
-export const DEFAULT_TRIAL_DAYS = 3;
+/** Before /me answers. 0 since the web trial ended (2026-12-02). */
+export const DEFAULT_TRIAL_DAYS = 0;
 
 export function trialWords(
   days: number | undefined | null,
@@ -95,12 +103,27 @@ export function trialWords(
       span: "",
       earned: false,
       tasted: true,
+      noTrial: true,
       terms: "$12 a month or $99 a year. Cancel any time.",
       overTitle: tasteOverTitle(tastedDays),
       overBody: TASTE_OVER_BODY,
     };
   }
-  const d = days && days > 0 ? days : DEFAULT_TRIAL_DAYS;
+  const d = days == null ? DEFAULT_TRIAL_DAYS : days;
+  if (d <= 0) {
+    return {
+      days: 0,
+      cta: "Get Plus",
+      short: "$12 a month",
+      span: "",
+      earned: false,
+      tasted: false,
+      noTrial: true,
+      terms: "$12 a month or $99 a year. Cancel any time.",
+      overTitle: "",
+      overBody: "",
+    };
+  }
   const short = d === 7 ? "1 week free" : d === 14 ? "2 weeks free" : `${d} days free`;
   const span = d === 7 ? "a week" : d === 14 ? "two weeks" : `${d} days`;
   return {
@@ -110,6 +133,7 @@ export function trialWords(
     span,
     earned,
     tasted: false,
+    noTrial: false,
     terms: "Card on file, cancel before it renews.",
     overTitle: "",
     overBody: "",

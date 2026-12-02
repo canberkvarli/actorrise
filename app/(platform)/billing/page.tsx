@@ -235,10 +235,10 @@ export default function BillingPage() {
               {isFree ? (
                 <>
                   <Link
-                    href={plusHref("billing", words.tasted)}
+                    href={plusHref("billing", words.noTrial)}
                     className="t-cta t-cta--paper t-cta--stub"
                   >
-                    {words.tasted
+                    {words.noTrial
                       ? t("appAccountBilling.getPlusMonthly", { price: PLUS_MONTHLY })
                       : t("appAccountBilling.spanOfPlusFree", { span: capIn(words.span, locale) })}
                     <span className="t-cta__dot" aria-hidden>

@@ -20,6 +20,14 @@ from tests.test_trial_length import Fixture
 class NoCardTrialTests(Fixture):
     def setUp(self):
         super().setUp()
+        # The web has no trial since 2026-12-02; these test the trial checkout
+        # itself, for whenever one comes back, so they pin a 3-day one.
+        from app.services import trial_length
+
+        for name in ("BASE_TRIAL_DAYS", "EARNED_TRIAL_DAYS"):
+            p = mock.patch.object(trial_length, name, 3)
+            p.start()
+            self.addCleanup(p.stop)
         subscriptions._CARD_CACHE.clear()
 
     def _switch(self, on: bool):

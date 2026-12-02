@@ -48,10 +48,10 @@ class SubscriptionResponse(BaseModel):
     current_period_end: datetime | None
     cancel_at_period_end: bool
     has_stripe_customer: bool  # Whether user can access Stripe portal
-    # How long a trial would run if this actor started one now: 7, or 14 once
-    # they have finished a scene (services/trial_length.py). Every surface
-    # prints this number rather than carrying its own.
-    trial_days: int = 7
+    # How long a trial would run if this actor started one now: 0 on the web
+    # since 2026-12-02 (services/trial_length.py). Every surface prints this
+    # number rather than carrying its own.
+    trial_days: int = 0
     trial_earned: bool = False
     # The no-card trial switch (app_settings.NO_CARD_TRIAL_ENABLED): when on,
     # checkout asks no card for the trial and the walls say so.
@@ -359,7 +359,7 @@ async def create_checkout_session(
                 status_code=400,
                 detail="The free trial is only for first-time Plus members.",
             )
-        # 3 days free (services/trial_length.py), then it
+        # No trial on the web since 2026-12-02 (services/trial_length.py); when there is one, it
         # rolls into the Plus plan they picked: monthly ($12/mo) or yearly.
         # The length is decided here, never by the client: the request says
         # "trial", not how long. Until 2026-10-31 every trial rolled into

@@ -133,6 +133,12 @@ def _has_held_a_subscription(db) -> set[int]:
     return {r[0] for r in rows}
 
 
+def trial_days_for_user(db, user_id: int) -> int:
+    from app.services.trial_length import trial_days_for
+
+    return trial_days_for(db, user_id)
+
+
 def trial_span_for(db, user_id: int, lang: str = "en") -> str:
     """The trial as words for {span}: "a week", "two weeks", "3 days".
     In Turkish "bir hafta", "iki hafta", "3 gün" (a noun after a number stays singular)."""
@@ -184,6 +190,10 @@ def select_candidates(db, touch: str, now: datetime | None = None) -> list[dict]
     out: list[dict] = []
     for user in sorted(users, key=lambda u: anchors[u.id]):
         if user.id in already or user.id in former:
+            continue
+        if trigger.offers_trial and trial_days_for_user(db, user.id) <= 0:
+            # No trial to offer (the web, since 2026-12-02): both emails are
+            # built on "free for {span}", so neither goes. The wall is the ask.
             continue
         if not lifecycle._mailable(user, blocked, paid):
             continue

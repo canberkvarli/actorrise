@@ -14,6 +14,7 @@ export const appAccount: Widen<typeof en> = {
     cta: "{short} dene",
     terms: "Kartın kayıtlı kalır, yenilenmeden önce iptal edebilirsin.",
     termsNoCard: "Kart gerekmez. Plus’ta kalmak için bitmeden bir kart ekle.",
+    getPlusCta: "Plus al",
     tastedCta: "Plus’ta kal",
     tastedShort: "ayda {monthly}",
     tastedTerms: "Ayda {monthly} ya da yılda {annual}. İstediğin zaman iptal et.",

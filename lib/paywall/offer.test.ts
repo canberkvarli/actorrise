@@ -43,6 +43,13 @@ describe("plusOffer", () => {
     expect(o.cta).not.toMatch(/free/i);
   });
 
+  it("asks for the money with no trial when the server offers 0 days", () => {
+    const o = plusOffer("monologue_read", trialWords(0), NOW);
+    expect(o.href).toContain("trial=0");
+    expect(o.rows).toEqual([["Today", "$12"]]);
+    expect(o.cta).toBe("Get Plus, $12 a month");
+  });
+
   it("carries no dashes", () => {
     const o = plusOffer("x", trialWords(7), NOW);
     const all = [o.cta, o.perMonthNote, o.fine, o.annualLabel, ...Object.values(PLUS_GAINS)].join(" ");
