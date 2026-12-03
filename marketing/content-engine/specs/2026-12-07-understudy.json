@@ -1,0 +1,678 @@
+{
+  "id": "2026-12-07-understudy",
+  "look": "noir",
+  "music": {
+    "style": "beat",
+    "volume": 0.24,
+    "drop": "curtain"
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "You're the understudy, and the lead just lost their voice.",
+        "say": "[excited] You're the understudy, and the lead just lost their voice.",
+        "sub": false,
+        "at": 0.354,
+        "words": [
+          {
+            "w": "You're",
+            "s": 0.0,
+            "e": 0.138
+          },
+          {
+            "w": "the",
+            "s": 0.154,
+            "e": 0.202
+          },
+          {
+            "w": "understudy,",
+            "s": 0.25,
+            "e": 1.098
+          },
+          {
+            "w": "and",
+            "s": 1.13,
+            "e": 1.226
+          },
+          {
+            "w": "the",
+            "s": 1.242,
+            "e": 1.29
+          },
+          {
+            "w": "lead",
+            "s": 1.354,
+            "e": 1.61
+          },
+          {
+            "w": "just",
+            "s": 1.648,
+            "e": 1.802
+          },
+          {
+            "w": "lost",
+            "s": 1.84,
+            "e": 1.994
+          },
+          {
+            "w": "their",
+            "s": 2.026,
+            "e": 2.186
+          },
+          {
+            "w": "voice.",
+            "s": 2.25,
+            "e": 2.986
+          }
+        ],
+        "dur": 3.106
+      },
+      {
+        "text": "The stage manager calls at noon, and you're on tonight.",
+        "say": "The stage manager calls at noon, and you're on tonight.",
+        "sub": false,
+        "at": 3.444,
+        "words": [
+          {
+            "w": "The",
+            "s": 0.0,
+            "e": 0.312
+          },
+          {
+            "w": "stage",
+            "s": 0.366,
+            "e": 0.632
+          },
+          {
+            "w": "manager",
+            "s": 0.672,
+            "e": 0.952
+          },
+          {
+            "w": "calls",
+            "s": 1.006,
+            "e": 1.272
+          },
+          {
+            "w": "at",
+            "s": 1.294,
+            "e": 1.336
+          },
+          {
+            "w": "noon,",
+            "s": 1.4,
+            "e": 1.912
+          },
+          {
+            "w": "and",
+            "s": 1.944,
+            "e": 2.04
+          },
+          {
+            "w": "you're",
+            "s": 2.056,
+            "e": 2.168
+          },
+          {
+            "w": "on",
+            "s": 2.232,
+            "e": 2.36
+          },
+          {
+            "w": "tonight.",
+            "s": 2.416,
+            "e": 2.872
+          }
+        ],
+        "dur": 2.992
+      },
+      {
+        "text": "By two, you're in the lead's costume, and it's three sizes too big.",
+        "say": "By two, you're in the lead's costume, and it's three sizes too big.",
+        "sub": false,
+        "at": 6.572,
+        "words": [
+          {
+            "w": "By",
+            "s": 0.0,
+            "e": 0.512
+          },
+          {
+            "w": "two,",
+            "s": 0.608,
+            "e": 1.024
+          },
+          {
+            "w": "you're",
+            "s": 1.056,
+            "e": 1.216
+          },
+          {
+            "w": "in",
+            "s": 1.238,
+            "e": 1.28
+          },
+          {
+            "w": "the",
+            "s": 1.296,
+            "e": 1.344
+          },
+          {
+            "w": "lead's",
+            "s": 1.395,
+            "e": 1.664
+          },
+          {
+            "w": "costume,",
+            "s": 1.712,
+            "e": 2.304
+          },
+          {
+            "w": "and",
+            "s": 2.336,
+            "e": 2.432
+          },
+          {
+            "w": "it's",
+            "s": 2.454,
+            "e": 2.56
+          },
+          {
+            "w": "three",
+            "s": 2.592,
+            "e": 2.752
+          },
+          {
+            "w": "sizes",
+            "s": 2.826,
+            "e": 3.2
+          },
+          {
+            "w": "too",
+            "s": 3.232,
+            "e": 3.328
+          },
+          {
+            "w": "big.",
+            "s": 3.424,
+            "e": 3.776
+          }
+        ],
+        "dur": 3.896
+      },
+      {
+        "text": "Then the whole part on the bus, mouthing every line at the window,",
+        "say": "Then the whole part on the bus, mouthing every line at the window,",
+        "sub": false,
+        "at": 10.514,
+        "words": [
+          {
+            "w": "Then",
+            "s": 0.0,
+            "e": 0.666
+          },
+          {
+            "w": "the",
+            "s": 0.682,
+            "e": 0.73
+          },
+          {
+            "w": "whole",
+            "s": 0.762,
+            "e": 0.922
+          },
+          {
+            "w": "part",
+            "s": 0.973,
+            "e": 1.178
+          },
+          {
+            "w": "on",
+            "s": 1.22,
+            "e": 1.306
+          },
+          {
+            "w": "the",
+            "s": 1.322,
+            "e": 1.37
+          },
+          {
+            "w": "bus,",
+            "s": 1.45,
+            "e": 1.914
+          },
+          {
+            "w": "mouthing",
+            "s": 1.97,
+            "e": 2.33
+          },
+          {
+            "w": "every",
+            "s": 2.372,
+            "e": 2.586
+          },
+          {
+            "w": "line",
+            "s": 2.637,
+            "e": 2.842
+          },
+          {
+            "w": "at",
+            "s": 2.863,
+            "e": 2.906
+          },
+          {
+            "w": "the",
+            "s": 2.922,
+            "e": 2.97
+          },
+          {
+            "w": "window,",
+            "s": 3.025,
+            "e": 3.61
+          }
+        ],
+        "dur": 3.73
+      },
+      {
+        "text": "in the app, with the lines hidden.",
+        "say": "in the app, with the lines hidden.",
+        "sub": false,
+        "at": 14.166,
+        "words": [
+          {
+            "w": "in",
+            "s": 0.0,
+            "e": 0.086
+          },
+          {
+            "w": "the",
+            "s": 0.102,
+            "e": 0.15
+          },
+          {
+            "w": "app,",
+            "s": 0.23,
+            "e": 0.534
+          },
+          {
+            "w": "with",
+            "s": 0.585,
+            "e": 0.79
+          },
+          {
+            "w": "the",
+            "s": 0.806,
+            "e": 0.854
+          },
+          {
+            "w": "lines",
+            "s": 0.928,
+            "e": 1.302
+          },
+          {
+            "w": "hidden.",
+            "s": 1.347,
+            "e": 1.686
+          }
+        ],
+        "dur": 1.806
+      },
+      {
+        "text": "At call, the cast hugs you like you're going off to war.",
+        "say": "At call, the cast hugs you like you're going off to war.",
+        "sub": false,
+        "at": 16.15,
+        "words": [
+          {
+            "w": "At",
+            "s": 0.0,
+            "e": 0.598
+          },
+          {
+            "w": "call,",
+            "s": 0.674,
+            "e": 1.238
+          },
+          {
+            "w": "the",
+            "s": 1.27,
+            "e": 1.366
+          },
+          {
+            "w": "cast",
+            "s": 1.43,
+            "e": 1.686
+          },
+          {
+            "w": "hugs",
+            "s": 1.737,
+            "e": 1.942
+          },
+          {
+            "w": "you",
+            "s": 1.958,
+            "e": 2.006
+          },
+          {
+            "w": "like",
+            "s": 2.044,
+            "e": 2.198
+          },
+          {
+            "w": "you're",
+            "s": 2.214,
+            "e": 2.326
+          },
+          {
+            "w": "going",
+            "s": 2.358,
+            "e": 2.518
+          },
+          {
+            "w": "off",
+            "s": 2.55,
+            "e": 2.646
+          },
+          {
+            "w": "to",
+            "s": 2.71,
+            "e": 2.838
+          },
+          {
+            "w": "war.",
+            "s": 2.902,
+            "e": 3.222
+          }
+        ],
+        "dur": 3.342
+      },
+      {
+        "text": "Then the wings, and your heart is the loudest thing in the building.",
+        "say": "Then the wings, and your heart is the loudest thing in the building.",
+        "sub": false,
+        "at": 19.5,
+        "words": [
+          {
+            "w": "Then",
+            "s": 0.0,
+            "e": 0.512
+          },
+          {
+            "w": "the",
+            "s": 0.528,
+            "e": 0.576
+          },
+          {
+            "w": "wings,",
+            "s": 0.65,
+            "e": 1.28
+          },
+          {
+            "w": "and",
+            "s": 1.312,
+            "e": 1.408
+          },
+          {
+            "w": "your",
+            "s": 1.421,
+            "e": 1.472
+          },
+          {
+            "w": "heart",
+            "s": 1.526,
+            "e": 1.792
+          },
+          {
+            "w": "is",
+            "s": 1.834,
+            "e": 1.92
+          },
+          {
+            "w": "the",
+            "s": 1.936,
+            "e": 1.984
+          },
+          {
+            "w": "loudest",
+            "s": 2.048,
+            "e": 2.496
+          },
+          {
+            "w": "thing",
+            "s": 2.528,
+            "e": 2.688
+          },
+          {
+            "w": "in",
+            "s": 2.71,
+            "e": 2.752
+          },
+          {
+            "w": "the",
+            "s": 2.768,
+            "e": 2.816
+          },
+          {
+            "w": "building.",
+            "s": 2.858,
+            "e": 3.328
+          }
+        ],
+        "dur": 3.448
+      },
+      {
+        "text": "Curtain up. First line. Perfect.",
+        "say": "Curtain up. First line. Perfect.",
+        "sub": false,
+        "at": 22.94,
+        "words": [
+          {
+            "w": "Curtain",
+            "s": 0.0,
+            "e": 0.784
+          },
+          {
+            "w": "up.",
+            "s": 0.87,
+            "e": 1.296
+          },
+          {
+            "w": "First",
+            "s": 1.338,
+            "e": 1.552
+          },
+          {
+            "w": "line.",
+            "s": 1.629,
+            "e": 2.384
+          },
+          {
+            "w": "Perfect.",
+            "s": 2.44,
+            "e": 2.896
+          }
+        ],
+        "dur": 3.016
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "say": "[warmly] That's Ghost Light. Built by a working actor.",
+        "sub": false,
+        "at": 26.642,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.09
+          },
+          {
+            "w": "Ghost",
+            "s": 0.132,
+            "e": 0.346
+          },
+          {
+            "w": "Light.",
+            "s": 0.388,
+            "e": 0.922
+          },
+          {
+            "w": "Built",
+            "s": 0.975,
+            "e": 1.242
+          },
+          {
+            "w": "by",
+            "s": 1.306,
+            "e": 1.434
+          },
+          {
+            "w": "a",
+            "s": 1.466,
+            "e": 1.498
+          },
+          {
+            "w": "working",
+            "s": 1.538,
+            "e": 1.818
+          },
+          {
+            "w": "actor.",
+            "s": 1.871,
+            "e": 2.266
+          }
+        ],
+        "dur": 2.386
+      }
+    ],
+    "one_take": true,
+    "takes": [
+      {
+        "audio": "voice/2026-12-07-understudy/take00.mp3",
+        "at": 0.3,
+        "voice": "narrator"
+      }
+    ],
+    "take_at": 0.3,
+    "speed": 1.25
+  },
+  "scenes": [
+    {
+      "type": "under",
+      "beat": "hook",
+      "seconds": 3.344,
+      "line": "POV: you're the understudy and the lead just lost their voice.",
+      "accent": "lost their voice."
+    },
+    {
+      "type": "under",
+      "beat": "call",
+      "seconds": 3.128,
+      "in": "punch",
+      "line": "",
+      "time": "12:04",
+      "label": "THE CALL",
+      "quote": "You're on tonight.",
+      "hitAt": 75
+    },
+    {
+      "type": "under",
+      "beat": "costume",
+      "seconds": 3.942,
+      "in": "whip",
+      "line": "",
+      "time": "2:15",
+      "label": "THE COSTUME",
+      "quote": "three sizes too big.",
+      "hitAt": 81
+    },
+    {
+      "type": "under",
+      "beat": "bus",
+      "seconds": 3.652,
+      "in": "whip",
+      "line": "",
+      "time": "4:40",
+      "label": "THE BUS"
+    },
+    {
+      "type": "screens",
+      "seconds": 1.984,
+      "in": "cut",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2026-12-07-understudy/run.png",
+          "at": 0,
+          "tap": {
+            "x": 0.29,
+            "y": 0.913,
+            "at": 16
+          }
+        },
+        {
+          "src": "story/2026-12-07-understudy/hidden.png",
+          "at": 24,
+          "fade": true
+        }
+      ]
+    },
+    {
+      "type": "under",
+      "beat": "hugs",
+      "seconds": 3.35,
+      "in": "punch",
+      "line": "",
+      "time": "6:45",
+      "label": "THE CALL TIME",
+      "quote": "Go get 'em, soldier.",
+      "hitAt": 55
+    },
+    {
+      "type": "under",
+      "beat": "wings",
+      "seconds": 3.44,
+      "in": "cut",
+      "line": "",
+      "time": "7:29",
+      "label": "THE WINGS"
+    },
+    {
+      "type": "under",
+      "beat": "curtain",
+      "seconds": 3.652,
+      "in": "punch",
+      "line": "",
+      "time": "7:30",
+      "label": "CURTAIN UP",
+      "hitAt": 76
+    }
+  ],
+  "source": {
+    "plan": "Callboard row 2026-12-07 (drawn, drawn-life, the understudy POV), the earliest planned row dated today or later on 2026-12-03 Istanbul; look noir",
+    "project": "ppvqmbzuqvzpiuqaiqfy",
+    "sql": "select m.id, m.character_name, p.title, p.author, m.estimated_duration_seconds, m.overdone_score from monologues m join plays p on p.id=m.play_id where p.copyright_status='public_domain' and m.estimated_duration_seconds between 35 and 70 and m.overdone_score < 0.15 and p.author ilike any(array['%Wilde%','%Sheridan%','%Goldsmith%','%Shaw%'])",
+    "checked": "2026-12-03: 28639 Tanner (Man and Superman, Bernard Shaw, public domain) 0:56, overdone 0; opened at /read/28639, Run it, hide the lines",
+    "app": "Ghost Light web preview built from actorrise main apps/mobile plus ghostlight-web/web-preview.patch (git am), demo account, 2026-12-03",
+    "flow": "flows/run-understudy.json",
+    "voice": "George, one take at stability 0.5, sped up with fit_take.py; AI voice, labelled on every platform",
+    "new_scene_types": "under (noir look): a ticking clock and the time at the top of every beat, noon to 7:30; the phone buzzing (STAGE MANAGER); the call, You're on tonight; the mirror and the lead's costume three sizes too big, LEAD struck out and Milo written in; the bus at dusk, mouthing lines; four cast mates closing in for the hug; the wings with a thumping heart; the curtain flies up, spotlight, PERFECT stamp",
+    "motifs": "ticking-clock-header,buzzing-phone-stage-manager,oversized-costume-mirror,lead-tag-struck,dusk-bus-window,cast-hug-closing-in,heartbeat-in-the-wings,curtain-flies-perfect-stamp",
+    "end": "specs/2026-12-07-understudy-end.json, joined with scripts/join.sh",
+    "feature": "run-lines (Run it, hide the lines)",
+    "buffer": {
+      "tiktok": "6b1113126393f7b525eb28f3",
+      "instagram": "6b11131529c7a3183cda90d0",
+      "youtube": "6b11131829c7a3183cda917d",
+      "status": "draft",
+      "media": "https://raw.githubusercontent.com/canberkvarli/actorrise/social-media/2026-12-07-understudy.mp4"
+    }
+  },
+  "cover_ms": 600,
+  "captions": {
+    "tiktok": "see Buffer draft 6b1113126393f7b525eb28f3",
+    "youtube_title": "POV: you're the understudy and the lead just lost their voice.",
+    "instagram": "see Buffer draft 6b11131529c7a3183cda90d0"
+  }
+}

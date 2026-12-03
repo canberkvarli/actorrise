@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -6052,6 +6052,195 @@ const ChatScene: React.FC<{ s: Chat }> = ({ s }) => {
     </AbsoluteFill>
   );
 };
+// ---------- the understudy (2026-12-07, POV with a ticking clock, noir look) ----------
+/** Noon to 7:30: the lead lost their voice and the understudy is on tonight. Every beat carries the clock at
+ *  the top (a ticking face and the time), the moment drawn below: the phone call, the costume three sizes too
+ *  big, lines on the bus (then the real Ghost Light run screen), the cast hugging him like he is off to war,
+ *  the wings with his heart thumping, the curtain going up and the first line, PERFECT. Original drawings. */
+type Under = { type: "under"; beat: "hook" | "call" | "costume" | "bus" | "hugs" | "wings" | "curtain"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  /** the clock: "12:04" and its label ("THE CALL") */ time?: string; label?: string; /** a short line drawn in the scene */ quote?: string;
+  /** scene frame of the turn (the stamp) */ hitAt?: number };
+const UnderClock: React.FC<{ time: string; label?: string }> = ({ time, label }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const p = spring({ frame: f, fps, config: { damping: 11, mass: 0.5 } });
+  const [h, m] = time.split(":").map((t) => parseInt(t, 10));
+  const tick = Math.floor(f / 15);
+  const ma = ((m + tick * 0.5) / 60) * 360, ha = (((h % 12) + m / 60) / 12) * 360;
+  return (
+    <div style={{ position: "absolute", top: 262, left: 0, right: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 30, transform: `scale(${1.25 - 0.25 * p})`, opacity: Math.min(1, p * 1.5) }}>
+      <svg width={120} height={120} viewBox="-60 -60 120 120">
+        <circle r={52} fill={PAPER_FILL} stroke={C.ink} strokeWidth={6} />
+        {Array.from({ length: 12 }).map((_, i) => <path key={i} d="M0 -44 L 0 -36" stroke={C.ink} strokeWidth={4} transform={`rotate(${i * 30})`} />)}
+        <path d="M0 0 L 0 -24" stroke={C.ink} strokeWidth={7} strokeLinecap="round" transform={`rotate(${ha})`} />
+        <path d="M0 0 L 0 -38" stroke={C.orange} strokeWidth={5} strokeLinecap="round" transform={`rotate(${ma})`} />
+        <circle r={5} fill={C.ink} />
+      </svg>
+      <div>
+        <div style={{ fontFamily: F.serif, fontWeight: 600, fontSize: 118, lineHeight: 1, color: C.ink }}>{time}<span style={{ fontSize: 54, color: C.orange }}> PM</span></div>
+        {label && <div style={{ fontFamily: F.type, fontSize: 34, letterSpacing: 7, color: C.orange, marginTop: 6 }}>{label}</div>}
+      </div>
+    </div>
+  );
+};
+/** A cast mate: a plain outline person, arms out for the hug. */
+const UnderMate: React.FC<{ x: number; y: number; s?: number; lean?: number; hair?: "long" | "short" | "bun"; arms?: number }> = ({ x, y, s = 1, lean = 0, hair = "short", arms = 1 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${lean}) scale(${s})`}>
+    <path d="M-70 120 C -70 40, 70 40, 70 120 L 80 400 L -80 400 Z" fill={PAPER_FILL} stroke={C.ink} strokeWidth={6} strokeLinejoin="round" />
+    <circle cx={0} cy={0} r={58} fill="#e9c3a2" stroke={C.ink} strokeWidth={6} />
+    {hair === "long" && <path d="M-62 -6 C -70 -80, 70 -80, 62 -6 L 66 90 L 40 90 L 44 0 C 20 -30, -20 -30, -44 0 L -40 90 L -66 90 Z" fill={DARK() ? "#5a3e2e" : C.ink} stroke={C.ink} strokeWidth={5} />}
+    {hair === "short" && <path d="M-58 -10 C -60 -76, 60 -76, 58 -10 C 30 -40, -30 -40, -58 -10 Z" fill={DARK() ? "#3d342c" : C.ink} stroke={C.ink} strokeWidth={5} />}
+    {hair === "bun" && <><circle cx={0} cy={-70} r={26} fill="#8a5a3a" stroke={C.ink} strokeWidth={5} /><path d="M-58 -10 C -60 -76, 60 -76, 58 -10 C 30 -40, -30 -40, -58 -10 Z" fill="#8a5a3a" stroke={C.ink} strokeWidth={5} /></>}
+    <path d="M-20 18 Q 0 32 20 18" stroke="#15100c" strokeWidth={5} fill="none" strokeLinecap="round" />
+    <path d="M-22 -6 L -22 2 M22 -6 L 22 2" stroke="#15100c" strokeWidth={6} strokeLinecap="round" />
+    <path d={`M-66 130 C -120 ${190 - arms * 60}, -150 ${230 - arms * 120}, -170 ${260 - arms * 140} M66 130 C 120 ${190 - arms * 60}, 150 ${230 - arms * 120}, 170 ${260 - arms * 140}`} stroke={C.ink} strokeWidth={10} fill="none" strokeLinecap="round" />
+  </g>
+);
+const UnderScene: React.FC<{ s: Under }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const b = s.beat;
+  const hit = s.hitAt ?? 40;
+  const after = f >= hit;
+  const q = (at: number, text: string, top: number, size = 58) => (
+    <Rise at={at} style={{ position: "absolute", top, left: 80, right: 160 }}>
+      <div style={{ fontFamily: F.serifI, fontStyle: "italic", fontSize: size, lineHeight: 1.12, color: C.ink, textAlign: "center" }}>“{text}”</div>
+    </Rise>
+  );
+  const phone = (x: number, y: number, rot: number, buzz: number) => (
+    <g transform={`translate(${x + Math.sin(f * 2.3) * buzz} ${y}) rotate(${rot + Math.sin(f * 3.1) * buzz})`}>
+      <rect x={-46} y={-86} width={92} height={172} rx={16} fill="#15100c" stroke={C.ink} strokeWidth={6} />
+      <rect x={-36} y={-70} width={72} height={130} rx={6} fill={buzz > 0 ? C.orange : "#2b2622"} />
+    </g>
+  );
+  let art: React.ReactNode = null;
+  let over: React.ReactNode = null;
+  let sfx: React.ReactNode = null;
+  if (b === "hook") {
+    // noon, the phone buzzing on the table, Milo frozen mid sandwich
+    const ring = f % 24 < 14 ? 6 : 0;
+    art = (<>
+      <path d="M120 1380 L 960 1380" stroke={C.ink} strokeWidth={8} strokeLinecap="round" />
+      <MiloStanding x={380} y={1000} start={0} legs={0} />
+      <Milo x={380} y={1000} r={92} panic={0.7} tilt={Math.sin(f / 8) * 4} start={0} />
+      <g transform="translate(700 1330)">{phone(0, 0, -78, ring)}</g>
+      {ring > 0 && [0, 1, 2].map((i) => <path key={i} d={`M${760 + i * 26} ${1200 - i * 20} q 20 -30 0 -60`} stroke={C.orange} strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.8 - i * 0.2} />)}
+      <text x={700} y={1180} textAnchor="middle" fontFamily={F.type} fontSize={34} fill={C.orange} letterSpacing={3}>STAGE MANAGER</text>
+    </>);
+    over = <AbsoluteFill style={{ alignItems: "center", padding: "280px 60px 0" }}><Headline text={s.line} accent={s.accent ?? ""} color={C.ink} size={96} /></AbsoluteFill>;
+    sfx = <><Sfx name="cine/ping" at={2} vol={0.4} /><Sfx name="cine/ping" at={26} vol={0.4} /><Sfx name="cine/ping" at={50} vol={0.4} /></>;
+  } else if (b === "call") {
+    art = (<>
+      <MiloStanding x={540} y={900} start={0} legs={0} />
+      <Milo x={540} y={900} r={100} panic={after ? 1 : 0.4} tilt={after ? Math.sin(f / 2) * 2 : -4} start={0} />
+      <g transform="translate(668 890)">{phone(0, 0, 14, 0)}</g>
+      {after && <text x={540} y={760} textAnchor="middle" fontFamily={F.serif} fontWeight={600} fontSize={150} fill={C.orange}
+        transform={`translate(540 700) scale(${1.4 - 0.4 * spring({ frame: f - hit, fps, config: { damping: 9, mass: 0.5 } })}) translate(-540 -700)`}>!!</text>}
+    </>);
+    over = <>{s.quote && q(8, s.quote, 1380, 64)}</>;
+    sfx = <><Sfx name="cine/tick" at={0} vol={0.5} />{after && <Sfx name="punch" at={hit} vol={0.6} />}</>;
+  } else if (b === "costume") {
+    // the mirror and the lead's costume: shoulders past his elbows, sleeves past his hands, the hem on the floor
+    const sag = Math.sin(f / 10) * 3;
+    art = (<>
+      <rect x={200} y={560} width={680} height={900} rx={340} fill={PAPER_FILL} stroke={C.ink} strokeWidth={8} />
+      <rect x={224} y={584} width={632} height={852} rx={316} fill="none" stroke="rgba(241,236,226,0.18)" strokeWidth={4} />
+      {[0, 1, 2, 3, 4, 5].map((i) => <circle key={i} cx={540 + Math.cos(Math.PI + i * Math.PI / 5) * 360} cy={900 + Math.sin(Math.PI + i * Math.PI / 5) * 360} r={14} fill="#f2c46b" opacity={0.6 + 0.4 * Math.sin(f / 6 + i)} />)}
+      <g transform={`translate(0 ${sag})`}>
+        <path d="M330 1110 C 360 1050, 720 1050, 750 1110 L 800 1450 L 280 1450 Z" fill="#2a2a3a" stroke={C.ink} strokeWidth={7} strokeLinejoin="round" />
+        <path d="M335 1115 C 280 1200, 250 1320, 262 1430 L 330 1430 C 330 1330, 350 1240, 380 1180" fill="#2a2a3a" stroke={C.ink} strokeWidth={6} />
+        <path d="M745 1115 C 800 1200, 830 1320, 818 1430 L 750 1430 C 750 1330, 730 1240, 700 1180" fill="#2a2a3a" stroke={C.ink} strokeWidth={6} />
+        {[1180, 1260, 1340].map((y) => <circle key={y} cx={540} cy={y} r={11} fill={C.orange} />)}
+        <g transform="translate(660 1150) rotate(10)"><rect x={-56} y={-26} width={112} height={52} fill="#fffdf7" stroke={C.ink} strokeWidth={4} />
+          <text y={10} textAnchor="middle" fontFamily={F.type} fontSize={26} fill="#15100c">LEAD</text>
+          {after && <path d="M-48 2 L 48 -4" stroke={C.orange} strokeWidth={6} strokeLinecap="round" />}
+        </g>
+        {after && <text x={700} y={1110} fontFamily={F.serifI} fontStyle="italic" fontSize={46} fill={C.orange} transform="rotate(8 700 1110)">Milo</text>}
+      </g>
+      <Milo x={540} y={980} r={84} panic={0.5} tilt={-6 + sag} start={0} />
+    </>);
+    over = <>{s.quote && q(8, s.quote, 1400, 54)}</>;
+    sfx = <><Sfx name="cine/tick" at={0} vol={0.5} />{after && <Sfx name="pencil_short" at={hit} vol={0.5} />}</>;
+  } else if (b === "bus") {
+    const run = f * 22;
+    art = (<>
+      <rect x={110} y={580} width={860} height={420} rx={40} fill="#1b1410" stroke={C.ink} strokeWidth={8} />
+      <clipPath id="underbus"><rect x={114} y={584} width={852} height={412} rx={36} /></clipPath>
+      <g clipPath="url(#underbus)">
+        <rect x={114} y={584} width={852} height={412} fill="#3a2418" />
+        {[0, 1, 2, 3, 4, 5].map((i) => { const x = 1100 - ((run + i * 250) % 1400); const h = 160 + (i % 3) * 70; return <g key={i}>
+          <rect x={x - 90} y={996 - h} width={150} height={h} fill="#14100d" />
+          {[0, 1, 2].map((k) => <rect key={k} x={x - 70 + k * 40} y={1010 - h + 30} width={18} height={24} fill="#f2b75b" opacity={0.8} />)}
+        </g>; })}
+      </g>
+      <path d="M150 1040 L 930 1040" stroke={C.ink} strokeWidth={8} />
+      <g transform={`translate(0 ${Math.sin(f / 2.5) * 3})`}>
+        <MiloStanding x={540} y={1110} start={0} legs={0} />
+        <Milo x={540} y={1110} r={84} panic={0.2} hope={0.3} tilt={8} start={0} />
+        <g transform="translate(470 1330)">{phone(0, 0, -12, 0)}</g>
+      </g>
+      {[0, 1, 2].map((i) => { const t = (f + i * 14) % 42; return <text key={i} x={650 + t * 3} y={1060 - t * 4} fontFamily={F.serifI} fontStyle="italic" fontSize={40} fill={C.inkSoft} opacity={1 - t / 42}>mm mm</text>; })}
+    </>);
+    sfx = <><Sfx name="cine/tick" at={0} vol={0.5} /><Sfx name="slide" at={2} vol={0.3} /></>;
+  } else if (b === "hugs") {
+    const close = spring({ frame: f - 4, fps, config: { damping: 13, mass: 0.7 } });
+    art = (<>
+      <path d="M90 1440 L 990 1440" stroke={C.ink} strokeWidth={6} />
+      <UnderMate x={170 + close * 110} y={1000} s={0.95} lean={12 * close} hair="long" arms={close} />
+      <UnderMate x={910 - close * 110} y={1000} s={0.95} lean={-12 * close} hair="bun" arms={close} />
+      <UnderMate x={300 + close * 60} y={880} s={0.8} lean={8 * close} hair="short" arms={close} />
+      <UnderMate x={780 - close * 60} y={880} s={0.8} lean={-8 * close} hair="long" arms={close} />
+      <MiloStanding x={540} y={960} start={0} legs={0} />
+      <Milo x={540} y={960} r={92} panic={0.6} hope={0.3} tilt={Math.sin(f / 5) * 3} start={0} />
+      {after && [0, 1, 2].map((i) => <text key={i} x={300 + i * 240} y={720 - ((f - hit) * 2 + i * 30) % 90} textAnchor="middle" fontFamily={F.serif} fontWeight={600} fontSize={60} fill={C.orange} opacity={0.9}>♥</text>)}
+    </>);
+    over = <>{s.quote && q(10, s.quote, 1400, 54)}</>;
+    sfx = <><Sfx name="cine/tick" at={0} vol={0.5} />{after && <Sfx name="pop" at={hit} vol={0.5} />}</>;
+  } else if (b === "wings") {
+    // the wings: black flats, a slice of stage light, his heart louder than anything
+    const beat = (f % 22) / 22, thump = Math.max(0, 1 - beat * 4);
+    art = (<g transform={`translate(540 1000) scale(${1 + thump * 0.025}) translate(-540 -1000)`}>
+      <rect x={60} y={540} width={300} height={920} fill="#060504" stroke={C.ink} strokeWidth={5} />
+      <rect x={720} y={540} width={300} height={920} fill="#060504" stroke={C.ink} strokeWidth={5} />
+      <path d="M720 540 L 520 1460 L 1020 1460 L 1020 540 Z" fill="rgba(242,183,91,0.16)" />
+      <MiloStanding x={500} y={980} start={0} legs={0} />
+      <Milo x={500} y={980} r={88} panic={0.9} tilt={Math.sin(f / 3) * 2} start={0} />
+      <g transform={`translate(500 1180) scale(${0.8 + thump * 0.6})`}>
+        <path d="M0 30 C -60 -10, -50 -60, -18 -60 C -4 -60, 0 -48, 0 -40 C 0 -48, 4 -60, 18 -60 C 50 -60, 60 -10, 0 30 Z" fill={C.orange} stroke={C.ink} strokeWidth={4} />
+      </g>
+    </g>);
+    sfx = <><Sfx name="cine/tick" at={0} vol={0.5} />{Array.from({ length: Math.ceil(s.seconds * 30 / 22) }).map((_, i) => <Sfx key={i} name="cine/heartbeat" at={i * 22} vol={0.8} frames={22} />)}</>;
+  } else if (b === "curtain") {
+    // the curtain flies, the spotlight, the first line, and the stamp
+    const up = prog(f, 4, 26);
+    const stamp = spring({ frame: f - hit, fps, config: { damping: 9, mass: 0.6 } });
+    art = (<>
+      <path d="M440 520 L 640 520 L 900 1440 L 180 1440 Z" fill="rgba(242,183,91,0.14)" opacity={up} />
+      <ellipse cx={540} cy={1430} rx={340} ry={50} fill="rgba(242,183,91,0.24)" opacity={up} />
+      <path d="M90 1440 L 990 1440" stroke={C.ink} strokeWidth={6} />
+      <MiloStanding x={540} y={960} start={0} legs={0} />
+      <Milo x={540} y={960} r={90} panic={0} hope={1} tilt={-4} start={0} />
+      <g transform={`translate(0 ${-up * 980})`}>
+        <rect x={60} y={500} width={960} height={960} fill="#7a2410" stroke={C.ink} strokeWidth={6} />
+        {Array.from({ length: 9 }).map((_, i) => <path key={i} d={`M${120 + i * 105} 500 C ${150 + i * 105} 900, ${100 + i * 105} 1100, ${120 + i * 105} 1460`} stroke="rgba(0,0,0,0.35)" strokeWidth={10} fill="none" />)}
+      </g>
+      {after && <g transform={`translate(540 760) rotate(-8) scale(${2 - stamp})`} opacity={Math.min(1, stamp * 2)}>
+        <rect x={-300} y={-82} width={600} height={164} rx={10} fill="none" stroke={C.orange} strokeWidth={12} />
+        <text y={44} textAnchor="middle" fontFamily={F.serif} fontWeight={600} fontSize={124} fill={C.orange} letterSpacing={6}>PERFECT.</text>
+      </g>}
+    </>);
+    over = <>{s.quote && f > 30 && q(30, s.quote, 1478, 54)}</>;
+    sfx = <><Sfx name="cine/tick" at={0} vol={0.5} /><Sfx name="whoosh" at={4} vol={0.5} />{after && <><Sfx name="punch" at={hit} vol={0.8} /><Sfx name="cine/reveal" at={hit + 2} vol={0.4} /></>}</>;
+  }
+  return (
+    <AbsoluteFill>
+      {sfx}
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>{b === "costume" || b === "hugs" ? <g transform="translate(540 560) scale(0.9) translate(-540 -560)">{art}</g> : art}</svg>
+      {b !== "hook" && s.time && <UnderClock time={s.time} label={s.label} />}
+      {over}
+    </AbsoluteFill>
+  );
+};
 // ---------- the 5 stages of getting off book (2026-12-05, wildcard stages list, midnight look) ----------
 /** One stage per beat: a small "STAGE n / 5" tag and the stage's name at the top, its moment drawn below.
  *  denial (the closed script on the night train), highlighters (the page turns every colour), the shower
@@ -6353,6 +6542,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "says" ? <SaysScene s={sc} /> :
       sc.type === "stages" ? <StagesScene s={sc} /> :
       sc.type === "chat" ? <ChatScene s={sc} /> :
+      sc.type === "under" ? <UnderScene s={sc} /> :
       <EndScene s={sc} />;
   };
 
