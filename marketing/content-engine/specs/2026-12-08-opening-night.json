@@ -1,0 +1,726 @@
+{
+  "id": "2026-12-08-opening-night",
+  "look": "bold",
+  "music": {
+    "style": "beat",
+    "volume": 0.24,
+    "drop": "hug"
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "Opening night. What you pictured, and what happened.",
+        "say": "[amused] Opening night. What you pictured, and what happened.",
+        "at": 0.503,
+        "sub": false,
+        "words": [
+          {
+            "w": "Opening",
+            "s": 0.0,
+            "e": 0.043
+          },
+          {
+            "w": "night.",
+            "s": 0.095,
+            "e": 0.412
+          },
+          {
+            "w": "What",
+            "s": 0.523,
+            "e": 0.966
+          },
+          {
+            "w": "you",
+            "s": 0.997,
+            "e": 1.089
+          },
+          {
+            "w": "pictured,",
+            "s": 1.137,
+            "e": 1.674
+          },
+          {
+            "w": "and",
+            "s": 1.712,
+            "e": 1.828
+          },
+          {
+            "w": "what",
+            "s": 1.852,
+            "e": 1.951
+          },
+          {
+            "w": "happened.",
+            "s": 1.992,
+            "e": 2.382
+          }
+        ],
+        "dur": 2.497
+      },
+      {
+        "text": "You pictured a standing ovation. You got your mum, laughing, in the one silent moment.",
+        "say": "You pictured a standing ovation. You got your mum, laughing, in the one silent moment.",
+        "at": 3.085,
+        "sub": false,
+        "words": [
+          {
+            "w": "You",
+            "s": 0.0,
+            "e": 0.6
+          },
+          {
+            "w": "pictured",
+            "s": 0.641,
+            "e": 0.969
+          },
+          {
+            "w": "a",
+            "s": 1.0,
+            "e": 1.031
+          },
+          {
+            "w": "standing",
+            "s": 1.065,
+            "e": 1.338
+          },
+          {
+            "w": "ovation.",
+            "s": 1.4,
+            "e": 2.169
+          },
+          {
+            "w": "You",
+            "s": 2.254,
+            "e": 2.508
+          },
+          {
+            "w": "got",
+            "s": 2.554,
+            "e": 2.692
+          },
+          {
+            "w": "your",
+            "s": 2.705,
+            "e": 2.754
+          },
+          {
+            "w": "mum,",
+            "s": 2.846,
+            "e": 3.246
+          },
+          {
+            "w": "laughing,",
+            "s": 3.301,
+            "e": 3.985
+          },
+          {
+            "w": "in",
+            "s": 4.005,
+            "e": 4.046
+          },
+          {
+            "w": "the",
+            "s": 4.062,
+            "e": 4.108
+          },
+          {
+            "w": "one",
+            "s": 4.169,
+            "e": 4.354
+          },
+          {
+            "w": "silent",
+            "s": 4.398,
+            "e": 4.662
+          },
+          {
+            "w": "moment.",
+            "s": 4.715,
+            "e": 5.154
+          }
+        ],
+        "dur": 5.269
+      },
+      {
+        "text": "The quick change in eight seconds? The shirt went on inside out, for all of act two.",
+        "say": "The quick change in eight seconds? The shirt went on inside out, for all of act two.",
+        "at": 8.408,
+        "sub": false,
+        "words": [
+          {
+            "w": "The",
+            "s": 0.0,
+            "e": 0.508
+          },
+          {
+            "w": "quick",
+            "s": 0.548,
+            "e": 0.754
+          },
+          {
+            "w": "change",
+            "s": 0.798,
+            "e": 1.062
+          },
+          {
+            "w": "in",
+            "s": 1.082,
+            "e": 1.123
+          },
+          {
+            "w": "eight",
+            "s": 1.154,
+            "e": 1.308
+          },
+          {
+            "w": "seconds?",
+            "s": 1.362,
+            "e": 2.108
+          },
+          {
+            "w": "The",
+            "s": 2.2,
+            "e": 2.477
+          },
+          {
+            "w": "shirt",
+            "s": 2.528,
+            "e": 2.785
+          },
+          {
+            "w": "went",
+            "s": 2.822,
+            "e": 2.969
+          },
+          {
+            "w": "on",
+            "s": 3.01,
+            "e": 3.092
+          },
+          {
+            "w": "inside",
+            "s": 3.154,
+            "e": 3.523
+          },
+          {
+            "w": "out,",
+            "s": 3.585,
+            "e": 3.892
+          },
+          {
+            "w": "for",
+            "s": 3.923,
+            "e": 4.015
+          },
+          {
+            "w": "all",
+            "s": 4.046,
+            "e": 4.138
+          },
+          {
+            "w": "of",
+            "s": 4.159,
+            "e": 4.2
+          },
+          {
+            "w": "act",
+            "s": 4.246,
+            "e": 4.385
+          },
+          {
+            "w": "two.",
+            "s": 4.462,
+            "e": 4.815
+          }
+        ],
+        "dur": 4.931
+      },
+      {
+        "text": "Every line perfect? Someone skipped a page, and the cast improvised for a minute.",
+        "say": "Every line perfect? Someone skipped a page, and the cast improvised for a minute.",
+        "at": 13.346,
+        "sub": false,
+        "words": [
+          {
+            "w": "Every",
+            "s": 0.0,
+            "e": 0.615
+          },
+          {
+            "w": "line",
+            "s": 0.677,
+            "e": 0.923
+          },
+          {
+            "w": "perfect?",
+            "s": 0.985,
+            "e": 1.846
+          },
+          {
+            "w": "Someone",
+            "s": 1.9,
+            "e": 2.277
+          },
+          {
+            "w": "skipped",
+            "s": 2.308,
+            "e": 2.523
+          },
+          {
+            "w": "a",
+            "s": 2.554,
+            "e": 2.585
+          },
+          {
+            "w": "page,",
+            "s": 2.658,
+            "e": 3.138
+          },
+          {
+            "w": "and",
+            "s": 3.154,
+            "e": 3.2
+          },
+          {
+            "w": "the",
+            "s": 3.215,
+            "e": 3.262
+          },
+          {
+            "w": "cast",
+            "s": 3.335,
+            "e": 3.631
+          },
+          {
+            "w": "improvised",
+            "s": 3.675,
+            "e": 4.123
+          },
+          {
+            "w": "for",
+            "s": 4.138,
+            "e": 4.185
+          },
+          {
+            "w": "a",
+            "s": 4.215,
+            "e": 4.246
+          },
+          {
+            "w": "minute.",
+            "s": 4.29,
+            "e": 4.615
+          }
+        ],
+        "dur": 4.731
+      },
+      {
+        "text": "Flowers at the stage door? One carnation from a gas station. Best gift ever.",
+        "say": "Flowers at the stage door? One carnation from a gas station. Best gift ever.",
+        "at": 18.092,
+        "sub": false,
+        "words": [
+          {
+            "w": "Flowers",
+            "s": 0.0,
+            "e": 0.915
+          },
+          {
+            "w": "at",
+            "s": 0.936,
+            "e": 0.977
+          },
+          {
+            "w": "the",
+            "s": 0.992,
+            "e": 1.038
+          },
+          {
+            "w": "stage",
+            "s": 1.09,
+            "e": 1.346
+          },
+          {
+            "w": "door?",
+            "s": 1.395,
+            "e": 1.654
+          },
+          {
+            "w": "One",
+            "s": 1.854,
+            "e": 2.454
+          },
+          {
+            "w": "carnation",
+            "s": 2.503,
+            "e": 2.946
+          },
+          {
+            "w": "from",
+            "s": 2.971,
+            "e": 3.069
+          },
+          {
+            "w": "a",
+            "s": 3.115,
+            "e": 3.162
+          },
+          {
+            "w": "gas",
+            "s": 3.185,
+            "e": 3.254
+          },
+          {
+            "w": "station.",
+            "s": 3.308,
+            "e": 3.746
+          },
+          {
+            "w": "Best",
+            "s": 3.857,
+            "e": 4.3
+          },
+          {
+            "w": "gift",
+            "s": 4.349,
+            "e": 4.546
+          },
+          {
+            "w": "ever.",
+            "s": 4.595,
+            "e": 4.792
+          }
+        ],
+        "dur": 4.908
+      },
+      {
+        "text": "Then the whole cast piles into a hug in the wings, and you'd do it all again.",
+        "say": "[warmly] Then the whole cast piles into a hug in the wings, and you'd do it all again.",
+        "at": 23.783,
+        "sub": false,
+        "words": [
+          {
+            "w": "Then",
+            "s": 0.0,
+            "e": 0.025
+          },
+          {
+            "w": "the",
+            "s": 0.04,
+            "e": 0.086
+          },
+          {
+            "w": "whole",
+            "s": 0.117,
+            "e": 0.271
+          },
+          {
+            "w": "cast",
+            "s": 0.345,
+            "e": 0.64
+          },
+          {
+            "w": "piles",
+            "s": 0.712,
+            "e": 1.071
+          },
+          {
+            "w": "into",
+            "s": 1.095,
+            "e": 1.194
+          },
+          {
+            "w": "a",
+            "s": 1.225,
+            "e": 1.255
+          },
+          {
+            "w": "hug",
+            "s": 1.317,
+            "e": 1.502
+          },
+          {
+            "w": "in",
+            "s": 1.522,
+            "e": 1.563
+          },
+          {
+            "w": "the",
+            "s": 1.578,
+            "e": 1.625
+          },
+          {
+            "w": "wings,",
+            "s": 1.686,
+            "e": 2.24
+          },
+          {
+            "w": "and",
+            "s": 2.271,
+            "e": 2.363
+          },
+          {
+            "w": "you'd",
+            "s": 2.378,
+            "e": 2.486
+          },
+          {
+            "w": "do",
+            "s": 2.527,
+            "e": 2.609
+          },
+          {
+            "w": "it",
+            "s": 2.63,
+            "e": 2.671
+          },
+          {
+            "w": "all",
+            "s": 2.702,
+            "e": 2.794
+          },
+          {
+            "w": "again.",
+            "s": 2.855,
+            "e": 3.225
+          }
+        ],
+        "dur": 3.34
+      },
+      {
+        "text": "So next time, run it the night before, with your lines hidden.",
+        "say": "[upbeat] So next time, run it the night before, with your lines hidden.",
+        "at": 27.77,
+        "words": [
+          {
+            "w": "So",
+            "s": 0.0,
+            "e": 0.041
+          },
+          {
+            "w": "next",
+            "s": 0.078,
+            "e": 0.225
+          },
+          {
+            "w": "time,",
+            "s": 0.287,
+            "e": 0.718
+          },
+          {
+            "w": "run",
+            "s": 0.748,
+            "e": 0.841
+          },
+          {
+            "w": "it",
+            "s": 0.882,
+            "e": 0.964
+          },
+          {
+            "w": "the",
+            "s": 0.979,
+            "e": 1.025
+          },
+          {
+            "w": "night",
+            "s": 1.066,
+            "e": 1.272
+          },
+          {
+            "w": "before,",
+            "s": 1.325,
+            "e": 1.764
+          },
+          {
+            "w": "with",
+            "s": 1.788,
+            "e": 1.887
+          },
+          {
+            "w": "your",
+            "s": 1.912,
+            "e": 2.01
+          },
+          {
+            "w": "lines",
+            "s": 2.062,
+            "e": 2.318
+          },
+          {
+            "w": "hidden.",
+            "s": 2.353,
+            "e": 2.625
+          }
+        ],
+        "dur": 2.741,
+        "sub": false
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "say": "[warmly] That's Ghost Light. Built by a working actor.",
+        "at": 31.164,
+        "sub": false,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.095
+          },
+          {
+            "w": "Ghost",
+            "s": 0.135,
+            "e": 0.341
+          },
+          {
+            "w": "Light.",
+            "s": 0.382,
+            "e": 0.864
+          },
+          {
+            "w": "Built",
+            "s": 0.91,
+            "e": 1.141
+          },
+          {
+            "w": "by",
+            "s": 1.182,
+            "e": 1.264
+          },
+          {
+            "w": "a",
+            "s": 1.325,
+            "e": 1.387
+          },
+          {
+            "w": "working",
+            "s": 1.418,
+            "e": 1.633
+          },
+          {
+            "w": "actor.",
+            "s": 1.685,
+            "e": 2.064
+          }
+        ],
+        "dur": 2.179
+      }
+    ],
+    "take_at": 0.3,
+    "takes": [
+      {
+        "audio": "voice/2026-12-08-opening-night/take00.mp3",
+        "at": 0.3,
+        "voice": "narrator"
+      }
+    ],
+    "speed": 1.3
+  },
+  "scenes": [
+    {
+      "type": "opening",
+      "beat": "hook",
+      "seconds": 2.985,
+      "line": "Opening night. What you pictured, and what happened.",
+      "accent": "what happened."
+    },
+    {
+      "type": "opening",
+      "beat": "ovation",
+      "seconds": 5.323,
+      "in": "punch",
+      "line": "",
+      "pictured": "A standing ovation.",
+      "happened": "Your mum laughs in the silence.",
+      "hitAt": 71
+    },
+    {
+      "type": "opening",
+      "beat": "change",
+      "seconds": 4.938,
+      "in": "punch",
+      "line": "",
+      "pictured": "The quick change in eight seconds.",
+      "happened": "Inside out. All of act two.",
+      "hitAt": 69
+    },
+    {
+      "type": "opening",
+      "beat": "lines",
+      "seconds": 4.746,
+      "in": "punch",
+      "line": "",
+      "pictured": "Every line perfect.",
+      "happened": "Someone skips a page.",
+      "hitAt": 60
+    },
+    {
+      "type": "opening",
+      "beat": "flowers",
+      "seconds": 5.691,
+      "in": "punch",
+      "line": "",
+      "pictured": "Flowers at the stage door.",
+      "happened": "One gas station carnation.",
+      "hitAt": 59
+    },
+    {
+      "type": "opening",
+      "beat": "hug",
+      "seconds": 3.987,
+      "in": "whip",
+      "line": "",
+      "happened": "The cast hug in the wings.",
+      "hitAt": 43
+    },
+    {
+      "type": "screens",
+      "seconds": 3.344,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2026-12-08-opening-night/run.png",
+          "at": 0,
+          "tap": {
+            "x": 0.29,
+            "y": 0.913,
+            "at": 40
+          }
+        },
+        {
+          "src": "story/2026-12-08-opening-night/hidden.png",
+          "at": 50,
+          "fade": true
+        }
+      ]
+    }
+  ],
+  "source": {
+    "plan": "Callboard row 2026-12-08 (wildcard, backstage, expectation vs reality), the earliest planned row dated today or later on 2026-12-04 Istanbul; look bold",
+    "project": "ppvqmbzuqvzpiuqaiqfy",
+    "sql": "select m.id, m.character_name, p.title, p.author, m.estimated_duration_seconds, m.overdone_score from monologues m join plays p on p.id=m.play_id where p.copyright_status='public_domain' and m.estimated_duration_seconds between 35 and 70 and m.overdone_score < 0.15 and p.language='en' and p.author ilike any(array['%Wilde%','%Sheridan%','%Goldsmith%','%Synge%','%Ibsen%'])",
+    "checked": "2026-12-04: 27884 Nora (In the Shadow of the Glen, J. M. Synge, died 1909, public domain) 0:52, overdone 0; opened at /read/27884, Run it, hide the lines",
+    "app": "Ghost Light web preview built from actorrise main apps/mobile plus ghostlight-web/web-preview.patch (git am), demo account, 2026-12-04",
+    "flow": "flows/run-opening-night.json",
+    "voice": "George, one take at stability 0.5, Scribe 0.98, sped up 1.3x with fit_take.py; AI voice, labelled on every platform",
+    "new_scene_types": "opening (bold look): stacked cards, a golden PICTURED card with sparkles over a plain HAPPENED card that punches in with a thump, flash and shake; hook is a closed red curtain with Milo peeking; standing house vs one orange laugher (HA!) in the silence; stopwatch 0:08 vs Milo's shirt inside out (XL label, outside seams, ACT 2 card); every line ticked vs p.43 flying out between p.42 and p.44 and an IMPROV timer to 1:00; stage door bouquet vs a gas station carnation with a $2.99 sticker and a heart; the cast hug in the wings",
+    "motifs": "stacked-pictured-happened-cards,curtain-peek,standing-house-vs-one-laugh,stopwatch-008,inside-out-shirt-label,skipped-page-improv-timer,gas-station-carnation,cast-hug-wings",
+    "end": "specs/2026-12-08-opening-night-end.json, joined with scripts/join.sh",
+    "feature": "run-lines (Run it, hide the lines)",
+    "buffer": {
+      "tiktok": "6b1265205735135501351688",
+      "instagram": "6b126522bfab66921bce4179",
+      "youtube": "6b1265255735135501351ace",
+      "status": "draft",
+      "media": "https://raw.githubusercontent.com/canberkvarli/actorrise/social-media/2026-12-08-opening-night.mp4"
+    }
+  },
+  "cover_ms": 300,
+  "captions": {
+    "tiktok": "see Buffer draft 6b1265205735135501351688",
+    "youtube_title": "Opening night. What you pictured, and what happened.",
+    "instagram": "see Buffer draft 6b126522bfab66921bce4179"
+  }
+}

@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -6241,6 +6241,219 @@ const UnderScene: React.FC<{ s: Under }> = ({ s }) => {
     </AbsoluteFill>
   );
 };
+// ---------- opening night: what you pictured vs what happened (2026-12-08, expectation vs reality, bold look) ----------
+/** Stacked cards, not side by side (the 12-03 film was left/right): a golden PICTURED card on top, dreamy, with
+ *  sparkles; a plain HAPPENED card below that stays blank until the reveal punches in with a thump, a flash and a
+ *  shake. beats: hook (the closed curtain, Milo peeking through), ovation (a standing house vs one laugh in the
+ *  silence), change (the eight second quick change vs the shirt inside out all act two), lines (every line ticked
+ *  vs a page skipped and a minute of improv), flowers (a bouquet vs one gas station carnation, best gift ever),
+ *  hug (the cast hug in the wings, Milo in the middle). Original drawings. */
+type Opening = { type: "opening"; beat: "hook" | "ovation" | "change" | "lines" | "flowers" | "hug"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  /** short line under the PICTURED drawing */ pictured?: string; /** short line under the HAPPENED drawing, lands at hitAt */ happened?: string;
+  /** scene frame of the reveal */ hitAt?: number };
+const OPN = { gold: "#ffd27a", goldDeep: "#f2b046", white: "#f8f4ec", ink: "#15100c", soft: "rgba(21,16,12,0.35)", red: "#b8321f", pink: "#ff7eb6", green: "#4f8a3a", orange: "#e8792b" };
+const OpSpark: React.FC<{ x: number; y: number; r?: number; ph?: number }> = ({ x, y, r = 14, ph = 0 }) => {
+  const f = useCurrentFrame();
+  const k = 0.55 + 0.45 * Math.abs(Math.sin((f + ph) / 9));
+  return <path transform={`translate(${x} ${y}) scale(${k})`} d={`M0 ${-r * 2} Q 3 -3 ${r * 2} 0 Q 3 3 0 ${r * 2} Q -3 3 ${-r * 2} 0 Q -3 -3 0 ${-r * 2} Z`} fill={OPN.white} />;
+};
+/** Rows of audience heads from behind. up: arms waving; laugher: index of the one head that laughs. */
+const OpHouse: React.FC<{ up: boolean; laugher?: number; dim?: boolean }> = ({ up, laugher = -1, dim }) => {
+  const f = useCurrentFrame();
+  const heads: React.ReactNode[] = [];
+  let n = 0;
+  [[-100, 7, 0], [-10, 8, 46], [80, 7, 0]].forEach(([y, count, off], r) => {
+    for (let i = 0; i < count; i++) {
+      const x = -330 + off + i * 100 + (r === 1 ? -46 : 0);
+      const me = n === laugher;
+      const wave = up ? Math.sin((f + i * 7 + r * 11) / 5) * 10 : 0;
+      const bob = up ? Math.abs(Math.sin((f + i * 5 + r * 3) / 6)) * -10 : 0;
+      heads.push(
+        <g key={n} transform={`translate(${x} ${y + bob})`}>
+          {up && <path d={`M-22 18 L ${-40 + wave} -50 M22 18 L ${40 - wave} -50`} stroke={OPN.ink} strokeWidth={8} strokeLinecap="round" />}
+          <path d="M-42 80 C -42 30, 42 30, 42 80 Z" fill={me ? OPN.orange : dim ? "#4a3f36" : OPN.ink} />
+          <circle r={30} fill={me ? OPN.orange : dim ? "#4a3f36" : OPN.ink} stroke={OPN.ink} strokeWidth={4} />
+        </g>);
+      n++;
+    }
+  });
+  return <g>{heads}</g>;
+};
+/** Milo standing, scaled, with an optional inside out shirt (the label up at the neck, the seams outside). */
+const OpMilo: React.FC<{ x: number; y: number; k: number; panic?: number; hope?: number; tilt?: number; inside?: boolean }> = ({ x, y, k, panic = 0, hope = 0, tilt = 0, inside }) => (
+  <g transform={`translate(${x} ${y}) scale(${k})`}>
+    <MiloStanding x={0} y={0} start={0} legs={0} />
+    {inside && <g>
+      <path d="M-74 180 L -84 320 M74 180 L 84 320" stroke={OPN.orange} strokeWidth={6} strokeDasharray="12 10" />
+      <path d="M-60 140 L 60 140" stroke={OPN.orange} strokeWidth={6} strokeDasharray="12 10" />
+      <g transform="translate(0 104) rotate(-10)"><rect x={-26} y={-34} width={52} height={44} fill="#ffffff" stroke={OPN.ink} strokeWidth={4} /><text y={-4} textAnchor="middle" fontFamily={F.type} fontSize={22} fill={OPN.ink}>XL</text></g>
+    </g>}
+    <Milo x={0} y={0} r={84} panic={panic} hope={hope} tilt={tilt} start={0} />
+  </g>
+);
+const OpPage: React.FC<{ x: number; y: number; rot?: number; n: string; ticks?: number; w?: number }> = ({ x, y, rot = 0, n, ticks = 0, w = 230 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+    <rect x={-w / 2} y={-150} width={w} height={300} rx={4} fill="#ffffff" stroke={OPN.ink} strokeWidth={5} />
+    <text x={w / 2 - 18} y={-118} textAnchor="end" fontFamily={F.type} fontSize={26} fill={OPN.ink}>{n}</text>
+    {[0, 1, 2, 3, 4].map((i) => <g key={i}>
+      <path d={`M${-w / 2 + 26} ${-74 + i * 48} L ${w / 2 - (i % 2 ? 70 : 50)} ${-74 + i * 48}`} stroke={OPN.soft} strokeWidth={8} strokeLinecap="round" />
+      {i < ticks && <path d={`M${w / 2 - 44} ${-80 + i * 48} l 10 12 l 22 -26`} stroke={OPN.orange} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />}
+    </g>)}
+  </g>
+);
+const OpCarnation: React.FC<{ x: number; y: number; k?: number; rot?: number }> = ({ x, y, k = 1, rot = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${k})`}>
+    <path d="M0 0 C 6 80, -6 160, 0 230" stroke={OPN.green} strokeWidth={9} fill="none" strokeLinecap="round" />
+    <path d="M0 120 C 30 100, 50 110, 56 90 C 30 90, 14 100, 0 120 Z" fill={OPN.green} />
+    {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <circle key={i} cx={Math.cos(i * 0.8) * 22} cy={-10 + Math.sin(i * 0.8) * 16} r={22} fill={OPN.pink} stroke={OPN.ink} strokeWidth={3} />)}
+  </g>
+);
+const OpeningScene: React.FC<{ s: Opening }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const b = s.beat;
+  const hit = s.hitAt ?? 40;
+  const landed = b !== "hook" && b !== "hug" && f >= hit;
+  const slam = landed ? spring({ frame: f - hit, fps, config: { damping: 9, mass: 0.5 } }) : 0;
+  const shake = landed && f - hit < 8 ? Math.sin((f - hit) * 2.4) * (8 - (f - hit)) * 1.8 : 0;
+  const flash = landed ? Math.max(0, 1 - (f - hit) / 5) : 0;
+  const pin = spring({ frame: f - 2, fps, config: { damping: 12, mass: 0.6 } });
+  const X = 70, W = 840, CX = X + W / 2;
+  const TOP = { y: 300, h: 560 }, BOT = { y: 900, h: 560 };
+  const tag = (t: string, y: number, color: string, bg: string) => (
+    <div style={{ position: "absolute", top: y - 26, left: CX - 170, width: 340, textAlign: "center", background: bg, border: `5px solid ${OPN.ink}`, fontFamily: F.serif, fontWeight: 600, fontSize: 38, letterSpacing: 8, color, padding: "4px 0", transform: "rotate(-2deg)" }}>{t}</div>
+  );
+  const capt = (t: string, y: number, color: string, at: number, scale = 1) => (
+    <Rise at={at} style={{ position: "absolute", top: y, left: X + 30, width: W - 60 }}>
+      <div style={{ fontFamily: F.serif, fontWeight: 600, fontSize: 46, lineHeight: 1.08, color, textAlign: "center", transform: `scale(${scale})` }}>{t}</div>
+    </Rise>
+  );
+  // the PICTURED drawing (centre CX, 570) and the HAPPENED drawing (centre CX, 1150)
+  let pic: React.ReactNode = null, hap: React.ReactNode = null, extra: React.ReactNode = null, sfx: React.ReactNode = null;
+  if (b === "ovation") {
+    pic = <g transform={`translate(${CX} 590) scale(0.95)`}><OpHouse up />
+      {[0, 1].map((i) => <text key={i} x={i ? 250 : -250} y={-150 - Math.abs(Math.sin((f + i * 9) / 8)) * 14} textAnchor="middle" fontFamily={F.serif} fontWeight={600} fontSize={48} fill={OPN.ink}>BRAVO!</text>)}</g>;
+    hap = <g transform={`translate(${CX} 1190) scale(0.95)`}><OpHouse up={false} laugher={10} dim />
+      {landed && <g transform={`translate(${-330 + 46 - 46 + 3 * 100} -150) scale(${slam})`}>
+        <path d="M-90 -60 L 90 -60 L 90 30 L 20 30 L 0 70 L -10 30 L -90 30 Z" fill="#ffffff" stroke={OPN.ink} strokeWidth={6} strokeLinejoin="round" />
+        <text y={4} textAnchor="middle" fontFamily={F.serif} fontWeight={600} fontSize={64} fill={OPN.orange}>HA!</text></g>}
+      <text x={300} y={-150} textAnchor="middle" fontFamily={F.serifI} fontStyle="italic" fontSize={40} fill={OPN.soft}>silence</text></g>;
+    sfx = <>{landed && <Sfx name="cine/impact" at={hit + 1} vol={0.3} />}</>;
+  } else if (b === "change") {
+    pic = <g>
+      <OpMilo x={CX - 190} y={445} k={0.6} hope={0.7} />
+      <g transform={`translate(${CX + 170} 570)`}>
+        <circle r={120} fill={OPN.white} stroke={OPN.ink} strokeWidth={8} />
+        <rect x={-18} y={-150} width={36} height={30} fill={OPN.ink} />
+        <path d={`M0 0 L ${Math.sin(f / 4) * 80} ${-Math.cos(f / 4) * 80}`} stroke={OPN.orange} strokeWidth={8} strokeLinecap="round" />
+        <text y={60} textAnchor="middle" fontFamily={F.serif} fontWeight={600} fontSize={56} fill={OPN.ink}>0:08</text>
+      </g></g>;
+    hap = <g>
+      <OpMilo x={CX - 190} y={1045} k={0.6} panic={0.6} tilt={-6} inside={landed} />
+      {landed && <g transform={`translate(${CX + 170} 1150) rotate(-6) scale(${slam})`}>
+        <rect x={-150} y={-90} width={300} height={180} fill={OPN.white} stroke={OPN.ink} strokeWidth={6} />
+        <text y={-14} textAnchor="middle" fontFamily={F.serif} fontWeight={600} fontSize={64} fill={OPN.ink}>ACT 2</text>
+        <text y={52} textAnchor="middle" fontFamily={F.serifI} fontStyle="italic" fontSize={38} fill={OPN.orange}>still inside out</text></g>}</g>;
+  } else if (b === "lines") {
+    pic = <g><OpPage x={CX - 90} y={580} rot={-4} n="p.42" ticks={Math.min(5, Math.floor(prog(f, 6, 30) * 5.99))} />
+      <g transform={`translate(${CX + 200} 560) rotate(8)`}><rect x={-110} y={-56} width={220} height={112} fill="none" stroke={OPN.ink} strokeWidth={8} /><text y={24} textAnchor="middle" fontFamily={F.serif} fontWeight={600} fontSize={64} fill={OPN.ink}>100%</text></g></g>;
+    const flyP = landed ? prog(f, hit, hit + 24) : 0;
+    const secs = landed ? Math.min(60, Math.floor((f - hit) * 1.6)) : 0;
+    hap = <g>
+      {landed && <><OpPage x={CX - 250} y={1150} rot={-6} n="p.42" w={190} />
+        <OpPage x={CX - 30} y={1150} rot={5} n="p.44" w={190} />
+        <g transform={`translate(${CX - 140 + flyP * 260} ${1150 - flyP * 260}) rotate(${flyP * 200}) scale(${1 - flyP * 0.5})`} opacity={1 - flyP * 0.6}><OpPage x={0} y={0} n="p.43" w={160} /></g>
+        <g transform={`translate(${CX + 230} 1100) scale(${slam})`}>
+          <rect x={-120} y={-70} width={240} height={140} rx={10} fill={OPN.ink} />
+          <text y={-18} textAnchor="middle" fontFamily={F.type} fontSize={28} fill={OPN.gold} letterSpacing={3}>IMPROV</text>
+          <text y={46} textAnchor="middle" fontFamily={F.type} fontWeight={700} fontSize={60} fill="#ffffff">{`${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`}</text></g>
+        {[0, 1, 2].map((i) => <text key={i} x={CX - 300 + i * 220} y={1010 - Math.abs(Math.sin((f + i * 6) / 6)) * 10} textAnchor="middle" fontFamily={F.serif} fontWeight={600} fontSize={60} fill={OPN.orange} opacity={f > hit + 8 + i * 4 ? 1 : 0}>?</text>)}</>}
+    </g>;
+    sfx = <>{landed && <Sfx name="toss" at={hit + 2} vol={0.4} />}</>;
+  } else if (b === "flowers") {
+    const bunch = [[-70, -40, "#ff7eb6"], [0, -70, "#ffffff"], [70, -40, "#b8321f"], [-40, 10, "#f2b046"], [40, 10, "#ff7eb6"], [-100, 20, "#ffffff"], [100, 20, "#f2b046"], [0, -10, "#b8321f"]] as [number, number, string][];
+    pic = <g>
+      <g transform={`translate(${CX - 200} 560)`}><rect x={-110} y={-170} width={220} height={320} fill="#6b3b24" stroke={OPN.ink} strokeWidth={6} /><rect x={-90} y={-150} width={180} height={52} fill={OPN.white} stroke={OPN.ink} strokeWidth={4} /><text y={-114} textAnchor="middle" fontFamily={F.type} fontSize={24} fill={OPN.ink}>STAGE DOOR</text><circle cx={70} cy={10} r={10} fill={OPN.gold} /></g>
+      <g transform={`translate(${CX + 160} 560) rotate(${Math.sin(f / 10) * 3})`}>
+        <path d="M-120 0 L 120 0 L 10 220 Z" fill={OPN.white} stroke={OPN.ink} strokeWidth={6} strokeLinejoin="round" />
+        {bunch.map(([x, y, c], i) => <circle key={i} cx={x} cy={y} r={40} fill={c} stroke={OPN.ink} strokeWidth={4} />)}
+        <path d="M-10 150 q -40 30 -60 10 M20 150 q 40 30 60 10" stroke={OPN.red} strokeWidth={8} fill="none" />
+      </g></g>;
+    const heart = landed ? spring({ frame: f - hit - 22, fps, config: { damping: 8, mass: 0.5 } }) : 0;
+    hap = <g>{landed && <>
+      <g transform={`translate(${CX - 120} 1130) rotate(-8) scale(${slam})`}>
+        <path d="M-70 -60 L 70 -60 L 18 200 L -18 200 Z" fill="rgba(255,255,255,0.55)" stroke={OPN.ink} strokeWidth={4} strokeLinejoin="round" />
+        <OpCarnation x={0} y={-40} k={1} />
+        <g transform="translate(40 110) rotate(10)"><rect x={-62} y={-36} width={124} height={72} rx={8} fill={OPN.gold} stroke={OPN.ink} strokeWidth={4} /><text y={-4} textAnchor="middle" fontFamily={F.type} fontSize={20} fill={OPN.ink}>GAS & SNACKS</text><text y={26} textAnchor="middle" fontFamily={F.type} fontWeight={700} fontSize={26} fill={OPN.ink}>$2.99</text></g>
+      </g>
+      {heart > 0 && <g transform={`translate(${CX + 200} 1120) scale(${heart * 1.6})`}><path d="M0 40 C -80 -14, -66 -80, -24 -80 C -6 -80, 0 -64, 0 -54 C 0 -64, 6 -80, 24 -80 C 66 -80, 80 -14, 0 40 Z" fill={OPN.red} stroke={OPN.ink} strokeWidth={4} /></g>}
+      {heart > 0 && <text x={CX + 200} y={1290} textAnchor="middle" fontFamily={F.serifI} fontStyle="italic" fontSize={46} fill={OPN.ink} opacity={Math.min(1, heart)}>best gift ever</text>}
+    </>}</g>;
+    sfx = <>{landed && <Sfx name="pop" at={hit + 22} vol={0.5} />}</>;
+  } else if (b === "hug") {
+    const close = spring({ frame: f - 4, fps, config: { damping: 13, mass: 0.7 } });
+    extra = <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+      <rect x={X} y={TOP.y} width={W} height={BOT.y + BOT.h - TOP.y} fill="#ffe4a8" stroke={OPN.ink} strokeWidth={6} />
+      <rect x={X + 3} y={TOP.y + 3} width={160} height={BOT.y + BOT.h - TOP.y - 6} fill={OPN.ink} />
+      <rect x={X + W - 163} y={TOP.y + 3} width={160} height={BOT.y + BOT.h - TOP.y - 6} fill={OPN.ink} />
+      <path d={`M${X + 163} ${TOP.y} L ${CX - 120} ${BOT.y + BOT.h} L ${CX + 120} ${BOT.y + BOT.h} L ${X + W - 163} ${TOP.y} Z`} fill="rgba(255,210,122,0.35)" />
+      <g transform={`translate(${CX} 900) scale(0.82) translate(-540 -1000)`}>
+        <UnderMate x={190 + close * 110} y={1000} s={0.95} lean={12 * close} hair="long" arms={close} />
+        <UnderMate x={890 - close * 110} y={1000} s={0.95} lean={-12 * close} hair="bun" arms={close} />
+        <UnderMate x={310 + close * 60} y={880} s={0.8} lean={8 * close} hair="short" arms={close} />
+        <UnderMate x={770 - close * 60} y={880} s={0.8} lean={-8 * close} hair="long" arms={close} />
+        <MiloStanding x={540} y={960} start={0} legs={0} />
+        <Milo x={540} y={960} r={92} panic={0.2} hope={1} tilt={Math.sin(f / 5) * 3} start={0} />
+      </g>
+      {f > hit && [0, 1, 2].map((i) => <text key={i} x={CX - 220 + i * 220} y={560 - ((f - hit) * 2 + i * 30) % 90} textAnchor="middle" fontFamily={F.serif} fontWeight={600} fontSize={64} fill={OPN.orange}>♥</text>)}
+    </svg>;
+    sfx = <><Sfx name="whoosh" at={2} vol={0.4} />{f >= hit && <Sfx name="pop" at={hit} vol={0.5} />}</>;
+  }
+  if (b === "hook") {
+    const sway = Math.sin(f / 14) * 6;
+    return (
+      <AbsoluteFill>
+        <Sfx name="pop" at={6} vol={0.4} />
+        <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+          <rect x={X} y={800} width={W} height={660} fill={OPN.ink} />
+          <path d={`M${X} 800 L ${X + W} 800 L ${X + W} 870 Q ${CX} 920 ${X} 870 Z`} fill={OPN.goldDeep} stroke={OPN.ink} strokeWidth={6} />
+          {Array.from({ length: 9 }).map((_, i) => <circle key={i} cx={X + 60 + i * 90} cy={836} r={10} fill={Math.floor(f / 8 + i) % 2 ? OPN.white : OPN.gold} />)}
+          <path d={`M${X + 10} 880 L ${CX - 8 + sway} 880 C ${CX - 30 + sway} 1100, ${CX - 10} 1300, ${CX - 20} 1450 L ${X + 10} 1450 Z`} fill={OPN.red} stroke={OPN.ink} strokeWidth={6} />
+          <path d={`M${X + W - 10} 880 L ${CX + 8 + sway} 880 C ${CX + 30 + sway} 1100, ${CX + 10} 1300, ${CX + 20} 1450 L ${X + W - 10} 1450 Z`} fill={OPN.red} stroke={OPN.ink} strokeWidth={6} />
+          {Array.from({ length: 4 }).map((_, i) => <path key={i} d={`M${X + 90 + i * 85} 890 C ${X + 110 + i * 85} 1150, ${X + 70 + i * 85} 1300, ${X + 90 + i * 85} 1440`} stroke="rgba(0,0,0,0.3)" strokeWidth={10} fill="none" />)}
+          {Array.from({ length: 4 }).map((_, i) => <path key={i} d={`M${X + W - 90 - i * 85} 890 C ${X + W - 110 - i * 85} 1150, ${X + W - 70 - i * 85} 1300, ${X + W - 90 - i * 85} 1440`} stroke="rgba(0,0,0,0.3)" strokeWidth={10} fill="none" />)}
+          <Milo x={CX + sway} y={1120} r={80} panic={0.35} hope={0.5} tilt={Math.sin(f / 9) * 5} start={0} />
+        </svg>
+        <AbsoluteFill style={{ alignItems: "center", padding: "270px 60px 0" }}>
+          <Headline text={s.line} accent={s.accent ?? ""} color={C.ink} size={98} />
+        </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  }
+  return (
+    <AbsoluteFill>
+      <Sfx name="pop" at={3} vol={0.4} />
+      {landed && <><Sfx name="punch" at={hit} vol={0.8} /></>}
+      {sfx}
+      {b === "hug" ? <>{extra}{tag("AND THEN", TOP.y + 4, OPN.white, OPN.orange)}{s.happened && <Rise at={10} style={{ position: "absolute", top: BOT.y + BOT.h - 96, left: CX - 300, width: 600 }}><div style={{ background: OPN.white, border: `5px solid ${OPN.ink}`, fontFamily: F.serif, fontWeight: 600, fontSize: 44, color: OPN.ink, textAlign: "center", padding: "6px 0" }}>{s.happened}</div></Rise>}</> : <>
+        {/* PICTURED: warm, golden, a dream */}
+        <div style={{ position: "absolute", left: X, top: TOP.y, width: W, height: TOP.h, background: `radial-gradient(ellipse at 50% 40%, #fff3cf 0%, ${OPN.gold} 70%)`, border: `6px solid ${OPN.ink}`, transform: `rotate(-0.8deg) scale(${0.96 + 0.04 * pin})` }} />
+        {/* HAPPENED: flat, plain, real */}
+        <div style={{ position: "absolute", left: X, top: BOT.y, width: W, height: BOT.h, background: OPN.white, border: `6px solid ${OPN.ink}`, transform: `rotate(0.8deg) translate(${shake}px, ${-shake * 0.5}px)` }} />
+        <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+          <g opacity={Math.min(1, pin * 1.4)}>{pic}</g>
+          {[[X + 60, TOP.y + 90, 3], [X + W - 60, TOP.y + 120, 11], [X + 90, TOP.y + TOP.h - 140, 19], [X + W - 90, TOP.y + TOP.h - 170, 27]].map(([x, y, ph], i) => <OpSpark key={i} x={x} y={y} ph={ph} />)}
+          <g transform={`translate(${shake} ${-shake * 0.5})`}>{hap}</g>
+        </svg>
+        {tag("PICTURED", TOP.y + 4, OPN.ink, OPN.white)}
+        {tag("HAPPENED", BOT.y + 4, OPN.white, OPN.ink)}
+        {s.pictured && capt(s.pictured, TOP.y + TOP.h - 80, OPN.ink, 8)}
+        {landed && s.happened && <div style={{ position: "absolute", top: BOT.y + BOT.h - 80, left: X + 30, width: W - 60, textAlign: "center", fontFamily: F.serif, fontWeight: 600, fontSize: 46, lineHeight: 1.08, color: OPN.ink, transform: `translate(${shake}px, 0) scale(${1.3 - 0.3 * slam})`, opacity: Math.min(1, slam * 1.6) }}>{s.happened}</div>}
+      </>}
+      {flash > 0 && <AbsoluteFill style={{ background: `rgba(255,255,255,${flash * 0.5})` }} />}
+    </AbsoluteFill>
+  );
+};
 // ---------- the 5 stages of getting off book (2026-12-05, wildcard stages list, midnight look) ----------
 /** One stage per beat: a small "STAGE n / 5" tag and the stage's name at the top, its moment drawn below.
  *  denial (the closed script on the night train), highlighters (the page turns every colour), the shower
@@ -6543,6 +6756,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "stages" ? <StagesScene s={sc} /> :
       sc.type === "chat" ? <ChatScene s={sc} /> :
       sc.type === "under" ? <UnderScene s={sc} /> :
+      sc.type === "opening" ? <OpeningScene s={sc} /> :
       <EndScene s={sc} />;
   };
 
