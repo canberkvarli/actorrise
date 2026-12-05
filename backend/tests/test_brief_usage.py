@@ -6,7 +6,33 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from conversion_brief import return_days, upload_funnel_rows, usage_rows  # noqa: E402
+from conversion_brief import (  # noqa: E402
+    merge_app_walls, posthog_app_events, return_days, upload_funnel_rows, usage_rows,
+)
+
+
+class AppWallsFromPostHog(unittest.TestCase):
+    def test_joins_by_account_walls_free_only_asks_any(self):
+        rows = [
+            ("sb-1", "paywall_shown", "read_limit", 3),
+            ("sb-1", "paywall_shown", "welcome", 1),
+            ("sb-2", "paywall_shown", None, 2),        # on Plus: a show, not a free wall
+            ("sb-2", "purchase_started", None, 1),
+            ("anon-uuid", "paywall_shown", "read_limit", 9),  # not an account
+        ]
+        walls, asked, shows = {7: {"monologue_read"}}, set(), {1: 1}
+        matched = merge_app_walls(rows, {"sb-1": 1, "sb-2": 2}, {1, 7}, walls, asked, shows)
+        self.assertEqual(matched, {1, 2})
+        self.assertEqual(walls, {7: {"monologue_read"}, 1: {"app: read_limit", "app: welcome"}})
+        self.assertEqual(asked, {2})
+        # The larger count wins, so the user_events mirror is never added on top.
+        self.assertEqual(shows, {1: 4, 2: 2})
+
+    def test_no_key_is_unavailable_not_nobody(self):
+        import os
+        from unittest import mock
+        with mock.patch.dict(os.environ, {"POSTHOG_PERSONAL_API_KEY": "", "POSTHOG_PROJECT_ID": ""}):
+            self.assertIsNone(posthog_app_events(30))
 
 
 class UploadFunnel(unittest.TestCase):

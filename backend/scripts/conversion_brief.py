@@ -543,7 +543,7 @@ def guided_section(conn) -> str:
 # many and turns none is in the wrong place. "Free" is who has no Plus today
 # (a comp, a taste or a trial counts as Plus). A web open is a monologue_views
 # row: the detail page opened, which the read wall may then cover. The app's own
-# walls go to PostHog, not here: scripts/posthog_report.py.
+# walls are read from PostHog and joined by account (merge_app_walls below).
 USAGE_DAYS = 30
 USAGE_FEATURES = (
     ("search", "select user_id u, created_at t from search_logs where user_id is not null"),
@@ -649,6 +649,55 @@ def return_days(days: dict, free: set) -> str:
     return f"{one} on 1 day only, {two} on 2 days, {more} on 3 or more"
 
 
+# The app's price screens, from PostHog (2026-12-05). Build 1.1.5 sends paywall_shown
+# and purchase_started to PostHog only; the mirror into user_events (app_*) waits for
+# the next build, so until then section 9 read "a wall met them: 2" for app readers
+# while PostHog had 43 at the read limit. PostHog's distinct_id is the account's
+# supabase_id once the reader has signed in (65 of 163 on 2026-12-05); anonymous
+# readers cannot be joined and stay in posthog_report.py.
+APP_WALLS_HOGQL = (
+    "select distinct_id, event, properties.trigger, count() from events "
+    "where timestamp > now() - interval {days} day "
+    "and event in ('paywall_shown', 'purchase_started') group by 1, 2, 3 limit 50000"
+)  # HogQL returns 100 rows unless told otherwise; without the limit this was cut short.
+
+
+def posthog_app_events(days: int) -> list | None:
+    """(distinct_id, event, trigger, times) rows, or None when PostHog cannot be read
+    (no key, or an error). None is printed as unavailable, never read as nobody."""
+    if not (os.getenv("POSTHOG_PERSONAL_API_KEY") and os.getenv("POSTHOG_PROJECT_ID")):
+        return None
+    try:
+        from posthog_report import hogql
+
+        return hogql(APP_WALLS_HOGQL.format(days=int(days)))
+    except (SystemExit, Exception):  # noqa: BLE001  hogql exits on a bad answer
+        return None
+
+
+def merge_app_walls(rows, by_supabase: dict, free: set, walls: dict, asked: set,
+                    shows: dict) -> set:
+    """Fold PostHog's app events into section 9's own sets, in place. A price screen
+    is a wall ("app: <trigger>") for a free person and a show for anyone; a buy tap
+    is an ask. Returns the accounts the rows matched. `shows` keeps the larger of the
+    two counts, so once the mirror ships nothing is counted twice."""
+    matched, seen = set(), {}
+    for did, event, trigger, times in rows:
+        u = by_supabase.get(str(did))
+        if u is None:
+            continue
+        matched.add(u)
+        if event == "paywall_shown":
+            seen[u] = seen.get(u, 0) + times
+            if u in free:
+                walls.setdefault(u, set()).add(f"app: {trigger or '?'}")
+        elif event == "purchase_started":
+            asked.add(u)
+    for u, n in seen.items():
+        shows[u] = max(shows.get(u, 0), n)
+    return matched
+
+
 def usage_section(conn) -> str:
     from sqlalchemy import text
 
@@ -666,6 +715,15 @@ def usage_section(conn) -> str:
     for u, n in conn.execute(text(f"select u, count(distinct t::date) from ({every}) z where t > {since} group by u")):
         if u in real:
             days[u] = n
+    ph_rows = posthog_app_events(USAGE_DAYS)
+    by_supabase = {} if ph_rows is None else {
+        s: u for s, u in conn.execute(text("select supabase_id::text, id from users where supabase_id is not null"))
+        if u in real}
+    # Someone seen only at an app price screen still did something that day.
+    for did, event, _, _ in ph_rows or ():
+        u = by_supabase.get(str(did))
+        if u is not None and event == "paywall_shown":
+            days.setdefault(u, 1)
     active = set(days)
     free = active - plus
     walls = {}
@@ -678,6 +736,15 @@ def usage_section(conn) -> str:
             walls.setdefault(u, set()).add(gate)
     asked = ids(f"select distinct user_id from user_events where event_name in "
                 f"('paywall_cta_clicked', 'checkout_started', 'app_purchase_started') and created_at > {since}")
+    if ph_rows is None:
+        app_note = ("App price screens from PostHog: unavailable (no key, or PostHog did not answer), so the"
+                    " app rows count only what user_events has. That is not a zero.")
+    else:
+        matched = merge_app_walls(ph_rows, by_supabase, free, walls, asked, per["app price screen"])
+        shown = {d for d, e, _, _ in ph_rows if e == "paywall_shown"}
+        app_note = (f"App price screens from PostHog, joined by account: {len(matched)} signed-in readers matched;"
+                    f" {len(shown)} PostHog ids saw a price in all, the rest anonymous"
+                    " (those only in `scripts/posthog_report.py --days 30`).")
     gates = {}
     for gs in walls.values():
         for g in gs:
@@ -706,8 +773,7 @@ def usage_section(conn) -> str:
         "Free or not. From 2026-11-28, when visit_started began; an email's touch is its ?e=.\n",
         table(("came from", "visits", "people"),
               [tuple(r) for r in conn.execute(text(CAME_BACK.format(real=REAL)))]),
-        "The app's price screens are counted here from 2026-11-28 on (app_paywall_shown, on builds"
-        " that send it); before that, and for anonymous readers, PostHog: `scripts/posthog_report.py --days 30`.",
+        app_note,
     ])
 
 
