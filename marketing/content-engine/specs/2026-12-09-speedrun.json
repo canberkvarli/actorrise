@@ -1,0 +1,664 @@
+{
+ "id": "2026-12-09-speedrun",
+ "look": "midnight",
+ "music": {
+  "style": "beat",
+  "volume": 0.22,
+  "drop": "go"
+ },
+ "voice": {
+  "lines": [
+   {
+    "text": "Finding an audition monologue, any percent.",
+    "say": "[excited] Finding an audition monologue, any percent.",
+    "sub": false,
+    "at": 0.564,
+    "words": [
+     {
+      "w": "Finding",
+      "s": 0.0,
+      "e": 0.056
+     },
+     {
+      "w": "an",
+      "s": 0.098,
+      "e": 0.184
+     },
+     {
+      "w": "audition",
+      "s": 0.219,
+      "e": 0.504
+     },
+     {
+      "w": "monologue,",
+      "s": 0.552,
+      "e": 0.952
+     },
+     {
+      "w": "any",
+      "s": 1.016,
+      "e": 1.208
+     },
+     {
+      "w": "percent.",
+      "s": 1.264,
+      "e": 2.072
+     }
+    ],
+    "dur": 2.192
+   },
+   {
+    "text": "The notice says dramatic, under a minute, and every single play in his tote runs three.",
+    "say": "[playful] The notice says dramatic, under a minute, and every single play in his tote runs three.",
+    "sub": false,
+    "at": 3.104,
+    "words": [
+     {
+      "w": "The",
+      "s": 0.0,
+      "e": 0.012
+     },
+     {
+      "w": "notice",
+      "s": 0.058,
+      "e": 0.332
+     },
+     {
+      "w": "says",
+      "s": 0.383,
+      "e": 0.588
+     },
+     {
+      "w": "dramatic,",
+      "s": 0.645,
+      "e": 1.26
+     },
+     {
+      "w": "under",
+      "s": 1.286,
+      "e": 1.42
+     },
+     {
+      "w": "a",
+      "s": 1.452,
+      "e": 1.484
+     },
+     {
+      "w": "minute,",
+      "s": 1.53,
+      "e": 2.124
+     },
+     {
+      "w": "and",
+      "s": 2.204,
+      "e": 2.444
+     },
+     {
+      "w": "every",
+      "s": 2.486,
+      "e": 2.7
+     },
+     {
+      "w": "single",
+      "s": 2.737,
+      "e": 2.956
+     },
+     {
+      "w": "play",
+      "s": 3.007,
+      "e": 3.212
+     },
+     {
+      "w": "in",
+      "s": 3.234,
+      "e": 3.276
+     },
+     {
+      "w": "his",
+      "s": 3.308,
+      "e": 3.404
+     },
+     {
+      "w": "tote",
+      "s": 3.455,
+      "e": 3.66
+     },
+     {
+      "w": "runs",
+      "s": 3.711,
+      "e": 3.916
+     },
+     {
+      "w": "three.",
+      "s": 3.98,
+      "e": 4.428
+     }
+    ],
+    "dur": 4.548
+   },
+   {
+    "text": "So the clock starts. Three, two, one, go.",
+    "say": "[excited] So the clock starts. Three, two, one, go.",
+    "sub": false,
+    "at": 8.028,
+    "words": [
+     {
+      "w": "So",
+      "s": 0.0,
+      "e": 0.086
+     },
+     {
+      "w": "the",
+      "s": 0.102,
+      "e": 0.15
+     },
+     {
+      "w": "clock",
+      "s": 0.192,
+      "e": 0.406
+     },
+     {
+      "w": "starts.",
+      "s": 0.47,
+      "e": 1.142
+     },
+     {
+      "w": "Three,",
+      "s": 1.19,
+      "e": 1.686
+     },
+     {
+      "w": "two,",
+      "s": 1.75,
+      "e": 2.198
+     },
+     {
+      "w": "one,",
+      "s": 2.278,
+      "e": 2.71
+     },
+     {
+      "w": "go.",
+      "s": 2.816,
+      "e": 3.382
+     }
+    ],
+    "dur": 3.502
+   },
+   {
+    "text": "He's into Search, and he types exactly what the notice says.",
+    "say": "He's into Search, and he types exactly what the notice says.",
+    "sub": false,
+    "at": 11.527,
+    "words": [
+     {
+      "w": "He's",
+      "s": 0.0,
+      "e": 0.298
+     },
+     {
+      "w": "into",
+      "s": 0.35,
+      "e": 0.554
+     },
+     {
+      "w": "Search,",
+      "s": 0.61,
+      "e": 1.13
+     },
+     {
+      "w": "and",
+      "s": 1.162,
+      "e": 1.258
+     },
+     {
+      "w": "he",
+      "s": 1.28,
+      "e": 1.322
+     },
+     {
+      "w": "types",
+      "s": 1.365,
+      "e": 1.578
+     },
+     {
+      "w": "exactly",
+      "s": 1.634,
+      "e": 2.026
+     },
+     {
+      "w": "what",
+      "s": 2.052,
+      "e": 2.154
+     },
+     {
+      "w": "the",
+      "s": 2.17,
+      "e": 2.218
+     },
+     {
+      "w": "notice",
+      "s": 2.264,
+      "e": 2.538
+     },
+     {
+      "w": "says.",
+      "s": 2.615,
+      "e": 2.986
+     }
+    ],
+    "dur": 3.106
+   },
+   {
+    "text": "Picks one with the time right there, fifty seven seconds, and opens it.",
+    "say": "Picks one with the time right there, fifty seven seconds, and opens it.",
+    "sub": false,
+    "at": 14.631,
+    "words": [
+     {
+      "w": "Picks",
+      "s": 0.0,
+      "e": 0.586
+     },
+     {
+      "w": "one",
+      "s": 0.634,
+      "e": 0.778
+     },
+     {
+      "w": "with",
+      "s": 0.804,
+      "e": 0.906
+     },
+     {
+      "w": "the",
+      "s": 0.922,
+      "e": 0.97
+     },
+     {
+      "w": "time",
+      "s": 1.034,
+      "e": 1.29
+     },
+     {
+      "w": "right",
+      "s": 1.322,
+      "e": 1.482
+     },
+     {
+      "w": "there,",
+      "s": 1.525,
+      "e": 2.122
+     },
+     {
+      "w": "fifty",
+      "s": 2.165,
+      "e": 2.378
+     },
+     {
+      "w": "seven",
+      "s": 2.421,
+      "e": 2.634
+     },
+     {
+      "w": "seconds,",
+      "s": 2.69,
+      "e": 3.21
+     },
+     {
+      "w": "and",
+      "s": 3.242,
+      "e": 3.338
+     },
+     {
+      "w": "opens",
+      "s": 3.381,
+      "e": 3.594
+     },
+     {
+      "w": "it.",
+      "s": 3.658,
+      "e": 3.85
+     }
+    ],
+    "dur": 3.97
+   },
+   {
+    "text": "Hits Run it, and he's on the first line.",
+    "say": "Hits Run it, and he's on the first line.",
+    "sub": false,
+    "at": 18.648,
+    "words": [
+     {
+      "w": "Hits",
+      "s": 0.0,
+      "e": 0.666
+     },
+     {
+      "w": "Run",
+      "s": 0.714,
+      "e": 0.858
+     },
+     {
+      "w": "it,",
+      "s": 0.9,
+      "e": 1.05
+     },
+     {
+      "w": "and",
+      "s": 1.098,
+      "e": 1.242
+     },
+     {
+      "w": "he's",
+      "s": 1.263,
+      "e": 1.37
+     },
+     {
+      "w": "on",
+      "s": 1.391,
+      "e": 1.434
+     },
+     {
+      "w": "the",
+      "s": 1.45,
+      "e": 1.498
+     },
+     {
+      "w": "first",
+      "s": 1.562,
+      "e": 1.882
+     },
+     {
+      "w": "line.",
+      "s": 1.946,
+      "e": 2.266
+     }
+    ],
+    "dur": 2.386
+   },
+   {
+    "text": "Seventeen point seven seconds. New world record.",
+    "say": "[amused] Seventeen point seven seconds. New world record.",
+    "sub": false,
+    "at": 21.818,
+    "words": [
+     {
+      "w": "Seventeen",
+      "s": 0.0,
+      "e": 0.183
+     },
+     {
+      "w": "point",
+      "s": 0.226,
+      "e": 0.439
+     },
+     {
+      "w": "seven",
+      "s": 0.482,
+      "e": 0.695
+     },
+     {
+      "w": "seconds.",
+      "s": 0.759,
+      "e": 1.271
+     },
+     {
+      "w": "New",
+      "s": 1.415,
+      "e": 1.847
+     },
+     {
+      "w": "world",
+      "s": 1.901,
+      "e": 2.167
+     },
+     {
+      "w": "record.",
+      "s": 2.222,
+      "e": 2.615
+     }
+    ],
+    "dur": 2.735
+   },
+   {
+    "text": "That's Ghost Light. Built by a working actor.",
+    "say": "[warmly] That's Ghost Light. Built by a working actor.",
+    "sub": false,
+    "at": 25.368,
+    "words": [
+     {
+      "w": "That's",
+      "s": 0.0,
+      "e": 0.09
+     },
+     {
+      "w": "Ghost",
+      "s": 0.132,
+      "e": 0.346
+     },
+     {
+      "w": "Light.",
+      "s": 0.388,
+      "e": 0.666
+     },
+     {
+      "w": "Built",
+      "s": 0.73,
+      "e": 1.05
+     },
+     {
+      "w": "by",
+      "s": 1.092,
+      "e": 1.178
+     },
+     {
+      "w": "a",
+      "s": 1.242,
+      "e": 1.306
+     },
+     {
+      "w": "working",
+      "s": 1.346,
+      "e": 1.626
+     },
+     {
+      "w": "actor.",
+      "s": 1.679,
+      "e": 2.01
+     }
+    ],
+    "dur": 2.13
+   }
+  ],
+  "take_at": 0.3,
+  "takes": [
+   {
+    "audio": "voice/2026-12-09-speedrun/take00.mp3",
+    "at": 0.3,
+    "voice": "narrator"
+   }
+  ],
+  "speed": 1.25
+ },
+ "scenes": [
+  {
+   "type": "speedrun",
+   "beat": "hook",
+   "seconds": 3.004,
+   "line": "Finding an audition monologue, any%.",
+   "accent": "any%."
+  },
+  {
+   "type": "speedrun",
+   "beat": "notice",
+   "seconds": 4.924,
+   "in": "whip",
+   "line": "",
+   "ask": "dramatic,\nunder a minute",
+   "hitAt": 87
+  },
+  {
+   "type": "speedrun",
+   "beat": "go",
+   "seconds": 3.499,
+   "in": "punch",
+   "line": "",
+   "hitAt": 87,
+   "count": [
+    39,
+    56,
+    71,
+    87
+   ]
+  },
+  {
+   "type": "screens",
+   "seconds": 3.104,
+   "in": "cut",
+   "line": "",
+   "accent": "",
+   "shots": [
+    {
+     "src": "story/2026-12-09-speedrun/search.png",
+     "at": 0,
+     "tap": {
+      "x": 0.496,
+      "y": 0.314,
+      "at": 12
+     }
+    },
+    {
+     "src": "story/2026-12-09-speedrun/typed.png",
+     "at": 44,
+     "tap": {
+      "x": 0.856,
+      "y": 0.312,
+      "at": 74
+     }
+    }
+   ]
+  },
+  {
+   "type": "screens",
+   "seconds": 4.017,
+   "line": "",
+   "accent": "",
+   "shots": [
+    {
+     "src": "story/2026-12-09-speedrun/results.png",
+     "at": 0,
+     "tap": {
+      "x": 0.5,
+      "y": 0.654,
+      "at": 22
+     }
+    },
+    {
+     "src": "story/2026-12-09-speedrun/open.png",
+     "at": 103
+    }
+   ]
+  },
+  {
+   "type": "screens",
+   "seconds": 3.17,
+   "line": "",
+   "accent": "",
+   "shots": [
+    {
+     "src": "story/2026-12-09-speedrun/open.png",
+     "at": 0,
+     "tap": {
+      "x": 0.492,
+      "y": 0.383,
+      "at": 23
+     }
+    },
+    {
+     "src": "story/2026-12-09-speedrun/run.png",
+     "at": 29
+    }
+   ]
+  },
+  {
+   "type": "speedrun",
+   "beat": "record",
+   "seconds": 3.5,
+   "in": "punch",
+   "line": "",
+   "time": "00:17.70",
+   "splits": [
+    {
+     "label": "SEARCH",
+     "t": 2.7
+    },
+    {
+     "label": "TYPE",
+     "t": 8.04
+    },
+    {
+     "label": "PICK",
+     "t": 12.12
+    },
+    {
+     "label": "OPEN",
+     "t": 15.63
+    },
+    {
+     "label": "FIRST LINE",
+     "t": 17.7
+    }
+   ],
+   "hitAt": 8
+  }
+ ],
+ "source": {
+  "plan": "Callboard row 2026-12-09 (storyhowto, story-howto, Canberk's priority 3 speedrun, ideas c1123-speedrun), the earliest planned row dated today or later on 2026-12-05; look midnight (moved from collage by the 11-27 night run)",
+  "run": "Recorded 2026-12-05 on the real Ghost Light web preview (apps/mobile on main with ghostlight-web/web-preview.patch, demo account, dark), flows/search-speedrun-any.json. Clock from the Book tab (mark go, 3.957s) to the Run it screen with the first line lit and LISTENING (mark run, 21.654s) = 17.70s. Splits, seconds into the run: Search screen up 2.70, query typed 8.04 (110 ms a key, a thumb's pace), Turai tapped 12.12, the piece open 15.63, the first line 17.70. Never sped up: the film cuts between real screenshots and the clock shows only these real times, running at real speed between them.",
+  "project": "ppvqmbzuqvzpiuqaiqfy",
+  "sql": "select m.id, m.character_name, m.estimated_duration_seconds, m.overdone_score, p.id, p.title, p.author, p.copyright_status, p.year_written from monologues m join plays p on p.id=m.play_id where m.character_name in ('Jack','Turai') and p.title in ('Read It Now!','The play''s the thing')",
+  "checked": "Typed 'dramatic, under a minute': 30 monologues. i Jack (Read It Now!, Jillian Leff, copyrighted) 0:58 BEST PICK; ii Turai (The Play's the Thing, Ferenc Molnar, 1926, public_domain) 0:57, 30s, male, overdone 0, monologue 38258 (57s); iii Deakins (Broken Arrow, film). The film picks Turai, second, because its text may be shown.",
+  "blurred": "Jack's snippet (in copyright), the Broken Arrow card and poster, the Tonight's speech snippet and the 'what others are working on' list. Turai's text (public domain) and every label stay readable.",
+  "props": "The four plays in the tote (Hamlet, Medea, Saint Joan, Electra) carry a drawn 3:00 tag as the joke of the notice beat; it is the row's setup, not a claim about those plays' speeches."
+ },
+ "hud": {
+  "go": 10.84,
+  "from": 7.928,
+  "until": 21.718,
+  "splits": [
+   {
+    "label": "SEARCH",
+    "t": 2.7,
+    "at": 11.68
+   },
+   {
+    "label": "TYPE",
+    "t": 8.04,
+    "at": 13.19
+   },
+   {
+    "label": "PICK",
+    "t": 12.12,
+    "at": 15.25
+   },
+   {
+    "label": "OPEN",
+    "t": 15.63,
+    "at": 18.2
+   },
+   {
+    "label": "FIRST LINE",
+    "t": 17.7,
+    "at": 19.8
+   }
+  ]
+ },
+ "captions": {
+  "tiktok": "see Buffer draft 6b13b676a9e9f3efc00d2791",
+  "instagram": "see Buffer draft 6b13b67b7dfe7571aa382d34",
+  "youtube_title": "Finding an audition monologue, any%.",
+  "youtube": "see Buffer draft 6b13b67e553e4aa09cf7a4c3"
+ },
+ "cover_ms": 300
+}

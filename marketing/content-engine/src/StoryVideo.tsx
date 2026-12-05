@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -140,7 +140,7 @@ export type StoryVoice = { lines: { text: string; at: number; sub?: boolean; aud
  *  one with a paper rip (collage), cut = a hard cut on the beat. Set per scene with "in", or for the
  *  whole film with spec "transition". */
 export type StoryTransition = "slide" | "whip" | "punch" | "tear" | "cut";
-export type StorySpec = { id: string; scenes: StoryScene[]; music?: StoryMusic; look?: StoryLook; voice?: StoryVoice; transition?: StoryTransition };
+export type StorySpec = { id: string; scenes: StoryScene[]; music?: StoryMusic; look?: StoryLook; voice?: StoryVoice; transition?: StoryTransition; hud?: StoryHud };
 export const storyFrames = (s: StorySpec) =>
   s.scenes.reduce((n, sc) => n + Math.round(sc.seconds * FPS), 0);
 
@@ -5920,7 +5920,7 @@ const WildScene: React.FC<{ s: Wild }> = ({ s }) => {
     const glow = cease(f, hit, hit + 16);
     return (
       <AbsoluteFill>
-        <Sfx name="riser" at={0} vol={0.5} />
+        <Sfx name="riser" at={Math.max(0, (s.count?.[0] ?? 30) - 30)} vol={0.5} />
         <Sfx name="cine/ping" at={hit + 8} vol={0.45} />
         {frame(<>
           <circle cx={430} cy={W_FL - 230} r={90 + glow * 220} fill="#f6d9a0" opacity={0.35 * glow} />
@@ -6635,6 +6635,172 @@ const StagesScene: React.FC<{ s: Stages }> = ({ s }) => {
   );
 };
 
+// ---------- the speedrun, any% (2026-12-09, storyhowto, midnight look) ----------
+/** A game speedrun in the drawn world: the hook with a 00:00.00 timer under it, the door notice and the tote
+ *  that spills four three minute plays, a 3 2 1 GO countdown, then the real app run (screens scenes) under the
+ *  HUD below, and a NEW WORLD RECORD stamp with the real time. Original drawings. */
+type Speedrun = { type: "speedrun"; beat: "hook" | "notice" | "go" | "record"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  /** the notice's ask */ ask?: string; /** the record: the real time and the real splits */ time?: string; splits?: { label: string; t: number }[];
+  /** scene frame of the turn (the spill, GO, the stamp) */ hitAt?: number; /** go beat: scene frames of 3, 2, 1, GO (on the spoken words) */ count?: number[] };
+/** The run's clock over the film (spec "hud"): `go` is the film second the clock starts, each split has its real
+ *  time `t` (seconds into the real run) and the film second `at` it lands. Between splits the clock runs at real
+ *  speed and holds at the next split's real time, so every number shown is real. */
+export type StoryHud = { go: number; from?: number; until: number; splits: { label: string; t: number; at: number }[] };
+const fmtRun = (v: number) => {
+  const cs = Math.max(0, Math.floor(v * 100 + 1e-6));
+  const m = Math.floor(cs / 6000), s = Math.floor((cs % 6000) / 100), c = cs % 100;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}.${String(c).padStart(2, "0")}`;
+};
+const hudValue = (h: StoryHud, x: number) => {
+  if (x < h.go) return 0;
+  const sp = [...h.splits].sort((a, b) => a.at - b.at);
+  let i = -1; sp.forEach((s, k) => { if (x >= s.at) i = k; });
+  if (i === sp.length - 1) return sp[i].t;
+  const base = i < 0 ? 0 : sp[i].t, from = i < 0 ? h.go : sp[i].at;
+  return Math.min(sp[i + 1].t, base + (x - from));
+};
+const SR = { hud: "#05070f", line: "rgba(243,239,230,0.3)", green: "#7be08a", gold: "#f2b75b", red: "#ff6b5a" };
+const SpeedrunHud: React.FC<{ h: StoryHud }> = ({ h }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const x = f / FPS;
+  if (x < (h.from ?? h.go) || x >= h.until) return null;
+  const v = hudValue(h, x);
+  const done = h.splits.filter((s) => x >= s.at);
+  const running = x >= h.go && done.length < h.splits.length;
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <div style={{ position: "absolute", top: 262, left: 40, right: 40, height: 150, background: SR.hud, border: `3px solid ${SR.line}`, borderRadius: 18, display: "flex", alignItems: "center", padding: "0 26px", gap: 18 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 6, flex: 1, minWidth: 0 }}>
+          <div style={{ fontFamily: F.serif, fontWeight: 600, fontSize: 24, letterSpacing: 4, color: SR.gold }}>AUDITION MONOLOGUE · ANY%</div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 14px" }}>
+            {h.splits.map((s, k) => {
+              const on = x >= s.at;
+              const pop = on ? spring({ frame: f - Math.round(s.at * FPS), fps, config: { damping: 10, mass: 0.4 } }) : 0;
+              return <div key={k} style={{ fontFamily: F.serif, fontWeight: 600, fontVariantNumeric: "tabular-nums", fontSize: 25, color: on ? SR.green : "rgba(243,239,230,0.35)", transform: `scale(${on ? 1.25 - 0.25 * pop : 1})` }}>
+                {s.label} {on ? s.t.toFixed(2) : "--.--"}
+              </div>;
+            })}
+          </div>
+        </div>
+        <div style={{ fontFamily: F.serif, fontWeight: 600, fontVariantNumeric: "tabular-nums", fontSize: 70, color: running ? "#f3efe6" : SR.green, letterSpacing: -1 }}>{fmtRun(v)}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+const SpeedrunSplitSfx: React.FC<{ h: StoryHud }> = ({ h }) => (
+  <>{h.splits.map((s, k) => <Sfx key={k} name="pop" at={Math.round(s.at * FPS)} vol={0.55} />)}</>
+);
+/** A play script on the floor with its running time on a tag. */
+const SrPlay: React.FC<{ x: number; y: number; rot: number; title: string; s?: number }> = ({ x, y, rot, title, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+    <rect x={-80} y={-105} width={160} height={210} rx={6} fill="#e9dcc0" stroke={C.ink} strokeWidth={5} />
+    <text y={-40} textAnchor="middle" fontFamily={F.serif} fontWeight={600} fontSize={26} fill="#15100c">{title}</text>
+    <path d="M-50 -10 L 50 -10 M-50 14 L 40 14" stroke="rgba(21,16,12,0.35)" strokeWidth={5} strokeLinecap="round" />
+    <rect x={-58} y={40} width={116} height={50} rx={6} fill={SR.red} stroke={C.ink} strokeWidth={4} />
+    <text y={77} textAnchor="middle" fontFamily={F.serif} fontWeight={600} fontSize={32} fill="#fff">3:00</text>
+  </g>
+);
+const SpeedrunScene: React.FC<{ s: Speedrun }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const b = s.beat;
+  const hit = s.hitAt ?? 30;
+  let art: React.ReactNode = null, over: React.ReactNode = null, sfx: React.ReactNode = null;
+  if (b === "hook") {
+    // the hook, there from frame 0 (the cover), the clock at zero under it, Milo at the start line
+    const bounce = Math.abs(Math.sin(f / 6)) * 14;
+    art = (<>
+      <path d="M140 1370 L 940 1370" stroke={C.ink} strokeWidth={6} />
+      {Array.from({ length: 10 }).map((_, i) => <rect key={i} x={160 + i * 76} y={1380} width={38} height={22} fill={i % 2 ? C.ink : "transparent"} stroke={C.ink} strokeWidth={3} />)}
+      <g transform={`translate(0 ${-bounce})`}>
+        <MiloStanding x={540} y={940} start={0} legs={1} />
+        <Milo x={540} y={940} r={84} panic={0} hope={0.7} tilt={Math.sin(f / 9) * 5} start={0} />
+      </g>
+    </>);
+    over = (<AbsoluteFill style={{ alignItems: "center", padding: "290px 60px 0" }}>
+      <Headline text={s.line} accent={s.accent ?? ""} color={C.ink} size={104} />
+      <div style={{ marginTop: 26, background: SR.hud, border: `3px solid ${SR.line}`, borderRadius: 18, padding: "8px 30px", fontFamily: F.serif, fontWeight: 600, fontVariantNumeric: "tabular-nums", fontSize: 96, color: "#f3efe6", opacity: 0.6 + 0.4 * Math.round((Math.sin(f / 5) + 1) / 2) }}>00:00.00</div>
+    </AbsoluteFill>);
+  } else if (b === "notice") {
+    // the audition notice on the door, then his tote spills four plays that each run three minutes
+    const spill = prog(f, hit, hit + 14);
+    const ask = s.ask ?? "";
+    art = (<>
+      <rect x={120} y={430} width={470} height={1010} rx={10} fill={PAPER_FILL} stroke={C.ink} strokeWidth={7} />
+      <rect x={160} y={480} width={390} height={300} fill="none" stroke={C.inkSoft} strokeWidth={4} />
+      <circle cx={540} cy={960} r={16} fill={C.orange} stroke={C.ink} strokeWidth={4} />
+      <g transform={`translate(355 1000) rotate(-3) scale(${spring({ frame: f - 2, fps, config: { damping: 12, mass: 0.5 } })})`}>
+        <rect x={-190} y={-200} width={380} height={400} fill="#fbf6ea" stroke={C.ink} strokeWidth={5} />
+        <circle cx={0} cy={-184} r={10} fill={SR.red} />
+        <text y={-120} textAnchor="middle" fontFamily={F.serif} fontWeight={600} fontSize={46} fill="#15100c">AUDITIONS</text>
+        <text y={-60} textAnchor="middle" fontFamily={F.serif} fontWeight={600} fontSize={28} fill="#15100c">bring one monologue:</text>
+        {ask.split("\n").map((l, i) => <text key={i} y={10 + i * 56} textAnchor="middle" fontFamily={F.serifI} fontStyle="italic" fontSize={50} fill={SR.red}>{l}</text>)}
+        <path d={`M-150 ${30 + 56 * Math.max(0, ask.split("\n").length - 1) + 22} L ${-150 + 300 * prog(f, 10, 26)} ${30 + 56 * Math.max(0, ask.split("\n").length - 1) + 22}`} stroke={SR.red} strokeWidth={6} strokeLinecap="round" />
+      </g>
+      <MiloStanding x={800} y={860} start={0} legs={1} />
+      <Milo x={800} y={860} r={80} panic={f >= hit ? 0.9 : 0.1} hope={f < hit ? 0.3 : 0} tilt={f >= hit ? Math.sin(f / 2) * 3 : -6} start={0} />
+      {/* the tote, then four plays on the floor, each with its running time */}
+      <g transform={`translate(${880} ${1230}) rotate(${-6 + spill * 70})`}>
+        <path d="M-44 -70 C -44 -150, 44 -150, 44 -70" fill="none" stroke={C.ink} strokeWidth={8} strokeLinecap="round" />
+        <path d="M-74 -72 L 74 -72 L 64 84 L -64 84 Z" fill="#c9a24a" stroke={C.ink} strokeWidth={6} strokeLinejoin="round" />
+      </g>
+      {spill > 0 && [["HAMLET", -14], ["MEDEA", 9], ["SAINT JOAN", -6], ["ELECTRA", 12]].map(([t, r], i) => {
+        const p = spring({ frame: f - hit - i * 4, fps, config: { damping: 11, mass: 0.6 } });
+        return <SrPlay key={i} x={880 - p * (130 + i * 150)} y={1280 + p * (150 + (i % 2) * 50)} rot={(r as number) * p} title={t as string} s={0.9} />;
+      })}
+    </>);
+    over = <>{f >= hit + 10 && <Rise at={hit + 10} style={{ position: "absolute", top: 1180, left: 60, width: 420 }}>
+      <div style={{ fontFamily: F.serif, fontWeight: 600, fontVariantNumeric: "tabular-nums", fontSize: 40, color: SR.red, textAlign: "center", transform: "rotate(-4deg)" }}>every one: 3:00</div></Rise>}</>;
+    sfx = <><Sfx name="pencil_short" at={10} vol={0.4} /><Sfx name="toss" at={hit} vol={0.6} />{[0, 1, 2, 3].map((i) => <Sfx key={i} name="thud" at={hit + 6 + i * 4} vol={0.35} />)}</>;
+  } else if (b === "go") {
+    // 3, 2, 1, GO: one number a beat, a riser under it, a punch on GO
+    const step = Math.max(6, Math.round(hit / 4));
+    const [c3, c2, c1, cg] = s.count ?? [hit - step * 3, hit - step * 2, hit - step, hit];
+    const n = f < c3 ? "" : f < c2 ? "3" : f < c1 ? "2" : f < cg ? "1" : "GO";
+    const at = n === "GO" ? cg : n === "1" ? c1 : n === "2" ? c2 : c3;
+    const p = spring({ frame: f - at, fps, config: { damping: 9, mass: 0.5 } });
+    art = (<>
+      <MiloStanding x={540} y={1150} start={0} legs={1} />
+      <Milo x={540} y={1150} r={80} panic={n === "GO" ? 0 : 0.4} hope={n === "GO" ? 1 : 0} tilt={n === "GO" ? -10 : 0} start={0} />
+    </>);
+    over = (<AbsoluteFill style={{ alignItems: "center", paddingTop: 470 }}>
+      <div style={{ fontFamily: F.serif, fontWeight: 600, fontSize: n === "GO" ? 330 : 380, lineHeight: 1, color: n === "GO" ? SR.green : C.ink, transform: `scale(${1.5 - 0.5 * p})`, opacity: Math.min(1, p * 2) }}>{n === "GO" ? "GO!" : n}</div>
+    </AbsoluteFill>);
+    sfx = <><Sfx name="riser" at={Math.max(0, (s.count?.[0] ?? 30) - 30)} vol={0.5} /><Sfx name="boop_lo" at={c3} vol={0.5} /><Sfx name="boop_lo" at={c2} vol={0.5} /><Sfx name="boop_lo" at={c1} vol={0.5} /><Sfx name="boop_hi" at={cg} vol={0.6} /><Sfx name="punch" at={cg} vol={0.6} /></>;
+    if (n === "GO") over = <>{over}<AbsoluteFill style={{ background: `rgba(123,224,138,${Math.max(0, 0.35 - (f - cg) * 0.05)})` }} /></>;
+  } else if (b === "record") {
+    // NEW WORLD RECORD with the real time, the real splits under it, Milo with his arms up
+    const p = spring({ frame: f - hit, fps, config: { damping: 8, mass: 0.6 } });
+    art = (<>
+      {Array.from({ length: 26 }).map((_, i) => {
+        const t = Math.max(0, f - hit); const x = 80 + ((i * 137) % 920), y = 300 + t * (9 + (i % 5) * 2) - ((i * 71) % 300);
+        return <rect key={i} x={x} y={y} width={18} height={30} fill={[SR.gold, SR.green, SR.red, "#6fc3ff"][i % 4]} transform={`rotate(${t * 9 + i * 30} ${x} ${y})`} opacity={f >= hit ? 1 : 0} />;
+      })}
+      <MiloStanding x={540} y={1080} start={0} legs={1} />
+      <path d={`M460 1240 L 380 ${1080 - 30 * p} M620 1240 L 700 ${1080 - 30 * p}`} stroke={C.ink} strokeWidth={10} strokeLinecap="round" />
+      <Milo x={540} y={1080} r={80} panic={0} hope={1} tilt={Math.sin(f / 5) * 6} start={0} />
+    </>);
+    over = (<AbsoluteFill style={{ alignItems: "center", paddingTop: 290 }}>
+      <div style={{ transform: `rotate(-6deg) scale(${f >= hit ? 1.6 - 0.6 * p : 0})`, border: `10px solid ${SR.red}`, borderRadius: 16, padding: "10px 34px", textAlign: "center", background: "rgba(13,16,32,0.85)" }}>
+        <div style={{ fontFamily: F.serif, fontWeight: 600, fontVariantNumeric: "tabular-nums", fontSize: 70, lineHeight: 1.05, color: SR.red, letterSpacing: 4 }}>NEW WORLD<br />RECORD</div>
+        <div style={{ fontFamily: F.serif, fontWeight: 600, fontVariantNumeric: "tabular-nums", fontSize: 104, color: "#f3efe6" }}>{s.time}</div>
+      </div>
+      <div style={{ marginTop: 36, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "8px 26px", maxWidth: 820 }}>
+        {(s.splits ?? []).map((x, k) => <Rise key={k} at={hit + 8 + k * 3}><div style={{ fontFamily: F.serif, fontWeight: 600, fontVariantNumeric: "tabular-nums", fontSize: 42, color: SR.green }}>{x.label} {x.t.toFixed(2)}</div></Rise>)}
+      </div>
+    </AbsoluteFill>);
+    sfx = <><Sfx name="punch" at={hit} vol={0.8} /><Sfx name="chime" at={hit + 3} vol={0.6} /></>;
+  }
+  return (
+    <AbsoluteFill>
+      {sfx}
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>{art}</svg>
+      {over}
+    </AbsoluteFill>
+  );
+};
+
 const StoryCaptions: React.FC<{ lines: StoryVoice["lines"]; until: number }> = ({ lines, until }) => {
   const f = useCurrentFrame();
   const t = f / FPS;
@@ -6757,6 +6923,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "chat" ? <ChatScene s={sc} /> :
       sc.type === "under" ? <UnderScene s={sc} /> :
       sc.type === "opening" ? <OpeningScene s={sc} /> :
+      sc.type === "speedrun" ? <SpeedrunScene s={sc} /> :
       <EndScene s={sc} />;
   };
 
@@ -6836,6 +7003,8 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
           </React.Fragment>
         );
       })}
+      {spec.hud && <SpeedrunHud h={spec.hud} />}
+      {spec.hud && <SpeedrunSplitSfx h={spec.hud} />}
       {LOOK === "riso" && <RisoGrain />}
       {spec.voice?.lines?.length && spec.voice.subtitles !== false ? (
         <StoryCaptions lines={spec.voice.lines}

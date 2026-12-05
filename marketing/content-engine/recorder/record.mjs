@@ -353,7 +353,8 @@ async function flow(file) {
     // {"blur": true}: put the keyboard away (the typed field loses focus) so a tap below it lands.
     else if (s.blur) { await page.evaluate(() => document.activeElement && document.activeElement.blur()); events.push({ t: now(), blur: true }); }
     else if (s.wait) await sleep(s.wait);
-    else if (s.waitFor) await page.getByText(s.waitFor, { exact: false }).first().waitFor({ timeout: 20000 }).catch(() => {});
+    else if (s.waitFor) await (typeof s.waitFor === "object" ? page.locator(s.waitFor.css) : page.getByText(s.waitFor, { exact: false })).first()
+      .waitFor({ timeout: 20000 }).catch(() => console.error(`waitFor timed out: ${JSON.stringify(s.waitFor)}`));
     else if (s.scroll) {
       events.push({ t: now(), scroll: s.scroll });
       const steps = 24;

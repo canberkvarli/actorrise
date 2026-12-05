@@ -1,0 +1,33 @@
+{
+  "start": "/saves",
+  "lead": 600,
+  "note": "2026-12-09 speedrun any%: from the Book tab to the first line in Run it, in real time on the real app (web preview, demo account). Typing at a thumb's pace (110 ms a key). The film's timer and splits are these marks, never sped up. Pick: Turai, The Play's the Thing (Molnar), 0:57, monologue 38258, public domain.",
+  "steps": [
+    {"wait": 3000},
+    {"mark": "go"},
+    {"click": {"css": "a[href='/search']"}},
+    {"waitFor": "under 2 min"},
+    {"mark": "search"},
+    {"shot": "search"},
+    {"click": {"css": "input"}},
+    {"type": "dramatic, under a minute", "into": {"css": "input"}, "delay": 110},
+    {"blur": true},
+    {"mark": "typed"},
+    {"shot": "typed"},
+    {"click": {"css": "[aria-label='Search']"}},
+    {"waitFor": "monologues."},
+    {"mark": "results"},
+    {"shot": "results"},
+    {"click": "Turai"},
+    {"waitFor": "RUN IT"},
+    {"mark": "open"},
+    {"shot": "open"},
+    {"click": "RUN IT"},
+    {"waitFor": {"css": "[aria-label='hide the lines']"}},
+    {"mark": "run"},
+    {"shot": "run"},
+    {"wait": 800},
+    {"shot": "run2"}
+  ],
+  "tail": 300
+}
