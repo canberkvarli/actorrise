@@ -264,7 +264,7 @@ If a user replies UNSUBSCRIBE (or otherwise asks to stop), file it right away: `
 
 ## Trial-link CTA (dramatic one-word ask)
 
-No coupon codes. FOUNDER3 is retired as of 2026-07-22. Actors just use the Stripe trial: Plus membership, 3 days free (2 weeks until 2026-11-24), card on file, then the yearly charge (cancel anytime before it hits). Do NOT offer or reference FOUNDER3 or any coupon in new drafts.
+No coupon codes. FOUNDER3 is retired as of 2026-07-22. Actors just use the Stripe link: Plus membership, $99 a year, charged the day they check out. No trial since 2026-12-06 (3 days from 11-24, 2 weeks before that), matching the web, which has had no trial since 12-02. Do NOT offer or reference FOUNDER3 or any coupon in new drafts.
 
 INDIVIDUAL ACTORS ONLY (corrected 2026-09-02): the CURTAIN CTA is for **individual actors** — current platform users and individual actor signups. When offering them the trial, close with a short, theatrical, one-word reply CTA instead of a generic "happy to answer questions" line: "If you want in, reply CURTAIN and I'll send you the link." One-word replies convert fastest with that audience, so keep the CTA to a single word.
 
@@ -272,18 +272,19 @@ NEVER use CURTAIN in organizational outreach — theaters, studios, acting coach
 
 FIRST-TOUCH ONLY (added 2026-08-19): even for individual actors, the CURTAIN CTA belongs ONLY in a first-touch email. NEVER use it mid-conversation (a reply on an existing thread, an inbound lead, or anyone already talking with Canberk). In an ongoing conversation, just make the offer plainly and give the next step directly, no CURTAIN line.
 
-Trial link (base), 3 days, since 2026-11-24: https://buy.stripe.com/aFa28t0Ha5EWggcb816g803
+Plus link (base), no trial, since 2026-12-06: https://buy.stripe.com/eVqbJ30Haebs4xu2Bv6g804
 
-LINK LENGTHS DIFFER, CHECK BEFORE SENDING. Four live Stripe payment links exist and only the first matches the "3 days free" copy above:
-- `aFa28t0Ha5EWggcb816g803` — Plus $99/yr, **3-day** trial, card always (made 2026-11-24). This is the one to send.
+CHECK THE LINK BEFORE SENDING. Only the first one below is live; copy that sends it promises no free days:
+- `eVqbJ30Haebs4xu2Bv6g804` — Plus $99/yr, **no trial**, charged at checkout (made 2026-12-06, Canberk: "do that too"). This is the one to send.
+- `aFa28t0Ha5EWggcb816g803` — Plus $99/yr, **3-day** trial. Sent 2026-11-24 to 12-06; DEACTIVATED in Stripe 2026-12-06, it no longer opens.
 - `00w8wR4Xqd7o7JGa3X6g802` — Plus $99/yr, **14-day** trial. The one sent until 2026-11-24; DEACTIVATED in Stripe 2026-11-24, it no longer opens.
 - `00w6oJgG8gjAaVSgsl6g801` — Plus $99/yr, **90-day** trial. Older founder-era link; DEACTIVATED in Stripe 2026-11-25.
 - `28EbJ30Had7o1li8ZT6g800` — Pro $199/yr, **90-day** trial. DEACTIVATED in Stripe 2026-11-25.
 
 THE IN-APP TRIAL IS NOT 2 WEEKS (changed 2026-09-29, shortened 2026-11-16 and 2026-11-24). Inside the product the trial is **3 days for everyone, card on file** (Canberk, 2026-11-24: "i need money and need ppl to hit it for sure"; it was 3 days or a week for a finished scene from 11-16, a week or two before). The iOS app's App Store intro offer is 3 days free too (set by Canberk in App Store Connect 2026-11-26, 175 countries, no end date; it was 1 week). **Since 2026-12-02 there is no trial on the web at all: checkout charges the first day; the app keeps its 3 days** ("we are a premium app, we already give free stuff"). `BASE_TRIAL_DAYS = 0`; the web prints "Get Plus" and the price, and the two trial emails (`checkout_abandoned`, `paywall_seen_no_trial`) select nobody while it is 0. The week of 3-day web trials before it (11-24 to 12-01) had 0 checkouts and 0 trials. The three-day taste at the first read wall (`services/taste.py`, no card) is a wall, not this trial, and still runs. The server decides (`backend/app/services/trial_length.py`) and every surface prints what `/api/subscriptions/me` returns as `trial_days`. It rolls into Plus monthly at $12. So:
-- The Stripe link above is 3 days since 2026-11-24, and copy that sends it says "3 days free".
+- The Stripe link above has no trial since 2026-12-06, and copy that sends it names the price, never free days.
 - Copy that sends someone into the app (`ghostlight.actor/trial`, a wall, an ask) must NOT promise a length by hand. The triggered emails fill `{span}` per person for this reason.
-- The email link matches the product since 2026-11-24: both are 3 days (Canberk).
+- The email link matches the web since 2026-12-06: neither has a trial. The app keeps its 3 days.
 
 Automated emails to people who looked at a price live in `backend/emails/lifecycle/*.txt` and send from `backend/app/services/email/triggered.py`. There are two: `checkout_abandoned` and `paywall_seen_no_trial`. They are OFF until the "Triggered emails" switch in `/admin/emails` is turned on. `/checkup` is the daily run that reads the funnel and the inbox and leaves drafts; it never sends.
 
@@ -291,7 +292,7 @@ Two decisions about those, both Canberk's, 2026-09-29. Do not undo either withou
 - **No email about a trial ending.** Not a heads-up before the card is charged, not a question after a trial lapses. Both were written and he removed both.
 - **No reply-UNSUBSCRIBE line on the triggered emails.** They end on `canberk`. This is the one exception to the Opt-out requirement above, which still holds for every other email to current users. The unsubscribe link under the letter stays.
 
-PREFILLED-EMAIL RULE (critical, do not skip): when someone replies CURTAIN, send them the link with their email appended as `?prefilled_email=<their address>`, using the exact address they replied from (that is their Ghost Light account email). Example: https://buy.stripe.com/aFa28t0Ha5EWggcb816g803?prefilled_email=giosboss4@gmail.com . The webhook grants Plus by matching the checkout email to their Ghost Light account, so a prefilled link makes the match automatic. Never send the bare base link to a specific person, and do not embed the link in cold outreach (only send after a CURTAIN reply).
+PREFILLED-EMAIL RULE (critical, do not skip): when someone replies CURTAIN, send them the link with their email appended as `?prefilled_email=<their address>`, using the exact address they replied from (that is their Ghost Light account email). Example: https://buy.stripe.com/eVqbJ30Haebs4xu2Bv6g804?prefilled_email=<their address> . The webhook grants Plus by matching the checkout email to their Ghost Light account, so a prefilled link makes the match automatic. Never send the bare base link to a specific person, and do not embed the link in cold outreach (only send after a CURTAIN reply).
 
 Note: CURTAIN is now the trial SIGN-UP word only. Marketing/re-engagement opt-outs use a separate, plain word: UNSUBSCRIBE (see the Opt-out requirement section above). The two no longer overlap, so a CURTAIN reply always means "sign me up for the trial" and an UNSUBSCRIBE reply always means "take me off the list." No context-guessing needed. (Changed 2026-08-17: opt-out was previously also CURTAIN, which was too appealing and got over-used.)
 
