@@ -15,19 +15,22 @@ Sent through Expo's push service; a phone Expo says is gone is switched off.
 from __future__ import annotations
 
 import logging
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Iterable, List, Optional
 from zoneinfo import ZoneInfo
 
 import httpx
+from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.models.actor import Monologue, Play
+from app.models.actor import Monologue, MonologueFavorite, Play
 from app.models.book import TonightPick
 from app.models.practice import PracticeEntry
 from app.models.push import PushSend, PushToken
 from app.models.search_log import MonologueView
+from app.models.user import User
+from app.models.user_event import UserEvent
 
 logger = logging.getLogger(__name__)
 
@@ -35,6 +38,8 @@ EXPO_URL = "https://exp.host/--/api/v2/push/send"
 #: The hour the knock comes, on the actor's clock.
 TONIGHT_HOUR = 19
 KIND_TONIGHT = "tonight"
+#: The day-two knock (run_next_day below). Once per actor, ever.
+KIND_NEXT_DAY = "next_day"
 
 
 def _zone(tz: Optional[str]):
@@ -122,7 +127,8 @@ def run_tonight(db: Session, now: Optional[datetime] = None, send: bool = True) 
     stats = {"due": 0, "skipped": 0, "quiet": 0, "sent": 0, "failed": 0}
     for user_id, tokens, zone, day in due_tonight(db, now):
         stats["due"] += 1
-        if db.query(PushSend.id).filter(PushSend.user_id == user_id, PushSend.kind == KIND_TONIGHT, PushSend.day == day).first():
+        if db.query(PushSend.id).filter(PushSend.user_id == user_id, PushSend.kind.in_((KIND_TONIGHT, KIND_NEXT_DAY)), PushSend.day == day).first():
+            # Tonight already knocked, or the next-day knock went today: one knock a day.
             continue
         start = datetime(day.year, day.month, day.day, tzinfo=zone).astimezone(timezone.utc).replace(tzinfo=None)
         if _been_in_tonight(db, user_id, start, day):
@@ -176,5 +182,147 @@ def run_tonight(db: Session, now: Optional[datetime] = None, send: bool = True) 
             stats["failed"] += 1
             if (ticket.get("details") or {}).get("error") == "DeviceNotRegistered":
                 t.disabled_at = datetime.now(timezone.utc)  # type: ignore[assignment]
+        db.commit()
+    return stats
+
+
+# --- Day two -----------------------------------------------------------------
+#
+# Day two is the leak: of 535 free actors in the 30 days to 2026-12-06, 463 came
+# on one day only. So one knock, once per actor ever, about a day after the
+# first read or save, to an app actor who has not been back since.
+#
+# The words never name what they read or saved (Canberk, 2026-11-20: a note that
+# quotes it reads as being watched). The tap opens the piece, which only the
+# phone sees.
+
+#: Hours after the first read or save that the knock may come.
+NEXT_DAY_FROM_H = 20
+NEXT_DAY_UNTIL_H = 28
+#: Anything within this long of the first read or save is still day one.
+FIRST_DAY_H = 12
+#: Local hours a day-two knock may land in (09:00 to 21:59). The tonight knock
+#: only ever comes at seven, so this is the same courtesy, stretched.
+NEXT_DAY_HOURS = range(9, 22)
+
+NEXT_DAY_COPY = {
+    "en": ("Your piece is still on the stand", "Right where you left it. Ten minutes?"),
+    "tr": ("Parçan seni bekliyor", "Bıraktığın yerde duruyor. On dakika ayırır mısın?"),
+}
+
+
+def _utc(dt: Optional[datetime]) -> Optional[datetime]:
+    """Aware UTC; Postgres hands back aware, the SQLite fixture naive (stored as UTC)."""
+    if dt is None:
+        return None
+    return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt.astimezone(timezone.utc)
+
+
+def _first_activity(db: Session, user_id: int) -> Optional[datetime]:
+    """The first read or save this actor ever made."""
+    firsts = [
+        db.query(func.min(MonologueView.created_at)).filter(MonologueView.user_id == user_id).scalar(),
+        db.query(func.min(MonologueFavorite.created_at)).filter(MonologueFavorite.user_id == user_id).scalar(),
+    ]
+    found = [_utc(f) for f in firsts if f is not None]
+    return min(found) if found else None  # type: ignore[type-var]
+
+
+def _came_back(db: Session, user_id: int, after: datetime, tokens: List[PushToken]) -> bool:
+    """Any sign of the actor after day one: a read, a save, a practice entry, an
+    answered pick, an app event, or the app opening (it re-registers its push
+    token on every launch, which moves updated_at)."""
+    # Naive UTC in the filter, as run_tonight does: the database's clock is UTC.
+    since = after.replace(tzinfo=None)
+    for model in (MonologueView, MonologueFavorite, PracticeEntry, UserEvent):
+        if db.query(model.id).filter(model.user_id == user_id, model.created_at > since).first():
+            return True
+    if db.query(TonightPick.id).filter(
+        TonightPick.user_id == user_id, TonightPick.answer.isnot(None), TonightPick.created_at > since
+    ).first():
+        return True
+    return any((_utc(t.updated_at) or after) > after for t in tokens)
+
+
+def _piece_for(db: Session, user_id: int) -> Optional[int]:
+    """The piece a tap opens: the newest one still saved, else the last one read."""
+    fav = (
+        db.query(MonologueFavorite.monologue_id)
+        .filter(MonologueFavorite.user_id == user_id, MonologueFavorite.removed_at.is_(None))
+        .order_by(MonologueFavorite.created_at.desc())
+        .first()
+    )
+    if fav:
+        return int(fav[0])
+    view = (
+        db.query(MonologueView.monologue_id)
+        .filter(MonologueView.user_id == user_id)
+        .order_by(MonologueView.created_at.desc())
+        .first()
+    )
+    return int(view[0]) if view else None
+
+
+def _newest(tokens: List[PushToken], now: datetime) -> PushToken:
+    return max(tokens, key=lambda t: _utc(t.updated_at) or _utc(t.created_at) or now)
+
+
+def due_next_day(db: Session, now: Optional[datetime] = None) -> Iterable[tuple]:
+    """(user_id, tokens, local date, piece id, language) for every app actor whose day-two knock is due now."""
+    now = _utc(now) or datetime.now(timezone.utc)
+    rows = db.query(PushToken).filter(PushToken.disabled_at.is_(None)).all()
+    by_user: dict = {}
+    for t in rows:
+        by_user.setdefault(int(t.user_id), []).append(t)
+    for user_id, tokens in by_user.items():
+        # Once ever: an earlier day-two knock, on any day, and it is done.
+        if db.query(PushSend.id).filter(PushSend.user_id == user_id, PushSend.kind == KIND_NEXT_DAY).first():
+            continue
+        first = _first_activity(db, user_id)
+        if first is None:
+            continue
+        age_h = (now - first).total_seconds() / 3600
+        if not (NEXT_DAY_FROM_H <= age_h < NEXT_DAY_UNTIL_H):
+            continue
+        local = now.astimezone(_zone(_newest(tokens, now).tz))
+        if local.hour not in NEXT_DAY_HOURS:
+            continue
+        if _came_back(db, user_id, first + timedelta(hours=FIRST_DAY_H), tokens):
+            continue
+        # Tonight's speech already knocked today: one knock a day.
+        if db.query(PushSend.id).filter(PushSend.user_id == user_id, PushSend.day == local.date()).first():
+            continue
+        lang = db.query(User.ui_language).filter(User.id == user_id).scalar()
+        yield user_id, tokens, local.date(), _piece_for(db, user_id), ("tr" if lang == "tr" else "en")
+
+
+def run_next_day(db: Session, now: Optional[datetime] = None, send: bool = True) -> dict:
+    """One pass of the day-two knock. Written down before sending, so a restart cannot knock twice."""
+    now = _utc(now) or datetime.now(timezone.utc)
+    stats = {"due": 0, "sent": 0, "failed": 0}
+    for user_id, tokens, day, piece, lang in list(due_next_day(db, now)):
+        stats["due"] += 1
+        db.add(PushSend(user_id=user_id, kind=KIND_NEXT_DAY, day=day))
+        try:
+            db.commit()
+        except IntegrityError:
+            db.rollback()
+            continue
+        if not send:
+            continue
+        newest = _newest(tokens, now)
+        title, body = NEXT_DAY_COPY[lang]
+        data: dict = {"moment": "next_day"}
+        if piece is not None:
+            # The tap opens the piece; the words on the lock screen never name it.
+            data.update({"monologueId": str(piece), "url": f"ghostlight://read/{piece}"})
+        tickets = send_expo([{"to": newest.token, "title": title, "body": body, "sound": "default", "data": data}])
+        ticket = tickets[0] if tickets else {}
+        if ticket.get("status") == "ok":
+            stats["sent"] += 1
+        else:
+            stats["failed"] += 1
+            if (ticket.get("details") or {}).get("error") == "DeviceNotRegistered":
+                newest.disabled_at = datetime.now(timezone.utc)  # type: ignore[assignment]
         db.commit()
     return stats

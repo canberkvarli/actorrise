@@ -553,13 +553,22 @@ def _start_ghostlight_push_scheduler():
             try:
                 from app.core.database import SessionLocal
                 from app.services import app_settings
-                from app.services.push import run_tonight
+                from app.services.push import run_next_day, run_tonight
 
                 db = SessionLocal()
                 try:
                     if not app_settings.get_bool(db, app_settings.GHOSTLIGHT_PUSH_ENABLED, default=True):
                         logger.info("ghostlight push: skipped, app_settings switch is off")
                     else:
+                        # Day two first: whoever it knocks is not knocked again by tonight's speech today.
+                        try:
+                            nd = run_next_day(db, send=True)
+                            if nd["due"]:
+                                logger.info("ghostlight next-day push: due %s sent %s failed %s",
+                                            nd["due"], nd["sent"], nd["failed"])
+                        except Exception as e:  # noqa: BLE001
+                            db.rollback()
+                            logger.error("ghostlight next-day push FAILED: %s", e, exc_info=True)
                         stats = run_tonight(db, send=True)
                         if stats["due"]:
                             logger.info("ghostlight push: due %s skipped %s sent %s failed %s",
