@@ -29,6 +29,8 @@ interface MonologuePaywallModalProps {
   quietLabel?: string;
   /** What they ran into, so the list of what Plus buys leads with it. */
   lead?: WallKind;
+  /** The iPhone app as a second door: the read walls only (PlusOffer). */
+  appDoor?: boolean;
 }
 
 // No counts. The free cap moved three times in two months and copy that names
@@ -53,6 +55,7 @@ export function MonologuePaywallModal({
   dir,
   quietLabel,
   lead = "rehearse",
+  appDoor = false,
 }: MonologuePaywallModalProps) {
   const { subscription } = useSubscription();
   const currentTier = subscription?.tier_name ?? "free";
@@ -87,6 +90,7 @@ export function MonologuePaywallModal({
         <PlusOffer
           feature={feature}
           lead={lead}
+          appDoor={appDoor}
           onDismiss={() => onOpenChange(false)}
           dismissLabel={quietLabel ?? t("appMonologueWall.notNow")}
         />

@@ -64,7 +64,7 @@ export function MonologueWall({ feature = "monologue_read" }: MonologueWallProps
         {words.tasted ? words.overBody : t("appMonologueWall.bodyCurly")}
       </p>
 
-      <PlusOffer feature={feature} lead="read" />
+      <PlusOffer feature={feature} lead="read" appDoor />
     </div>
   );
 }

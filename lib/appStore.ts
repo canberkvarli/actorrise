@@ -32,7 +32,10 @@ export type AppStorePlacement =
   // The rehearsal screen on iOS Safari, at the moment the mic has failed and
   // the run has fallen back to tap-to-advance. The one placement where the
   // app is not a nicer version of the page but the thing that works.
-  | "rehearse_fallback";
+  | "rehearse_fallback"
+  // The monologue read walls' second door: the app's own price screen sells
+  // better than the web's (2026-12-06).
+  | "read_wall";
 
 export function appStoreUrl(placement: AppStorePlacement): string {
   return `${APP_STORE_URL}?ct=${placement}`;

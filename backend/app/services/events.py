@@ -153,6 +153,9 @@ CLIENT_EVENT_NAMES = frozenset(
         "paywall_hit",  # {gate, kind, variant, surface, tier_current}
         "paywall_dismissed",  # {gate, kind, surface, tier_current}
         "paywall_cta_clicked",  # {gate, kind, variant, surface, tier_current}
+        # The read walls' second door, to the iPhone app's own price screen
+        # (2026-12-06: it got 9 of 56 free people to tap buy; the web walls 6 of 89).
+        "wall_app_clicked",  # {gate, kind, surface, tier_current}
         "email_clicked",  # {touch}
         # What brought a person in today (Canberk, 2026-11-28: the leak is day
         # two, 446 of 516 free people came on one day only). Once per person per

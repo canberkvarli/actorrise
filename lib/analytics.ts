@@ -352,6 +352,11 @@ export function trackPaywallCtaClicked(
   trackEvent("paywall_cta_clicked", paywallProps(gate, kind, tier, here(), variant));
 }
 
+/** The read wall's way out to the iPhone app (components/billing/PlusOffer.tsx). */
+export function trackWallAppClicked(gate: string, tier: string) {
+  trackEvent("wall_app_clicked", paywallProps(gate, "wall", tier, here()));
+}
+
 export function trackBeginCheckout(params: BeginCheckoutParams) {
   sendEvent("begin_checkout", {
     currency: "USD",

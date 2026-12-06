@@ -60,6 +60,7 @@ export const appMonologue = {
     titleCurly: "That’s your free reads for the month.",
     bodyCurly: "Plus opens this piece and every other, start to finish. Anything you’ve already read this month stays open.",
     notNow: "not now",
+    inApp: "Or read it in the {brand} app for iPhone",
   },
   appMonologueForYou: {
     titleA: "Picked for ",

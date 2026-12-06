@@ -60,7 +60,7 @@ export function ReadGate({ feature = "monologue_read" }: { feature?: string }) {
             ? words.overBody
             : t("appMonologueWall.body")}
         </p>
-        <PlusOffer feature={feature} lead="read" />
+        <PlusOffer feature={feature} lead="read" appDoor />
       </div>
     </div>
   );

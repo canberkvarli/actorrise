@@ -66,6 +66,7 @@ export const appMonologue: Widen<typeof en> = {
     titleCurly: "Bu ayki ücretsiz okumaların bu kadardı.",
     bodyCurly: "Plus bu parçayı ve diğer hepsini baştan sona açar. Bu ay zaten okuduğun her şey açık kalır.",
     notNow: "şimdi değil",
+    inApp: "Ya da {brand} iPhone uygulamasında oku",
   },
   appMonologueForYou: {
     titleA: "Senin tipine ",

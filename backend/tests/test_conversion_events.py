@@ -17,7 +17,7 @@ class VocabularyTests(unittest.TestCase):
             self.assertNotIn(name, events.CLIENT_EVENT_NAMES, name)
 
     def test_client_names(self):
-        for name in ("paywall_hit", "paywall_dismissed", "paywall_cta_clicked", "email_clicked"):
+        for name in ("paywall_hit", "paywall_dismissed", "paywall_cta_clicked", "wall_app_clicked", "email_clicked"):
             self.assertIn(name, events.CLIENT_EVENT_NAMES, name)
 
     def test_names_fit_the_column(self):

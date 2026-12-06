@@ -5,7 +5,9 @@ import Link from "next/link";
 
 import { ClassRoute } from "@/components/billing/ClassRoute";
 import { useSubscription } from "@/hooks/useSubscription";
-import { trackPaywallCtaClicked } from "@/lib/analytics";
+import { trackPaywallCtaClicked, trackWallAppClicked } from "@/lib/analytics";
+import { appStoreUrl } from "@/lib/appStore";
+import { BRAND } from "@/lib/brand";
 import {
   PLUS_ANNUAL,
   PLUS_MONTHLY,
@@ -33,6 +35,15 @@ interface PlusOfferProps {
   /** The quiet way out. Left off on an inline wall, which has nothing to close. */
   onDismiss?: () => void;
   dismissLabel?: string;
+  /**
+   * Offer the iPhone app as a second, quieter door. The read walls only
+   * (Canberk, 2026-12-06): over 30 days the app's own price screen got 9 of 56
+   * free people to tap buy, the web read walls 6 of 89. One sentence on every
+   * device: it names the iPhone, so a desktop reader knows where it lives, and
+   * the App Store page opens on a desktop too. No promise of free reads or a
+   * trial length; the app has its own limit.
+   */
+  appDoor?: boolean;
 }
 
 /**
@@ -46,7 +57,7 @@ interface PlusOfferProps {
  *
  * Carries no theatre tokens of its own: every host already binds them.
  */
-export function PlusOffer({ feature, lead, onDismiss, dismissLabel }: PlusOfferProps) {
+export function PlusOffer({ feature, lead, onDismiss, dismissLabel, appDoor }: PlusOfferProps) {
   const { subscription } = useSubscription();
   const tier = subscription?.tier_name ?? "free";
   const words = useTrialText();
@@ -135,6 +146,20 @@ export function PlusOffer({ feature, lead, onDismiss, dismissLabel }: PlusOfferP
           {offer.annualLabel}
         </Link>
       </div>
+
+      {appDoor && (
+        <p className="t-plus__app">
+          <a
+            href={appStoreUrl("read_wall")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="t-wall__quiet"
+            onClick={() => trackWallAppClicked(feature, tier)}
+          >
+            {t("appMonologueWall.inApp", { brand: BRAND.name })}
+          </a>
+        </p>
+      )}
 
       <p className="t-plus__fine" suppressHydrationWarning>
         {offer.fine}

@@ -41,6 +41,7 @@ export function ReadWallModal({ monologueId }: { monologueId: number | string })
       feature="monologue_read_modal"
       dir={t("appMonologueWall.direction")}
       lead="read"
+      appDoor
       title={words.tasted ? words.overTitle : t("appMonologueWall.title")}
       description={
         words.tasted

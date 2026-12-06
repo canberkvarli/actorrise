@@ -43,6 +43,7 @@ export type UserEventName =
   | "paywall_hit"
   | "paywall_dismissed"
   | "paywall_cta_clicked"
+  | "wall_app_clicked"
   | "email_clicked"
   | "visit_started"
   | "monologue_read_to_end"
