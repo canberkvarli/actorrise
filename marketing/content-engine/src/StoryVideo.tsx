@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -6830,6 +6830,152 @@ const StoryCaptions: React.FC<{ lines: StoryVoice["lines"]; until: number }> = (
   );
 };
 
+// ---------- guess the play in three words (2026-12-10, wildcard quiz, paper look) ----------
+/** A shareable five round quiz: three paper ink word cards slam in as George reads them, a 3 2 1 countdown
+ *  ring ticks in the quiet, then the answer stamps down across the cards. Milo keeps score on a card in the
+ *  corner (ticks for the ones he gets; round five his guess bubble says the wrong play and gets a cross).
+ *  Only famous plays, named, never described. Original drawings. */
+type Quiz = { type: "quiz"; beat: "hook" | "clue" | "answer"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  /** 1 to 5 */ round?: number; /** the three clue words */ words?: string[]; /** the answer stamp */ answer?: string;
+  /** scene frames each card lands (from the voice) */ cardsAt?: number[]; /** scene frame the countdown starts (clue) */ countAt?: number;
+  /** frames per countdown number */ countStep?: number; /** scene frame the stamp lands (answer) */ hitAt?: number;
+  /** Milo's ticks so far, before this answer: "y" right, "n" wrong */ marks?: string; /** Milo got this one (answer beats) */ right?: boolean;
+  /** Milo's wrong guess bubble, shown in the countdown and crossed at the answer */ guess?: string };
+const QuizCard: React.FC<{ word: string; i: number; at: number; small?: number }> = ({ word, i, at, small = 0 }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (f < at) return null;
+  const p = spring({ frame: f - at, fps, config: { damping: 10, mass: 0.45 } });
+  const rot = [-3, 2.5, -1.5][i % 3];
+  const top = 430 + i * 215 - small * i * 20;
+  return (
+    <div style={{ position: "absolute", left: 150, width: 720, top, height: 180, background: PAGE, border: `6px solid ${C.ink}`, borderRadius: 10,
+      boxShadow: "8px 10px 0 rgba(33,26,21,0.16)", transform: `rotate(${rot}deg) scale(${(1.5 - 0.5 * p) * (1 - small * 0.1)})`, opacity: Math.min(1, p * 2) * (1 - small * 0.7),
+      display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <div style={{ position: "absolute", top: 14, left: 22, fontFamily: F.type, fontSize: 28, color: C.orange, letterSpacing: 3 }}>{i + 1}</div>
+      <div style={{ fontFamily: F.serif, fontWeight: 600, fontSize: word.length > 10 ? 96 : 116, color: C.ink, letterSpacing: -1 }}>{word}</div>
+    </div>
+  );
+};
+const QuizScore: React.FC<{ marks: string; fresh?: "y" | "n"; at?: number; guess?: string; guessAt?: number; crossAt?: number }> = ({ marks, fresh, at = 0, guess, guessAt = 0, crossAt = 1e9 }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const all = marks + (fresh && f >= at ? fresh : "");
+  const got = all.split("").filter((m) => m === "y").length;
+  const pk = fresh && f >= at ? spring({ frame: f - at, fps, config: { damping: 8, mass: 0.4 } }) : 1;
+  const sad = all.endsWith("n") ? 1 : 0;
+  const gp = guess && f >= guessAt ? spring({ frame: f - guessAt, fps, config: { damping: 11, mass: 0.5 } }) : 0;
+  return (
+    <>
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        <Milo x={200} y={1330} r={76} panic={sad * 0.8} hope={sad ? 0 : 0.6} tilt={Math.sin(f / 10) * 5 - sad * 8} start={0} />
+        {/* the score card in his hand */}
+        <g transform={`translate(560 1340) rotate(-3) scale(${0.9 + 0.1 * pk})`}>
+          <rect x={-250} y={-80} width={500} height={160} rx={10} fill={PAGE} stroke={C.ink} strokeWidth={6} />
+          <text x={-224} y={-34} fontFamily={F.type} fontSize={28} fill={C.orange} letterSpacing={3}>MILO'S SCORE</text>
+          {[0, 1, 2, 3, 4].map((k) => {
+            const m = all[k];
+            const x = -200 + k * 72;
+            return <g key={k} transform={`translate(${x} 30)`}>
+              <rect x={-26} y={-26} width={52} height={52} rx={6} fill="none" stroke={C.inkSoft} strokeWidth={4} />
+              {m === "y" && <path d="M-16 0 L -4 14 L 18 -16" stroke={C.ink} strokeWidth={8} fill="none" strokeLinecap="round" strokeLinejoin="round" />}
+              {m === "n" && <path d="M-15 -15 L 15 15 M15 -15 L -15 15" stroke={C.orange} strokeWidth={8} strokeLinecap="round" />}
+            </g>;
+          })}
+          <text x={226} y={46} textAnchor="end" fontFamily={F.serif} fontWeight={600} fontSize={64} fill={C.ink}>{got}/5</text>
+        </g>
+      </svg>
+      {guess && gp > 0 && (
+        <div style={{ position: "absolute", left: 120, top: 1110, transform: `scale(${gp})`, transformOrigin: "left bottom" }}>
+          <div style={{ position: "relative", background: PAGE, border: `5px solid ${C.ink}`, borderRadius: 30, borderBottomLeftRadius: 6, padding: "14px 26px",
+            fontFamily: F.serifI, fontStyle: "italic", fontSize: 50, color: C.ink, whiteSpace: "nowrap" }}>
+            {guess}
+            {f >= crossAt && <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" style={{ position: "absolute", inset: 0 }}>
+              <path d={`M6 ${50 + 4} L ${6 + 88 * prog(f, crossAt, crossAt + 6)} ${50 - 4}`} stroke={C.orange} strokeWidth={6} vectorEffect="non-scaling-stroke" strokeLinecap="round" style={{ strokeWidth: 9 }} />
+            </svg>}
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
+const QuizScene: React.FC<{ s: Quiz }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const words = s.words ?? [];
+  const cardsAt = s.cardsAt ?? [4, 14, 24];
+  const marks = s.marks ?? "";
+  const roundTag = s.round ? (
+    <div style={{ position: "absolute", top: 292, left: 0, right: 0, textAlign: "center", fontFamily: F.type, fontSize: 40, letterSpacing: 8, color: C.orange }}>
+      ROUND {s.round} OF 5
+    </div>
+  ) : null;
+  if (s.beat === "hook") {
+    // the hook big from frame 0; three blank cards with question marks fan in below, Milo with his score card
+    const qs = ["?", "?", "?"];
+    return (
+      <AbsoluteFill>
+        <AbsoluteFill style={{ alignItems: "center", padding: "280px 70px 0" }}><Headline text={s.line} accent={s.accent ?? ""} color={C.ink} size={104} /></AbsoluteFill>
+        {qs.map((q, i) => {
+          const p = spring({ frame: f - 6 - i * 6, fps, config: { damping: 11, mass: 0.5 } });
+          return <div key={i} style={{ position: "absolute", left: 120 + i * 290, top: 770, width: 250, height: 330, background: PAGE, border: `6px solid ${C.ink}`, borderRadius: 12,
+            boxShadow: "8px 10px 0 rgba(33,26,21,0.16)", transform: `rotate(${(i - 1) * 7}deg) translateY(${(1 - p) * 160}px)`, opacity: Math.min(1, p * 2),
+            display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F.serif, fontWeight: 600, fontSize: 190, color: C.orange }}>{q}</div>;
+        })}
+        {[0, 1, 2].map((i) => <Sfx key={i} name="pop" at={6 + i * 6} vol={0.45} />)}
+        <QuizScore marks="" />
+      </AbsoluteFill>
+    );
+  }
+  if (s.beat === "clue") {
+    const step = s.countStep ?? 17;
+    const c0 = s.countAt ?? (cardsAt[2] + 18);
+    const k = Math.floor((f - c0) / step);
+    const n = f >= c0 && k < 3 ? 3 - k : 0;
+    const within = f >= c0 ? ((f - c0) % step) / step : 0;
+    const pk = n ? spring({ frame: (f - c0) % step, fps, config: { damping: 9, mass: 0.35 } }) : 0;
+    return (
+      <AbsoluteFill>
+        {roundTag}
+        {words.map((w, i) => <QuizCard key={i} word={w} i={i} at={cardsAt[i]} />)}
+        {words.map((_, i) => <Sfx key={i} name="punch" at={cardsAt[i]} vol={0.45} />)}
+        {[0, 1, 2].map((i) => <Sfx key={"t" + i} name="cine/tick" at={c0 + i * step} vol={0.75} />)}
+        {n > 0 && (
+          <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+            <g transform={`translate(790 1150) scale(${1.2 - 0.2 * pk})`}>
+              <circle r={92} fill={C.orange} stroke={C.ink} strokeWidth={7} />
+              <circle r={74} fill="none" stroke="#fffdf7" strokeWidth={10} strokeDasharray={2 * Math.PI * 74} strokeDashoffset={2 * Math.PI * 74 * within} transform="rotate(-90)" strokeLinecap="round" />
+              <text y={42} textAnchor="middle" fontFamily={F.serif} fontWeight={600} fontSize={120} fill="#fffdf7">{n}</text>
+            </g>
+          </svg>
+        )}
+        <QuizScore marks={marks} guess={s.guess} guessAt={c0} />
+      </AbsoluteFill>
+    );
+  }
+  // answer: the cards stay, the stamp lands across them
+  const hit = s.hitAt ?? 2;
+  const p = f >= hit ? spring({ frame: f - hit, fps, config: { damping: 10, mass: 0.6 } }) : 0;
+  const ans = s.answer ?? s.line;
+  return (
+    <AbsoluteFill>
+      {roundTag}
+      {words.map((w, i) => <QuizCard key={i} word={w} i={i} at={-30} small={Math.min(1, p)} />)}
+      {f >= hit && (
+        <div style={{ position: "absolute", left: 90, right: 90, top: 620, display: "flex", justifyContent: "center", transform: `rotate(-7deg) scale(${2.2 - 1.2 * p})`, opacity: Math.min(1, p * 3) }}>
+          <div style={{ border: `12px solid ${C.orange}`, borderRadius: 18, padding: "26px 40px", background: PAPER_FILL, textAlign: "center", boxShadow: "10px 12px 0 rgba(33,26,21,0.14)" }}>
+            <div style={{ fontFamily: F.type, fontSize: 34, letterSpacing: 8, color: C.orange }}>IT'S</div>
+            <div style={{ fontFamily: F.serif, fontWeight: 600, fontSize: ans.length > 12 ? 104 : 136, lineHeight: 1.02, color: C.orange }}>{ans}</div>
+          </div>
+        </div>
+      )}
+      <Sfx name="thud" at={hit} vol={0.7} />
+      <Sfx name={s.right ? "chime" : "boop_lo"} at={hit + 8} vol={0.45} />
+      <QuizScore marks={marks} fresh={s.right ? "y" : "n"} at={hit + 8} guess={s.guess} guessAt={-30} crossAt={hit + 8} />
+    </AbsoluteFill>
+  );
+};
+
 export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
   applyLook(spec.look ?? "paper");
   const frame = useCurrentFrame();
@@ -6924,6 +7070,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "under" ? <UnderScene s={sc} /> :
       sc.type === "opening" ? <OpeningScene s={sc} /> :
       sc.type === "speedrun" ? <SpeedrunScene s={sc} /> :
+      sc.type === "quiz" ? <QuizScene s={sc} /> :
       <EndScene s={sc} />;
   };
 

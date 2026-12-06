@@ -1,0 +1,23 @@
+{
+  "start": "/saves",
+  "lead": 600,
+  "note": "2026-12-10 guess the play in three words: the app touch, describe a piece in three words on the real Ghost Light search (web preview, demo account).",
+  "steps": [
+    {"wait": 3000},
+    {"click": {"css": "a[href='/search']"}},
+    {"waitFor": "under 2 min"},
+    {"wait": 800},
+    {"shot": "search"},
+    {"click": {"css": "input"}},
+    {"type": "funny jealous husband", "into": {"css": "input"}, "delay": 90},
+    {"blur": true},
+    {"wait": 500},
+    {"shot": "typed"},
+    {"click": {"css": "[aria-label='Search']"}},
+    {"waitFor": "monologues."},
+    {"wait": 2500},
+    {"shot": "results"},
+    {"wait": 400}
+  ],
+  "tail": 300
+}

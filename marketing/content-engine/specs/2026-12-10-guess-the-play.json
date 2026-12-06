@@ -1,0 +1,667 @@
+{
+  "id": "2026-12-10-guess-the-play",
+  "look": "paper",
+  "music": {
+    "style": "pizzicato",
+    "volume": 0.22,
+    "drop": "quiz"
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "Guess the play in three words.",
+        "say": "[playful] Guess the play in three words.",
+        "sub": false,
+        "at": 0.443,
+        "words": [
+          {
+            "w": "Guess",
+            "s": 0.0,
+            "e": 0.029
+          },
+          {
+            "w": "the",
+            "s": 0.057,
+            "e": 0.143
+          },
+          {
+            "w": "play",
+            "s": 0.188,
+            "e": 0.371
+          },
+          {
+            "w": "in",
+            "s": 0.429,
+            "e": 0.543
+          },
+          {
+            "w": "three",
+            "s": 0.571,
+            "e": 0.714
+          },
+          {
+            "w": "words.",
+            "s": 0.78,
+            "e": 1.115
+          }
+        ],
+        "dur": 1.222
+      },
+      {
+        "text": "Ghost. Dad. Revenge.",
+        "say": "Ghost. Dad. Revenge.",
+        "sub": false,
+        "at": 1.701,
+        "words": [
+          {
+            "w": "Ghost.",
+            "s": 0.0,
+            "e": 0.771
+          },
+          {
+            "w": "Dad.",
+            "s": 0.929,
+            "e": 1.457
+          },
+          {
+            "w": "Revenge.",
+            "s": 1.564,
+            "e": 2.371
+          }
+        ],
+        "dur": 2.479
+      },
+      {
+        "text": "Hamlet.",
+        "say": "Hamlet.",
+        "sub": false,
+        "at": 5.458,
+        "words": [
+          {
+            "w": "Hamlet.",
+            "s": 0.0,
+            "e": 0.786
+          }
+        ],
+        "dur": 0.893
+      },
+      {
+        "text": "Witches. Ambition. Handwashing.",
+        "say": "Witches. Ambition. Handwashing.",
+        "sub": false,
+        "at": 6.472,
+        "words": [
+          {
+            "w": "Witches.",
+            "s": 0.0,
+            "e": 0.943
+          },
+          {
+            "w": "Ambition.",
+            "s": 1.021,
+            "e": 1.543
+          },
+          {
+            "w": "Handwashing.",
+            "s": 1.669,
+            "e": 2.571
+          }
+        ],
+        "dur": 2.679
+      },
+      {
+        "text": "Macbeth.",
+        "say": "Macbeth.",
+        "sub": false,
+        "at": 10.387,
+        "words": [
+          {
+            "w": "Macbeth.",
+            "s": 0.0,
+            "e": 0.771
+          }
+        ],
+        "dur": 0.879
+      },
+      {
+        "text": "Green. Gravity. Roommate.",
+        "say": "Green. Gravity. Roommate.",
+        "sub": false,
+        "at": 11.31,
+        "words": [
+          {
+            "w": "Green.",
+            "s": 0.0,
+            "e": 0.877
+          },
+          {
+            "w": "Gravity.",
+            "s": 0.97,
+            "e": 1.677
+          },
+          {
+            "w": "Roommate.",
+            "s": 1.813,
+            "e": 2.648
+          }
+        ],
+        "dur": 2.755
+      },
+      {
+        "text": "Wicked.",
+        "say": "Wicked.",
+        "sub": false,
+        "at": 15.444,
+        "words": [
+          {
+            "w": "Wicked.",
+            "s": 0.0,
+            "e": 0.629
+          }
+        ],
+        "dur": 0.736
+      },
+      {
+        "text": "Barricade. Bread. Misery.",
+        "say": "Barricade. Bread. Misery.",
+        "sub": false,
+        "at": 16.209,
+        "words": [
+          {
+            "w": "Barricade.",
+            "s": 0.0,
+            "e": 1.291
+          },
+          {
+            "w": "Bread.",
+            "s": 1.358,
+            "e": 1.805
+          },
+          {
+            "w": "Misery.",
+            "s": 1.977,
+            "e": 3.034
+          }
+        ],
+        "dur": 3.141
+      },
+      {
+        "text": "Les Mis.",
+        "say": "Les Mis.",
+        "sub": false,
+        "at": 20.522,
+        "words": [
+          {
+            "w": "Les",
+            "s": 0.0,
+            "e": 0.236
+          },
+          {
+            "w": "Mis.",
+            "s": 0.321,
+            "e": 0.636
+          }
+        ],
+        "dur": 0.743
+      },
+      {
+        "text": "Waiting. Tree. Nobody.",
+        "say": "Waiting. Tree. Nobody.",
+        "sub": false,
+        "at": 21.287,
+        "words": [
+          {
+            "w": "Waiting.",
+            "s": 0.0,
+            "e": 0.957
+          },
+          {
+            "w": "Tree.",
+            "s": 1.14,
+            "e": 2.386
+          },
+          {
+            "w": "Nobody.",
+            "s": 2.459,
+            "e": 3.014
+          }
+        ],
+        "dur": 3.121
+      },
+      {
+        "text": "Waiting for Godot. Milo said Into the Woods.",
+        "say": "Waiting for Godot. [deadpan] Milo said Into the Woods.",
+        "sub": false,
+        "at": 25.579,
+        "words": [
+          {
+            "w": "Waiting",
+            "s": 0.0,
+            "e": 0.55
+          },
+          {
+            "w": "for",
+            "s": 0.579,
+            "e": 0.664
+          },
+          {
+            "w": "Godot.",
+            "s": 0.707,
+            "e": 1.007
+          },
+          {
+            "w": "Milo",
+            "s": 2.15,
+            "e": 2.207
+          },
+          {
+            "w": "said",
+            "s": 2.241,
+            "e": 2.379
+          },
+          {
+            "w": "Into",
+            "s": 2.424,
+            "e": 2.607
+          },
+          {
+            "w": "the",
+            "s": 2.621,
+            "e": 2.664
+          },
+          {
+            "w": "Woods.",
+            "s": 2.721,
+            "e": 3.064
+          }
+        ],
+        "dur": 3.171
+      },
+      {
+        "text": "Stuck for a piece? Describe it in three words, and Ghost Light finds it.",
+        "say": "[warmly] Stuck for a piece? Describe it in three words, and Ghost Light finds it.",
+        "sub": false,
+        "at": 29.363,
+        "words": [
+          {
+            "w": "Stuck",
+            "s": 0.0,
+            "e": 0.14
+          },
+          {
+            "w": "for",
+            "s": 0.154,
+            "e": 0.197
+          },
+          {
+            "w": "a",
+            "s": 0.226,
+            "e": 0.254
+          },
+          {
+            "w": "piece?",
+            "s": 0.302,
+            "e": 0.94
+          },
+          {
+            "w": "Describe",
+            "s": 0.984,
+            "e": 1.34
+          },
+          {
+            "w": "it",
+            "s": 1.359,
+            "e": 1.397
+          },
+          {
+            "w": "in",
+            "s": 1.435,
+            "e": 1.512
+          },
+          {
+            "w": "three",
+            "s": 1.549,
+            "e": 1.74
+          },
+          {
+            "w": "words,",
+            "s": 1.797,
+            "e": 2.14
+          },
+          {
+            "w": "and",
+            "s": 2.169,
+            "e": 2.254
+          },
+          {
+            "w": "Ghost",
+            "s": 2.292,
+            "e": 2.483
+          },
+          {
+            "w": "Light",
+            "s": 2.521,
+            "e": 2.712
+          },
+          {
+            "w": "finds",
+            "s": 2.749,
+            "e": 2.94
+          },
+          {
+            "w": "it.",
+            "s": 2.997,
+            "e": 3.483
+          }
+        ],
+        "dur": 3.59
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "say": "[warmly] That's Ghost Light. Built by a working actor.",
+        "sub": false,
+        "at": 33.302,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.088
+          },
+          {
+            "w": "Ghost",
+            "s": 0.126,
+            "e": 0.316
+          },
+          {
+            "w": "Light.",
+            "s": 0.354,
+            "e": 0.859
+          },
+          {
+            "w": "Built",
+            "s": 0.912,
+            "e": 1.173
+          },
+          {
+            "w": "by",
+            "s": 1.23,
+            "e": 1.345
+          },
+          {
+            "w": "a",
+            "s": 1.416,
+            "e": 1.488
+          },
+          {
+            "w": "working",
+            "s": 1.505,
+            "e": 1.63
+          },
+          {
+            "w": "actor.",
+            "s": 1.688,
+            "e": 2.03
+          }
+        ],
+        "dur": 2.138
+      }
+    ],
+    "take_at": 0.3,
+    "takes": [
+      {
+        "audio": "voice/2026-12-10-guess-the-play/take00.mp3",
+        "at": 0.3,
+        "voice": "narrator"
+      }
+    ],
+    "speed": 1.4,
+    "countdown_gap": 1.2
+  },
+  "scenes": [
+    {
+      "type": "quiz",
+      "beat": "hook",
+      "seconds": 1.601,
+      "line": "Guess the play in three words.",
+      "accent": "three words."
+    },
+    {
+      "type": "quiz",
+      "beat": "clue",
+      "seconds": 3.757,
+      "line": "",
+      "round": 1,
+      "words": [
+        "Ghost",
+        "Dad",
+        "Revenge"
+      ],
+      "marks": "",
+      "in": "punch",
+      "cardsAt": [
+        3,
+        31,
+        50
+      ],
+      "countAt": 76,
+      "countStep": 11
+    },
+    {
+      "type": "quiz",
+      "beat": "answer",
+      "seconds": 1.014,
+      "line": "",
+      "round": 1,
+      "words": [
+        "Ghost",
+        "Dad",
+        "Revenge"
+      ],
+      "answer": "Hamlet",
+      "right": true,
+      "marks": "",
+      "in": "cut",
+      "hitAt": 2
+    },
+    {
+      "type": "quiz",
+      "beat": "clue",
+      "seconds": 3.915,
+      "line": "",
+      "round": 2,
+      "words": [
+        "Witches",
+        "Ambition",
+        "Handwashing"
+      ],
+      "marks": "y",
+      "in": "cut",
+      "cardsAt": [
+        3,
+        34,
+        53
+      ],
+      "countAt": 82,
+      "countStep": 11
+    },
+    {
+      "type": "quiz",
+      "beat": "answer",
+      "seconds": 0.923,
+      "line": "",
+      "round": 2,
+      "words": [
+        "Witches",
+        "Ambition",
+        "Handwashing"
+      ],
+      "answer": "Macbeth",
+      "right": true,
+      "marks": "y",
+      "in": "cut",
+      "hitAt": 2
+    },
+    {
+      "type": "quiz",
+      "beat": "clue",
+      "seconds": 4.134,
+      "line": "",
+      "round": 3,
+      "words": [
+        "Green",
+        "Gravity",
+        "Roommate"
+      ],
+      "marks": "yy",
+      "in": "cut",
+      "cardsAt": [
+        3,
+        32,
+        57
+      ],
+      "countAt": 84,
+      "countStep": 13
+    },
+    {
+      "type": "quiz",
+      "beat": "answer",
+      "seconds": 0.765,
+      "line": "",
+      "round": 3,
+      "words": [
+        "Green",
+        "Gravity",
+        "Roommate"
+      ],
+      "answer": "Wicked",
+      "right": true,
+      "marks": "yy",
+      "in": "cut",
+      "hitAt": 2
+    },
+    {
+      "type": "quiz",
+      "beat": "clue",
+      "seconds": 4.313,
+      "line": "",
+      "round": 4,
+      "words": [
+        "Barricade",
+        "Bread",
+        "Misery"
+      ],
+      "marks": "yyy",
+      "in": "cut",
+      "cardsAt": [
+        3,
+        44,
+        62
+      ],
+      "countAt": 96,
+      "countStep": 10
+    },
+    {
+      "type": "quiz",
+      "beat": "answer",
+      "seconds": 0.765,
+      "line": "",
+      "round": 4,
+      "words": [
+        "Barricade",
+        "Bread",
+        "Misery"
+      ],
+      "answer": "Les Mis",
+      "right": true,
+      "marks": "yyy",
+      "in": "cut",
+      "hitAt": 2
+    },
+    {
+      "type": "quiz",
+      "beat": "clue",
+      "seconds": 4.292,
+      "line": "",
+      "round": 5,
+      "words": [
+        "Waiting",
+        "Tree",
+        "Nobody"
+      ],
+      "marks": "yyyy",
+      "in": "cut",
+      "guess": "Into the Woods?",
+      "cardsAt": [
+        3,
+        37,
+        77
+      ],
+      "countAt": 95,
+      "countStep": 10
+    },
+    {
+      "type": "quiz",
+      "beat": "answer",
+      "seconds": 3.784,
+      "line": "",
+      "round": 5,
+      "words": [
+        "Waiting",
+        "Tree",
+        "Nobody"
+      ],
+      "answer": "Waiting for Godot",
+      "right": false,
+      "marks": "yyyy",
+      "in": "cut",
+      "hitAt": 2,
+      "guess": "Into the Woods?"
+    },
+    {
+      "type": "screens",
+      "seconds": 3.889,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2026-12-10-guess-the-play/typed.png",
+          "at": 0,
+          "tap": {
+            "x": 0.855,
+            "y": 0.3125,
+            "at": 34
+          }
+        },
+        {
+          "src": "story/2026-12-10-guess-the-play/results.png",
+          "at": 40,
+          "fade": true
+        }
+      ]
+    }
+  ],
+  "source": {
+    "plan": "Callboard row 2026-12-10 (wildcard quiz, backstage, guess the play in three words), the earliest planned row dated today or later on 2026-12-06 Istanbul; look paper",
+    "rounds": "Hamlet, Macbeth, Wicked, Les Mis, Waiting for Godot; only famous titles, named. The row's 'Everyone dies' and 'Nobody comes' were two words, so the cards say Misery and Nobody to keep three words",
+    "app": "Ghost Light web preview built from actorrise main apps/mobile (e665c6d) plus ghostlight-web/web-preview.patch (git am), demo account, 2026-12-06",
+    "flow": "flows/search-guess-three-words.json: type 'funny jealous husband' on Plays, results: Menaechmus (Menaechmi, Plautus), Yuranosuke (Chushingura), Zer (The Impostures of Scapin, Moliere), all public domain; Tonight's speech and others' activity blurred on the typed screen",
+    "voice": "George, one take scored 1.00, sped up 1.4x, a 1.2s silence opened before each answer for the countdown; AI voice, labelled on every platform",
+    "new_scene_types": "quiz (paper look): hook with three ? cards; clue with three word cards slamming in on the read, a 3 2 1 orange countdown ring ticking in the gap; answer with an IT'S stamp across the cards; Milo's score card in the corner ticks, round five his 'Into the Woods?' bubble is crossed",
+    "end": "specs/2026-12-10-guess-the-play-end.json, joined with scripts/join.sh",
+    "feature": "search (describe it in three words)",
+    "buffer": {
+      "tiktok": "6b1508131835e1e9e924a478",
+      "instagram": "6b1508141c202fc1dc607b5e",
+      "youtube": "6b1508158f3fff7d72c94f38",
+      "status": "draft",
+      "media": "https://raw.githubusercontent.com/canberkvarli/actorrise/social-media/2026-12-10-guess-the-play.mp4"
+    }
+  },
+  "cover_ms": 300,
+  "captions": {
+    "tiktok": "see Buffer draft 6b1508131835e1e9e924a478",
+    "youtube_title": "Guess the play in three words.",
+    "instagram": "see Buffer draft 6b1508141c202fc1dc607b5e"
+  }
+}
