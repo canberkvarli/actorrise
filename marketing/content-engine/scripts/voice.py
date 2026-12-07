@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Voices for a reel: narration and scene partner lines from ElevenLabs, with word timings.
+"""Voices for a reel: narration and scene partner lines (Kokoro, free; or ElevenLabs), with word timings.
 
     python3 scripts/voice.py specs/<id>.json      (render.sh runs it when ELEVENLABS_API_KEY is set)
 
@@ -13,7 +13,8 @@ Each voiced line gets "audio" (a path under public/voice/<id>/) and "words":
 [{"w": "word", "s": 0.12, "e": 0.40}] in seconds from the start of that line. The spec file is
 updated in place, so a re-render never pays twice; delete "audio" from a line to re-voice it.
 
-Needs ELEVENLABS_API_KEY and api.elevenlabs.io allowed. Exit code 2 = not available here (the
+Engine: Kokoro by default (free, local, scripts/kokoro_tts.py; Canberk 2026-12-07, cancelling ElevenLabs).
+VOICE_ENGINE=elevenlabs goes back to ElevenLabs, which needs ELEVENLABS_API_KEY and api.elevenlabs.io allowed. Exit code 2 = not available here (the
 film renders without voices, and the subtitles fall back to the beat text).
 Voices (ElevenLabs premade, commercial use on paid plans): narrator George (the Dora film voice, Canberk 2026-11-10) with Liam as the second voice ("explainer"), partner Lily. Override
 per line with "voice": "<name or voice_id>", or per spec with "voices": {"narrator": id, "partner": id}.
@@ -29,6 +30,21 @@ MODEL = os.environ.get("ELEVENLABS_TTS_MODEL", "eleven_v3")
 # v3 stability: 0.0 "Creative" acts the most but stutters and slurs ("gggghost light", Canberk 2026-11-12);
 # 0.5 "Natural" keeps the acting and articulates. Articulation is the key in every video.
 STABILITY = float(os.environ.get("ELEVENLABS_STABILITY", "0.5"))
+ENGINE = os.environ.get("VOICE_ENGINE", "kokoro").lower()
+
+
+def say(text, who, spec, key, clean=False):
+    """One read of `text` in voice `who`, from the engine in use. Returns audio_base64 and word timings."""
+    over = (spec.get("voices") or {}).get(who)
+    if ENGINE == "kokoro":
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import kokoro_tts
+        name = over if over and re.match(r"^[ab][fm]_\w+$", over) else who
+        return kokoro_tts.tts(spoken(text), name)
+    vid = over or VOICES.get(who.lower(), who)
+    res = clean_take(text, vid, key) if clean else tts(text, vid, key)
+    res["words"] = words_from_alignment(res.get("normalized_alignment") or res.get("alignment"))
+    return res
 
 
 def clean_words(text):
@@ -138,17 +154,15 @@ def words_from_alignment(al):
 def voice_line(line, spec, idx, key, default):
     if line.get("audio") and os.path.exists(os.path.join(ROOT, "public", line["audio"])):
         return False
-    vid = line.get("voice") or default
-    vid = (spec.get("voices") or {}).get(vid, VOICES.get(vid.lower(), vid))
+    who = line.get("voice") or default
     # `say` is the acted script with audio tags; `text` stays clean for what is shown on screen.
-    res = tts(line.get("say") or line["text"], vid, key)
+    res = say(line.get("say") or line["text"], who, spec, key)
     rel = f"voice/{spec['id']}/{idx:02d}.mp3"
     path = os.path.join(ROOT, "public", rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "wb").write(base64.b64decode(res["audio_base64"]))
-    al = res.get("normalized_alignment") or res.get("alignment")
     line["audio"] = rel
-    line["words"] = words_from_alignment(al)
+    line["words"] = res["words"]
     line["dur"] = round(line["words"][-1]["e"] + 0.15, 3) if line["words"] else 1.0
     return True
 
@@ -175,13 +189,12 @@ def voice_take(spec, key):
             runs.append([who, [l]])
     t, takes = lead, []
     for k, (who, group) in enumerate(runs):
-        vid = (spec.get("voices") or {}).get(who, VOICES.get(who.lower(), who))
-        res = clean_take(" ".join((l.get("say") or l["text"]).strip() for l in group), vid, key)
+        res = say(" ".join((l.get("say") or l["text"]).strip() for l in group), who, spec, key, clean=True)
         rel = f"voice/{spec['id']}/take{k:02d}.mp3"
         path = os.path.join(ROOT, "public", rel)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         open(path, "wb").write(base64.b64decode(res["audio_base64"]))
-        words = words_from_alignment(res.get("normalized_alignment") or res.get("alignment"))
+        words = res["words"]
         i = 0
         for l in group:
             n = len(l["text"].split())
@@ -214,7 +227,7 @@ def voice_take(spec, key):
 
 def main(spec_path):
     key = os.environ.get("ELEVENLABS_API_KEY") or (open(os.environ["ELEVENLABS_KEY_FILE"]).read().strip() if os.environ.get("ELEVENLABS_KEY_FILE") else "")
-    if not key:
+    if not key and ENGINE != "kokoro":
         print("ELEVENLABS_API_KEY not set", file=sys.stderr)
         sys.exit(2)
     spec = json.load(open(spec_path))

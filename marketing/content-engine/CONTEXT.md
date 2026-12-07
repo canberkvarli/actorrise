@@ -5,6 +5,19 @@ search log. The ActorRise session refreshes the numbers when it has new ones; th
 Last updated 2026-11-02 (week 45). If this date is more than 10 days old, say so in your
 message to Canberk and use it anyway.
 
+## Voices: Kokoro, not ElevenLabs (2026-12-07)
+
+Canberk is cancelling ElevenLabs to cut costs. This overrides every ElevenLabs line in DIRECTION.md.
+- `scripts/voice.py` now voices with Kokoro (free, runs here, `scripts/kokoro_tts.py`): narrator
+  and george = bm_george, explainer and liam = bm_fable, partner and lily = bf_emma. The first
+  run pip-installs it and downloads the model; if that fails the film renders without voices,
+  so say so in your message to Canberk.
+- Kokoro does not act audio tags. Keep writing `say` with tags (they are dropped, not spoken), but
+  put the feeling in the words and the punctuation, since tags no longer carry it.
+- No listen-back check and no ElevenLabs speech to text: Kokoro does not stutter the way v3 did.
+- No ElevenLabs music or sound effects: `render.sh` already falls back to `make_music.py` for
+  music; for a sound, use one already in `public/` or go without. Do not call `eleven.py`.
+
 ## How to use this file
 
 Rotate through the whole app, not just the monologue search (Canberk, 2026-11-02: "create
