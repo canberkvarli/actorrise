@@ -1,0 +1,86 @@
+{
+  "id": "2026-12-11-dating-profiles-end",
+  "look": "collage",
+  "cut": "hard",
+  "music": {
+    "style": "pizzicato",
+    "volume": 0.2
+  },
+  "voice": {
+    "volume": 1,
+    "lines": [
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "say": "[warmly] That's Ghost Light. Built by a working actor.",
+        "at": 0.0,
+        "sub": false,
+        "audio": "voice/2026-12-11-dating-profiles-end/end.mp3",
+        "dur": 2.181,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.15,
+            "e": 0.233
+          },
+          {
+            "w": "Ghost",
+            "s": 0.272,
+            "e": 0.47
+          },
+          {
+            "w": "Light.",
+            "s": 0.509,
+            "e": 0.944
+          },
+          {
+            "w": "Built",
+            "s": 0.983,
+            "e": 1.181
+          },
+          {
+            "w": "by",
+            "s": 1.22,
+            "e": 1.3
+          },
+          {
+            "w": "a",
+            "s": 1.359,
+            "e": 1.418
+          },
+          {
+            "w": "working",
+            "s": 1.448,
+            "e": 1.655
+          },
+          {
+            "w": "actor.",
+            "s": 1.714,
+            "e": 2.07
+          }
+        ]
+      }
+    ]
+  },
+  "beats": [
+    {
+      "kind": "end",
+      "seconds": 2.8,
+      "brand": "Ghost Light",
+      "line": "Built by a working actor.",
+      "action": "Free on the App Store",
+      "bg": "ink",
+      "store": true,
+      "snap": true,
+      "sfx": [],
+      "beats": [
+        0,
+        0.55,
+        1.1
+      ]
+    }
+  ],
+  "source": {
+    "part_of": "2026-12-11-dating-profiles",
+    "why": "the sharp Ghost Light card, joined after the story with scripts/join.sh"
+  }
+}

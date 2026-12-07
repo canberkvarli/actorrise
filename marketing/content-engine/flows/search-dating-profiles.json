@@ -1,0 +1,72 @@
+{
+  "start": "/saves",
+  "lead": 600,
+  "note": "2026-12-11 if famous characters had dating profiles: the match opens on the real Ghost Light search (web preview, demo account). Query 'funny classical comedy, a minute', best pick Jessamy, The Contrast (Royall Tyler, 1787, public domain), 0:59.",
+  "steps": [
+    {
+      "wait": 3000
+    },
+    {
+      "click": {
+        "css": "a[href='/search']"
+      }
+    },
+    {
+      "waitFor": "under 2 min"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": {
+        "css": "input"
+      }
+    },
+    {
+      "type": "funny classical comedy, a minute",
+      "into": {
+        "css": "input"
+      },
+      "delay": 90
+    },
+    {
+      "blur": true
+    },
+    {
+      "wait": 500
+    },
+    {
+      "shot": "typed"
+    },
+    {
+      "click": {
+        "css": "[aria-label='Search']"
+      }
+    },
+    {
+      "waitFor": "monologues."
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "shot": "results"
+    },
+    {
+      "click": "Jessamy"
+    },
+    {
+      "waitFor": "RUN IT"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "shot": "open"
+    },
+    {
+      "wait": 400
+    }
+  ],
+  "tail": 300
+}

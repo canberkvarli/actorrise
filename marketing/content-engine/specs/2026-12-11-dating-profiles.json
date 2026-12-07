@@ -1,0 +1,694 @@
+{
+  "id": "2026-12-11-dating-profiles",
+  "look": "collage",
+  "music": {
+    "style": "pizzicato",
+    "volume": 0.22,
+    "drop": "match"
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "If famous characters had dating profiles.",
+        "say": "[playful] If famous characters had dating profiles.",
+        "sub": false,
+        "at": 0.351,
+        "words": [
+          {
+            "w": "If",
+            "s": 0.0,
+            "e": 0.008
+          },
+          {
+            "w": "famous",
+            "s": 0.05,
+            "e": 0.304
+          },
+          {
+            "w": "characters",
+            "s": 0.337,
+            "e": 0.66
+          },
+          {
+            "w": "had",
+            "s": 0.704,
+            "e": 0.838
+          },
+          {
+            "w": "dating",
+            "s": 0.88,
+            "e": 1.134
+          },
+          {
+            "w": "profiles.",
+            "s": 1.193,
+            "e": 2.141
+          }
+        ],
+        "dur": 2.253
+      },
+      {
+        "text": "Hamlet. Into philosophy, talks to himself a lot, recently lost his dad. Nope.",
+        "say": "Hamlet. Into philosophy, talks to himself a lot, recently lost his dad. Nope.",
+        "sub": false,
+        "at": 2.611,
+        "words": [
+          {
+            "w": "Hamlet.",
+            "s": 0.0,
+            "e": 0.593
+          },
+          {
+            "w": "Into",
+            "s": 0.687,
+            "e": 1.067
+          },
+          {
+            "w": "philosophy,",
+            "s": 1.104,
+            "e": 1.541
+          },
+          {
+            "w": "talks",
+            "s": 1.61,
+            "e": 1.956
+          },
+          {
+            "w": "to",
+            "s": 1.976,
+            "e": 2.015
+          },
+          {
+            "w": "himself",
+            "s": 2.052,
+            "e": 2.311
+          },
+          {
+            "w": "a",
+            "s": 2.37,
+            "e": 2.43
+          },
+          {
+            "w": "lot,",
+            "s": 2.459,
+            "e": 2.844
+          },
+          {
+            "w": "recently",
+            "s": 2.884,
+            "e": 3.2
+          },
+          {
+            "w": "lost",
+            "s": 3.236,
+            "e": 3.378
+          },
+          {
+            "w": "his",
+            "s": 3.407,
+            "e": 3.496
+          },
+          {
+            "w": "dad.",
+            "s": 3.57,
+            "e": 3.852
+          },
+          {
+            "w": "Nope.",
+            "s": 4.03,
+            "e": 4.741
+          }
+        ],
+        "dur": 4.852
+      },
+      {
+        "text": "Lady Macbeth. Ambitious, don't ask about her hands. Nope.",
+        "say": "[amused] Lady Macbeth. Ambitious, don't ask about her hands. Nope.",
+        "sub": false,
+        "at": 8.324,
+        "words": [
+          {
+            "w": "Lady",
+            "s": 0.0,
+            "e": 0.036
+          },
+          {
+            "w": "Macbeth.",
+            "s": 0.08,
+            "e": 0.569
+          },
+          {
+            "w": "Ambitious,",
+            "s": 0.687,
+            "e": 1.487
+          },
+          {
+            "w": "don't",
+            "s": 1.524,
+            "e": 1.695
+          },
+          {
+            "w": "ask",
+            "s": 1.754,
+            "e": 1.932
+          },
+          {
+            "w": "about",
+            "s": 1.961,
+            "e": 2.11
+          },
+          {
+            "w": "her",
+            "s": 2.139,
+            "e": 2.228
+          },
+          {
+            "w": "hands.",
+            "s": 2.287,
+            "e": 2.702
+          },
+          {
+            "w": "Nope.",
+            "s": 2.892,
+            "e": 3.71
+          }
+        ],
+        "dur": 3.821
+      },
+      {
+        "text": "Romeo. Falls in love fast. Very fast. Nope.",
+        "say": "Romeo. Falls in love fast. Very fast. Nope.",
+        "sub": false,
+        "at": 12.221,
+        "words": [
+          {
+            "w": "Romeo.",
+            "s": 0.0,
+            "e": 0.998
+          },
+          {
+            "w": "Falls",
+            "s": 1.087,
+            "e": 1.531
+          },
+          {
+            "w": "in",
+            "s": 1.57,
+            "e": 1.65
+          },
+          {
+            "w": "love",
+            "s": 1.685,
+            "e": 1.827
+          },
+          {
+            "w": "fast.",
+            "s": 1.899,
+            "e": 2.242
+          },
+          {
+            "w": "Very",
+            "s": 2.361,
+            "e": 2.835
+          },
+          {
+            "w": "fast.",
+            "s": 2.906,
+            "e": 3.309
+          },
+          {
+            "w": "Nope.",
+            "s": 3.499,
+            "e": 4.316
+          }
+        ],
+        "dur": 4.427
+      },
+      {
+        "text": "The Phantom. Musical, lives underground, a bit intense. Nope.",
+        "say": "The Phantom. Musical, lives underground, a bit intense. Nope.",
+        "sub": false,
+        "at": 16.73,
+        "words": [
+          {
+            "w": "The",
+            "s": 0.0,
+            "e": 0.578
+          },
+          {
+            "w": "Phantom.",
+            "s": 0.63,
+            "e": 1.052
+          },
+          {
+            "w": "Musical,",
+            "s": 1.141,
+            "e": 1.822
+          },
+          {
+            "w": "lives",
+            "s": 1.861,
+            "e": 2.059
+          },
+          {
+            "w": "underground,",
+            "s": 2.099,
+            "e": 2.593
+          },
+          {
+            "w": "a",
+            "s": 2.681,
+            "e": 2.77
+          },
+          {
+            "w": "bit",
+            "s": 2.8,
+            "e": 2.889
+          },
+          {
+            "w": "intense.",
+            "s": 2.941,
+            "e": 3.363
+          },
+          {
+            "w": "Nope.",
+            "s": 3.553,
+            "e": 4.37
+          }
+        ],
+        "dur": 4.481
+      },
+      {
+        "text": "Then, a funny one minute speech nobody else will bring.",
+        "say": "[curious] Then, a funny one minute speech nobody else will bring.",
+        "sub": false,
+        "at": 21.922,
+        "words": [
+          {
+            "w": "Then,",
+            "s": 0.0,
+            "e": 0.338
+          },
+          {
+            "w": "a",
+            "s": 0.412,
+            "e": 0.486
+          },
+          {
+            "w": "funny",
+            "s": 0.536,
+            "e": 0.782
+          },
+          {
+            "w": "one",
+            "s": 0.827,
+            "e": 0.96
+          },
+          {
+            "w": "minute",
+            "s": 0.994,
+            "e": 1.197
+          },
+          {
+            "w": "speech",
+            "s": 1.248,
+            "e": 1.553
+          },
+          {
+            "w": "nobody",
+            "s": 1.604,
+            "e": 1.908
+          },
+          {
+            "w": "else",
+            "s": 1.944,
+            "e": 2.086
+          },
+          {
+            "w": "will",
+            "s": 2.11,
+            "e": 2.204
+          },
+          {
+            "w": "bring.",
+            "s": 2.254,
+            "e": 2.56
+          }
+        ],
+        "dur": 2.671
+      },
+      {
+        "text": "Swipe right. It's a match.",
+        "say": "[excited] Swipe right. It's a match.",
+        "sub": false,
+        "at": 25.321,
+        "words": [
+          {
+            "w": "Swipe",
+            "s": 0.0,
+            "e": 0.05
+          },
+          {
+            "w": "right.",
+            "s": 0.089,
+            "e": 0.346
+          },
+          {
+            "w": "It's",
+            "s": 0.405,
+            "e": 0.553
+          },
+          {
+            "w": "a",
+            "s": 0.568,
+            "e": 0.583
+          },
+          {
+            "w": "match.",
+            "s": 0.642,
+            "e": 1.264
+          }
+        ],
+        "dur": 1.376
+      },
+      {
+        "text": "So he opened it in Ghost Light. Jessamy, from The Contrast, fifty nine seconds.",
+        "say": "So he opened it in Ghost Light. Jessamy, from The Contrast, fifty nine seconds.",
+        "sub": false,
+        "at": 26.695,
+        "words": [
+          {
+            "w": "So",
+            "s": 0.0,
+            "e": 0.217
+          },
+          {
+            "w": "he",
+            "s": 0.256,
+            "e": 0.336
+          },
+          {
+            "w": "opened",
+            "s": 0.37,
+            "e": 0.573
+          },
+          {
+            "w": "it",
+            "s": 0.593,
+            "e": 0.632
+          },
+          {
+            "w": "in",
+            "s": 0.671,
+            "e": 0.75
+          },
+          {
+            "w": "Ghost",
+            "s": 0.79,
+            "e": 0.987
+          },
+          {
+            "w": "Light.",
+            "s": 1.027,
+            "e": 1.669
+          },
+          {
+            "w": "Jessamy,",
+            "s": 1.758,
+            "e": 2.469
+          },
+          {
+            "w": "from",
+            "s": 2.493,
+            "e": 2.587
+          },
+          {
+            "w": "The",
+            "s": 2.654,
+            "e": 2.854
+          },
+          {
+            "w": "Contrast,",
+            "s": 2.884,
+            "e": 3.299
+          },
+          {
+            "w": "fifty",
+            "s": 3.328,
+            "e": 3.476
+          },
+          {
+            "w": "nine",
+            "s": 3.512,
+            "e": 3.654
+          },
+          {
+            "w": "seconds.",
+            "s": 3.706,
+            "e": 4.187
+          }
+        ],
+        "dur": 4.299
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "say": "[warmly] That's Ghost Light. Built by a working actor.",
+        "sub": false,
+        "at": 31.688,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.083
+          },
+          {
+            "w": "Ghost",
+            "s": 0.122,
+            "e": 0.32
+          },
+          {
+            "w": "Light.",
+            "s": 0.359,
+            "e": 0.794
+          },
+          {
+            "w": "Built",
+            "s": 0.833,
+            "e": 1.031
+          },
+          {
+            "w": "by",
+            "s": 1.07,
+            "e": 1.15
+          },
+          {
+            "w": "a",
+            "s": 1.209,
+            "e": 1.268
+          },
+          {
+            "w": "working",
+            "s": 1.298,
+            "e": 1.505
+          },
+          {
+            "w": "actor.",
+            "s": 1.564,
+            "e": 1.92
+          }
+        ],
+        "dur": 2.031
+      }
+    ],
+    "take_at": 0.3,
+    "takes": [
+      {
+        "audio": "voice/2026-12-11-dating-profiles/take00.mp3",
+        "at": 0.3,
+        "voice": "narrator"
+      }
+    ],
+    "speed": 1.35
+  },
+  "scenes": [
+    {
+      "type": "swipe",
+      "beat": "hook",
+      "seconds": 2.511,
+      "line": "If famous characters had dating profiles.",
+      "hook": [
+        "IF FAMOUS CHARACTERS",
+        "HAD DATING PROFILES."
+      ],
+      "red": [
+        1
+      ]
+    },
+    {
+      "type": "swipe",
+      "beat": "card",
+      "seconds": 5.713,
+      "line": "",
+      "in": "punch",
+      "who": "hamlet",
+      "name": "Hamlet",
+      "place": "Elsinore, Denmark",
+      "bio": [
+        "into philosophy",
+        "talks to himself a lot",
+        "recently lost his dad"
+      ],
+      "dir": "left",
+      "swipeAt": 159,
+      "bioAt": [
+        24,
+        53,
+        83
+      ],
+      "stampAt": 124
+    },
+    {
+      "type": "swipe",
+      "beat": "card",
+      "seconds": 3.897,
+      "line": "",
+      "in": "cut",
+      "who": "lady",
+      "name": "Lady Macbeth",
+      "place": "Inverness, Scotland",
+      "bio": [
+        "ambitious",
+        "will get you that promotion",
+        "don't ask about my hands"
+      ],
+      "dir": "left",
+      "swipeAt": 105,
+      "bioAt": [
+        5,
+        29,
+        54
+      ],
+      "stampAt": 90
+    },
+    {
+      "type": "swipe",
+      "beat": "card",
+      "seconds": 4.509,
+      "line": "",
+      "in": "cut",
+      "who": "romeo",
+      "name": "Romeo",
+      "place": "Verona",
+      "bio": [
+        "falls in love fast",
+        "very fast"
+      ],
+      "dir": "left",
+      "swipeAt": 123,
+      "bioAt": [
+        36,
+        66
+      ],
+      "stampAt": 108
+    },
+    {
+      "type": "swipe",
+      "beat": "card",
+      "seconds": 5.192,
+      "line": "",
+      "in": "cut",
+      "who": "phantom",
+      "name": "The Phantom",
+      "place": "under the opera house",
+      "bio": [
+        "musical",
+        "lives underground",
+        "a bit intense"
+      ],
+      "dir": "left",
+      "swipeAt": 144,
+      "bioAt": [
+        22,
+        47,
+        73
+      ],
+      "stampAt": 110
+    },
+    {
+      "type": "swipe",
+      "beat": "card",
+      "seconds": 3.399,
+      "line": "",
+      "in": "cut",
+      "who": "match",
+      "name": "The one nobody brings",
+      "place": "your next audition",
+      "bio": [
+        "funny",
+        "about a minute",
+        "nobody else has it"
+      ],
+      "dir": "right",
+      "swipeAt": 90,
+      "bioAt": [
+        15,
+        30,
+        44
+      ],
+      "stampAt": 71
+    },
+    {
+      "type": "swipe",
+      "beat": "match",
+      "seconds": 1.374,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "screens",
+      "seconds": 4.943,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2026-12-11-dating-profiles/results.png",
+          "at": 0,
+          "tap": {
+            "x": 0.5,
+            "y": 0.3,
+            "at": 30
+          }
+        },
+        {
+          "src": "story/2026-12-11-dating-profiles/open.png",
+          "at": 42
+        }
+      ]
+    }
+  ],
+  "source": {
+    "plan": "Callboard row 2026-12-11 (drawn, drawn-life, dating profile swipe, look collage), the earliest planned row dated today or later on 2026-12-07 Istanbul",
+    "app": "Ghost Light web preview built from actorrise main apps/mobile (2e8d9e1) plus ghostlight-web/web-preview.patch (app.json platforms hunk re-applied by hand after the 1.1.6 bump), demo account, 2026-12-07",
+    "flow": "flows/search-dating-profiles.json: 'funny classical comedy, a minute' on Plays, best pick Jessamy (The Contrast, Royall Tyler, 1787, public domain) 0:59, then the piece opened",
+    "data": "select m.id, m.character_name, m.estimated_duration_seconds, m.overdone_score, p.title from monologues m join plays p on p.id=m.play_id where m.character_name ilike 'Jessamy%' -> 33524 Jessamy, 59s, overdone 0, The Contrast",
+    "characters": "Hamlet, Lady Macbeth, Romeo (Shakespeare) and the Phantom (Leroux's 1910 novel) named; bios are our own jokes; original cut-paper portraits, an invented app called callback, no real app branding; adults only, no Juliet",
+    "voice": "George, one take, AI voice, labelled on every platform",
+    "new_scene_types": "swipe (collage): hook on the sofa with the glowing phone; card with a paper portrait, handwritten bio lines landing on the read, a NOPE or LIKE stamp and the swipe on the last word, Milo's thumb dragging it; match with IT'S A MATCH and a burst of paper hearts",
+    "end": "specs/2026-12-11-dating-profiles-end.json, joined with scripts/join.sh",
+    "feature": "search",
+    "buffer": {
+      "tiktok": "6b165c08a5bed0ae3e4943dc",
+      "instagram": "6b165c0985735df213a2d4ce",
+      "youtube": "6b165c0a171fd13e2f758d33",
+      "status": "draft",
+      "media": "https://raw.githubusercontent.com/canberkvarli/actorrise/social-media/2026-12-11-dating-profiles.mp4"
+    }
+  },
+  "cover_ms": 500,
+  "captions": {
+    "tiktok": "see Buffer draft 6b165c08a5bed0ae3e4943dc",
+    "youtube_title": "If famous characters had dating profiles. #shorts",
+    "instagram": "see Buffer draft 6b165c0985735df213a2d4ce"
+  }
+}

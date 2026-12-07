@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -6976,6 +6976,225 @@ const QuizScene: React.FC<{ s: Quiz }> = ({ s }) => {
   );
 };
 
+// ---------- swipe: if famous characters had dating profiles, cut-paper collage (2026-12-11) ----------
+/** Milo on his sofa swiping a paper dating app. hook: the sofa, the glowing phone, the hook card big from frame 0.
+ *  card: one profile in the paper phone (a cut-paper portrait, a name, handwritten bio lines that land as they are
+ *  read), stamped NOPE and swiped left on the last word, or LIKE and swiped right. match: IT'S A MATCH, hearts burst.
+ *  Famous characters are named, never described by a prop alone. Original drawings, no app's real branding. */
+type Swipe = { type: "swipe"; beat: "hook" | "card" | "match"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  hook?: string[]; red?: number[];
+  /** the profile */ who?: "hamlet" | "lady" | "romeo" | "phantom" | "match"; name?: string; place?: string; bio?: string[];
+  /** scene frames each bio line lands (default spread over the read) */ bioAt?: number[];
+  /** left = NOPE, right = LIKE */ dir?: "left" | "right"; /** scene frame the card flies (default near the end) */ swipeAt?: number; /** scene frame the NOPE / LIKE stamp lands */ stampAt?: number };
+const SWP = { wall: "#3b3552", floor: "#b5532e", sofa: "#5f8f5a", sofaDark: "#47704a", phone: "#1f2a2a", screen: "#fbf7ee", nope: "#c8361b", like: "#4f8a3a", gold: "#e2a72a" };
+const SW_PHOTO: Record<string, string> = { hamlet: "#7a8fa6", lady: "#e2a72a", romeo: "#e98aa0", phantom: "#2b2433", match: "#5f8f5a" };
+/** The portrait inside a profile photo window, centred on x = 540, the head about y = 610. */
+const SwPortrait: React.FC<{ who: string }> = ({ who }) => {
+  const f = useCurrentFrame();
+  if (who === "hamlet") return (
+    <g>
+      <CPerson x={510} y={1040} s={1} outfit="trousers" top="#1f2a2a" hair={CP.hair} hairStyle="short" arms="down" seed={1} />
+      {/* he holds up a skull and talks to it */}
+      <g transform={`translate(680 ${640 + Math.sin(f / 10) * 4})`} filter="url(#tornS)">
+        <rect x={-12} y={40} width={24} height={110} rx={10} fill="#1f2a2a" />
+        <circle cx={0} cy={44} r={20} fill={CP.skin} />
+        <circle cx={0} cy={0} r={44} fill={CP.white} /><rect x={-24} y={30} width={48} height={28} rx={6} fill={CP.white} />
+        <circle cx={-16} cy={-2} r={11} fill="#1f2a2a" /><circle cx={16} cy={-2} r={11} fill="#1f2a2a" />
+        <rect x={-14} y={34} width={4} height={14} fill="#1f2a2a" /><rect x={-2} y={34} width={4} height={14} fill="#1f2a2a" /><rect x={10} y={34} width={4} height={14} fill="#1f2a2a" />
+      </g>
+    </g>
+  );
+  if (who === "lady") return (
+    <g>
+      <CPerson x={540} y={1040} s={1} dress={CP.red} hair="#8a3a1c" hairStyle="long" arms="hip" seed={2} />
+      {/* a paper crown */}
+      <path d="M484 556 l14 -52 l20 32 l22 -44 l22 44 l20 -32 l14 52 z" fill={SWP.gold} filter="url(#tornS)" />
+    </g>
+  );
+  if (who === "romeo") return (
+    <g>
+      <CPerson x={540} y={1040} s={1} outfit="trousers" top={CP.teal} hair={CP.hair2} hairStyle="curly" arms="script" seed={3} />
+      {/* a rose instead of a script */}
+      <rect x={480} y={734} width={120} height={100} fill={SW_PHOTO.romeo} />
+      <g transform="translate(560 720) rotate(-18)" filter="url(#tornS)">
+        <rect x={-4} y={0} width={8} height={120} fill={CP.green} />
+        <circle cx={0} cy={-6} r={26} fill={CP.red} /><circle cx={-10} cy={-14} r={12} fill="#a52a16" />
+      </g>
+    </g>
+  );
+  if (who === "phantom") return (
+    <g>
+      {/* a cape behind him and one candle */}
+      <path d="M380 1040 L470 700 L610 700 L700 1040 Z" fill="#120e16" filter="url(#torn)" />
+      <CPerson x={540} y={1040} s={1} outfit="trousers" top="#1f2a2a" hair={CP.hair} hairStyle="short" arms="down" seed={4} />
+      <rect x={548} y={584} width={64} height={52} rx={22} fill={CP.white} filter="url(#tornS)" />
+      <g transform="translate(330 820)">
+        <rect x={-14} y={0} width={28} height={110} fill={CP.cream} filter="url(#tornS)" />
+        <ellipse cx={0} cy={-18 + Math.sin(f / 4) * 2} rx={12} ry={22} fill={SWP.gold} />
+      </g>
+    </g>
+  );
+  // match: no face, a stack of script pages with a FUNNY stamp and the length
+  return (
+    <g>
+      <rect x={380} y={520} width={300} height={360} fill={CP.white} filter="url(#torn)" transform="rotate(-6 530 700)" />
+      <rect x={400} y={500} width={300} height={360} fill={CP.cream} filter="url(#torn)" transform="rotate(4 550 680)" />
+      {[0, 1, 2, 3, 4, 5].map((k) => <rect key={k} x={430} y={560 + k * 40} width={k % 2 ? 200 : 240} height={10} rx={4} fill="#cdbf9f" transform="rotate(4 550 680)" />)}
+      <g transform="rotate(-12 560 700)"><rect x={430} y={650} width={250} height={84} fill="none" stroke={CP.red} strokeWidth={8} />
+        <text x={555} y={714} textAnchor="middle" fontFamily="ArchivoBlack" fontSize={56} fill={CP.red}>FUNNY</text></g>
+    </g>
+  );
+};
+/** The paper phone with one profile. k = 0..1 swipe progress, dir = which way, stamp = 0..1 */
+const SwPhone: React.FC<{ s: Swipe; k: number; stamp: number; bioIn: (i: number) => number }> = ({ s, k, stamp, bioIn }) => {
+  const dir = s.dir === "right" ? 1 : -1;
+  const who = s.who ?? "hamlet";
+  const bio = s.bio ?? [];
+  return (
+    <g>
+      {/* the phone */}
+      <rect x={170} y={300} width={740} height={1190} rx={80} fill={SWP.phone} filter="url(#torn)" />
+      <rect x={196} y={326} width={688} height={1138} rx={60} fill={SWP.screen} />
+      {/* app header: an invented app */}
+      <g transform="translate(470 392)"><CHeart r={18} /></g>
+      <text x={500} y={404} fontFamily="ArchivoBlack" fontSize={34} fill={SWP.phone}>callback</text>
+      {/* the next card waiting under this one */}
+      <rect x={236} y={448} width={608} height={850} rx={30} fill="#e7dcc4" transform="rotate(2 540 870)" />
+      {/* this card */}
+      <g transform={`translate(${dir * 900 * k} ${-60 * Math.sin(Math.PI * k)}) rotate(${dir * 22 * k} 540 1300)`}>
+        <rect x={226} y={440} width={628} height={860} rx={30} fill={CP.white} filter="url(#torn)" />
+        <clipPath id={`swc-${who}`}><rect x={246} y={460} width={588} height={420} rx={20} /></clipPath>
+        <g clipPath={`url(#swc-${who})`}>
+          <rect x={246} y={460} width={588} height={420} fill={SW_PHOTO[who]} filter="url(#fibre)" />
+          <SwPortrait who={who} />
+        </g>
+        <text x={262} y={950} fontFamily="ArchivoBlack" fontSize={Math.min(58, Math.floor(570 / (Math.max(1, (s.name ?? "").length) * 0.78)))} fill={SWP.phone}>{(s.name ?? "").toUpperCase()}</text>
+        {s.place && <text x={264} y={994} fontFamily="Caveat" fontSize={36} fill="#7a6f5c">{s.place}</text>}
+        {bio.map((b, i) => { const p = bioIn(i); return p <= 0 ? null : (
+          <text key={i} x={264 + (1 - p) * 30} y={1062 + i * 64} fontFamily="Caveat" fontSize={b.length > 24 ? 48 : 54} fill={SWP.phone} opacity={Math.min(1, p * 1.5)}>{b}</text>); })}
+        {/* the stamp */}
+        {stamp > 0 && (
+          <g transform={`translate(${dir < 0 ? 680 : 400} 560) rotate(${dir < 0 ? 16 : -16}) scale(${1.8 - 0.8 * stamp})`} opacity={Math.min(1, stamp * 2)}>
+            <rect x={-150} y={-56} width={300} height={112} rx={12} fill="rgba(251,247,238,0.85)" stroke={dir < 0 ? SWP.nope : SWP.like} strokeWidth={12} />
+            <text x={0} y={30} textAnchor="middle" fontFamily="ArchivoBlack" fontSize={76} fill={dir < 0 ? SWP.nope : SWP.like}>{dir < 0 ? "NOPE" : "LIKE"}</text>
+          </g>
+        )}
+      </g>
+      {/* the two buttons */}
+      <g transform={`translate(420 1384) scale(${dir < 0 ? 1 + 0.25 * Math.sin(Math.PI * Math.min(1, stamp)) : 1})`}>
+        <circle r={54} fill={CP.white} stroke={SWP.nope} strokeWidth={8} />
+        <path d="M-20 -20 L20 20 M20 -20 L-20 20" stroke={SWP.nope} strokeWidth={10} strokeLinecap="round" />
+      </g>
+      <g transform={`translate(660 1384) scale(${dir > 0 ? 1 + 0.25 * Math.sin(Math.PI * Math.min(1, stamp)) : 1})`}>
+        <circle r={54} fill={CP.white} stroke={SWP.like} strokeWidth={8} />
+        <CHeart r={22} fill={SWP.like} />
+      </g>
+    </g>
+  );
+};
+const SwipeScene: React.FC<{ s: Swipe }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const dur = Math.round(s.seconds * FPS);
+  if (s.beat === "hook") {
+    return (
+      <AbsoluteFill>
+        <Sfx name="pop" at={PREROLL + 10} vol={0.4} />
+        <Sfx name="cine/plink" at={PREROLL + 26} vol={0.4} />
+        <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+          <rect width={1080} height={1920} fill={SWP.wall} filter="url(#fibre)" />
+          <rect x={-30} y={1420} width={1140} height={540} fill={SWP.floor} filter="url(#torn)" />
+          {/* the sofa back, Milo sitting, the seat over his legs, the arms */}
+          <rect x={110} y={1000} width={860} height={300} rx={40} fill={SWP.sofaDark} filter="url(#torn)" />
+          <CMilo x={540} y={1400} s={0.82} tote={false} />
+          <rect x={140} y={1250} width={800} height={170} fill={SWP.sofa} filter="url(#torn)" />
+          <rect x={70} y={1130} width={120} height={330} rx={36} fill={SWP.sofa} filter="url(#torn)" />
+          <rect x={890} y={1130} width={120} height={330} rx={36} fill={SWP.sofa} filter="url(#torn)" />
+          {/* the tote spilled on the floor beside him */}
+          <rect x={150} y={1500} width={140} height={120} fill={CP.kraft} filter="url(#torn)" transform="rotate(-10 220 1560)" />
+          <rect x={260} y={1530} width={96} height={70} fill={CP.white} filter="url(#tornS)" transform="rotate(12 308 1565)" />
+          {/* the phone in his hands, glowing */}
+          <ellipse cx={540} cy={1180} rx={150} ry={110} fill="#f6d9a0" opacity={0.18 + 0.06 * Math.sin(f / 6)} />
+          <g transform="translate(540 1190) rotate(-4)">
+            <rect x={-56} y={-96} width={112} height={180} rx={16} fill={SWP.phone} filter="url(#tornS)" />
+            <rect x={-46} y={-84} width={92} height={150} rx={10} fill="#f6d9a0" />
+            <g transform="translate(0 -6)"><CHeart r={20} /></g>
+          </g>
+          {/* little paper hearts drifting up from the phone */}
+          {[0, 1, 2, 3].map((k) => { const t = ((f + k * 19) % 76) / 76; return (
+            <g key={k} transform={`translate(${520 + (k - 1.5) * 70 + Math.sin(f / 9 + k) * 18} ${1080 - t * 380}) scale(${0.6 + 0.3 * (k % 2)})`} opacity={0.9 * (1 - t)}><CHeart r={24} fill={k % 2 ? CP.pink : CP.red} /></g>); })}
+        </svg>
+        <CHook lines={s.hook ?? [s.line]} red={s.red} y={300} size={84} />
+      </AbsoluteFill>
+    );
+  }
+  if (s.beat === "match") {
+    // the match card flies in again small, IT'S A MATCH stamps down, paper hearts burst out of the middle
+    const hit = 4;
+    const p = spring({ frame: f - hit, fps, config: { damping: 9, mass: 0.6 } });
+    return (
+      <AbsoluteFill>
+        <Sfx name="punch" at={hit} vol={0.55} />
+        <Sfx name="chime" at={hit + 6} vol={0.55} />
+        <Sfx name="cine/reveal" at={hit + 2} vol={0.4} />
+        <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+          <rect width={1080} height={1920} fill={CP.red} filter="url(#fibre)" />
+          {/* rays of torn paper */}
+          {Array.from({ length: 12 }).map((_, k) => (
+            <path key={k} d="M540 900 L 520 -400 L 560 -400 Z" fill={CP.pink} opacity={0.45} transform={`rotate(${k * 30 + f * 0.6} 540 900)`} />
+          ))}
+          {/* the burst */}
+          {Array.from({ length: 22 }).map((_, k) => {
+            const ang = (k / 22) * Math.PI * 2 + (k % 3) * 0.2;
+            const q = spring({ frame: f - hit - (k % 4), fps, config: { damping: 14, mass: 0.8 } });
+            const r = q * (300 + (k % 5) * 70) + Math.max(0, f - hit - 20) * 2;
+            return <g key={k} transform={`translate(${540 + Math.cos(ang) * r} ${900 + Math.sin(ang) * r * 1.2}) rotate(${(k % 7) * 20 - 60}) scale(${0.7 + (k % 3) * 0.35})`} opacity={q > 0.02 ? 1 : 0}>
+              <CHeart r={30} fill={[CP.white, CP.pink, SWP.gold, CP.cream][k % 4]} /></g>;
+          })}
+          <g transform={`translate(540 900) rotate(-6) scale(${f < hit ? 0 : 2.2 - 1.2 * p})`} opacity={Math.min(1, p * 3)}>
+            <rect x={-420} y={-190} width={840} height={380} fill={CP.cream} filter="url(#torn)" />
+            <text x={0} y={-30} textAnchor="middle" fontFamily="ArchivoBlack" fontSize={150} fill={CP.red}>IT'S A</text>
+            <text x={0} y={130} textAnchor="middle" fontFamily="ArchivoBlack" fontSize={150} fill={CP.red}>MATCH</text>
+          </g>
+        </svg>
+        <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+          {/* Milo pops up from the bottom, delighted */}
+          <g transform={`translate(0 ${(1 - spring({ frame: f - hit - 8, fps, config: { damping: 11, mass: 0.6 } })) * 500})`}><CMilo x={540} y={1760} s={0.62} tote={false} panic={0.5} talk={0.6} /></g>
+        </svg>
+      </AbsoluteFill>
+    );
+  }
+  // card
+  const bio = s.bio ?? [];
+  const swipeAt = s.swipeAt ?? Math.max(20, dur - 16);
+  const bioAt = s.bioAt ?? bio.map((_, i) => Math.round(10 + (i * (swipeAt - 34)) / Math.max(1, bio.length)));
+  const bioIn = (i: number) => spring({ frame: f - bioAt[i], fps, config: { damping: 12, mass: 0.5 } }) * (f >= bioAt[i] ? 1 : 0);
+  const stampAt = s.stampAt ?? swipeAt - 8;
+  const stamp = f >= stampAt ? spring({ frame: f - stampAt, fps, config: { damping: 10, mass: 0.5 } }) : 0;
+  const k = cease(f, swipeAt, swipeAt + 10);
+  const dir = s.dir === "right" ? 1 : -1;
+  // Milo's thumb: a navy sleeve and a hand coming up from the bottom, dragging the card
+  const thumbX = 720 + dir * 0 - (dir < 0 ? 380 : -60) * k + (dir > 0 ? -300 : 0) * (1 - k);
+  return (
+    <AbsoluteFill>
+      {bio.map((_, i) => <Sfx key={i} name="pencil_short" at={bioAt[i]} vol={0.3} />)}
+      <Sfx name="thud" at={stampAt} vol={0.5} />
+      <Sfx name="whoosh" at={swipeAt} vol={0.5} />
+      <Sfx name={dir < 0 ? "boop_lo" : "chime"} at={swipeAt + 2} vol={0.4} />
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        <rect width={1080} height={1920} fill={SWP.wall} filter="url(#fibre)" />
+        <SwPhone s={s} k={k} stamp={stamp} bioIn={bioIn} />
+        <g transform={`translate(${thumbX} ${1600 - 60 * Math.sin(Math.PI * k)}) rotate(${-20 + dir * 10 * k})`} filter="url(#torn)">
+          <rect x={-46} y={0} width={92} height={420} rx={30} fill={CP.navy} />
+          <rect x={-50} y={40} width={100} height={46} fill={CP.mustard} />
+          <circle cx={0} cy={-4} r={48} fill={CP.skin} />
+          <rect x={-16} y={-88} width={32} height={80} rx={16} fill={CP.skin} />
+        </g>
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
 export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
   applyLook(spec.look ?? "paper");
   const frame = useCurrentFrame();
@@ -7071,6 +7290,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "opening" ? <OpeningScene s={sc} /> :
       sc.type === "speedrun" ? <SpeedrunScene s={sc} /> :
       sc.type === "quiz" ? <QuizScene s={sc} /> :
+      sc.type === "swipe" ? <SwipeScene s={sc} /> :
       <EndScene s={sc} />;
   };
 
