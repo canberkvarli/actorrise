@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -7195,6 +7195,188 @@ const SwipeScene: React.FC<{ s: Swipe }> = ({ s }) => {
   );
 };
 
+// ---------- things casting is tired of seeing, 5 to 1 (2026-12-12, wildcard countdown list, noir look) ----------
+/** Milo in the casting chair for once: a desk lamp's cone on the black sheet, a stack of headshots, a CASTING
+ *  plate. Each item is a numbered card that punches in with a small ink drawing and the joke under it, then a
+ *  big OVERDONE stamp thuds down across it (the frame shakes). The turn: a blank card, "something short nobody
+ *  brings", and the stamp hangs in the air over it and never lands. Affectionate: every item is something the
+ *  viewer has done. Original drawings, no real people, no play named except Juliet. */
+type Casting = { type: "casting"; beat: "hook" | "item" | "turn"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  /** the countdown number (item) */ n?: number; /** the card's title and the joke under it */ title?: string; sub?: string;
+  /** the ink drawing on the card */ icon?: "slate" | "fridge" | "again" | "juliets" | "clock" | "blank";
+  /** scene frame the stamp lands; default 16 frames before the scene ends */ stampAt?: number };
+const CastingDesk: React.FC<{ hope?: number; panic?: number; lamp?: number; stand?: number }> = ({ hope = 0, panic = 0, lamp = 1, stand = 0 }) => {
+  const f = useCurrentFrame();
+  const flick = 0.92 + 0.08 * Math.sin(f / 5) * Math.sin(f / 13);
+  return (
+    <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+      <defs>
+        <radialGradient id="castCone" cx="0.5" cy="0" r="1">
+          <stop offset="0" stopColor="#f6d9a6" stopOpacity={0.34 * lamp * flick} />
+          <stop offset="0.7" stopColor="#f6d9a6" stopOpacity={0.06 * lamp} />
+          <stop offset="1" stopColor="#f6d9a6" stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      {/* the cone of the desk lamp over the desk */}
+      <path d="M800 1080 L 380 1460 L 1080 1460 L 1080 1240 Z" fill="url(#castCone)" />
+      {/* Milo behind the desk, in the casting chair */}
+      <Milo x={330} y={1235 - stand * 40} r={82} hope={hope} panic={panic} tilt={Math.sin(f / 14) * 3 + panic * 4} start={0} />
+      {/* the desk */}
+      <rect x={60} y={1330} width={960} height={300} rx={8} fill={PAPER_FILL} stroke={C.ink} strokeWidth={6} />
+      <path d="M60 1352 L 1020 1352" stroke={C.inkSoft} strokeWidth={4} />
+      <g transform="translate(330 1420)">
+        <rect x={-120} y={-34} width={240} height={68} rx={6} fill={PAGE} stroke={C.ink} strokeWidth={5} />
+        <text y={14} textAnchor="middle" fontFamily={F.type} fontSize={38} letterSpacing={8} fill={C.orange}>CASTING</text>
+      </g>
+      {/* the stack of headshots */}
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <g key={i} transform={`translate(${640 + (i % 2) * 6} ${1318 - i * 14}) rotate(${[-4, 3, -2, 5, -3, 1][i]})`}>
+          <rect x={-90} y={-20} width={180} height={26} fill={PAGE} stroke={C.ink} strokeWidth={4} />
+        </g>
+      ))}
+      <g transform="translate(646 1170) rotate(-3)">
+        <rect x={-74} y={-92} width={148} height={140} fill={PAGE} stroke={C.ink} strokeWidth={5} />
+        <circle cx={0} cy={-36} r={30} fill="none" stroke={C.inkSoft} strokeWidth={5} />
+        <path d="M-50 40 C -40 0, 40 0, 50 40" fill="none" stroke={C.inkSoft} strokeWidth={5} />
+      </g>
+      {/* the lamp */}
+      <g transform="translate(880 1330)">
+        <path d="M-50 0 L 50 0" stroke={C.ink} strokeWidth={10} strokeLinecap="round" />
+        <path d="M0 0 L 30 -150 L -60 -230" fill="none" stroke={C.ink} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M-60 -230 L -140 -250 L -110 -170 Z" fill={C.orange} stroke={C.ink} strokeWidth={6} strokeLinejoin="round" />
+        <circle cx={-118} cy={-196} r={12} fill="#fff3d6" opacity={flick * lamp} />
+      </g>
+    </svg>
+  );
+};
+const CastingIcon: React.FC<{ icon: Casting["icon"]; at: number }> = ({ icon, at }) => {
+  const f = useCurrentFrame();
+  const t = f - at;
+  if (t < 0) return null;
+  const k = C.ink, o = C.orange, s = C.inkSoft;
+  return (
+    <svg viewBox="-200 -110 400 220" style={{ width: 400, height: 220 }}>
+      {icon === "slate" && <g>
+        {/* a speech bubble whose lines keep coming */}
+        <path d="M-170 -90 L 170 -90 Q 186 -90, 186 -74 L 186 46 Q 186 62, 170 62 L -60 62 L -110 100 L -100 62 L -170 62 Q -186 62, -186 46 L -186 -74 Q -186 -90, -170 -90 Z" fill="none" stroke={k} strokeWidth={6} strokeLinejoin="round" />
+        {[0, 1, 2, 3].map((i) => <path key={i} d={`M-150 ${-56 + i * 32} L ${-150 + Math.min(300, Math.max(0, (t - 4 - i * 7) * 26))} ${-56 + i * 32}`} stroke={i === 3 ? o : s} strokeWidth={9} strokeLinecap="round" />)}
+      </g>}
+      {icon === "fridge" && <g>
+        {/* the open fridge glowing, the phone on a stack of yoghurts */}
+        <rect x={-150} y={-100} width={150} height={200} rx={10} fill="none" stroke={k} strokeWidth={6} />
+        <path d="M-150 -30 L 0 -30" stroke={k} strokeWidth={5} />
+        <path d={`M0 -100 L ${60 + 10 * Math.sin(t / 6)} -84 L ${60 + 10 * Math.sin(t / 6)} 86 L 0 100`} fill="none" stroke={k} strokeWidth={6} strokeLinejoin="round" />
+        <path d="M-140 -90 L -10 -90 L -10 90 L -140 90 Z" fill="#f6e7b0" opacity={0.25 + 0.1 * Math.sin(t / 3)} />
+        <path d="M-10 -40 L 190 -100 L 190 100 L -10 40 Z" fill="#f6e7b0" opacity={0.12} />
+        <rect x={110} y={-20} width={46} height={80} rx={8} fill="none" stroke={o} strokeWidth={6} />
+        <circle cx={133} cy={-6} r={5} fill={o} />
+      </g>}
+      {icon === "again" && <g>
+        {/* the restart arrow, three times */}
+        <path d="M-40 -60 A 70 70 0 1 0 30 -62" fill="none" stroke={k} strokeWidth={8} strokeLinecap="round" transform={`rotate(${-t * 9} -5 8)`} />
+        <path d="M14 -90 L 40 -60 L 6 -40" fill="none" stroke={k} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" transform={`rotate(${-t * 9} -5 8)`} />
+        <text x={110} y={40} textAnchor="middle" fontFamily={F.serif} fontWeight={600} fontSize={96} fill={o}>{`x${Math.min(3, 1 + Math.floor(t / 14))}`}</text>
+      </g>}
+      {icon === "juliets" && <g>
+        {/* five Juliets in a row, each with the same rose */}
+        {[0, 1, 2, 3, 4].map((i) => {
+          const p = Math.min(1, Math.max(0, (t - i * 4) / 6));
+          const x = -160 + i * 80;
+          return <g key={i} opacity={p} transform={`translate(${x} ${(1 - p) * 30})`}>
+            <circle cx={0} cy={-40} r={24} fill="none" stroke={k} strokeWidth={5} />
+            <path d="M-26 -48 C -30 0, -30 30, -34 60 M26 -48 C 30 0, 30 30, 34 60" fill="none" stroke={k} strokeWidth={5} strokeLinecap="round" />
+            <path d="M-30 80 L 0 10 L 30 80 Z" fill="none" stroke={k} strokeWidth={5} strokeLinejoin="round" />
+            <circle cx={20} cy={20} r={10} fill={o} />
+            <path d="M20 30 L 20 56" stroke={k} strokeWidth={4} />
+          </g>;
+        })}
+      </g>}
+      {icon === "clock" && <g>
+        {/* the stopwatch: 1:00 promised, running past 4:00 */}
+        <circle cx={-70} cy={10} r={86} fill="none" stroke={k} strokeWidth={7} />
+        <rect x={-86} y={-104} width={32} height={20} rx={4} fill={k} />
+        <path d={`M-70 10 L ${-70 + 66 * Math.sin(t / 3)} ${10 - 66 * Math.cos(t / 3)}`} stroke={o} strokeWidth={8} strokeLinecap="round" />
+        <circle cx={-70} cy={10} r={9} fill={k} />
+        <text x={110} y={-14} textAnchor="middle" fontFamily={F.serif} fontWeight={600} fontSize={54} fill={s}>1:00</text>
+        <path d="M58 -30 L 162 -30" stroke={o} strokeWidth={6} />
+        <text x={110} y={64} textAnchor="middle" fontFamily={F.serif} fontWeight={600} fontSize={72} fill={o}>{`${Math.min(4, 1 + Math.floor(t / 9))}:${String(Math.floor((t * 7) % 60)).padStart(2, "0")}`}</text>
+      </g>}
+      {icon === "blank" && <g>
+        <text x={0} y={50} textAnchor="middle" fontFamily={F.serif} fontWeight={600} fontSize={170} fill={o} opacity={0.6 + 0.4 * Math.sin(t / 5)}>?</text>
+      </g>}
+    </svg>
+  );
+};
+const CastingCard: React.FC<{ s: Casting; at: number }> = ({ s, at }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (f < at) return null;
+  const p = spring({ frame: f - at, fps, config: { damping: 11, mass: 0.5 } });
+  return (
+    <div style={{ position: "absolute", left: 110, width: 860, top: 470, height: 560, background: PAGE, border: `6px solid ${C.ink}`, borderRadius: 14,
+      boxShadow: "10px 12px 0 rgba(0,0,0,0.45)", transform: `rotate(${s.n ? [0, -1.5, 1.2, -1, 1.6, -1.2][s.n] : 1}deg) scale(${1.4 - 0.4 * p})`, opacity: Math.min(1, p * 2),
+      display: "flex", flexDirection: "column", alignItems: "center", paddingTop: 34 }}>
+      <div style={{ fontFamily: F.serif, fontWeight: 600, fontSize: (s.title ?? "").length > 22 ? 60 : 72, lineHeight: 1.05, color: C.ink, textAlign: "center", padding: "0 40px" }}>{s.title}</div>
+      <div style={{ marginTop: 14 }}><CastingIcon icon={s.icon} at={at + 6} /></div>
+      {s.sub && <div style={{ fontFamily: F.serifI, fontStyle: "italic", fontSize: 44, color: C.inkSoft, textAlign: "center", padding: "6px 40px 0", lineHeight: 1.15 }}>{s.sub}</div>}
+    </div>
+  );
+};
+const CastingStamp: React.FC<{ at: number; hover?: boolean }> = ({ at, hover }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (f < at) return null;
+  const p = hover ? spring({ frame: f - at, fps, config: { damping: 14, mass: 0.8 } }) : spring({ frame: f - at, fps, config: { damping: 10, mass: 0.55 } });
+  const lift = hover ? -305 * p + Math.sin((f - at) / 6) * 16 : 0;
+  const sc = hover ? 1 : 1.9 - 0.9 * p;
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top: hover ? 600 : 620, display: "flex", justifyContent: "center",
+      transform: `translateY(${lift}px) rotate(${hover ? -8 + Math.sin((f - at) / 9) * 3 : -11}deg) scale(${sc})`, opacity: hover ? Math.min(1, p * 2) : Math.min(1, p * 3) }}>
+      <div style={{ border: `14px solid ${C.orange}`, borderRadius: 16, padding: "14px 40px", fontFamily: F.serif, fontWeight: 600, fontSize: 112, letterSpacing: 4,
+        color: C.orange, background: hover ? "transparent" : "rgba(13,11,9,0.55)", boxShadow: hover ? "0 40px 30px rgba(0,0,0,0.45)" : "none" }}>OVERDONE</div>
+    </div>
+  );
+};
+const CastingScene: React.FC<{ s: Casting }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const total = Math.round(s.seconds * fps);
+  if (s.beat === "hook") {
+    return (
+      <AbsoluteFill>
+        <AbsoluteFill style={{ alignItems: "center", padding: "290px 70px 0" }}><Headline text={s.line} accent={s.accent ?? ""} color={C.ink} size={108} /></AbsoluteFill>
+        <CastingDesk />
+        <Sfx name="cine/switch" at={2} vol={0.5} />
+      </AbsoluteFill>
+    );
+  }
+  if (s.beat === "turn") {
+    return (
+      <AbsoluteFill>
+        <CastingCard s={{ ...s, title: s.title ?? "Something short nobody brings", icon: "blank" }} at={2} />
+        <CastingStamp at={8} hover />
+        <CastingDesk hope={1} stand={prog(f, 10, 26)} />
+        <Sfx name="riser" at={4} vol={0.4} />
+      </AbsoluteFill>
+    );
+  }
+  const hit = s.stampAt ?? Math.max(18, total - 16);
+  const shake = f >= hit && f < hit + 8 ? (8 - (f - hit)) * 2.2 : 0;
+  const np = spring({ frame: f, fps, config: { damping: 10, mass: 0.4 } });
+  return (
+    <AbsoluteFill style={{ transform: `translate(${Math.sin(f * 2.1) * shake}px, ${Math.cos(f * 2.7) * shake}px)` }}>
+      <div style={{ position: "absolute", top: 262, left: 110, fontFamily: F.serif, fontWeight: 600, fontSize: 190, lineHeight: 1, color: C.orange, transform: `scale(${1.5 - 0.5 * np})`, transformOrigin: "left top" }}>{s.n}</div>
+      <div style={{ position: "absolute", top: 330, left: 260, right: 110, fontFamily: F.type, fontSize: 40, letterSpacing: 6, color: C.inkSoft, textAlign: "right" }}>TIRED OF SEEING</div>
+      <CastingCard s={s} at={0} />
+      <CastingStamp at={hit} />
+      <CastingDesk panic={f >= hit ? 0.4 : 0} />
+      <Sfx name="pop" at={1} vol={0.45} />
+      <Sfx name="thud" at={hit} vol={0.85} />
+      <Sfx name="cine/impact" at={hit} vol={0.35} />
+    </AbsoluteFill>
+  );
+};
+
 export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
   applyLook(spec.look ?? "paper");
   const frame = useCurrentFrame();
@@ -7291,6 +7473,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "speedrun" ? <SpeedrunScene s={sc} /> :
       sc.type === "quiz" ? <QuizScene s={sc} /> :
       sc.type === "swipe" ? <SwipeScene s={sc} /> :
+      sc.type === "casting" ? <CastingScene s={sc} /> :
       <EndScene s={sc} />;
   };
 

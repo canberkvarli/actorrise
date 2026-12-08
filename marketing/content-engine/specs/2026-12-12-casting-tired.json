@@ -1,0 +1,779 @@
+{
+  "id": "2026-12-12-casting-tired",
+  "look": "noir",
+  "music": {
+    "style": "beat",
+    "volume": 0.22,
+    "drop": 7
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "Things casting is tired of seeing. Five to one.",
+        "say": "[playful] Things casting is tired of seeing. Five to one.",
+        "sub": false,
+        "at": 0.492,
+        "words": [
+          {
+            "w": "Things",
+            "s": 0.0,
+            "e": 0.212
+          },
+          {
+            "w": "casting",
+            "s": 0.212,
+            "e": 0.596
+          },
+          {
+            "w": "is",
+            "s": 0.596,
+            "e": 0.712
+          },
+          {
+            "w": "tired",
+            "s": 0.712,
+            "e": 0.971
+          },
+          {
+            "w": "of",
+            "s": 0.971,
+            "e": 1.067
+          },
+          {
+            "w": "seeing.",
+            "s": 1.067,
+            "e": 1.664
+          },
+          {
+            "w": "Five",
+            "s": 1.664,
+            "e": 1.923
+          },
+          {
+            "w": "to",
+            "s": 1.923,
+            "e": 2.019
+          },
+          {
+            "w": "one.",
+            "s": 2.019,
+            "e": 2.433
+          }
+        ],
+        "dur": 2.548
+      },
+      {
+        "text": "Five. The slate that turns into a TED talk. Name, agent, height, star sign.",
+        "say": "Five. The slate that turns into a TED talk. Name, agent, height, star sign.",
+        "sub": false,
+        "at": 2.925,
+        "words": [
+          {
+            "w": "Five.",
+            "s": 0.0,
+            "e": 0.432
+          },
+          {
+            "w": "The",
+            "s": 0.432,
+            "e": 0.538
+          },
+          {
+            "w": "slate",
+            "s": 0.538,
+            "e": 0.759
+          },
+          {
+            "w": "that",
+            "s": 0.759,
+            "e": 0.855
+          },
+          {
+            "w": "turns",
+            "s": 0.855,
+            "e": 1.096
+          },
+          {
+            "w": "into",
+            "s": 1.096,
+            "e": 1.249
+          },
+          {
+            "w": "a",
+            "s": 1.249,
+            "e": 1.298
+          },
+          {
+            "w": "TED",
+            "s": 1.298,
+            "e": 1.499
+          },
+          {
+            "w": "talk.",
+            "s": 1.499,
+            "e": 2.096
+          },
+          {
+            "w": "Name,",
+            "s": 2.096,
+            "e": 2.394
+          },
+          {
+            "w": "agent,",
+            "s": 2.394,
+            "e": 2.721
+          },
+          {
+            "w": "height,",
+            "s": 2.721,
+            "e": 2.932
+          },
+          {
+            "w": "star",
+            "s": 2.932,
+            "e": 3.192
+          },
+          {
+            "w": "sign.",
+            "s": 3.192,
+            "e": 3.538
+          }
+        ],
+        "dur": 3.653
+      },
+      {
+        "text": "Four. The self tape lit by the open fridge. You can hear it humming.",
+        "say": "[amused] Four. The self tape lit by the open fridge. You can hear it humming.",
+        "sub": false,
+        "at": 6.463,
+        "words": [
+          {
+            "w": "Four.",
+            "s": 0.0,
+            "e": 0.298
+          },
+          {
+            "w": "The",
+            "s": 0.298,
+            "e": 0.375
+          },
+          {
+            "w": "self",
+            "s": 0.375,
+            "e": 0.606
+          },
+          {
+            "w": "tape",
+            "s": 0.606,
+            "e": 0.818
+          },
+          {
+            "w": "lit",
+            "s": 0.818,
+            "e": 0.972
+          },
+          {
+            "w": "by",
+            "s": 0.972,
+            "e": 1.077
+          },
+          {
+            "w": "the",
+            "s": 1.077,
+            "e": 1.183
+          },
+          {
+            "w": "open",
+            "s": 1.183,
+            "e": 1.442
+          },
+          {
+            "w": "fridge.",
+            "s": 1.442,
+            "e": 1.895
+          },
+          {
+            "w": "You",
+            "s": 1.895,
+            "e": 2.001
+          },
+          {
+            "w": "can",
+            "s": 2.001,
+            "e": 2.087
+          },
+          {
+            "w": "hear",
+            "s": 2.087,
+            "e": 2.231
+          },
+          {
+            "w": "it",
+            "s": 2.231,
+            "e": 2.298
+          },
+          {
+            "w": "humming.",
+            "s": 2.298,
+            "e": 2.674
+          }
+        ],
+        "dur": 2.789
+      },
+      {
+        "text": "Three. Sorry, can I start again? On the first line. Three times.",
+        "say": "Three. Sorry, can I start again? On the first line. Three times.",
+        "sub": false,
+        "at": 9.137,
+        "words": [
+          {
+            "w": "Three.",
+            "s": 0.0,
+            "e": 0.249
+          },
+          {
+            "w": "Sorry,",
+            "s": 0.249,
+            "e": 0.509
+          },
+          {
+            "w": "can",
+            "s": 0.509,
+            "e": 0.595
+          },
+          {
+            "w": "I",
+            "s": 0.595,
+            "e": 0.682
+          },
+          {
+            "w": "start",
+            "s": 0.682,
+            "e": 0.923
+          },
+          {
+            "w": "again?",
+            "s": 0.923,
+            "e": 1.375
+          },
+          {
+            "w": "On",
+            "s": 1.375,
+            "e": 1.461
+          },
+          {
+            "w": "the",
+            "s": 1.461,
+            "e": 1.528
+          },
+          {
+            "w": "first",
+            "s": 1.528,
+            "e": 1.778
+          },
+          {
+            "w": "line.",
+            "s": 1.778,
+            "e": 2.096
+          },
+          {
+            "w": "Three",
+            "s": 2.096,
+            "e": 2.278
+          },
+          {
+            "w": "times.",
+            "s": 2.278,
+            "e": 2.634
+          }
+        ],
+        "dur": 2.749
+      },
+      {
+        "text": "Two. The fifth Juliet before lunch.",
+        "say": "Two. The fifth Juliet before lunch.",
+        "sub": false,
+        "at": 11.771,
+        "words": [
+          {
+            "w": "Two.",
+            "s": 0.0,
+            "e": 0.433
+          },
+          {
+            "w": "The",
+            "s": 0.433,
+            "e": 0.539
+          },
+          {
+            "w": "fifth",
+            "s": 0.539,
+            "e": 0.769
+          },
+          {
+            "w": "Juliet",
+            "s": 0.769,
+            "e": 1.106
+          },
+          {
+            "w": "before",
+            "s": 1.106,
+            "e": 1.375
+          },
+          {
+            "w": "lunch.",
+            "s": 1.375,
+            "e": 1.856
+          }
+        ],
+        "dur": 1.972
+      },
+      {
+        "text": "And number one. The one minute monologue that runs four.",
+        "say": "[excited] And number one. The one minute monologue that runs four.",
+        "sub": false,
+        "at": 13.627,
+        "words": [
+          {
+            "w": "And",
+            "s": 0.0,
+            "e": 0.105
+          },
+          {
+            "w": "number",
+            "s": 0.105,
+            "e": 0.308
+          },
+          {
+            "w": "one.",
+            "s": 0.308,
+            "e": 0.808
+          },
+          {
+            "w": "The",
+            "s": 0.808,
+            "e": 0.885
+          },
+          {
+            "w": "one",
+            "s": 0.885,
+            "e": 1.038
+          },
+          {
+            "w": "minute",
+            "s": 1.038,
+            "e": 1.25
+          },
+          {
+            "w": "monologue",
+            "s": 1.25,
+            "e": 1.635
+          },
+          {
+            "w": "that",
+            "s": 1.635,
+            "e": 1.75
+          },
+          {
+            "w": "runs",
+            "s": 1.75,
+            "e": 1.991
+          },
+          {
+            "w": "four.",
+            "s": 1.991,
+            "e": 2.5
+          }
+        ],
+        "dur": 2.615
+      },
+      {
+        "text": "Then someone walks in with something short that nobody brings, and the stamp just stays up there.",
+        "say": "[curious] Then someone walks in with something short that nobody brings, and the stamp just stays up there.",
+        "sub": false,
+        "at": 16.127,
+        "words": [
+          {
+            "w": "Then",
+            "s": 0.0,
+            "e": 0.182
+          },
+          {
+            "w": "someone",
+            "s": 0.182,
+            "e": 0.462
+          },
+          {
+            "w": "walks",
+            "s": 0.462,
+            "e": 0.682
+          },
+          {
+            "w": "in",
+            "s": 0.682,
+            "e": 0.827
+          },
+          {
+            "w": "with",
+            "s": 0.827,
+            "e": 0.942
+          },
+          {
+            "w": "something",
+            "s": 0.942,
+            "e": 1.212
+          },
+          {
+            "w": "short",
+            "s": 1.212,
+            "e": 1.462
+          },
+          {
+            "w": "that",
+            "s": 1.462,
+            "e": 1.558
+          },
+          {
+            "w": "nobody",
+            "s": 1.558,
+            "e": 1.856
+          },
+          {
+            "w": "brings,",
+            "s": 1.856,
+            "e": 2.385
+          },
+          {
+            "w": "and",
+            "s": 2.385,
+            "e": 2.472
+          },
+          {
+            "w": "the",
+            "s": 2.472,
+            "e": 2.548
+          },
+          {
+            "w": "stamp",
+            "s": 2.548,
+            "e": 2.846
+          },
+          {
+            "w": "just",
+            "s": 2.846,
+            "e": 3.0
+          },
+          {
+            "w": "stays",
+            "s": 3.0,
+            "e": 3.278
+          },
+          {
+            "w": "up",
+            "s": 3.278,
+            "e": 3.423
+          },
+          {
+            "w": "there.",
+            "s": 3.423,
+            "e": 4.068
+          }
+        ],
+        "dur": 4.183
+      },
+      {
+        "text": "In Ghost Light, Juliet says everyone brings this. The King in Love's Labour's Lost is one minute, and nobody brings him.",
+        "say": "[delighted] In Ghost Light, Juliet says everyone brings this. The King in Love's Labour's Lost is one minute, and nobody brings him.",
+        "sub": false,
+        "at": 20.454,
+        "words": [
+          {
+            "w": "In",
+            "s": 0.0,
+            "e": 0.096
+          },
+          {
+            "w": "Ghost",
+            "s": 0.096,
+            "e": 0.346
+          },
+          {
+            "w": "Light,",
+            "s": 0.346,
+            "e": 0.663
+          },
+          {
+            "w": "Juliet",
+            "s": 0.663,
+            "e": 1.038
+          },
+          {
+            "w": "says",
+            "s": 1.038,
+            "e": 1.298
+          },
+          {
+            "w": "everyone",
+            "s": 1.298,
+            "e": 1.692
+          },
+          {
+            "w": "brings",
+            "s": 1.692,
+            "e": 1.981
+          },
+          {
+            "w": "this.",
+            "s": 1.981,
+            "e": 2.577
+          },
+          {
+            "w": "The",
+            "s": 2.577,
+            "e": 2.683
+          },
+          {
+            "w": "King",
+            "s": 2.683,
+            "e": 2.942
+          },
+          {
+            "w": "in",
+            "s": 2.942,
+            "e": 3.058
+          },
+          {
+            "w": "Love's",
+            "s": 3.058,
+            "e": 3.365
+          },
+          {
+            "w": "Labour's",
+            "s": 3.365,
+            "e": 3.682
+          },
+          {
+            "w": "Lost",
+            "s": 3.682,
+            "e": 4.01
+          },
+          {
+            "w": "is",
+            "s": 4.01,
+            "e": 4.144
+          },
+          {
+            "w": "one",
+            "s": 4.144,
+            "e": 4.346
+          },
+          {
+            "w": "minute,",
+            "s": 4.346,
+            "e": 4.827
+          },
+          {
+            "w": "and",
+            "s": 4.827,
+            "e": 4.923
+          },
+          {
+            "w": "nobody",
+            "s": 4.923,
+            "e": 5.231
+          },
+          {
+            "w": "brings",
+            "s": 5.231,
+            "e": 5.5
+          },
+          {
+            "w": "him.",
+            "s": 5.5,
+            "e": 5.962
+          }
+        ],
+        "dur": 6.077
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "say": "[warmly] That's Ghost Light. Built by a working actor.",
+        "sub": false,
+        "at": 26.415,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.241
+          },
+          {
+            "w": "Ghost",
+            "s": 0.241,
+            "e": 0.538
+          },
+          {
+            "w": "Light.",
+            "s": 0.538,
+            "e": 1.048
+          },
+          {
+            "w": "Built",
+            "s": 1.048,
+            "e": 1.288
+          },
+          {
+            "w": "by",
+            "s": 1.288,
+            "e": 1.423
+          },
+          {
+            "w": "a",
+            "s": 1.423,
+            "e": 1.5
+          },
+          {
+            "w": "working",
+            "s": 1.5,
+            "e": 1.808
+          },
+          {
+            "w": "actor.",
+            "s": 1.808,
+            "e": 2.519
+          }
+        ],
+        "dur": 2.635
+      }
+    ],
+    "takes": [
+      {
+        "audio": "voice/2026-12-12-casting-tired/take00.mp3",
+        "at": 0.3,
+        "voice": "narrator"
+      }
+    ],
+    "take_at": 0.3,
+    "speed": 1.3
+  },
+  "scenes": [
+    {
+      "type": "casting",
+      "beat": "hook",
+      "seconds": 2.825,
+      "line": "Things casting is tired of seeing, 5 to 1.",
+      "accent": "tired"
+    },
+    {
+      "type": "casting",
+      "beat": "item",
+      "seconds": 3.538,
+      "line": "",
+      "in": "punch",
+      "n": 5,
+      "title": "The slate that becomes a TED talk",
+      "sub": "name, agent, height, star sign...",
+      "icon": "slate"
+    },
+    {
+      "type": "casting",
+      "beat": "item",
+      "seconds": 2.674,
+      "line": "",
+      "in": "punch",
+      "n": 4,
+      "title": "The self tape lit by the open fridge",
+      "sub": "you can hear it humming",
+      "icon": "fridge"
+    },
+    {
+      "type": "casting",
+      "beat": "item",
+      "seconds": 2.634,
+      "line": "",
+      "in": "punch",
+      "n": 3,
+      "title": "“Sorry, can I start again?”",
+      "sub": "on the first line, three times",
+      "icon": "again"
+    },
+    {
+      "type": "casting",
+      "beat": "item",
+      "seconds": 1.856,
+      "line": "",
+      "in": "punch",
+      "n": 2,
+      "title": "The fifth Juliet before lunch",
+      "sub": "same speech, same rose",
+      "icon": "juliets"
+    },
+    {
+      "type": "casting",
+      "beat": "item",
+      "seconds": 2.5,
+      "line": "",
+      "in": "punch",
+      "n": 1,
+      "title": "The one minute monologue",
+      "sub": "that runs four",
+      "icon": "clock"
+    },
+    {
+      "type": "casting",
+      "beat": "turn",
+      "seconds": 4.327,
+      "line": "",
+      "in": "cut",
+      "title": "Something short nobody brings",
+      "sub": "the stamp stays up"
+    },
+    {
+      "type": "screens",
+      "seconds": 5.911,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2026-12-12-casting-tired/juliet.png",
+          "at": 0,
+          "tap": {
+            "x": 0.6,
+            "y": 0.475,
+            "at": 42
+          }
+        },
+        {
+          "src": "story/2026-12-12-casting-tired/fresh.png",
+          "at": 80,
+          "tap": {
+            "x": 0.5,
+            "y": 0.33,
+            "at": 100
+          }
+        }
+      ]
+    }
+  ],
+  "source": {
+    "plan": "Callboard row 2026-12-12 (wildcard countdown list, backstage, look noir), the earliest planned row dated today or later on 2026-12-08 Istanbul",
+    "app": "Ghost Light web preview built from actorrise main apps/mobile (2e8d9e1) plus ghostlight-web/web-preview.patch (app.json platforms hunk re-applied by hand), demo account, 2026-12-08",
+    "flow": "flows/search-casting-tired.json: 'Juliet' comes back with lengths (1:03, 2:22) and the EVERYONE BRINGS THIS mark (the app's overdone mark, src/components/Marks.tsx, overdone score 70 and up); then 'a short funny classical comedy speech, under a minute', best pick King (Love's Labour's Lost, Shakespeare, public domain) 1 min, no mark",
+    "data": "select m.id, m.character_name, m.estimated_duration_seconds, m.overdone_score, p.title from monologues m join plays p on p.id=m.play_id where p.title ilike 'Love%s Labour%s Lost' and m.character_name ilike 'King%' -> 24974 King, 60s, overdone 0; Juliet pieces overdone up to 0.85",
+    "voice": "George (Kokoro bm_george, run from a Python 3.12 venv since kokoro needs < 3.13), one take at 1.3x, AI voice, labelled on every platform",
+    "new_scene_types": "casting (noir): hook over Milo in the casting chair behind a CASTING desk with a lamp and a headshot stack; item = a numbered card with an ink drawing and the joke, then an OVERDONE stamp thuds down with a shake; turn = a blank card, the stamp hangs in the air and never lands",
+    "end": "specs/2026-12-12-casting-tired-end.json, joined with scripts/join.sh",
+    "feature": "search",
+    "buffer": {
+      "tiktok": "6b17ac9b7206e7ff62133e08",
+      "instagram": "6b17ac9cee2d0d48821e3bbf",
+      "youtube": "6b17ac9cee2d0d48821e3fd2"
+    }
+  },
+  "captions": {
+    "tiktok": "see Buffer draft 6b17ac9b7206e7ff62133e08",
+    "youtube_title": "Things casting is tired of seeing, 5 to 1. #shorts",
+    "instagram": "see Buffer draft 6b17ac9cee2d0d48821e3bbf"
+  },
+  "cover_ms": 500
+}

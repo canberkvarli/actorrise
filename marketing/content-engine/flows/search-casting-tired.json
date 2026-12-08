@@ -1,0 +1,94 @@
+{
+  "start": "/saves",
+  "lead": 600,
+  "note": "2026-12-12 things casting is tired of seeing: the real Ghost Light search (web preview, demo account). Juliet comes back marked EVERYONE BRINGS THIS with its length; then something short and funny nobody brings, from the plays.",
+  "steps": [
+    {
+      "wait": 3000
+    },
+    {
+      "click": {
+        "css": "a[href='/search']"
+      }
+    },
+    {
+      "waitFor": "under 2 min"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": {
+        "css": "input"
+      }
+    },
+    {
+      "type": "Juliet",
+      "into": {
+        "css": "input"
+      },
+      "delay": 60
+    },
+    {
+      "blur": true
+    },
+    {
+      "wait": 400
+    },
+    {
+      "click": {
+        "css": "[aria-label='Search']"
+      }
+    },
+    {
+      "waitFor": "monologues."
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "shot": "juliet"
+    },
+    {
+      "click": {
+        "css": "a[href='/search']"
+      }
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "click": {
+        "css": "input"
+      }
+    },
+    {
+      "type": "a short funny classical comedy speech, under a minute",
+      "into": {
+        "css": "input"
+      },
+      "delay": 60
+    },
+    {
+      "blur": true
+    },
+    {
+      "wait": 400
+    },
+    {
+      "click": {
+        "css": "[aria-label='Search']"
+      }
+    },
+    {
+      "waitFor": "monologues."
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "shot": "fresh"
+    }
+  ],
+  "tail": 300
+}
