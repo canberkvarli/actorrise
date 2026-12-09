@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -7377,6 +7377,195 @@ const CastingScene: React.FC<{ s: Casting }> = ({ s }) => {
   );
 };
 
+// ---------- THE AUDITION, a horror trailer parody (2026-12-13, wildcard, midnight look) ----------
+/** A trailer for a horror film that is just an audition. A dark hallway in one point perspective (doors down
+ *  both walls, a fluorescent tube that flickers, the audition room's door at the end with light under it), the
+ *  camera pushing slowly in. hook = "COMING THIS WINTER" over the hall and THE AUDITION big from frame 0;
+ *  milo = Milo in the hallway gripping his tote, his scarf caught in the door behind him; card = the hall goes
+ *  near black and a line every actor has heard crashes in on a heartbeat, Milo's face sweats a little more each
+ *  time (n = 1..4); door = the door at the end creaks open, light spills down the floor, "Next."; title = THE
+ *  AUDITION and a rating box, RATED F for fear. Original drawings, no play named, Milo is the only actor. */
+type Trailer = { type: "trailer"; beat: "hook" | "milo" | "card" | "door" | "title"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  /** card: the line on the card, and which card it is (1..4, Milo sweats more) */ quote?: string; n?: number;
+  /** the slow push on the hall over this scene, from and to (1 = the whole corridor) */ z?: [number, number];
+  /** small type over the scene (milo: "ONE ACTOR." etc. as they are said) */ chyron?: string[]; chyronAt?: number[] };
+const VPX = 540, VPY = 820;
+const TrailerHall: React.FC<{ z: number; open?: number; dim?: number }> = ({ z, open = 0, dim = 0 }) => {
+  const f = useCurrentFrame();
+  // the fluorescent tube: mostly on, a stutter now and then
+  const flick = (Math.sin(f * 1.7) > 0.93 || (f % 53 > 47 && f % 53 < 50)) ? 0.25 : 1;
+  const wall = "#141a30", wall2 = "#10152a", floor = "#0b0f1f", line = "rgba(243,239,230,0.28)";
+  const sideDoor = (x0: number, x1: number, left: boolean) => {
+    // a door on a side wall between x0 and x1 (screen x), drawn in perspective toward the vanishing point
+    const yTop = (x: number) => VPY - 180 + (left ? (400 - x) : (x - 680)) * ((180 + 570) / 400) * 0.62;
+    const yBot = (x: number) => VPY + 180 + (left ? (400 - x) : (x - 680)) * (500 / 400);
+    return <path d={`M${x0} ${yTop(x0) + 40} L ${x1} ${yTop(x1) + 40 * (x1 / x0 > 1 ? 1 : 1)} L ${x1} ${yBot(x1)} L ${x0} ${yBot(x0)} Z`} fill="#1c2440" stroke={line} strokeWidth={4} />;
+  };
+  return (
+    <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+      <defs>
+        <linearGradient id="trSpill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#f2b75b" stopOpacity={0.55} />
+          <stop offset="1" stopColor="#f2b75b" stopOpacity={0} />
+        </linearGradient>
+        <radialGradient id="trTube" cx="0.5" cy="0" r="1">
+          <stop offset="0" stopColor="#dfe8ff" stopOpacity={0.28} />
+          <stop offset="1" stopColor="#dfe8ff" stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      <g transform={`translate(${VPX} ${VPY}) scale(${z}) translate(${-VPX} ${-VPY})`}>
+        {/* ceiling, walls, floor */}
+        <path d="M-400 -200 L 1480 -200 L 680 640 L 400 640 Z" fill={wall2} />
+        <path d="M-400 -200 L 400 640 L 400 1000 L -400 2200 Z" fill={wall} />
+        <path d="M1480 -200 L 680 640 L 680 1000 L 1480 2200 Z" fill={wall} />
+        <path d="M-400 2200 L 400 1000 L 680 1000 L 1480 2200 Z" fill={floor} />
+        {[400, 680].map((x) => <path key={x} d={`M${x} 640 L ${x} 1000`} stroke={line} strokeWidth={4} />)}
+        <path d="M-400 -200 L 400 640 M1480 -200 L 680 640 M-400 2200 L 400 1000 M1480 2200 L 680 1000" stroke={line} strokeWidth={4} />
+        {/* doors down both walls */}
+        {sideDoor(120, 250, true)}{sideDoor(300, 360, true)}
+        {sideDoor(960, 830, false)}{sideDoor(780, 720, false)}
+        {/* a row of empty plastic chairs along the left wall */}
+        {[0, 1, 2].map((i) => { const x = 60 + i * 95, y = 1330 - i * 105, k = 1 - i * 0.22; return (
+          <g key={i} transform={`translate(${x} ${y}) scale(${k})`}>
+            <path d="M0 0 L 90 0 L 90 -120 L 0 -110 Z M0 0 L 0 90 M90 0 L 90 90" fill="none" stroke={line} strokeWidth={6} strokeLinejoin="round" />
+          </g>); })}
+        {/* the fluorescent tubes */}
+        {[0, 1].map((i) => { const y = 150 + i * 260, w = 300 - i * 150; return (
+          <g key={i} opacity={i === 0 ? flick : 1}>
+            <rect x={VPX - w / 2} y={y} width={w} height={14 - i * 5} rx={6} fill="#eef3ff" opacity={0.85} />
+            <path d={`M${VPX - w / 2} ${y + 14} L ${VPX - w * 1.3} ${y + 600} L ${VPX + w * 1.3} ${y + 600} L ${VPX + w / 2} ${y + 14} Z`} fill="url(#trTube)" />
+          </g>); })}
+        {/* the audition room's door at the end: light behind it, light under it */}
+        <rect x={470} y={760} width={140} height={240} fill="#f6d9a6" opacity={0.2 + 0.8 * open} />
+        <path d={`M470 1000 L 610 1000 L ${610 + 260 * open} 1500 L ${470 - 260 * open} 1500 Z`} fill="url(#trSpill)" opacity={open} />
+        <g transform={`translate(470 0) scale(${1 - 0.82 * open} 1) translate(-470 0)`}>
+          <rect x={470} y={760} width={140} height={240} fill="#222b4d" stroke={line} strokeWidth={4} />
+          <circle cx={592} cy={884} r={6} fill={C.orange} />
+          <rect x={505} y={800} width={70} height={46} fill="#f6d9a6" opacity={0.18} />
+        </g>
+        <rect x={470} y={993} width={140} height={7} fill="#f2b75b" opacity={0.8 + 0.2 * Math.sin(f / 4)} />
+      </g>
+      {/* vignette and the dark */}
+      <rect x={0} y={0} width={1080} height={1920} fill="#05060d" opacity={dim} />
+    </svg>
+  );
+};
+/** Letterbox bars, a film's grain and a vignette over every trailer scene. */
+const TrailerFrame: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(0,0,0,0.65) 100%)" }} />
+      <AbsoluteFill style={{ opacity: 0.08, backgroundImage: "radial-gradient(circle, #ffffff 1px, transparent 1.4px)", backgroundSize: "7px 9px", backgroundPosition: `${(f * 37) % 7}px ${(f * 53) % 9}px` }} />
+    </AbsoluteFill>
+  );
+};
+const TrailerScene: React.FC<{ s: Trailer }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const total = Math.max(1, Math.round(s.seconds * fps));
+  const [z0, z1] = s.z ?? [1, 1.08];
+  const z = z0 + (z1 - z0) * Math.min(1, f / total);
+  if (s.beat === "hook") {
+    return (
+      <AbsoluteFill>
+        <TrailerHall z={z} dim={0.25} />
+        <TrailerFrame />
+        <div style={{ position: "absolute", top: 330, left: 70, right: 70, textAlign: "center", fontFamily: F.type, fontSize: 46, letterSpacing: 12, color: C.ink, opacity: 0.85 }}>COMING THIS WINTER</div>
+        <div style={{ position: "absolute", top: 400, left: 50, right: 50, textAlign: "center", fontFamily: F.serif, fontWeight: 600, fontSize: 150, lineHeight: 1, letterSpacing: 4, color: C.orange,
+          textShadow: "0 0 40px rgba(242,183,91,0.35)", transform: `scale(${1 + 0.03 * Math.min(1, f / total)})` }}>THE<br />AUDITION</div>
+        <Sfx name="cine/room" at={0} vol={0.5} frames={total} />
+        <Sfx name="cine/heartbeat" at={Math.round(total * 0.55)} vol={0.8} />
+      </AbsoluteFill>
+    );
+  }
+  if (s.beat === "milo") {
+    const grip = 0.5 + 0.5 * Math.sin(f / 3);
+    return (
+      <AbsoluteFill>
+        <TrailerHall z={z} dim={0.15} />
+        <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+          {/* the door behind him, shut on the end of his scarf */}
+          <rect x={690} y={760} width={250} height={700} fill="#1c2440" stroke="rgba(243,239,230,0.4)" strokeWidth={6} />
+          <circle cx={712} cy={1120} r={9} fill={C.orange} />
+          <path d={`M480 1080 C 560 ${1110 + 8 * Math.sin(f / 5)}, 640 ${1140 - 6 * Math.sin(f / 7)}, 694 1150`} fill="none" stroke={MUSTARD} strokeWidth={30} strokeLinecap="round" />
+          <path d="M694 1150 L 700 1150" stroke={C.ink} strokeWidth={6} />
+          <MiloStanding x={430} y={980} start={0} />
+          <Milo x={430} y={980} r={84} panic={0.5} tilt={Math.sin(f / 9) * 2} tote={[300 + grip * 2, 1330]} />
+        </svg>
+        <TrailerFrame />
+        {(s.chyron ?? []).map((c, i) => {
+          const at = (s.chyronAt ?? [])[i] ?? i * 20;
+          const nextAt = (s.chyronAt ?? [])[i + 1] ?? total + 1;
+          if (f < at || f >= nextAt) return null;
+          const p = spring({ frame: f - at, fps, config: { damping: 12, mass: 0.4 } });
+          return <div key={i} style={{ position: "absolute", top: 330, left: 70, right: 70, textAlign: "center", fontFamily: F.serif, fontWeight: 600, fontSize: 92, color: C.ink,
+            letterSpacing: 6, opacity: p, transform: `scale(${1.25 - 0.25 * p})` }}>{c}</div>;
+        })}
+        {(s.chyronAt ?? []).map((a, i) => <Sfx key={i} name="cine/impact" at={a} vol={0.25} />)}
+      </AbsoluteFill>
+    );
+  }
+  if (s.beat === "card") {
+    const n = s.n ?? 1;
+    const p = spring({ frame: f, fps, config: { damping: 10, mass: 0.45 } });
+    const shake = f < 7 ? (7 - f) * 3 : 0;
+    const q = s.quote ?? "";
+    return (
+      <AbsoluteFill style={{ transform: `translate(${Math.sin(f * 2.3) * shake}px, ${Math.cos(f * 2.9) * shake}px)` }}>
+        <TrailerHall z={z} dim={0.82} />
+        <TrailerFrame />
+        <div style={{ position: "absolute", top: 470, left: 80, right: 80, textAlign: "center", fontFamily: F.serifI, fontStyle: "italic", fontSize: q.length > 30 ? 96 : 116, lineHeight: 1.08, color: C.ink,
+          opacity: Math.min(1, p * 1.6) * (f % 41 === 40 ? 0.4 : 1), transform: `scale(${1.35 - 0.35 * p})`, textShadow: "0 0 30px rgba(243,239,230,0.25)" }}>{"“"}{q}{"”"}</div>
+        <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+          <Milo x={540} y={1250} r={92} panic={Math.min(1, 0.25 * n)} tilt={Math.sin(f / 2) * n} />
+          {/* the sweat, one more drop every card */}
+          {Array.from({ length: n }).map((_, i) => {
+            const t = ((f + i * 9) % 26) / 26;
+            return <path key={i} d={`M${470 + i * 44} ${1170 + t * 70} q -10 18 0 26 q 10 -8 0 -26 Z`} fill="#9fd0ff" opacity={1 - t} />;
+          })}
+        </svg>
+        <Sfx name="cine/heartbeat" at={0} vol={0.95} />
+        <Sfx name="thud" at={0} vol={0.5} />
+      </AbsoluteFill>
+    );
+  }
+  if (s.beat === "door") {
+    const open = prog(f, 4, 26);
+    const p = spring({ frame: f - 22, fps, config: { damping: 12, mass: 0.5 } });
+    return (
+      <AbsoluteFill>
+        <TrailerHall z={z} open={open} dim={0.1} />
+        <TrailerFrame />
+        {f >= 22 && <div style={{ position: "absolute", top: 380, left: 70, right: 70, textAlign: "center", fontFamily: F.serif, fontWeight: 600, fontSize: 170, color: "#f6d9a6",
+          opacity: p, transform: `scale(${1.4 - 0.4 * p})`, textShadow: "0 0 60px rgba(242,183,91,0.6)" }}>{"“"}Next.{"”"}</div>}
+        <Sfx name="slide" at={3} vol={0.6} />
+        <Sfx name="cine/reveal" at={6} vol={0.45} />
+        <Sfx name="cine/impact" at={22} vol={0.5} />
+      </AbsoluteFill>
+    );
+  }
+  // title
+  const p = spring({ frame: f, fps, config: { damping: 14, mass: 0.6 } });
+  const r = spring({ frame: f - 16, fps, config: { damping: 12, mass: 0.5 } });
+  return (
+    <AbsoluteFill style={{ background: "#05060d" }}>
+      <TrailerFrame />
+      <div style={{ position: "absolute", top: 420, left: 40, right: 40, textAlign: "center", fontFamily: F.serif, fontWeight: 600, fontSize: 158, lineHeight: 1, letterSpacing: 6, color: C.orange,
+        opacity: p, transform: `scale(${1.12 - 0.12 * p + 0.03 * Math.min(1, f / total)})`, textShadow: "0 0 50px rgba(242,183,91,0.4)" }}>THE<br />AUDITION</div>
+      {f >= 16 && <div style={{ position: "absolute", top: 860, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: r, transform: `scale(${1.3 - 0.3 * r})` }}>
+        <div style={{ border: `5px solid ${C.ink}`, display: "flex", alignItems: "stretch", fontFamily: F.type, color: C.ink }}>
+          <div style={{ fontSize: 130, lineHeight: 1, padding: "10px 28px", borderRight: `5px solid ${C.ink}`, fontFamily: F.serif, fontWeight: 600 }}>F</div>
+          <div style={{ fontSize: 40, lineHeight: 1.25, padding: "18px 26px", letterSpacing: 3, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+            <span>RATED F</span><span>FOR FEAR</span><span style={{ fontSize: 30, opacity: 0.7 }}>and one cold read</span></div>
+        </div>
+      </div>}
+      <Sfx name="cine/impact" at={0} vol={0.8} />
+      <Sfx name="thud" at={16} vol={0.6} />
+    </AbsoluteFill>
+  );
+};
+
 export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
   applyLook(spec.look ?? "paper");
   const frame = useCurrentFrame();
@@ -7474,6 +7663,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "quiz" ? <QuizScene s={sc} /> :
       sc.type === "swipe" ? <SwipeScene s={sc} /> :
       sc.type === "casting" ? <CastingScene s={sc} /> :
+      sc.type === "trailer" ? <TrailerScene s={sc} /> :
       <EndScene s={sc} />;
   };
 

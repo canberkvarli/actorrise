@@ -16,6 +16,7 @@ reveal, and seasonal sounds from November on.
   pizzicato sneaky plucked strings, glockenspiel, timpani. Comedy, mischief, "bring something funny".
   build     piano ostinato, strings that swell, drums land on the payoff. Then vs now, late nights.
   festive   celesta, sleigh bells, music box. November and December.
+  dread     low string drone, a lub-dub heartbeat, a music-box note. Horror trailer parodies.
 
 The tempo is bent so the drop lands exactly on a scene start (default: the stage scene if
 there is one, else the end card), and every camera move gets a short swell into the cut.
@@ -214,6 +215,10 @@ STYLES = {
                 bass=[45, 42, 38, 40]),
     "felt": dict(bpm=64, swing=0.0, prog=[[57, 60, 64], [53, 57, 60, 64], [48, 52, 55, 59], [55, 59, 62]],
                  bass=[45, 41, 48, 43]),
+    # dread (2026-12-13, the horror trailer parody): a held low string drone on minor chords, a slow
+    # lub-dub heartbeat on timpani and kick every bar, now and then one high music-box note, no melody.
+    # From the drop (the turn to the app) it lifts to a soft major chord and lands on the knock.
+    "dread": dict(bpm=64, swing=0.0, prog=[[57, 60, 64], [56, 60, 63], [57, 60, 64], [53, 57, 60]], bass=[33, 32, 33, 29]),
     "festive": dict(bpm=118, swing=0.0, prog=[[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]],
                     bass=[48, 45, 41, 43]),
 }
@@ -401,6 +406,18 @@ def compose(spec):
             if post:
                 mx.chord("pad", "string_ensemble_1", [n - 12 for n in ch], tb, bar, 0.07, strum=0)
 
+        elif style == "dread":
+            if b < bars_pre:
+                mx.chord("pad", "string_ensemble_1", [n - 12 for n in ch], tb, bar * 1.05, 0.20 + 0.06 * lift, 0.0, strum=0.0)
+                mx.note("bass", "acoustic_bass", bs, tb, bar * 1.05, 0.34, -0.1)
+                for x in (0, 0.42):  # lub-dub
+                    mx.note("drums", "timpani", bs, tb + x * beat, beat * 0.9, 0.5 if x == 0 else 0.34)
+                    mx.add("drums", tb + x * beat, kick(0.7), 0.42 if x == 0 else 0.3)
+                if b % 2 == 1:
+                    mx.note("lead", "music_box", int(rng.choice([81, 84, 88])), tb + float(rng.choice([1.5, 2.5])) * beat, beat * 2, 0.12, float(rng.uniform(-0.5, 0.5)))
+            else:
+                mx.chord("pad", "string_ensemble_1", [57, 61, 64, 69], tb, bar * 1.05, 0.10, 0.0, strum=0.0)
+
         elif style == "festive":
             arp = [ch[0] + 12, ch[1] + 12, ch[2] + 12, ch[1] + 12] * 2
             for k, n in enumerate(arp):
@@ -427,7 +444,7 @@ def compose(spec):
         mx.add("fx", t_drop, kick(1.3), 0.9)
     if style in ("build", "pizzicato"):
         mx.note("fx", "timpani", S["bass"][bars_pre % 4] - 12 if S["bass"][bars_pre % 4] > 40 else S["bass"][bars_pre % 4], t_drop, 1.5, 0.6)
-    if style in ("wood", "pulse", "bed", "beat"):  # the knock the Ghost Light icon lands on (the Earnest ending, Canberk loves it)
+    if style in ("wood", "pulse", "bed", "beat", "dread"):  # the knock the Ghost Light icon lands on (the Earnest ending, Canberk loves it)
         mx.note("fx", "woodblock", 72, t_drop, 0.4, 0.4, 0)
         mx.note("fx", "kalimba", S["prog"][0][-1] + 12, t_drop + 0.55, 0.8, 0.22, 0.2)
         mx.note("fx", "kalimba", S["prog"][0][-1] + 19, t_drop + 1.1, 0.8, 0.2, -0.2)
@@ -437,7 +454,7 @@ def compose(spec):
     # too much shoosh). The drop keeps its riser.
     # Last chord rings out under the end card.
     mx.chord("keys", {"sunny": "electric_piano_1", "pizzicato": "orchestral_harp", "build": "acoustic_grand_piano",
-                      "festive": "music_box", "felt": "acoustic_grand_piano", "pulse": "celesta", "wood": "marimba", "bed": "marimba", "beat": "marimba"}[style], [72, 79] if style == "pulse" else [60, 64, 67, 72] if style == "felt" else S["prog"][0], t_drop if style in ("wood", "pulse", "bed", "beat") else max(t_drop, total - 1.6), 1.8, 0.2 if style == "pulse" else 0.3)
+                      "festive": "music_box", "felt": "acoustic_grand_piano", "pulse": "celesta", "wood": "marimba", "bed": "marimba", "beat": "marimba", "dread": "marimba"}[style], [72, 79] if style == "pulse" else [60, 64, 67, 72] if style == "felt" else [61, 64, 69] if style == "dread" else S["prog"][0], t_drop if style in ("wood", "pulse", "bed", "beat", "dread") else max(t_drop, total - 1.6), 1.8, 0.2 if style == "pulse" else 0.3)
 
     # Bus processing: the intro is filtered and opens up on the drop.
     n = mx.n

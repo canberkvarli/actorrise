@@ -1,0 +1,20 @@
+{
+  "start": "/saves",
+  "lead": 600,
+  "note": "2026-12-13 THE AUDITION, horror trailer parody: the real Ghost Light search (web preview, demo account). In the hallway, Milo describes what he needs and gets matches with their lengths; the top pick opens.",
+  "steps": [
+    { "wait": 3000 },
+    { "click": { "css": "a[href='/search']" } },
+    { "waitFor": "under 2 min" },
+    { "wait": 800 },
+    { "click": { "css": "input" } },
+    { "type": "something funny for an audition, under a minute", "into": { "css": "input" }, "delay": 60 },
+    { "blur": true },
+    { "wait": 400 },
+    { "click": { "css": "[aria-label='Search']" } },
+    { "waitFor": "monologues." },
+    { "wait": 2500 },
+    { "shot": "results" }
+  ],
+  "tail": 300
+}

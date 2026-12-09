@@ -1,0 +1,650 @@
+{
+  "id": "2026-12-13-the-audition",
+  "look": "midnight",
+  "music": {
+    "style": "dread",
+    "volume": 0.26,
+    "drop": 8
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "Coming this winter. The audition.",
+        "say": "[ominous] Coming this winter. The audition.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 0.508,
+        "words": [
+          {
+            "w": "Coming",
+            "s": 0.0,
+            "e": 0.25
+          },
+          {
+            "w": "this",
+            "s": 0.25,
+            "e": 0.417
+          },
+          {
+            "w": "winter.",
+            "s": 0.417,
+            "e": 1.021
+          },
+          {
+            "w": "The",
+            "s": 1.021,
+            "e": 1.125
+          },
+          {
+            "w": "audition.",
+            "s": 1.125,
+            "e": 1.604
+          }
+        ],
+        "dur": 1.729
+      },
+      {
+        "text": "One actor. One tote bag. One monologue he learned on the bus.",
+        "say": "One actor. One tote bag. One monologue he learned on the bus.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 2.363,
+        "words": [
+          {
+            "w": "One",
+            "s": 0.0,
+            "e": 0.188
+          },
+          {
+            "w": "actor.",
+            "s": 0.188,
+            "e": 0.625
+          },
+          {
+            "w": "One",
+            "s": 0.625,
+            "e": 0.812
+          },
+          {
+            "w": "tote",
+            "s": 0.812,
+            "e": 1.062
+          },
+          {
+            "w": "bag.",
+            "s": 1.062,
+            "e": 1.562
+          },
+          {
+            "w": "One",
+            "s": 1.562,
+            "e": 1.75
+          },
+          {
+            "w": "monologue",
+            "s": 1.75,
+            "e": 2.115
+          },
+          {
+            "w": "he",
+            "s": 2.115,
+            "e": 2.208
+          },
+          {
+            "w": "learned",
+            "s": 2.208,
+            "e": 2.447
+          },
+          {
+            "w": "on",
+            "s": 2.447,
+            "e": 2.532
+          },
+          {
+            "w": "the",
+            "s": 2.532,
+            "e": 2.604
+          },
+          {
+            "w": "bus.",
+            "s": 2.604,
+            "e": 3.188
+          }
+        ],
+        "dur": 3.312
+      },
+      {
+        "text": "Whenever you're ready.",
+        "say": "Whenever you're ready.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 5.75,
+        "words": [
+          {
+            "w": "Whenever",
+            "s": 0.0,
+            "e": 0.292
+          },
+          {
+            "w": "you're",
+            "s": 0.292,
+            "e": 0.438
+          },
+          {
+            "w": "ready.",
+            "s": 0.438,
+            "e": 0.718
+          }
+        ],
+        "dur": 0.843
+      },
+      {
+        "text": "Do you have something contemporary?",
+        "say": "Do you have something contemporary?",
+        "sub": false,
+        "voice": "narrator",
+        "at": 7.118,
+        "words": [
+          {
+            "w": "Do",
+            "s": 0.0,
+            "e": 0.104
+          },
+          {
+            "w": "you",
+            "s": 0.104,
+            "e": 0.188
+          },
+          {
+            "w": "have",
+            "s": 0.188,
+            "e": 0.323
+          },
+          {
+            "w": "something",
+            "s": 0.323,
+            "e": 0.636
+          },
+          {
+            "w": "contemporary?",
+            "s": 0.636,
+            "e": 1.448
+          }
+        ],
+        "dur": 1.573
+      },
+      {
+        "text": "Can you do it again, but funnier?",
+        "say": "Can you do it again, but funnier?",
+        "sub": false,
+        "voice": "narrator",
+        "at": 9.017,
+        "words": [
+          {
+            "w": "Can",
+            "s": 0.0,
+            "e": 0.115
+          },
+          {
+            "w": "you",
+            "s": 0.115,
+            "e": 0.208
+          },
+          {
+            "w": "do",
+            "s": 0.208,
+            "e": 0.323
+          },
+          {
+            "w": "it",
+            "s": 0.323,
+            "e": 0.385
+          },
+          {
+            "w": "again,",
+            "s": 0.385,
+            "e": 0.636
+          },
+          {
+            "w": "but",
+            "s": 0.636,
+            "e": 0.781
+          },
+          {
+            "w": "funnier?",
+            "s": 0.781,
+            "e": 1.208
+          }
+        ],
+        "dur": 1.333
+      },
+      {
+        "text": "We're running a little behind.",
+        "say": "We're running a little behind.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 10.675,
+        "words": [
+          {
+            "w": "We're",
+            "s": 0.0,
+            "e": 0.125
+          },
+          {
+            "w": "running",
+            "s": 0.125,
+            "e": 0.365
+          },
+          {
+            "w": "a",
+            "s": 0.365,
+            "e": 0.406
+          },
+          {
+            "w": "little",
+            "s": 0.406,
+            "e": 0.625
+          },
+          {
+            "w": "behind.",
+            "s": 0.625,
+            "e": 1.271
+          }
+        ],
+        "dur": 1.396
+      },
+      {
+        "text": "And then the door opens. Next.",
+        "say": "And then the door opens. Next.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 12.396,
+        "words": [
+          {
+            "w": "And",
+            "s": 0.0,
+            "e": 0.115
+          },
+          {
+            "w": "then",
+            "s": 0.115,
+            "e": 0.24
+          },
+          {
+            "w": "the",
+            "s": 0.24,
+            "e": 0.312
+          },
+          {
+            "w": "door",
+            "s": 0.312,
+            "e": 0.521
+          },
+          {
+            "w": "opens.",
+            "s": 0.521,
+            "e": 1.177
+          },
+          {
+            "w": "Next.",
+            "s": 1.177,
+            "e": 1.688
+          }
+        ],
+        "dur": 1.812
+      },
+      {
+        "text": "The audition. Rated F, for fear.",
+        "say": "The audition. Rated F, for fear.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 14.433,
+        "words": [
+          {
+            "w": "The",
+            "s": 0.0,
+            "e": 0.125
+          },
+          {
+            "w": "audition.",
+            "s": 0.125,
+            "e": 0.583
+          },
+          {
+            "w": "Rated",
+            "s": 0.583,
+            "e": 0.833
+          },
+          {
+            "w": "F,",
+            "s": 0.833,
+            "e": 1.021
+          },
+          {
+            "w": "for",
+            "s": 1.021,
+            "e": 1.146
+          },
+          {
+            "w": "fear.",
+            "s": 1.146,
+            "e": 1.729
+          }
+        ],
+        "dur": 1.854
+      },
+      {
+        "text": "Or type what you need into Ghost Light the night before. Something funny, under a minute. And walk in ready.",
+        "say": "[amused] Or type what you need into Ghost Light the night before. Something funny, under a minute. And walk in ready.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 16.663,
+        "words": [
+          {
+            "w": "Or",
+            "s": 0.0,
+            "e": 0.104
+          },
+          {
+            "w": "type",
+            "s": 0.104,
+            "e": 0.281
+          },
+          {
+            "w": "what",
+            "s": 0.281,
+            "e": 0.396
+          },
+          {
+            "w": "you",
+            "s": 0.396,
+            "e": 0.5
+          },
+          {
+            "w": "need",
+            "s": 0.5,
+            "e": 0.677
+          },
+          {
+            "w": "into",
+            "s": 0.677,
+            "e": 0.875
+          },
+          {
+            "w": "Ghost",
+            "s": 0.875,
+            "e": 1.146
+          },
+          {
+            "w": "Light",
+            "s": 1.146,
+            "e": 1.333
+          },
+          {
+            "w": "the",
+            "s": 1.333,
+            "e": 1.417
+          },
+          {
+            "w": "night",
+            "s": 1.417,
+            "e": 1.625
+          },
+          {
+            "w": "before.",
+            "s": 1.625,
+            "e": 2.178
+          },
+          {
+            "w": "Something",
+            "s": 2.178,
+            "e": 2.521
+          },
+          {
+            "w": "funny,",
+            "s": 2.521,
+            "e": 2.843
+          },
+          {
+            "w": "under",
+            "s": 2.843,
+            "e": 2.989
+          },
+          {
+            "w": "a",
+            "s": 2.989,
+            "e": 3.042
+          },
+          {
+            "w": "minute.",
+            "s": 3.042,
+            "e": 3.521
+          },
+          {
+            "w": "And",
+            "s": 3.521,
+            "e": 3.646
+          },
+          {
+            "w": "walk",
+            "s": 3.646,
+            "e": 3.875
+          },
+          {
+            "w": "in",
+            "s": 3.875,
+            "e": 4.0
+          },
+          {
+            "w": "ready.",
+            "s": 4.0,
+            "e": 4.447
+          }
+        ],
+        "dur": 4.573
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "say": "[warmly] That's Ghost Light. Built by a working actor.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 17.81,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.261
+          },
+          {
+            "w": "Ghost",
+            "s": 0.261,
+            "e": 0.573
+          },
+          {
+            "w": "Light.",
+            "s": 0.573,
+            "e": 1.104
+          },
+          {
+            "w": "Built",
+            "s": 1.104,
+            "e": 1.365
+          },
+          {
+            "w": "by",
+            "s": 1.365,
+            "e": 1.511
+          },
+          {
+            "w": "a",
+            "s": 1.511,
+            "e": 1.594
+          },
+          {
+            "w": "working",
+            "s": 1.594,
+            "e": 1.928
+          },
+          {
+            "w": "actor.",
+            "s": 1.928,
+            "e": 2.698
+          }
+        ],
+        "dur": 2.823
+      }
+    ],
+    "take_at": 0.3,
+    "takes": [
+      {
+        "audio": "voice/2026-12-13-the-audition/take00.mp3",
+        "at": 0.3,
+        "voice": "narrator"
+      }
+    ],
+    "speed": 1.2
+  },
+  "scenes": [
+    {
+      "type": "trailer",
+      "beat": "hook",
+      "seconds": 2.263,
+      "line": "Coming this winter: THE AUDITION.",
+      "z": [
+        1,
+        1.06
+      ]
+    },
+    {
+      "type": "trailer",
+      "beat": "milo",
+      "seconds": 3.387,
+      "line": "",
+      "in": "cut",
+      "z": [
+        1.06,
+        1.12
+      ],
+      "chyron": [
+        "ONE ACTOR.",
+        "ONE TOTE BAG.",
+        "ONE MONOLOGUE."
+      ],
+      "chyronAt": [
+        3,
+        22,
+        50
+      ]
+    },
+    {
+      "type": "trailer",
+      "beat": "card",
+      "seconds": 1.368,
+      "line": "",
+      "in": "punch",
+      "n": 1,
+      "quote": "Whenever you're ready.",
+      "z": [
+        1.12,
+        1.16
+      ]
+    },
+    {
+      "type": "trailer",
+      "beat": "card",
+      "seconds": 1.899,
+      "line": "",
+      "in": "punch",
+      "n": 2,
+      "quote": "Do you have something contemporary?",
+      "z": [
+        1.16,
+        1.2
+      ]
+    },
+    {
+      "type": "trailer",
+      "beat": "card",
+      "seconds": 1.658,
+      "line": "",
+      "in": "punch",
+      "n": 3,
+      "quote": "Can you do it again, but funnier?",
+      "z": [
+        1.2,
+        1.24
+      ]
+    },
+    {
+      "type": "trailer",
+      "beat": "card",
+      "seconds": 1.721,
+      "line": "",
+      "in": "punch",
+      "n": 4,
+      "quote": "We're running a little behind.",
+      "z": [
+        1.24,
+        1.28
+      ]
+    },
+    {
+      "type": "trailer",
+      "beat": "door",
+      "seconds": 2.037,
+      "line": "",
+      "in": "cut",
+      "z": [
+        1.3,
+        1.42
+      ]
+    },
+    {
+      "type": "trailer",
+      "beat": "title",
+      "seconds": 2.23,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "screens",
+      "seconds": 5.023,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2026-12-13-the-audition/results.png",
+          "at": 0,
+          "tap": {
+            "x": 0.5,
+            "y": 0.3,
+            "at": 60
+          }
+        }
+      ]
+    }
+  ],
+  "source": {
+    "plan": "Callboard row 2026-12-13 (wildcard horror trailer parody, backstage, look midnight), the earliest planned row dated today or later on 2026-12-09 Istanbul",
+    "app": "Ghost Light web preview built from actorrise main apps/mobile (2e8d9e1) plus ghostlight-web/web-preview.patch (app.json platforms hunk re-applied by hand), demo account, 2026-12-09",
+    "flow": "flows/search-the-audition.json: 'something funny for an audition, under a minute' -> 30 monologues, best pick Harry (Christmas Candles: Plays for Boys and Girls, Elsie Hobart Carter, public domain) 0:59; the film results below it (Jackie, The Comedian; Jupe, Nope) have their snippet text and posters blurred",
+    "data": "select m.id, m.character_name, m.estimated_duration_seconds, m.overdone_score, p.title, p.author, p.copyright_status from monologues m join plays p on p.id=m.play_id where p.title ilike 'Christmas Candles%' and m.character_name ilike 'Harry%' -> 24082 Harry, 59s, overdone 0, public_domain",
+    "voice": "George (Kokoro bm_george, Python 3.12 venv), one take, AI voice, labelled on every platform",
+    "new_scene_types": "trailer (midnight): a one point perspective audition hallway with a flickering tube and light under the end door, pushing in; hook, milo (scarf shut in a door, tote), card (a line every actor has heard crashes in on a heartbeat, Milo sweats more each card), door (opens, light spills, Next.), title (THE AUDITION, RATED F FOR FEAR box)",
+    "music": "new make_music style dread: low string drone, lub-dub timpani heartbeat, a music-box note, lifting to a major chord and the knock on the app turn",
+    "end": "specs/2026-12-13-the-audition-end.json, joined with scripts/join.sh",
+    "feature": "search",
+    "buffer": {
+      "tiktok": "6b18fc35485da12a24fd179b",
+      "instagram": "6b18fc3d3c1a4a5b6b59db8e",
+      "youtube": "6b18fc3d485da12a24fd25b0"
+    }
+  },
+  "captions": {
+    "tiktok": "see Buffer draft 6b18fc35485da12a24fd179b",
+    "youtube_title": "Coming this winter: THE AUDITION. #shorts",
+    "instagram": "see Buffer draft 6b18fc3d3c1a4a5b6b59db8e"
+  },
+  "cover_ms": 300
+}
