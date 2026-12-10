@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Alert, Linking, Pressable, ScrollView, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useRouter } from 'expo-router';
@@ -23,7 +23,9 @@ import { getSubscription, manageSubscription, restore } from '../../src/lib/purc
 import { hasNotificationPermission, notificationsDenied, remindersMuted, requestNotificationPermission, setRemindersMuted, syncReminders } from '../../src/lib/notifications';
 import { MAKER, emailMaker, openInstagram, rateGhostLight } from '../../src/lib/maker';
 import { track } from '../../src/lib/analytics';
-import { forgetPush } from '../../src/lib/push';
+import { forgetPush, registerPush } from '../../src/lib/push';
+import { hourLabel, KNOCK_HOURS } from '../../src/lib/knockRules';
+import { knockPrefs, setKnockPrefs } from '../../src/lib/nudges';
 import { paywallHref } from '../../src/lib/paywall';
 import { useTheme, type ThemeMode } from '../../src/theme/ThemeContext';
 import { homeHref, localePreference, monologueRoomsShown, setLocalePreference, useL, useLocale, type LocalePreference } from '../../src/i18n';
@@ -170,6 +172,9 @@ export default function Settings() {
             <SwitchRow label="Audition reminders" on={Boolean(reminders)} onChange={(on) => { void onReminders(on); }} last />
           ) : null}
 
+          <Group label={L('THE KNOCK', 'KAPI')} />
+          <Knock />
+
           <Group label="GHOST LIGHT" />
           <Row label={L('Help & legal', 'Yardım ve yasal')} onPress={onHelp} busy={busy === 'restore'} />
           <Row label={L('Ghost Light on the web', 'Webde Ghost Light')} onPress={() => { track('app_about_actorrise', { from: 'settings', visited: false }); setAbout(true); }} />
@@ -247,6 +252,61 @@ function Row({ label, value, lit, onPress, busy, last }: { label: string; value?
         <Ionicons name="chevron-forward" size={15} color={c.chevron} />
       </View>
     </Pressable>
+  );
+}
+
+/** The ghost light's knock: on or off, and the hour. The server is told at once. */
+function Knock() {
+  const L = useL();
+  const locale = useLocale();
+  const [on, setOn] = useState(false);
+  const [hour, setHour] = useState(19);
+
+  useEffect(() => {
+    let alive = true;
+    void Promise.all([knockPrefs(), hasNotificationPermission()]).then(([p, granted]) => {
+      if (!alive) return;
+      setOn(granted && p.on !== false);
+      setHour(p.hour);
+    });
+    return () => { alive = false; };
+  }, []);
+
+  const toggle = async (next: boolean) => {
+    Haptics.selectionAsync().catch(() => {});
+    setOn(next);
+    if (!next) {
+      await setKnockPrefs({ on: false });
+      await forgetPush();
+      return;
+    }
+    await setKnockPrefs({ on: true });
+    if ((await hasNotificationPermission()) || (await requestNotificationPermission())) {
+      await registerPush();
+      return;
+    }
+    setOn(false);
+    Alert.alert(L('Notifications are off', 'Bildirimler kapalı'), L('Turn them on for Ghost Light in iOS Settings and the light can knock.', 'iOS Ayarlar\'dan Ghost Light bildirimlerini aç, ışık kapını çalabilsin.'), [
+      { text: L('Not now', 'Şimdi değil'), style: 'cancel' },
+      { text: L('Open Settings', 'Ayarları aç'), onPress: () => { void Linking.openSettings(); } },
+    ]);
+  };
+
+  const pickHour = () => {
+    Alert.alert(L('When should I knock?', 'Ne zaman kapını çalayım?'), undefined, [
+      ...KNOCK_HOURS.map((h) => ({
+        text: hourLabel(h, locale),
+        onPress: () => { setHour(h); void setKnockPrefs({ hour: h }).then(() => registerPush()); },
+      })),
+      { text: L('Cancel', 'Vazgeç'), style: 'cancel' as const },
+    ]);
+  };
+
+  return (
+    <>
+      <SwitchRow label={L('When I stay away', 'Uğramadığımda')} on={on} onChange={(v) => { void toggle(v); }} last={!on} />
+      {on ? <Row label={L('Time', 'Saat')} value={hourLabel(hour, locale)} onPress={pickHour} last /> : null}
+    </>
   );
 }
 

@@ -4,16 +4,17 @@ import Constants from 'expo-constants';
 import * as Notifications from 'expo-notifications';
 
 import { API_URL, TIMEZONE, authHeaders } from '../api/client';
-import { setPushOwnsTonight } from './nudges';
+import { knockPrefs, setPushOwnsTonight } from './nudges';
 
 /**
  * The phone's half of push, and the widget's key.
  *
- * Once the actor has said yes to notifications and has an account, the
- * phone's Expo push token goes to the server with its zone, and the server
- * knocks with tonight's speech at seven on that clock (backend
- * services/push.py). From then the phone stops scheduling its own tonight
- * knock, so nobody hears it twice; the audition reminders stay on the phone.
+ * Once the actor has said yes to notifications, the phone's Expo push token
+ * goes to the server with its zone, the hour they picked and their goal, and
+ * the server knocks at that hour (backend services/ghost_knock.py). Signed in
+ * or not: a third of the app's readers never make an account. From then the
+ * phone stops scheduling its own knocks, so nobody hears two; the audition
+ * reminders stay on the phone.
  *
  * The widget cannot sign in, so it is given a key of its own, kept in the
  * shared App Group, which opens that actor's own tonight and nothing else.
@@ -40,9 +41,12 @@ async function post(path: string, body: unknown): Promise<Response> {
 export async function registerPush(): Promise<boolean> {
   try {
     if (!(await Notifications.getPermissionsAsync()).granted) return false;
+    const { on, hour, goal } = await knockPrefs();
+    // They said no to knocks; the permission is only for their auditions.
+    if (on === false) { await forgetPush(); return false; }
     const { data: token } = await Notifications.getExpoPushTokenAsync({ projectId: projectId() });
     if (!token) return false;
-    const res = await post('/api/push/token', { token, tz: TIMEZONE });
+    const res = await post('/api/push/token', { token, tz: TIMEZONE, hour, goal });
     if (!res.ok) return false;
     await AsyncStorage.setItem(TOKEN_KEY, token);
     await setPushOwnsTonight(true);
@@ -96,11 +100,11 @@ export function unlinkWidget(): void {
   try { s.store.remove(WIDGET_KEY); s.ExtensionStorage.reloadWidget(); } catch { /* nothing kept */ }
 }
 
-/** Mounted once at the root: a signed-in actor's phone is registered and the widget given its key. */
+/** Mounted once at the root: the phone is registered for whoever is on it, and a signed-in actor's widget given its key. */
 export function usePushAndWidget(isAuthenticated: boolean, userId: string | undefined): void {
   useEffect(() => {
-    if (!isAuthenticated || !userId) return;
+    if (!userId) return;
     void registerPush();
-    void linkWidget();
+    if (isAuthenticated) void linkWidget();
   }, [isAuthenticated, userId]);
 }

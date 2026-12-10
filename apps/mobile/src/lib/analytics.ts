@@ -116,7 +116,7 @@ export function resetIdentity(): void {
  * policy accounts for them, and the callboard promise is explicit that raw
  * queries never travel. Shape of the search, yes; the words, no.
  */
-type ReminderMomentName = 'eve' | 'soon' | 'after' | 'callboard' | 'tonight' | 'left';
+type ReminderMomentName = 'eve' | 'soon' | 'after' | 'callboard' | 'tonight' | 'left' | 'next_day' | 'ghost';
 
 export type Event =
   /** Did they search at all, and with what shape of query? */
@@ -160,7 +160,7 @@ export type Event =
   /** A local reminder went on the phone's schedule. `moment` is which of the two. */
   | { name: 'app_reminder_scheduled'; props: { moment: ReminderMomentName; has_piece: boolean } }
   /** Someone tapped a reminder, and the app opened from it. */
-  | { name: 'app_reminder_opened'; props: { moment: ReminderMomentName; has_piece: boolean } }
+  | { name: 'app_reminder_opened'; props: { moment: ReminderMomentName; has_piece: boolean; line?: string } }
   /** The system rating sheet was asked for, and from where. */
   | { name: 'app_review_prompted'; props: { from: 'third_save' | 'third_read' | 'second_run' | 'note' | 'account' | 'settings' | 'whats_new' } }
   /** The once-per-release card for people who updated. `action` is what they did with it. */
@@ -194,7 +194,9 @@ export type Event =
   | { name: 'app_curtain'; props: { action: 'open' | 'swipe' | 'keep' | 'pass' | 'search' | 'sign_in' | 'house' | 'retry' | 'demo' } }
   | { name: 'app_share'; props: { from: 'read' | 'curtain'; medium: 'theatre' | 'screen' } }
   | { name: 'app_ticket'; props: { kind: 'audition' | 'left' | 'tonight' | 'board'; action: 'open' | 'dismiss' } }
-  | { name: 'app_knock_asked'; props: { yes: boolean; granted: boolean } }
+  | { name: 'app_knock_shown'; props: { reason: 'read' | 'save' | 'curtain' } }
+  | { name: 'app_knock_yes'; props: { goal: string; hour: number } }
+  | { name: 'app_knock_asked'; props: { yes: boolean; granted: boolean; dismissed: boolean } }
   /** The "what is ActorRise" sheet, and where it was opened from. */
   | { name: 'app_about_actorrise'; props: { from: 'auth' | 'account' | 'settings'; visited: boolean } }
   /** ScenePartner. `from` is how the actor got to the sheet; `source` is what they are running. */

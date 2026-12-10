@@ -505,6 +505,9 @@ export default function Read() {
       if (seconds >= MINIMUM_SECONDS) {
         track('monologue_read', { id: String(readId), seconds });
         if (reachedEnd.current) void recordFinishedRead();
+        // After the room they left for has settled, and before the rating note's
+        // own delay: the ghost light's question comes first.
+        setTimeout(() => { void maybeAskKnock('read'); }, 500);
       }
     };
   }, [readId, gated, wallKnown]);

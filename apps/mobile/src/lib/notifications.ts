@@ -29,7 +29,7 @@ const CALLBOARD_KEY = 'gl.callboard.v1';
 /** Auditions whose phone reminders were switched off on the file. */
 const OFF_KEY = 'gl.reminders.off.v1';
 
-export type ReminderMoment = 'eve' | 'soon' | 'after' | 'callboard' | 'tonight' | 'left';
+export type ReminderMoment = 'eve' | 'soon' | 'after' | 'callboard' | 'tonight' | 'left' | 'next_day' | 'ghost';
 
 export interface ReminderData {
   moment: ReminderMoment;

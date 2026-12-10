@@ -8,7 +8,7 @@ tonight's knock comes at seven on the actor's own clock (services/push.py).
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from typing import Optional
+from typing import Literal, Optional
 
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
@@ -26,6 +26,9 @@ router = APIRouter(prefix="/api/push", tags=["push"])
 class TokenIn(BaseModel):
     token: str = Field(min_length=10, max_length=200)
     tz: Optional[str] = None
+    #: Picked on the phone (the ask, or Settings). Left out by older builds, which keeps what is stored.
+    hour: Optional[int] = Field(default=None, ge=7, le=22)
+    goal: Optional[Literal["audition", "weekly", "daily"]] = None
 
 
 @router.post("/token", status_code=204)
@@ -33,9 +36,15 @@ async def register_token(body: TokenIn, db: Session = Depends(get_db), current_u
     tz = normalise_tz(body.tz)
     row = db.query(PushToken).filter(PushToken.token == body.token).first()
     if row is None:
-        db.add(PushToken(user_id=current_user.id, token=body.token, tz=tz))
+        db.add(PushToken(user_id=current_user.id, token=body.token, tz=tz, knock_hour=body.hour, goal=body.goal))
     else:
+        if row.user_id != current_user.id:
+            # Somebody else's phone now: their hour and goal do not carry over.
+            row.knock_hour = None  # type: ignore[assignment]
+            row.goal = None  # type: ignore[assignment]
         row.user_id = current_user.id  # type: ignore[assignment]
+        row.knock_hour = body.hour if body.hour is not None else row.knock_hour  # type: ignore[assignment]
+        row.goal = body.goal or row.goal  # type: ignore[assignment]
         row.tz = tz or row.tz  # type: ignore[assignment]
         row.disabled_at = None  # type: ignore[assignment]
         row.updated_at = datetime.now(timezone.utc)  # type: ignore[assignment]

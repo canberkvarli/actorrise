@@ -22,6 +22,10 @@ class PushToken(Base):
     user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     token = Column(String(200), nullable=False, unique=True, index=True)
     tz = Column(String(64), nullable=True)
+    #: The hour the actor picked for the knock, on their clock. NULL is seven in the evening.
+    knock_hour = Column(Integer, nullable=True)
+    #: What they said they are here for: audition | weekly | daily. NULL: never asked.
+    goal = Column(String(16), nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
     #: Set when Expo says the phone is gone (DeviceNotRegistered) or the actor signs out.

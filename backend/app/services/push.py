@@ -119,10 +119,60 @@ def due_tonight(db: Session, now: Optional[datetime] = None) -> Iterable[tuple]:
         yield user_id, tokens, zone, local.date()
 
 
-def run_tonight(db: Session, now: Optional[datetime] = None, send: bool = True) -> dict:
-    """One pass: knock everyone whose seven o'clock it is, once a night."""
+def send_tonight(db: Session, user_id: int, tokens: List[PushToken], day, now: datetime, stats: dict, send: bool = True) -> None:
+    """Tonight's speech to one actor, written down before it is sent. Counts into `stats`."""
     from app.services.tonight import pick_for
 
+    last = db.query(TonightPick.house).filter(TonightPick.user_id == user_id).order_by(TonightPick.day.desc()).first()
+    house = last[0] if last else "stage"
+    pick = pick_for(db, user_id, house, day)
+    if pick is None:
+        return
+    found = (
+        db.query(Monologue.id, Monologue.character_name, Play.title)
+        .join(Play, Play.id == Monologue.play_id)
+        .filter(Monologue.id == pick.monologue_id)
+        .first()
+    )
+    if found is None:
+        return
+    mid, character, play = found
+    # Written before sending: a crash after the send must not mean a second knock.
+    db.add(PushSend(user_id=user_id, kind=KIND_TONIGHT, day=day))
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        return
+    if not send:
+        return
+    # One knock per actor, to the phone that registered last. Every fresh
+    # install (each TestFlight build, a reinstall) can leave its own token
+    # behind, and old tokens can still reach the same phone: sending to all
+    # of them was the same notification three times at once (2026-11-08).
+    newest = max(tokens, key=lambda t: t.updated_at or t.created_at or now)
+    tokens = [newest]
+    messages = [{
+        "to": t.token,
+        "title": "Tonight's speech",
+        "body": f"{str(character).title()}, from {play}.",
+        "sound": "default",
+        # The phone's own reminders carry the same data, so a tap is handled the same way.
+        "data": {"moment": "tonight", "monologueId": str(mid), "url": f"ghostlight://read/{mid}"},
+    } for t in tokens]
+    tickets = send_expo(messages)
+    for t, ticket in zip(tokens, tickets):
+        if ticket.get("status") == "ok":
+            stats["sent"] += 1
+            continue
+        stats["failed"] += 1
+        if (ticket.get("details") or {}).get("error") == "DeviceNotRegistered":
+            t.disabled_at = datetime.now(timezone.utc)  # type: ignore[assignment]
+    db.commit()
+
+
+def run_tonight(db: Session, now: Optional[datetime] = None, send: bool = True) -> dict:
+    """One pass: knock everyone whose seven o'clock it is, once a night."""
     now = now or datetime.now(timezone.utc)
     stats = {"due": 0, "skipped": 0, "quiet": 0, "sent": 0, "failed": 0}
     for user_id, tokens, zone, day in due_tonight(db, now):
@@ -137,52 +187,7 @@ def run_tonight(db: Session, now: Optional[datetime] = None, send: bool = True) 
         if _quiet(db, user_id, zone):
             stats["quiet"] += 1
             continue
-        last = db.query(TonightPick.house).filter(TonightPick.user_id == user_id).order_by(TonightPick.day.desc()).first()
-        house = last[0] if last else "stage"
-        pick = pick_for(db, user_id, house, day)
-        if pick is None:
-            continue
-        found = (
-            db.query(Monologue.id, Monologue.character_name, Play.title)
-            .join(Play, Play.id == Monologue.play_id)
-            .filter(Monologue.id == pick.monologue_id)
-            .first()
-        )
-        if found is None:
-            continue
-        mid, character, play = found
-        # Written before sending: a crash after the send must not mean a second knock.
-        db.add(PushSend(user_id=user_id, kind=KIND_TONIGHT, day=day))
-        try:
-            db.commit()
-        except IntegrityError:
-            db.rollback()
-            continue
-        if not send:
-            continue
-        # One knock per actor, to the phone that registered last. Every fresh
-        # install (each TestFlight build, a reinstall) can leave its own token
-        # behind, and old tokens can still reach the same phone: sending to all
-        # of them was the same notification three times at once (2026-11-08).
-        newest = max(tokens, key=lambda t: t.updated_at or t.created_at or now)
-        tokens = [newest]
-        messages = [{
-            "to": t.token,
-            "title": "Tonight's speech",
-            "body": f"{str(character).title()}, from {play}.",
-            "sound": "default",
-            # The phone's own reminders carry the same data, so a tap is handled the same way.
-            "data": {"moment": "tonight", "monologueId": str(mid), "url": f"ghostlight://read/{mid}"},
-        } for t in tokens]
-        tickets = send_expo(messages)
-        for t, ticket in zip(tokens, tickets):
-            if ticket.get("status") == "ok":
-                stats["sent"] += 1
-                continue
-            stats["failed"] += 1
-            if (ticket.get("details") or {}).get("error") == "DeviceNotRegistered":
-                t.disabled_at = datetime.now(timezone.utc)  # type: ignore[assignment]
-        db.commit()
+        send_tonight(db, user_id, tokens, day, now, stats, send)
     return stats
 
 
@@ -228,15 +233,27 @@ def _first_activity(db: Session, user_id: int) -> Optional[datetime]:
     return min(found) if found else None  # type: ignore[type-var]
 
 
+#: user_events rows the server writes by itself. An email going out is not the
+#: actor coming back (a day-3 email did exactly that to one on 2026-12-09).
+SERVER_EVENTS = (
+    "email_sent", "audition_reminder_sent", "app_subscription_event", "trial_started", "trial_ended",
+    "trial_converted", "reverse_trial_arm", "reverse_trial_started",
+)
+
+
 def _came_back(db: Session, user_id: int, after: datetime, tokens: List[PushToken]) -> bool:
     """Any sign of the actor after day one: a read, a save, a practice entry, an
     answered pick, an app event, or the app opening (it re-registers its push
     token on every launch, which moves updated_at)."""
     # Naive UTC in the filter, as run_tonight does: the database's clock is UTC.
     since = after.replace(tzinfo=None)
-    for model in (MonologueView, MonologueFavorite, PracticeEntry, UserEvent):
+    for model in (MonologueView, MonologueFavorite, PracticeEntry):
         if db.query(model.id).filter(model.user_id == user_id, model.created_at > since).first():
             return True
+    if db.query(UserEvent.id).filter(
+        UserEvent.user_id == user_id, UserEvent.created_at > since, UserEvent.event_name.notin_(SERVER_EVENTS)
+    ).first():
+        return True
     if db.query(TonightPick.id).filter(
         TonightPick.user_id == user_id, TonightPick.answer.isnot(None), TonightPick.created_at > since
     ).first():

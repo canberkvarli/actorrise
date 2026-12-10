@@ -5,7 +5,8 @@ import type { Audition } from '../api/auditions';
 import type { Monologue } from '../data/monologues';
 import type { Medium } from '../theme/medium';
 import { track } from './analytics';
-import { hasNotificationPermission, requestNotificationPermission, type ReminderData } from './notifications';
+import { type AskState, DEFAULT_HOUR, type KnockGoal, mayAsk, noesOf } from './knockRules';
+import { hasNotificationPermission, notificationsDenied, requestNotificationPermission, type ReminderData } from './notifications';
 import { isFresh, trailOf, type RecentPiece } from './recents';
 import { clockLabel, daysUntil, distanceLabel } from './when';
 
@@ -21,13 +22,13 @@ import { clockLabel, daysUntil, distanceLabel } from './when';
  *
  * Rules that are the point, not details: one knock a day at most, nothing
  * after ten, tonight's speech goes quiet after five unopened in a row and
- * comes back the next time you read one from the home, and the question of
- * whether to knock at all is asked once, in the app's voice, after the first
- * save or the first curtain. Never at launch.
+ * comes back the next time you read one from the home. The ghost light asks
+ * whether to knock after a read, a save or a curtain, never at launch, and
+ * hears a second no (src/lib/knockRules.ts). Once the server has this phone's
+ * token it does the knocking (backend services/ghost_knock.py), not the phone.
  */
 
 const KEY = 'gl.nudges.v1';
-const KNOCK_HOUR = 19;
 const LEFT_AFTER_DAYS = 2;
 const BOARD_EVERY_DAYS = 7;
 const QUIET_AFTER = 5;
@@ -47,7 +48,7 @@ export interface Nudge {
   accessibility: string;
 }
 
-interface State {
+interface State extends AskState {
   /** Local day the ticket was slid aside: nothing more is said that day. */
   quietOn?: string;
   /** Local day the empty-board line was last shown. */
@@ -57,10 +58,10 @@ interface State {
   /** Tonight knocks scheduled: id and when, so the unopened count can be kept. */
   tonightPending: { id: string; at: number }[];
   left?: { id: string; monologueId: string };
-  /** The question was put, whatever the answer. */
-  knockAsked?: boolean;
-  /** Said yes (and iOS agreed) or no. Undefined until asked. */
-  knocksOn?: boolean;
+  /** The hour they picked for the knock. Undefined is seven in the evening. */
+  hour?: number;
+  /** What they said they are here for. */
+  goal?: KnockGoal;
   /** Last time a tonight knock was opened, so a run of silence can be measured. */
   lastOpenedAt?: number;
   /** The server knocks with tonight's speech now (src/lib/push.ts): the phone does not. */
@@ -276,13 +277,15 @@ export async function syncKnocks(plan: KnockPlan, now = new Date()): Promise<voi
   if (state.left) await Notifications.cancelScheduledNotificationAsync(state.left.id).catch(() => {});
 
   const taken = new Set(plan.auditionDays);
+  const hour = state.hour ?? DEFAULT_HOUR;
   const pending: { id: string; at: number }[] = [];
   let left: State['left'];
 
-  // The piece you left: one knock, two days on, in the evening.
-  if (plan.lastPiece && plan.lastPiece.medium === plan.medium && isFresh(plan.lastPiece, now.getTime())) {
+  // The piece you left: one knock, two days on. Not once the server knocks:
+  // the ghost light has day two, and two knocks a day is one too many.
+  if (!state.pushTonight && plan.lastPiece && plan.lastPiece.medium === plan.medium && isFresh(plan.lastPiece, now.getTime())) {
     const opened = new Date(plan.lastPiece.openedAt);
-    const when = at(opened, KNOCK_HOUR);
+    const when = at(opened, hour);
     when.setDate(when.getDate() + LEFT_AFTER_DAYS);
     const day = dayOf(when);
     if (when.getTime() > now.getTime() + 60_000 && !taken.has(day)) {
@@ -306,7 +309,7 @@ export async function syncKnocks(plan: KnockPlan, now = new Date()): Promise<voi
     for (let i = 0; i < DAYS_AHEAD; i++) {
       const day = new Date(now);
       day.setDate(day.getDate() + i);
-      const when = at(day, KNOCK_HOUR);
+      const when = at(day, hour);
       if (when.getTime() <= now.getTime() + 60_000) continue;
       const key = dayOf(when);
       if (taken.has(key)) continue;
@@ -352,7 +355,7 @@ export async function resetKnocks(): Promise<void> {
 /* ------------------------------------------------------- the one question */
 
 type Listener = (reason: KnockReason) => void;
-export type KnockReason = 'save' | 'curtain';
+export type KnockReason = 'read' | 'save' | 'curtain';
 const listeners = new Set<Listener>();
 
 export function onKnockAsk(fn: Listener): () => void {
@@ -361,29 +364,67 @@ export function onKnockAsk(fn: Listener): () => void {
 }
 
 /**
- * A good moment has just happened. If the question was never put and iOS has
- * not already said yes, put it (the host shows the note). If iOS already said
- * yes for the audition reminders, there is nothing to ask: knocks are on.
+ * A good moment has just happened. If iOS already said yes for the audition
+ * reminders and nobody has asked about knocks, they are on. Otherwise the host
+ * may show the card, as often as knockRules allows. A phone that said no to
+ * iOS is never asked: the card could only lead to a dead end.
  */
 export async function maybeAskKnock(reason: KnockReason): Promise<void> {
   const state = await load();
-  if (state.knockAsked) return;
-  if (await hasNotificationPermission()) {
-    await save({ ...state, knockAsked: true, knocksOn: true });
+  if (!mayAsk(state, dayOf())) return;
+  if (state.knocksOn === undefined && !state.knockShown && (await hasNotificationPermission())) {
+    await save({ ...(await load()), knockAsked: true, knocksOn: true });
     return;
   }
+  if (await notificationsDenied()) return;
   for (const fn of listeners) fn(reason);
 }
 
-export async function answerKnock(yes: boolean): Promise<boolean> {
+/** The card is really on the screen (the host may have turned the moment down). */
+export async function noteKnockShown(reason: KnockReason): Promise<void> {
   const state = await load();
-  let on = false;
-  if (yes) on = await requestNotificationPermission();
-  track('app_knock_asked', { yes, granted: on });
-  await save({ ...state, knockAsked: true, knocksOn: on });
-  return on;
+  track('app_knock_shown', { reason });
+  await save({ ...state, knockNoes: noesOf(state), knockShown: (state.knockShown ?? noesOf(state)) + 1, knockShownOn: dayOf() });
 }
 
-export async function knocksOn(): Promise<boolean> {
-  return (await load()).knocksOn === true;
+export type KnockAnswer = { yes: true; goal: KnockGoal; hour: number } | { yes: false; dismissed: boolean };
+
+export async function answerKnock(a: KnockAnswer): Promise<boolean> {
+  if (!a.yes) {
+    track('app_knock_asked', { yes: false, granted: false, dismissed: a.dismissed });
+    const state = await load();
+    if (!a.dismissed) await save({ ...state, knockAsked: true, knocksOn: false, knockNoes: noesOf(state) + 1 });
+    return false;
+  }
+  // Kept before iOS asks: its yes sends the token at once, and these ride along.
+  await save({ ...(await load()), knockAsked: true, knocksOn: undefined, goal: a.goal, hour: a.hour });
+  // Counted before iOS asks too, so a yes shows even if the app dies on its sheet.
+  track('app_knock_yes', { goal: a.goal, hour: a.hour });
+  const granted = await requestNotificationPermission();
+  track('app_knock_asked', { yes: true, granted, dismissed: false });
+  await save({ ...(await load()), knocksOn: granted });
+  return granted;
+}
+
+/* ---------------------------------------------------------------- Settings */
+
+export interface KnockPrefs { on: boolean | undefined; hour: number; goal: KnockGoal | undefined }
+
+export async function knockPrefs(): Promise<KnockPrefs> {
+  const s = await load();
+  return { on: s.knocksOn, hour: s.hour ?? DEFAULT_HOUR, goal: s.goal };
+}
+
+/** On or off, or another hour. The caller tells the server (registerPush / forgetPush). */
+export async function setKnockPrefs(p: { on?: boolean; hour?: number }): Promise<void> {
+  const state = await load();
+  const next: State = { ...state, ...(p.hour != null ? { hour: p.hour } : {}) };
+  if (p.on != null) { next.knocksOn = p.on; next.knockOff = !p.on; next.knockAsked = true; }
+  if (p.on === false) {
+    await Promise.all([...state.tonightPending.map((x) => x.id), ...(state.left ? [state.left.id] : [])]
+      .map((id) => Notifications.cancelScheduledNotificationAsync(id).catch(() => {})));
+    next.tonightPending = [];
+    next.left = undefined;
+  }
+  await save(next);
 }

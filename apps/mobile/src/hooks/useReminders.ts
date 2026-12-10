@@ -64,7 +64,7 @@ export function useReminderTaps() {
       const moment = data?.moment ?? 'eve';
       const monologueId = data?.monologueId;
       const auditionId = data?.auditionId;
-      track('app_reminder_opened', { moment, has_piece: monologueId != null });
+      track('app_reminder_opened', { moment, has_piece: monologueId != null, ...(typeof data?.line === 'string' ? { line: data.line } : {}) });
       if (moment === 'tonight') void noteTonightOpened();
       // The night-before note opens the audition's file, where the piece, the
       // bring list and the room are. Two hours out there is one job left:
@@ -79,6 +79,8 @@ export function useReminderTaps() {
       if (moment === 'soon' && monologueId != null) router.push(`/read/${monologueId}`);
       else if (auditionId != null) router.push({ pathname: '/prep', params: { id: String(auditionId) } });
       else if (monologueId != null) router.push(`/read/${monologueId}`);
+      // The ghost light with no piece to open: the app itself is the place.
+      else if (moment === 'ghost' || moment === 'next_day') return;
       else router.push('/auditions');
     };
 

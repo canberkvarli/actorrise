@@ -559,6 +559,12 @@ def _start_ghostlight_push_scheduler():
                 try:
                     if not app_settings.get_bool(db, app_settings.GHOSTLIGHT_PUSH_ENABLED, default=True):
                         logger.info("ghostlight push: skipped, app_settings switch is off")
+                    elif app_settings.get_bool(db, app_settings.GHOST_KNOCKS_ENABLED, default=False):
+                        from app.services.ghost_knock import run_ghost
+
+                        g = run_ghost(db, send=True)
+                        if g["due"]:
+                            logger.info("ghost knocks: due %s sent %s failed %s", g["due"], g["sent"], g["failed"])
                     else:
                         # Day two first: whoever it knocks is not knocked again by tonight's speech today.
                         try:
