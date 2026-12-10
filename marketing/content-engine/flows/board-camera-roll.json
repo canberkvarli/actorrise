@@ -1,0 +1,126 @@
+{
+  "start": "/auditions",
+  "lead": 600,
+  "note": "2026-12-14 an actor's camera roll this week, photo dump: the one tidy thing. On the demo account, one audition goes on the Ghost Light Board by hand, Harry (Christmas Candles) is saved and picked as its piece, and the Board shows the date and the piece.",
+  "steps": [
+    {
+      "wait": 3000
+    },
+    {
+      "click": "Fill it in by hand"
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "click": {
+        "css": "input >> nth=0"
+      }
+    },
+    {
+      "type": "Winter Rep Season",
+      "into": {
+        "css": "input >> nth=0"
+      },
+      "delay": 40
+    },
+    {
+      "click": {
+        "css": "input >> nth=1"
+      }
+    },
+    {
+      "type": "Harry",
+      "into": {
+        "css": "input >> nth=1"
+      },
+      "delay": 40
+    },
+    {
+      "click": {
+        "css": "input >> nth=2"
+      }
+    },
+    {
+      "type": "Studio B",
+      "into": {
+        "css": "input >> nth=2"
+      },
+      "delay": 40
+    },
+    {
+      "click": {
+        "css": "textarea"
+      }
+    },
+    {
+      "type": "Bringing Harry, Christmas Candles. 0:59.",
+      "into": {
+        "css": "textarea"
+      },
+      "delay": 40
+    },
+    {
+      "blur": true
+    },
+    {
+      "wait": 600
+    },
+    {
+      "click": "Put it on the board"
+    },
+    {
+      "wait": 3500
+    },
+    {
+      "goto": "/read/24082"
+    },
+    {
+      "wait": 4000
+    },
+    {
+      "click": {
+        "css": "[aria-label='Save']"
+      }
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "goto": "/auditions"
+    },
+    {
+      "wait": 3000
+    },
+    {
+      "click": "Pick a piece"
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "click": "Pick one from your book"
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "click": {
+        "css": "[aria-label*='Christmas Candles'][aria-label*='Harry']"
+      }
+    },
+    {
+      "wait": 3000
+    },
+    {
+      "goto": "/auditions"
+    },
+    {
+      "wait": 3500
+    },
+    {
+      "shot": "board"
+    }
+  ],
+  "tail": 300
+}

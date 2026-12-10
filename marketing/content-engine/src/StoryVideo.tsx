@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -7377,6 +7377,239 @@ const CastingScene: React.FC<{ s: Casting }> = ({ s }) => {
   );
 };
 
+// ---------- an actor's camera roll this week, a photo dump (2026-12-14, wildcard, bold look) ----------
+/** The camera roll week dump: grid = the phone's camera roll from frame 0 (the hook big on top, the callboard
+ *  four times in the first row); photo = one photo flies in full screen with a shutter flash and a click, a
+ *  hard cut each time, a dry label under it and an "n / 6" counter. photos: callboard (four times, a x4 stamp),
+ *  script (blurry, one line highlighted in three colours, Milo's thumb on the lens), emails (47 screenshots of
+ *  casting emails scrolling forever), mirror (a costume mirror selfie held together by one safety pin), pizza
+ *  (cast pizza at 11pm on the stage floor, under the ghost light), notes (the director's notes from across the
+ *  room, zoomed, still unreadable). Milo (mustard scarf) is in every photo. Original drawings, no play named. */
+type Roll = { type: "roll"; beat: "grid" | "photo"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  photo?: "callboard" | "script" | "emails" | "mirror" | "pizza" | "notes";
+  /** photo n of `of` */ n?: number; of?: number; /** the dry label under the photo */ label?: string;
+  /** scene frame of the gag (the x4 stamp, the zoom) */ hitAt?: number };
+const RL = { ink: "#15100c", white: "#f8f4ec", cork: "#b07a4a", corkDeep: "#6b4527", wall: "#d9cbb4", yellow: "#ffe15a", pink: "#ff7eb6", green: "#7be08a",
+  red: "#b8321f", gold: "#ffd27a", purple: "#5b3f8c", night: "#1b1714", soft: "rgba(21,16,12,0.35)", skin: "#f1c9a5" };
+const RX = 70, RW = 840, RCX = RX + RW / 2, RY = 360, RH = 1010;
+/** A pinned paper on the callboard. */
+const RlPaper: React.FC<{ x: number; y: number; w: number; h: number; rot?: number; fill?: string; title?: string; lines?: number }> = ({ x, y, w, h, rot = 0, fill = "#ffffff", title, lines = 4 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+    <rect x={-w / 2} y={-h / 2} width={w} height={h} fill={fill} stroke={RL.ink} strokeWidth={4} />
+    {title && <text y={-h / 2 + 44} textAnchor="middle" fontFamily={F.serif} fontWeight={600} fontSize={34} fill={RL.ink}>{title}</text>}
+    {Array.from({ length: lines }).map((_, i) => <path key={i} d={`M${-w / 2 + 24} ${-h / 2 + (title ? 84 : 34) + i * 30} L ${w / 2 - 24 - (i % 3) * 30} ${-h / 2 + (title ? 84 : 34) + i * 30}`} stroke={RL.soft} strokeWidth={7} strokeLinecap="round" />)}
+    <circle cy={-h / 2 + 8} r={11} fill={RL.red} stroke={RL.ink} strokeWidth={3} />
+  </g>
+);
+/** One photo's picture, drawn in an 800 x 960 box. */
+const RlPicture: React.FC<{ photo: NonNullable<Roll["photo"]>; f: number; hit: number; thumb?: boolean }> = ({ photo, f, hit, thumb }) => {
+  const sp = (a: number) => (thumb ? 1 : spring({ frame: f - a, fps: 30, config: { damping: 9, mass: 0.5 } }));
+  if (photo === "callboard") {
+    const stamp = !thumb && f >= hit ? sp(hit) : 0;
+    return <g>
+      <rect width={800} height={960} fill={RL.wall} />
+      <rect x={60} y={90} width={680} height={600} fill={RL.cork} stroke={RL.corkDeep} strokeWidth={18} />
+      {Array.from({ length: 40 }).map((_, i) => <circle key={i} cx={90 + ((i * 137) % 620)} cy={120 + ((i * 89) % 540)} r={3} fill={RL.corkDeep} opacity={0.5} />)}
+      <RlPaper x={400} y={300} w={300} h={330} title="CAST LIST" lines={7} />
+      <RlPaper x={170} y={230} w={170} h={170} rot={-6} fill={RL.yellow} title="7PM" lines={2} />
+      <RlPaper x={640} y={250} w={160} h={200} rot={5} fill={RL.pink} title="TECH" lines={3} />
+      <RlPaper x={190} y={540} w={190} h={180} rot={4} title="SIGN IN" lines={3} />
+      <RlPaper x={610} y={560} w={170} h={160} rot={-4} fill={RL.green} lines={3} />
+      {/* Milo's own name, circled in red pen */}
+      <ellipse cx={400} cy={345} rx={120} ry={26} fill="none" stroke={RL.red} strokeWidth={5} transform="rotate(-3 400 345)" />
+      <g transform="translate(620 830)"><Milo x={0} y={0} r={92} hope={0.8} tilt={-8} start={0} /></g>
+      {stamp > 0 && <g transform={`translate(190 820) rotate(-12) scale(${stamp})`}>
+        <circle r={110} fill={RL.white} stroke={RL.ink} strokeWidth={8} />
+        <text y={40} textAnchor="middle" fontFamily={F.serif} fontWeight={600} fontSize={120} fill={RL.red}>x4</text>
+      </g>}
+    </g>;
+  }
+  if (photo === "script") {
+    return <g>
+      <rect width={800} height={960} fill="#8a6a4a" />
+      <g filter={thumb ? undefined : "url(#rlBlur)"} transform="rotate(-4 400 480)">
+        <rect x={110} y={70} width={580} height={820} fill="#ffffff" stroke={RL.ink} strokeWidth={4} />
+        {Array.from({ length: 16 }).map((_, i) => <path key={i} d={`M150 ${130 + i * 46} L ${640 - (i % 4) * 50} ${130 + i * 46}`} stroke={RL.soft} strokeWidth={10} strokeLinecap="round" />)}
+        <rect x={140} y={412} width={470} height={36} fill={RL.yellow} opacity={0.85} />
+        <rect x={150} y={420} width={450} height={36} fill={RL.pink} opacity={0.75} />
+        <rect x={160} y={428} width={430} height={36} fill={RL.green} opacity={0.7} />
+        <path d="M150 440 L 600 440" stroke={RL.ink} strokeWidth={10} strokeLinecap="round" />
+      </g>
+      {/* Milo's thumb over the lens */}
+      <path d="M-40 1000 C -40 760, 60 640, 170 660 C 260 680, 270 820, 240 1000 Z" fill={RL.skin} stroke={RL.ink} strokeWidth={6} opacity={0.96} />
+      <path d="M120 700 C 160 690, 200 700, 215 730" stroke="rgba(21,16,12,0.4)" strokeWidth={6} fill="none" strokeLinecap="round" />
+      {/* the end of his mustard scarf, in the corner */}
+      <path d="M800 760 C 720 790, 690 880, 720 960 L 800 960 Z" fill="#e3a72f" stroke={RL.ink} strokeWidth={5} />
+    </g>;
+  }
+  if (photo === "emails") {
+    const subj = ["Avail check, Thursday?", "Re: Re: Fwd: SIDES", "Callback!! 10:40am", "Change of time", "Wardrobe: black shoes", "Self tape due tonight", "Re: the accent", "Room 4, not Room 2", "Can you sing 16 bars?", "Confirming: 9:15am"];
+    const off = thumb ? 0 : (f * 16) % (subj.length * 120);
+    const count = thumb ? 47 : Math.min(47, 1 + Math.floor(f * 1.3));
+    return <g>
+      <rect width={800} height={960} fill="#ffffff" />
+      <defs><clipPath id="rlMail"><rect x={0} y={150} width={800} height={810} /></clipPath></defs>
+      <g clipPath="url(#rlMail)">
+        {[0, 1].map((rep) => subj.map((t, i) => {
+          const y = 170 + (rep * subj.length + i) * 120 - off;
+          return <g key={`${rep}-${i}`} transform={`translate(0 ${y})`}>
+            <circle cx={70} cy={50} r={30} fill={i % 2 ? RL.purple : "#e3a72f"} />
+            <text x={70} y={62} textAnchor="middle" fontFamily={F.serif} fontWeight={600} fontSize={32} fill="#ffffff">C</text>
+            <text x={124} y={40} fontFamily={F.serif} fontWeight={600} fontSize={32} fill={RL.ink}>Casting</text>
+            <text x={124} y={82} fontFamily={F.serif} fontSize={30} fill={RL.ink}>{t}</text>
+            <circle cx={740} cy={36} r={9} fill={i % 3 === 0 ? "#2f7cf6" : "transparent"} />
+            <path d="M40 116 L 760 116" stroke="rgba(21,16,12,0.12)" strokeWidth={3} />
+          </g>;
+        }))}
+      </g>
+      <rect width={800} height={150} fill="#f2f2f2" />
+      <text x={40} y={56} fontFamily={F.serif} fontWeight={600} fontSize={30} fill={RL.ink}>9:41</text>
+      <text x={40} y={128} fontFamily={F.serif} fontWeight={600} fontSize={58} fill={RL.ink}>Inbox</text>
+      {/* Milo's little avatar, top right, every screenshot */}
+      <g transform="translate(700 92) scale(0.42)"><Milo x={0} y={0} r={84} panic={0.4} start={0} /></g>
+      {!thumb && <g transform="translate(400 900)">
+        <rect x={-190} y={-44} width={380} height={88} rx={44} fill={RL.ink} />
+        <text y={16} textAnchor="middle" fontFamily={F.type} fontWeight={700} fontSize={44} fill="#ffffff">{`${count} of 47`}</text>
+      </g>}
+    </g>;
+  }
+  if (photo === "mirror") {
+    const glint = thumb ? 0 : Math.max(0, Math.sin((f - hit) / 3)) * (f >= hit ? 1 : 0);
+    return <g>
+      <rect width={800} height={960} fill="#3a2a22" />
+      <rect x={70} y={40} width={660} height={900} rx={12} fill="#7a5a3a" stroke={RL.ink} strokeWidth={6} />
+      <rect x={120} y={90} width={560} height={800} fill="#cfdde0" stroke={RL.ink} strokeWidth={5} />
+      {Array.from({ length: 7 }).map((_, i) => <g key={i}>
+        <circle cx={95} cy={110 + i * 125} r={20} fill={RL.gold} stroke={RL.ink} strokeWidth={4} />
+        <circle cx={705} cy={110 + i * 125} r={20} fill={i === 4 ? "#6b5a40" : RL.gold} stroke={RL.ink} strokeWidth={4} />
+      </g>)}
+      <g transform="translate(400 280) scale(0.95)">
+        <MiloStanding x={0} y={0} start={0} legs={0} />
+        {/* the costume doublet, a size too small */}
+        <path d="M0 112 C -62 122, -84 160, -88 216 L -92 330 L 92 330 L 88 216 C 84 160, 62 122, 0 112 Z" fill={RL.purple} stroke={RL.ink} strokeWidth={6} />
+        {[150, 200, 250, 300].map((y) => <circle key={y} cx={0} cy={y} r={8} fill={RL.gold} stroke={RL.ink} strokeWidth={3} />)}
+        <path d="M-90 330 L 90 330" stroke={RL.gold} strokeWidth={10} />
+        {/* the one safety pin, holding the whole side seam */}
+        <g transform="translate(78 250) rotate(-70)">
+          <path d="M-60 0 L 50 0 C 70 0, 70 -18, 50 -18 L -40 -18" fill="none" stroke="#c9ccd1" strokeWidth={7} strokeLinecap="round" />
+          <circle cx={-60} cy={-9} r={11} fill="none" stroke="#c9ccd1" strokeWidth={6} />
+          <rect x={30} y={-26} width={36} height={34} rx={6} fill="#c9ccd1" stroke={RL.ink} strokeWidth={3} />
+        </g>
+        {glint > 0 && <path transform={`translate(110 200) scale(${0.6 + glint * 0.8})`} d="M0 -30 Q 3 -3 30 0 Q 3 3 0 30 Q -3 3 -30 0 Q -3 -3 0 -30 Z" fill="#ffffff" />}
+        <Milo x={0} y={0} r={84} panic={0.25} hope={0.4} tilt={4} start={0} />
+        {/* the phone, held up for the selfie */}
+        <g transform="translate(-112 150) rotate(-8)"><rect x={-34} y={-62} width={68} height={124} rx={12} fill={RL.ink} /><circle cx={-12} cy={-44} r={7} fill="#555" /></g>
+      </g>
+    </g>;
+  }
+  if (photo === "pizza") {
+    return <g>
+      <rect width={800} height={960} fill={RL.night} />
+      {Array.from({ length: 9 }).map((_, i) => <path key={i} d={`M0 ${360 + i * 70} L 800 ${330 + i * 74}`} stroke="rgba(255,255,255,0.06)" strokeWidth={4} />)}
+      {/* the ghost light: a bare bulb in a cage on a stand */}
+      <g transform="translate(640 0)">
+        <circle cx={0} cy={210} r={170} fill="rgba(255,226,150,0.16)" />
+        <path d="M0 250 L 0 760 M-60 760 L 60 760" stroke="#9a9a9a" strokeWidth={10} strokeLinecap="round" />
+        <circle cx={0} cy={210} r={40} fill="#fff3c4" />
+        <path d="M-44 210 C -44 150, 44 150, 44 210 C 44 270, -44 270, -44 210 M0 166 L 0 254 M-40 190 L 40 190 M-40 230 L 40 230" stroke="#6b6b6b" strokeWidth={4} fill="none" />
+      </g>
+      <path d="M90 840 l 60 0 M120 810 l 0 60" stroke="#e8e2d0" strokeWidth={8} transform="rotate(45 120 840)" />
+      {/* the box, the pizza, two slices gone */}
+      <g transform="translate(300 690)">
+        <path d="M-210 -40 L 210 -40 L 230 -230 L -190 -230 Z" fill="#c79a62" stroke={RL.ink} strokeWidth={5} />
+        <rect x={-210} y={-40} width={420} height={200} fill="#d9b07a" stroke={RL.ink} strokeWidth={5} />
+        <circle cx={0} cy={60} r={150} fill="#f2c25c" stroke="#b5762c" strokeWidth={14} />
+        <path d="M0 60 L 150 60 A 150 150 0 0 0 75 -70 Z" fill="#d9b07a" />
+        <path d="M0 60 L 75 -70 A 150 150 0 0 0 -75 -70 Z" fill="#d9b07a" />
+        {[[-60, 100], [-90, 20], [30, 140], [-20, 40], [90, 120]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={16} fill={RL.red} />)}
+      </g>
+      <g transform="translate(420 380)"><Milo x={0} y={0} r={88} hope={1} tilt={-10} start={0} /></g>
+      <path d="M470 470 L 560 430 L 540 520 Z" fill="#f2c25c" stroke="#b5762c" strokeWidth={6} />
+      <text x={40} y={70} fontFamily={F.type} fontWeight={700} fontSize={44} fill="#ff9a3c">11:04 PM</text>
+    </g>;
+  }
+  // notes: the far wall of the rehearsal room, the notes a smudge; the zoom finds only scribble
+  const zoom = thumb ? 0 : (f >= hit ? sp(hit) : 0);
+  return <g>
+    <rect width={800} height={960} fill="#b9b2a4" />
+    <rect y={560} width={800} height={400} fill="#8e7b62" />
+    <rect x={540} y={250} width={70} height={90} fill="#ffffff" stroke={RL.ink} strokeWidth={3} filter={thumb ? undefined : "url(#rlBlur)"} />
+    <path d="M552 275 l 44 0 M552 295 l 36 0 M552 315 l 40 0" stroke={RL.ink} strokeWidth={3} filter={thumb ? undefined : "url(#rlBlur)"} />
+    {[[150, 640], [330, 620], [600, 650]].map(([x, y], i) => <g key={i}><rect x={x - 70} y={y} width={140} height={110} rx={8} fill="#5a4636" /><rect x={x - 70} y={y + 110} width={16} height={90} fill="#5a4636" /><rect x={x + 54} y={y + 110} width={16} height={90} fill="#5a4636" /></g>)}
+    <g transform="translate(170 820)"><Milo x={0} y={0} r={100} panic={0.6} tilt={6} start={0} /></g>
+    {zoom > 0 && <g transform={`translate(470 420) scale(${zoom})`}>
+      <path d="M150 150 L 230 230" stroke={RL.ink} strokeWidth={26} strokeLinecap="round" />
+      <circle r={210} fill="#ffffff" stroke={RL.ink} strokeWidth={14} />
+      {[-110, -55, 0, 55, 110].map((y, i) => <path key={i} d={`M-150 ${y} q 25 -30 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t ${i % 2 ? 0 : 40} 0`} stroke={RL.ink} strokeWidth={9} fill="none" strokeLinecap="round" filter="url(#rlBlur)" />)}
+      <text y={-150} textAnchor="middle" fontFamily={F.serif} fontWeight={600} fontSize={60} fill={RL.red}>???</text>
+    </g>}
+  </g>;
+};
+const RollScene: React.FC<{ s: Roll }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const defs = <defs><filter id="rlBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={5} /></filter></defs>;
+  if (s.beat === "grid") {
+    // the camera roll: the callboard four times, then the week. Present from frame 0 (the cover).
+    const thumbs: NonNullable<Roll["photo"]>[] = ["callboard", "callboard", "callboard", "callboard", "script", "emails", "emails", "emails", "mirror", "pizza", "notes", "emails"];
+    const COLS = 3, G = 12, TW = (RW - G * (COLS - 1)) / COLS, TH = TW;
+    const top = 720;
+    const lift = Math.min(60, f * 1.2);
+    return (
+      <AbsoluteFill>
+        <Sfx name="pop" at={4} vol={0.35} />
+        <div style={{ position: "absolute", left: RX, top: top - 74 - lift, width: RW, display: "flex", justifyContent: "space-between", alignItems: "baseline", fontFamily: F.serif, fontWeight: 600, color: RL.ink }}>
+          <span style={{ fontSize: 50 }}>Recents</span><span style={{ fontSize: 34, opacity: 0.7 }}>this week</span>
+        </div>
+        <div style={{ position: "absolute", left: RX, top: top - lift, width: RW, height: 790, overflow: "hidden" }}>
+          {thumbs.map((p, i) => {
+            const c = i % COLS, r = Math.floor(i / COLS);
+            const pop = spring({ frame: f - i * 1.5, fps, config: { damping: 12, mass: 0.4 } });
+            return <div key={i} style={{ position: "absolute", left: c * (TW + G), top: r * (TH + G), width: TW, height: TH, overflow: "hidden", background: RL.white, transform: `scale(${0.85 + 0.15 * Math.min(1, pop + (i < 6 ? 1 : 0))})` }}>
+              <svg viewBox="0 120 800 800" style={{ width: "100%", height: "100%" }} preserveAspectRatio="xMidYMid slice">{defs}<RlPicture photo={p} f={0} hit={0} thumb /></svg>
+              {i === 0 && <div style={{ position: "absolute", left: 10, top: 10, background: RL.ink, color: "#fff", fontFamily: F.type, fontSize: 24, padding: "2px 10px" }}>1</div>}
+              {i === 3 && <div style={{ position: "absolute", left: 10, top: 10, background: RL.ink, color: "#fff", fontFamily: F.type, fontSize: 24, padding: "2px 10px" }}>4</div>}
+            </div>;
+          })}
+        </div>
+        <AbsoluteFill style={{ alignItems: "center", padding: "280px 70px 0" }}>
+          <Headline text={s.line} accent={s.accent ?? ""} color={C.ink} size={100} />
+        </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  }
+  const photo = s.photo ?? "callboard";
+  const hit = s.hitAt ?? 30;
+  const fly = spring({ frame: f, fps, config: { damping: 14, mass: 0.55 } });
+  const flash = Math.max(0, 1 - f / 6);
+  const rot = ((s.n ?? 1) % 2 ? -1.6 : 1.6) * (0.4 + 0.6 * fly);
+  const thud = f >= hit && f - hit < 8 ? Math.sin((f - hit) * 2.4) * (8 - (f - hit)) * 1.6 : 0;
+  return (
+    <AbsoluteFill>
+      <Sfx name="cine/click" at={0} vol={0.9} />
+      <Sfx name="whoosh" at={0} vol={0.3} />
+      {(photo === "callboard" || photo === "notes") && f >= hit && <Sfx name={photo === "callboard" ? "thud" : "pop"} at={hit} vol={0.6} />}
+      {photo === "mirror" && <Sfx name="cine/ping" at={hit} vol={0.4} />}
+      {photo === "emails" && <Sfx name="typing" at={2} vol={0.25} />}
+      {/* the counter, just under the platform header */}
+      <div style={{ position: "absolute", left: RX, top: 268, display: "flex", gap: 10, alignItems: "center" }}>
+        {Array.from({ length: s.of ?? 6 }).map((_, i) => <div key={i} style={{ width: i + 1 === s.n ? 46 : 16, height: 16, borderRadius: 8, background: i + 1 === s.n ? RL.ink : "rgba(21,16,12,0.3)" }} />)}
+      </div>
+      <div style={{ position: "absolute", left: RX + RW - 200, top: 254, width: 200, textAlign: "right", fontFamily: F.type, fontWeight: 700, fontSize: 40, color: RL.ink }}>{`${s.n ?? 1} / ${s.of ?? 6}`}</div>
+      {/* the photo: flies in from below, a white border, a hard shadow */}
+      <div style={{ position: "absolute", left: RX, top: RY, width: RW, height: RH,
+        transform: `translate(${thud}px, ${(1 - fly) * 520}px) rotate(${rot}deg) scale(${0.7 + 0.3 * fly})`, background: "#ffffff", border: `6px solid ${RL.ink}`, boxShadow: `14px 14px 0 ${RL.ink}`, padding: 18 }}>
+        <svg viewBox="0 0 800 960" preserveAspectRatio="xMidYMid slice" style={{ width: "100%", height: "100%", display: "block" }}>
+          {defs}<RlPicture photo={photo} f={f} hit={hit} />
+        </svg>
+      </div>
+      {s.label && <Rise at={6} style={{ position: "absolute", top: RY + RH + 26, left: RX + 40, width: RW - 80 }}>
+        <div style={{ background: RL.white, border: `5px solid ${RL.ink}`, fontFamily: F.serif, fontWeight: 600, fontSize: 44, color: RL.ink, textAlign: "center", padding: "4px 12px", transform: "rotate(-1.2deg)" }}>{s.label}</div>
+      </Rise>}
+      {flash > 0 && <AbsoluteFill style={{ background: `rgba(255,255,255,${flash})` }} />}
+    </AbsoluteFill>
+  );
+};
 // ---------- THE AUDITION, a horror trailer parody (2026-12-13, wildcard, midnight look) ----------
 /** A trailer for a horror film that is just an audition. A dark hallway in one point perspective (doors down
  *  both walls, a fluorescent tube that flickers, the audition room's door at the end with light under it), the
@@ -7664,6 +7897,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "swipe" ? <SwipeScene s={sc} /> :
       sc.type === "casting" ? <CastingScene s={sc} /> :
       sc.type === "trailer" ? <TrailerScene s={sc} /> :
+      sc.type === "roll" ? <RollScene s={sc} /> :
       <EndScene s={sc} />;
   };
 

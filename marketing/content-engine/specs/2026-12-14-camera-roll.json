@@ -1,0 +1,683 @@
+{
+  "id": "2026-12-14-camera-roll",
+  "look": "bold",
+  "music": {
+    "style": "pizzicato",
+    "volume": 0.22,
+    "drop": 7
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "An actor's camera roll this week.",
+        "say": "[deadpan] An actor's camera roll this week.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 0.5,
+        "words": [
+          {
+            "w": "An",
+            "s": 0.0,
+            "e": 0.08
+          },
+          {
+            "w": "actor's",
+            "s": 0.08,
+            "e": 0.38
+          },
+          {
+            "w": "camera",
+            "s": 0.38,
+            "e": 0.7
+          },
+          {
+            "w": "roll",
+            "s": 0.7,
+            "e": 0.94
+          },
+          {
+            "w": "this",
+            "s": 0.94,
+            "e": 1.12
+          },
+          {
+            "w": "week.",
+            "s": 1.12,
+            "e": 1.64
+          }
+        ],
+        "dur": 1.76
+      },
+      {
+        "text": "The callboard. Four photos, in case it changed.",
+        "say": "The callboard. Four photos, in case it changed.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 2.14,
+        "words": [
+          {
+            "w": "The",
+            "s": 0.0,
+            "e": 0.08
+          },
+          {
+            "w": "callboard.",
+            "s": 0.08,
+            "e": 0.71
+          },
+          {
+            "w": "Four",
+            "s": 0.71,
+            "e": 0.9
+          },
+          {
+            "w": "photos,",
+            "s": 0.9,
+            "e": 1.31
+          },
+          {
+            "w": "in",
+            "s": 1.31,
+            "e": 1.4
+          },
+          {
+            "w": "case",
+            "s": 1.4,
+            "e": 1.6
+          },
+          {
+            "w": "it",
+            "s": 1.6,
+            "e": 1.71
+          },
+          {
+            "w": "changed.",
+            "s": 1.71,
+            "e": 2.35
+          }
+        ],
+        "dur": 2.47
+      },
+      {
+        "text": "One line, highlighted in three colours. Still blurry.",
+        "say": "One line, highlighted in three colours. Still blurry.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 4.49,
+        "words": [
+          {
+            "w": "One",
+            "s": 0.0,
+            "e": 0.19
+          },
+          {
+            "w": "line,",
+            "s": 0.19,
+            "e": 0.47
+          },
+          {
+            "w": "highlighted",
+            "s": 0.47,
+            "e": 0.87
+          },
+          {
+            "w": "in",
+            "s": 0.87,
+            "e": 1.0
+          },
+          {
+            "w": "three",
+            "s": 1.0,
+            "e": 1.21
+          },
+          {
+            "w": "colours.",
+            "s": 1.21,
+            "e": 1.75
+          },
+          {
+            "w": "Still",
+            "s": 1.75,
+            "e": 1.97
+          },
+          {
+            "w": "blurry.",
+            "s": 1.97,
+            "e": 2.501
+          }
+        ],
+        "dur": 2.621
+      },
+      {
+        "text": "Forty seven screenshots of casting emails. Just in case.",
+        "say": "Forty seven screenshots of casting emails. Just in case.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 6.99,
+        "words": [
+          {
+            "w": "Forty",
+            "s": 0.0,
+            "e": 0.25
+          },
+          {
+            "w": "seven",
+            "s": 0.25,
+            "e": 0.51
+          },
+          {
+            "w": "screenshots",
+            "s": 0.51,
+            "e": 0.959
+          },
+          {
+            "w": "of",
+            "s": 0.959,
+            "e": 1.03
+          },
+          {
+            "w": "casting",
+            "s": 1.03,
+            "e": 1.39
+          },
+          {
+            "w": "emails.",
+            "s": 1.39,
+            "e": 1.71
+          },
+          {
+            "w": "Just",
+            "s": 1.71,
+            "e": 1.91
+          },
+          {
+            "w": "in",
+            "s": 1.91,
+            "e": 2.03
+          },
+          {
+            "w": "case.",
+            "s": 2.03,
+            "e": 2.65
+          }
+        ],
+        "dur": 2.77
+      },
+      {
+        "text": "The costume, held together by one safety pin. Don't breathe.",
+        "say": "The costume, held together by one safety pin. Don't breathe.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 9.64,
+        "words": [
+          {
+            "w": "The",
+            "s": 0.0,
+            "e": 0.08
+          },
+          {
+            "w": "costume,",
+            "s": 0.08,
+            "e": 0.46
+          },
+          {
+            "w": "held",
+            "s": 0.46,
+            "e": 0.66
+          },
+          {
+            "w": "together",
+            "s": 0.66,
+            "e": 0.96
+          },
+          {
+            "w": "by",
+            "s": 0.96,
+            "e": 1.08
+          },
+          {
+            "w": "one",
+            "s": 1.08,
+            "e": 1.27
+          },
+          {
+            "w": "safety",
+            "s": 1.27,
+            "e": 1.58
+          },
+          {
+            "w": "pin.",
+            "s": 1.58,
+            "e": 1.92
+          },
+          {
+            "w": "Don't",
+            "s": 1.92,
+            "e": 2.14
+          },
+          {
+            "w": "breathe.",
+            "s": 2.14,
+            "e": 2.67
+          }
+        ],
+        "dur": 2.79
+      },
+      {
+        "text": "Cast pizza at eleven, on the stage floor. Dinner of champions.",
+        "say": "Cast pizza at eleven, on the stage floor. Dinner of champions.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 12.31,
+        "words": [
+          {
+            "w": "Cast",
+            "s": 0.0,
+            "e": 0.29
+          },
+          {
+            "w": "pizza",
+            "s": 0.29,
+            "e": 0.59
+          },
+          {
+            "w": "at",
+            "s": 0.59,
+            "e": 0.69
+          },
+          {
+            "w": "eleven,",
+            "s": 0.69,
+            "e": 1.0
+          },
+          {
+            "w": "on",
+            "s": 1.0,
+            "e": 1.081
+          },
+          {
+            "w": "the",
+            "s": 1.081,
+            "e": 1.15
+          },
+          {
+            "w": "stage",
+            "s": 1.15,
+            "e": 1.45
+          },
+          {
+            "w": "floor.",
+            "s": 1.45,
+            "e": 1.83
+          },
+          {
+            "w": "Dinner",
+            "s": 1.83,
+            "e": 2.021
+          },
+          {
+            "w": "of",
+            "s": 2.021,
+            "e": 2.11
+          },
+          {
+            "w": "champions.",
+            "s": 2.11,
+            "e": 2.79
+          }
+        ],
+        "dur": 2.91
+      },
+      {
+        "text": "The director's notes, from across the room. Can't read a word.",
+        "say": "The director's notes, from across the room. Can't read a word.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 15.1,
+        "words": [
+          {
+            "w": "The",
+            "s": 0.0,
+            "e": 0.08
+          },
+          {
+            "w": "director's",
+            "s": 0.08,
+            "e": 0.48
+          },
+          {
+            "w": "notes,",
+            "s": 0.48,
+            "e": 0.76
+          },
+          {
+            "w": "from",
+            "s": 0.76,
+            "e": 0.87
+          },
+          {
+            "w": "across",
+            "s": 0.87,
+            "e": 1.12
+          },
+          {
+            "w": "the",
+            "s": 1.12,
+            "e": 1.22
+          },
+          {
+            "w": "room.",
+            "s": 1.22,
+            "e": 1.62
+          },
+          {
+            "w": "Can't",
+            "s": 1.62,
+            "e": 1.82
+          },
+          {
+            "w": "read",
+            "s": 1.82,
+            "e": 1.97
+          },
+          {
+            "w": "a",
+            "s": 1.97,
+            "e": 2.04
+          },
+          {
+            "w": "word.",
+            "s": 2.04,
+            "e": 2.37
+          }
+        ],
+        "dur": 2.49
+      },
+      {
+        "text": "Or keep it in one place. The audition, the date and the piece, on your Board in Ghost Light.",
+        "say": "[warmly] Or keep it in one place. The audition, the date and the piece, on your Board in Ghost Light.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 17.47,
+        "words": [
+          {
+            "w": "Or",
+            "s": 0.0,
+            "e": 0.09
+          },
+          {
+            "w": "keep",
+            "s": 0.09,
+            "e": 0.28
+          },
+          {
+            "w": "it",
+            "s": 0.28,
+            "e": 0.37
+          },
+          {
+            "w": "in",
+            "s": 0.37,
+            "e": 0.49
+          },
+          {
+            "w": "one",
+            "s": 0.49,
+            "e": 0.67
+          },
+          {
+            "w": "place.",
+            "s": 0.67,
+            "e": 1.31
+          },
+          {
+            "w": "The",
+            "s": 1.31,
+            "e": 1.43
+          },
+          {
+            "w": "audition,",
+            "s": 1.43,
+            "e": 1.88
+          },
+          {
+            "w": "the",
+            "s": 1.88,
+            "e": 1.981
+          },
+          {
+            "w": "date",
+            "s": 1.981,
+            "e": 2.24
+          },
+          {
+            "w": "and",
+            "s": 2.24,
+            "e": 2.321
+          },
+          {
+            "w": "the",
+            "s": 2.321,
+            "e": 2.4
+          },
+          {
+            "w": "piece,",
+            "s": 2.4,
+            "e": 2.74
+          },
+          {
+            "w": "on",
+            "s": 2.74,
+            "e": 2.821
+          },
+          {
+            "w": "your",
+            "s": 2.821,
+            "e": 2.981
+          },
+          {
+            "w": "Board",
+            "s": 2.981,
+            "e": 3.27
+          },
+          {
+            "w": "in",
+            "s": 3.27,
+            "e": 3.39
+          },
+          {
+            "w": "Ghost",
+            "s": 3.39,
+            "e": 3.67
+          },
+          {
+            "w": "Light.",
+            "s": 3.67,
+            "e": 4.15
+          }
+        ],
+        "dur": 4.27
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "say": "[warmly] That's Ghost Light. Built by a working actor.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 21.62,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.24
+          },
+          {
+            "w": "Ghost",
+            "s": 0.24,
+            "e": 0.54
+          },
+          {
+            "w": "Light.",
+            "s": 0.54,
+            "e": 1.19
+          },
+          {
+            "w": "Built",
+            "s": 1.44,
+            "e": 1.68
+          },
+          {
+            "w": "by",
+            "s": 1.68,
+            "e": 1.84
+          },
+          {
+            "w": "a",
+            "s": 1.84,
+            "e": 1.94
+          },
+          {
+            "w": "working",
+            "s": 1.94,
+            "e": 2.37
+          },
+          {
+            "w": "actor.",
+            "s": 2.37,
+            "e": 3.14
+          }
+        ],
+        "dur": 3.26
+      }
+    ],
+    "takes": [
+      {
+        "audio": "voice/2026-12-14-camera-roll/take00.mp3",
+        "at": 0.3,
+        "voice": "narrator"
+      }
+    ],
+    "take_at": 0.3,
+    "speed": 1.25
+  },
+  "scenes": [
+    {
+      "type": "roll",
+      "beat": "grid",
+      "seconds": 2.04,
+      "line": "An actor's camera roll this week.",
+      "accent": "camera roll"
+    },
+    {
+      "type": "roll",
+      "beat": "photo",
+      "photo": "callboard",
+      "n": 1,
+      "of": 6,
+      "label": "4 photos. Same board.",
+      "hitAt": 28,
+      "seconds": 2.35,
+      "line": "",
+      "in": "cut"
+    },
+    {
+      "type": "roll",
+      "beat": "photo",
+      "photo": "script",
+      "n": 2,
+      "of": 6,
+      "label": "Three colours. One line.",
+      "hitAt": 30,
+      "seconds": 2.5,
+      "line": "",
+      "in": "cut"
+    },
+    {
+      "type": "roll",
+      "beat": "photo",
+      "photo": "emails",
+      "n": 3,
+      "of": 6,
+      "label": "Zero replies.",
+      "hitAt": 30,
+      "seconds": 2.65,
+      "line": "",
+      "in": "cut"
+    },
+    {
+      "type": "roll",
+      "beat": "photo",
+      "photo": "mirror",
+      "n": 4,
+      "of": 6,
+      "label": "Do not sneeze.",
+      "hitAt": 24,
+      "seconds": 2.67,
+      "line": "",
+      "in": "cut"
+    },
+    {
+      "type": "roll",
+      "beat": "photo",
+      "photo": "pizza",
+      "n": 5,
+      "of": 6,
+      "label": "Dinner of champions.",
+      "hitAt": 30,
+      "seconds": 2.79,
+      "line": "",
+      "in": "cut"
+    },
+    {
+      "type": "roll",
+      "beat": "photo",
+      "photo": "notes",
+      "n": 6,
+      "of": 6,
+      "label": "Zoomed in. Still nothing.",
+      "hitAt": 34,
+      "seconds": 2.37,
+      "line": "",
+      "in": "cut"
+    },
+    {
+      "type": "screens",
+      "seconds": 4.1,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2026-12-14-camera-roll/board.png",
+          "at": 0,
+          "tap": {
+            "x": 0.2,
+            "y": 0.51,
+            "at": 45
+          }
+        }
+      ]
+    }
+  ],
+  "source": {
+    "plan": "Callboard row 2026-12-14 (wildcard photo dump, backstage, look bold, from inbox i83), the earliest planned row dated today or later on 2026-12-10 Istanbul",
+    "app": "Ghost Light web preview built from actorrise main apps/mobile (2e8d9e1) plus ghostlight-web/web-preview.patch (app.json platforms hunk re-applied by hand), demo account, 2026-12-10",
+    "flow": "flows/board-camera-roll.json: one audition put on the Board by hand on the demo account (Winter Rep Season, an invented project; role Harry; Studio B), Harry saved to the book and picked as its piece; the Board shows FRI 11, 10 AM, the project, and the piece",
+    "data": "monologue 24082 Harry (Christmas Candles: Plays for Boys and Girls, Elsie Hobart Carter, public domain), 0:59, overdone 0, as read back in the app on 2026-12-10 (same row the 12-13 film used)",
+    "voice": "George (Kokoro bm_george), one take, AI voice, labelled on every platform",
+    "new_scene_types": "roll (bold): grid = the camera roll from frame 0 with the hook on top, the callboard four times in the first row; photo = a photo flies in full screen with a shutter flash and click, hard cut, n / 6 dots, a dry label; photos callboard (x4 stamp), script (blurry, three highlighters, Milo's thumb on the lens), emails (47 screenshots scrolling), mirror (costume selfie, one safety pin), pizza (11:04 PM on the stage floor under the ghost light), notes (across the room, the zoom finds scribble). Milo in every photo",
+    "end": "specs/2026-12-14-camera-roll-end.json, joined with scripts/join.sh",
+    "feature": "board",
+    "buffer": {
+      "tiktok": "6b1a50e3daef79825d846b7c",
+      "instagram": "6b1a50eadaef79825d846bb1",
+      "youtube": "6b1a50eb563a660e27a3bb89"
+    },
+    "demo_writes": "the demo account now has one audition (Winter Rep Season, Fri 11 Dec 10am, Studio B) on its Board and Harry (24082) saved in its book"
+  },
+  "captions": {
+    "tiktok": "see Buffer draft 6b1a50e3daef79825d846b7c",
+    "youtube_title": "An actor's camera roll this week.",
+    "instagram": "see Buffer draft 6b1a50eadaef79825d846bb1"
+  },
+  "cover_ms": 300
+}
