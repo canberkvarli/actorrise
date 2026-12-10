@@ -7,10 +7,11 @@ captions need no speech-to-text pass.
 
     tts(text, voice) -> {"audio_base64": <mp3>, "words": [{"w","s","e"}]}
 
-First run installs kokoro + soundfile + the small spaCy English model with pip and downloads the model
-(~330 MB) from Hugging Face. Exit code 2 when that is not possible here (the film renders without voices).
+First run builds a Python 3.12 venv at ~/.cache/ghostlight-kokoro (kokoro, soundfile, the small spaCy
+English model) and re-runs the command inside it, then downloads the model (~330 MB) from Hugging Face;
+set HF_TOKEN (a free Hugging Face account) so that download is never throttled. Exit code 2 when that is not possible here (the film renders without voices).
 """
-import base64, os, re, subprocess, sys, tempfile
+import base64, os, re, shutil, subprocess, sys, tempfile
 
 # Names the specs already use, mapped to Kokoro voices. b* = British (lang 'b'), a* = American (lang 'a').
 VOICES = {"narrator": "bm_george", "george": "bm_george", "explainer": "bm_fable", "fable": "bm_fable",
@@ -19,21 +20,42 @@ RATE = 24000
 _pipes = {}
 
 
+VENV = os.path.expanduser("~/.cache/ghostlight-kokoro")
+SPACY = ("https://github.com/explosion/spacy-models/releases/download/"
+         "en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl")
+
+
 def _ensure():
+    """Kokoro needs Python 3.10 to 3.12 (the cloud's python3 is 3.13), so it lives in its own venv.
+    When this Python cannot import it, build that venv once and re-run the same command inside it."""
     try:
-        import kokoro, soundfile  # noqa: F401
+        import kokoro, soundfile, numpy  # noqa: F401
         return
     except ImportError:
         pass
-    print("installing kokoro (first run)", file=sys.stderr)
-    pip = [sys.executable, "-m", "pip", "install", "-q"]
+    vpy = os.path.join(VENV, "bin", "python")
+    if os.path.realpath(sys.prefix) == os.path.realpath(VENV):
+        print("kokoro is not importable even inside its venv", file=sys.stderr)
+        sys.exit(2)
     try:
-        subprocess.run(pip + ["kokoro>=0.9.4", "soundfile"], check=True)
-        subprocess.run(pip + ["https://github.com/explosion/spacy-models/releases/download/"
-                              "en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"], check=True)
+        if not os.path.exists(vpy):
+            print("installing kokoro (first run on this machine)", file=sys.stderr)
+            py = next((p for p in ("python3.12", "python3.11", "python3.10") if shutil.which(p)), None)
+            if shutil.which("uv"):
+                subprocess.run(["uv", "venv", "-q", "-p", py or "3.12", VENV], check=True)
+                inst = ["uv", "pip", "install", "-q", "--python", vpy]
+            else:
+                if not py:
+                    raise RuntimeError("no python3.10-3.12 and no uv")
+                subprocess.run([py, "-m", "venv", VENV], check=True)
+                inst = [vpy, "-m", "pip", "install", "-q"]
+            subprocess.run(inst + ["kokoro>=0.9.4", "soundfile", "pip", SPACY], check=True)
     except Exception as e:
         print(f"kokoro install failed: {e}", file=sys.stderr)
+        shutil.rmtree(VENV, ignore_errors=True)
         sys.exit(2)
+    sys.stdout.flush(); sys.stderr.flush()
+    os.execv(vpy, [vpy] + sys.argv)
 
 
 def _pipe(lang):
@@ -54,6 +76,7 @@ def voice_name(v):
 
 
 def tts(text, voice="narrator", speed=1.0):
+    _ensure()
     import numpy as np, soundfile as sf
     v = voice_name(voice)
     # ElevenLabs v3 audio tags ([amused], [whispers]) are not read by Kokoro: drop them so they are not spoken.
