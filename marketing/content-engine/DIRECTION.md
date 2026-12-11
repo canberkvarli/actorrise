@@ -3,6 +3,39 @@
 Canberk gives direction in the Content Studio session; it lands here. Newest first. When a line
 here disagrees with SKILL.md, this file wins.
 
+## 2026-12-11: the sixteen bars design, every film; clean sound; almost no text (wins over everything below)
+
+Canberk: "the background noises are terrible, inconsistent sounds", "follow the most viewed video, do that
+design", "don't want too much text noise", "need the best of the best".
+
+The numbers (Buffer, 2026-11-02 to 12-11, all channels): **sixteen bars** (2026-11-30) is the most viewed
+film, 3,292 views (IG 1,595 with 17 saves, the most saves; TikTok 1,492; YouTube 205). Next: the tier list
+2,443, types of actors 2,188 (the most likes, 210, and shares, 6). Everything from before 11-19 sat under 200.
+
+**The design, every film (it replaces "rotate the look" and every format list below):**
+- **Cut-paper collage, always.** Milo in his mustard scarf, the collage world, torn paper edges.
+- **One real actor problem that gets worse in three drawn beats**, about 13 seconds: the hook (the
+  situation), it gets worse, then the disaster with a physical gag (sixteen bars: the notice wants a
+  monologue, he tips forty songs out of the tote, the sheet music buries his scarf). Broad and shareable,
+  as in the 2026-11-26 block: something every actor has lived.
+- **Then the fix, about 7 seconds of the real Ghost Light app** in his whole phone, one gliding finger.
+- **Then the Ghost Light card**, "That's Ghost Light. Built by a working actor." About 23 seconds in all.
+- **One voice**, George, in Milo's first person ("my tote has forty songs in it"), one flowing take.
+- The ideas still change every day; the design does not.
+
+**Text, almost none:**
+- Frame 0: the hook, big, 8 words at most, one word in red. It is the cover.
+- After that, at most one short line per drawn beat (4 words at most) or none. No subtitle strip
+  (`"sub": false` on every line). No counters, timers, stamps, sticky notes, scraps, labels, POV blocks or
+  signs with words on them. If the picture tells it, no words.
+
+**Sound, one family, enforced in code:**
+- Music: one signature bed for every film (`make_music.py` ignores the spec's style; `MUSIC_ANY_STYLE=1`
+  to override). Pitched instruments and a clean kick only: no hats, snares, vinyl, drones or risers.
+- Effects: only `pop`, `punch`, `whoosh` and `cine/tap` play (`SFX_ALLOWED` in StoryVideo.tsx). Room tone,
+  heartbeats, ticks, typing, boops, pings and stamps are silent even if a scene asks for them. Use few.
+- Voice: Kokoro, cleaned in `kokoro_tts.py` (rumble cut, level evened, s sounds softened).
+
 ## 2026-11-26, night: drafts go to Buffer now, not TryPost (wins over every TryPost step below)
 
 - Canberk does not want a monthly bill for posting. Drafts go to Buffer (free plan, 3 channels:

@@ -107,7 +107,11 @@ def tts(text, voice="narrator", speed=1.0):
     with tempfile.TemporaryDirectory() as d:
         wav, mp3 = os.path.join(d, "t.wav"), os.path.join(d, "t.mp3")
         sf.write(wav, np.concatenate(audio), RATE)
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-ar", "44100", "-b:a", "128k", mp3], check=True)
+        # One consistent voice (Canberk, 2026-12-11: inconsistent sounds): cut rumble, even out the level,
+        # soften the s sounds, and keep a clean high bitrate so the later speed-up does not add grit.
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-af",
+                        "highpass=f=70,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=140:makeup=2,deesser=i=0.4",
+                        "-ar", "48000", "-b:a", "192k", mp3], check=True)
         data = open(mp3, "rb").read()
     return {"audio_base64": base64.b64encode(data).decode(), "words": words}
 

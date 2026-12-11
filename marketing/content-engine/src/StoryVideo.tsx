@@ -154,7 +154,13 @@ const SilentCtx = React.createContext(false);
 /** Mix (Canberk, 2026-11-09: music and effects sat on top of the voice). Effects play at SFX_GAIN, and at
  *  half that while the narrator speaks; the music bed ducks to DUCK of its level under the voice. */
 const SceneStartCtx = React.createContext(0);
-const SFX_GAIN = 0.6;
+const SFX_GAIN = 0.45;
+/** The only sounds a film may make (Canberk, 2026-12-11: "the background noises are terrible, inconsistent
+ *  sounds"). One family, recorded the same way: a pop when words land, a punch on a punch cut, a soft whoosh
+ *  on a whip, a tap when the finger touches the phone. Every other cue in the scenes (room tone, heartbeat,
+ *  ticks, typing, boops, pings, stamps...) is silent. Set SFX_ANY=1 at render time to hear the old ones. */
+const SFX_ALLOWED = new Set(["pop", "punch", "whoosh", "cine/tap"]);
+const SFX_ANY = typeof process !== "undefined" && (process.env as Record<string, string | undefined>)?.REMOTION_SFX_ANY === "1";
 const DUCK = 0.35;
 const SpeechCtx = React.createContext<[number, number][]>([]);
 const speaking = (spans: [number, number][], f: number, pad = 6) => spans.some(([a, b]) => f >= a - pad && f <= b + pad);
@@ -163,6 +169,7 @@ const Sfx: React.FC<{ name: string; at: number; vol?: number; frames?: number }>
   const spans = React.useContext(SpeechCtx);
   const abs = React.useContext(SceneStartCtx) + at;
   if (silent) return null;
+  if (!SFX_ANY && !SFX_ALLOWED.has(name)) return null;
   const g = SFX_GAIN * (speaking(spans, abs, 2) ? 0.5 : 1);
   return (
     <Sequence from={at} durationInFrames={frames} layout="none">

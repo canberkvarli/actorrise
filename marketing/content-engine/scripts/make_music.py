@@ -103,6 +103,15 @@ def kick(punch=1.0):
     return (s * 0.9).astype(np.float32)
 
 
+def clean_kick():
+    """A soft round kick with no noise click: a pitch-dropping sine only."""
+    t = _t(0.35)
+    f = 52 + 60 * np.exp(-t * 28)
+    s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 9)
+    s[: int(0.003 * SR)] *= np.linspace(0, 1, int(0.003 * SR))
+    return (s * 0.8).astype(np.float32)
+
+
 def snare(tight=False):
     t = _t(0.28)
     n = filt(rng_noise.normal(0, 1, len(t)), "band", [1200, 7000]) * np.exp(-t * (40 if tight else 20))
@@ -187,6 +196,11 @@ STYLES = {
     # An upbeat, bright pop beat from the first bar: punchy kick, a clap/snap on 2 and 4, busy hats, a
     # warm bass, plucked major chords on the off beats and a short marimba hook. Never a full song: it
     # loops a 4 bar idea, ducks under the voice, and lands on the Earnest ending.
+    # signature (Canberk, 2026-12-11: "the background noises are terrible, inconsistent sounds"). ONE bed for
+    # every film, the same motif every time, so Ghost Light sounds like itself. Built only from pitched
+    # samples and a clean sine kick: no hats, no snare, no snaps, no vinyl, no riser, no drone, nothing made
+    # of noise. Soft and warm under the voice; the knock still lands on the Ghost Light card.
+    "signature": dict(bpm=96, swing=0.0, prog=[[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]], bass=[36, 31, 33, 29]),
     "beat": dict(bpm=100, swing=0.06, prog=[[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]], bass=[36, 31, 33, 29]),
     "sunny": dict(bpm=84, swing=0.16, prog=[[55, 58, 62, 65], [52, 55, 58, 62], [53, 57, 60, 64], [50, 53, 57, 60]],
                   bass=[43, 36, 41, 38]),
@@ -227,6 +241,10 @@ STYLES = {
 def compose(spec):
     m = spec.get("music") or {}
     style = m.get("style", "sunny")
+    # Every film gets the signature bed unless MUSIC_ANY_STYLE=1 (Canberk, 2026-12-11). A spec's own style
+    # (dread, festive, beat...) is ignored: one sound for the brand, not a new song each day.
+    if not os.environ.get("MUSIC_ANY_STYLE"):
+        style = "signature"
     S = STYLES[style]
     rng = np.random.default_rng(int(hashlib.md5((m.get("seed") or spec["id"]).encode()).hexdigest()[:8], 16))
 
@@ -276,7 +294,21 @@ def compose(spec):
         lift = b / max(1, bars_pre - 1)  # 0..1 across the intro
         sw = lambda x: x + (S["swing"] * beat if (x * 2) % 2 == 1 else 0)  # swing the off-beat 8ths
 
-        if style == "sunny":
+        if style == "signature":
+            # a fixed two bar marimba motif on the chord tones: the same tune in every film
+            motif = [(0, 2, 12), (0.5, 1, 12), (1, 0, 12), (2, 1, 12), (2.5, 2, 12)] if b % 2 == 0 else [(0, 1, 12), (1, 0, 12), (1.5, 2, 0), (3, 0, 12)]
+            if mid or b < bars_pre:
+                mx.add("drums", tb, clean_kick(), 0.42)
+                mx.add("drums", tb + 2 * beat, clean_kick(), 0.32)
+                mx.note("bass", "acoustic_bass", bs, tb, beat * 1.6, 0.42)
+                mx.note("bass", "acoustic_bass", bs + 7, tb + 2 * beat, beat * 1.2, 0.30)
+                for x in (1, 3):
+                    mx.chord("keys", "electric_piano_1", ch, tb + x * beat, beat * 0.5, 0.16, 0.0, 0.0)
+                for x in (0.5, 1.5, 2.5, 3.5):
+                    mx.chord("keys", "pizzicato_strings", [n + 12 for n in ch[:2]], tb + x * beat, beat * 0.3, 0.07)
+            for x, i, up in motif:
+                mx.note("lead", "marimba", ch[i] + up, tb + x * beat, beat * 0.7, 0.24 if mid else 0.16, 0.15)
+        elif style == "sunny":
             mx.chord("keys", "electric_piano_1", ch, tb, beat * 1.6, 0.30)
             mx.chord("keys", "electric_piano_1", ch, tb + sw(1.5) * beat, beat * 1.4, 0.22)
             mx.note("bass", "acoustic_bass", bs, tb, beat * 1.8, 0.55)
@@ -444,7 +476,7 @@ def compose(spec):
         mx.add("fx", t_drop, kick(1.3), 0.9)
     if style in ("build", "pizzicato"):
         mx.note("fx", "timpani", S["bass"][bars_pre % 4] - 12 if S["bass"][bars_pre % 4] > 40 else S["bass"][bars_pre % 4], t_drop, 1.5, 0.6)
-    if style in ("wood", "pulse", "bed", "beat", "dread"):  # the knock the Ghost Light icon lands on (the Earnest ending, Canberk loves it)
+    if style in ("wood", "pulse", "bed", "beat", "dread", "signature"):  # the knock the Ghost Light icon lands on (the Earnest ending, Canberk loves it)
         mx.note("fx", "woodblock", 72, t_drop, 0.4, 0.4, 0)
         mx.note("fx", "kalimba", S["prog"][0][-1] + 12, t_drop + 0.55, 0.8, 0.22, 0.2)
         mx.note("fx", "kalimba", S["prog"][0][-1] + 19, t_drop + 1.1, 0.8, 0.2, -0.2)
@@ -454,7 +486,7 @@ def compose(spec):
     # too much shoosh). The drop keeps its riser.
     # Last chord rings out under the end card.
     mx.chord("keys", {"sunny": "electric_piano_1", "pizzicato": "orchestral_harp", "build": "acoustic_grand_piano",
-                      "festive": "music_box", "felt": "acoustic_grand_piano", "pulse": "celesta", "wood": "marimba", "bed": "marimba", "beat": "marimba", "dread": "marimba"}[style], [72, 79] if style == "pulse" else [60, 64, 67, 72] if style == "felt" else [61, 64, 69] if style == "dread" else S["prog"][0], t_drop if style in ("wood", "pulse", "bed", "beat", "dread") else max(t_drop, total - 1.6), 1.8, 0.2 if style == "pulse" else 0.3)
+                      "festive": "music_box", "felt": "acoustic_grand_piano", "pulse": "celesta", "wood": "marimba", "bed": "marimba", "beat": "marimba", "dread": "marimba", "signature": "marimba"}[style], [72, 79] if style == "pulse" else [60, 64, 67, 72] if style == "felt" else [61, 64, 69] if style == "dread" else S["prog"][0], t_drop if style in ("wood", "pulse", "bed", "beat", "dread", "signature") else max(t_drop, total - 1.6), 1.8, 0.2 if style == "pulse" else 0.3)
 
     # Bus processing: the intro is filtered and opens up on the drop.
     n = mx.n
@@ -471,7 +503,9 @@ def compose(spec):
     if style == "sunny":
         v = vinyl(total + 1)
         out[:, : len(v)] += v
-    out = reverb(out, 1.4 if style != "build" else 2.2, 0.16 if style == "sunny" else 0.24)
+    if style == "signature":  # warm, nothing above 7 kHz to fizz against the voice
+        out = np.stack([filt(out[c], "low", 7000) for c in range(2)])
+    out = reverb(out, 1.4 if style != "build" else 2.2, 0.16 if style in ("sunny", "signature") else 0.24)
     out = out[:, : int(total * SR)]
     f = int(0.05 * SR)  # sharp finish, no fade out (Canberk, 2026-11-04)
     out[:, -f:] *= np.linspace(1, 0, f) ** 1.5
