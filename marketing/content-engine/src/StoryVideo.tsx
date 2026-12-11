@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -7799,6 +7799,258 @@ const TrailerScene: React.FC<{ s: Trailer }> = ({ s }) => {
   );
 };
 
+// ---------- cue: the dressing room dash, collage (2026-12-15, "You're in the dressing room and you can hear your cue coming") ----------
+type Cue = { type: "cue"; beat: "hook" | "shoe" | "door" | "pin" | "sm" | "wings"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  hook?: string[]; red?: number[];
+  /** a handwritten scrap under the clock (one or two words) */ label?: string;
+  /** the countdown on the clock card over this scene, seconds left [at the start, at the end]; 0 reads ON CUE */ clock?: [number, number];
+  /** heart rate: the paper heart beats and the heartbeat plays at this pace */ bpm?: number };
+const CUE = { room: "#17474a", roomFloor: "#8a4a2e", hall: "#d9b77a", hallFloor: "#5a4636", wings: "#15121c", stage: "#6b4a33",
+  bulb: "#ffe7a6", mirror: "#b9d2cf", door: "#7a3f24", pin: "#c9ced6", headset: "#1f2a2a", light: "#fff1c4" };
+/** The clock card at the top and the beating heart: there from frame 0 of every cue scene. */
+const CueHud: React.FC<{ s: Cue; lf: number; dur: number }> = ({ s, lf, dur }) => {
+  const [a, b] = s.clock ?? [10, 10];
+  const t = Math.min(1, Math.max(0, lf / dur));
+  const left = Math.max(0, Math.ceil(a + (b - a) * t - 0.001));
+  const on = left <= 0;
+  const per = (60 / (s.bpm ?? 100)) * FPS;
+  const ph = ((lf % per) + per) % per;
+  const beat = 1 + 0.22 * Math.exp(-ph / 3) + 0.1 * Math.exp(-Math.max(0, ph - 7) / 3) * (ph > 7 ? 1 : 0);
+  const txt = on ? "ON CUE" : `CUE IN 0:${String(left).padStart(2, "0")}`;
+  return (
+    <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+      <rect x={150} y={268} width={780} height={124} fill={on ? CP.green : CP.ink} filter="url(#torn)" />
+      <g transform={`translate(240 330) scale(${on ? 1 : beat})`}><CHeart r={34} fill={CP.red} /></g>
+      <text x={570} y={358} textAnchor="middle" fontFamily="ArchivoBlack" fontSize={74} fill={on ? CP.white : (left <= 3 ? CP.mustard : CP.cream)}>{txt}</text>
+    </svg>
+  );
+};
+/** The heartbeat under a cue scene, at the scene's pace. */
+const CueBeats: React.FC<{ s: Cue; o: number; dur: number }> = ({ s, o, dur }) => {
+  const per = Math.round((60 / (s.bpm ?? 100)) * FPS);
+  const n = Math.floor(dur / per) + 1;
+  return <>{Array.from({ length: n }).map((_, k) => <Sfx key={k} name="cine/heartbeat" at={o + k * per} vol={0.55} />)}</>;
+};
+/** A paper wig: a mound of curls. */
+const CueWig: React.FC<{ x: number; y: number; r?: number; rot?: number }> = ({ x, y, r = 1, rot = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${r})`} filter="url(#tornS)">
+    {[[-60, 10], [-30, -24], [6, -36], [42, -22], [66, 8], [-44, 40], [-6, 30], [36, 40], [70, 46]].map(([cx, cy], k) => <circle key={k} cx={cx} cy={cy} r={34} fill={k % 2 ? "#e8d9b0" : "#f4ead0"} />)}
+  </g>
+);
+/** A giant paper safety pin. */
+const CuePin: React.FC<{ x: number; y: number; rot?: number; s?: number }> = ({ x, y, rot = 0, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} filter="url(#tornS)">
+    <path d="M-120 0 L 120 -14 Q 150 0 120 14 L -120 0" fill="none" stroke={CUE.pin} strokeWidth={12} strokeLinecap="round" />
+    <circle cx={-128} cy={0} r={22} fill="none" stroke={CUE.pin} strokeWidth={12} />
+    <rect x={86} y={-24} width={58} height={48} rx={10} fill="#9aa1ab" />
+  </g>
+);
+const CueScene: React.FC<{ s: Cue }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const o = s.beat === "hook" ? PREROLL : 0;
+  const lf = f - o;
+  const dur = Math.max(1, Math.round(s.seconds * FPS));
+  const t = Math.min(1, Math.max(0, lf / dur));
+  const label = s.label ? (
+    <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+      <CNote text={s.label} x={540} y={490} rot={-3} size={64} at={o + 3} />
+    </svg>) : null;
+  if (s.beat === "hook") {
+    const panic = 0.2 + 0.6 * t;
+    const wave = (lf % 24) / 24;
+    return (
+      <AbsoluteFill>
+        <CueBeats s={s} o={o} dur={dur} />
+        <Sfx name="cine/room" at={o} vol={0.35} frames={dur} />
+        <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+          <rect width={1080} height={1920} fill={CUE.room} filter="url(#fibre)" />
+          <rect x={-30} y={1360} width={1140} height={600} fill={CUE.roomFloor} filter="url(#torn)" />
+          {/* the mirror with its ring of bulbs */}
+          <rect x={250} y={800} width={580} height={420} fill="#e9dcc0" filter="url(#torn)" />
+          <rect x={280} y={830} width={520} height={360} fill={CUE.mirror} filter="url(#fibre)" />
+          {Array.from({ length: 6 }).map((_, k) => <circle key={`t${k}`} cx={290 + k * 100} cy={800} r={20} fill={CUE.bulb} filter="url(#tornS)" />)}
+          {Array.from({ length: 4 }).map((_, k) => <circle key={`l${k}`} cx={250} cy={850 + k * 110} r={20} fill={CUE.bulb} filter="url(#tornS)" />)}
+          {Array.from({ length: 4 }).map((_, k) => <circle key={`r${k}`} cx={830} cy={850 + k * 110} r={20} fill={CUE.bulb} filter="url(#tornS)" />)}
+          {/* the tannoy on the wall, playing the line before his entrance */}
+          <rect x={850} y={800} width={110} height={110} rx={14} fill={CP.ink} filter="url(#torn)" />
+          <circle cx={905} cy={855} r={32} fill="#3a4a4a" />
+          {[0, 1, 2].map((k) => { const w = (wave + k / 3) % 1; return <path key={k} d={`M${842 - 30 * w} ${818 - 16 * w} q -${24 + 24 * w} 37 0 ${74 + 32 * w}`} fill="none" stroke={CP.cream} strokeWidth={6} opacity={1 - w} strokeLinecap="round" />; })}
+          {/* the table under the mirror */}
+          <rect x={200} y={1220} width={680} height={60} fill="#6d4a2e" filter="url(#torn)" />
+          <CMilo x={540} y={1500} s={0.78} panic={panic} tote={false} />
+          {/* the wig in his hand */}
+          <CueWig x={660} y={1300} r={0.7} rot={Math.sin(lf / 5) * 6} />
+        </svg>
+        {/* the line coming through the tannoy */}
+        <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+          <Place at={o + 8} x={540} y={900}>
+            <rect x={-260} y={-50} width={470} height={92} fill={CP.white} filter="url(#torn)" />
+            <text x={-25} y={10} textAnchor="middle" fontFamily="Caveat" fontSize={46} fill={CP.ink}>{"“...and who should walk in but”"}</text>
+          </Place>
+        </svg>
+        <CueHud s={s} lf={lf} dur={dur} />
+        <CHook lines={s.hook ?? [s.line]} red={s.red} y={420} size={68} />
+      </AbsoluteFill>
+    );
+  }
+  if (s.beat === "shoe") {
+    const hop = Math.abs(Math.sin(lf / 5)) * 46;
+    return (
+      <AbsoluteFill>
+        <CueBeats s={s} o={o} dur={dur} />
+        {[0, 1, 2, 3, 4, 5].map((k) => <Sfx key={k} name="cine/tap" at={Math.round(k * 15.7) + 5} vol={0.4} />)}
+        <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+          <rect width={1080} height={1920} fill={CUE.room} filter="url(#fibre)" />
+          <rect x={-30} y={1360} width={1140} height={600} fill={CUE.roomFloor} filter="url(#torn)" />
+          {/* the other shoe, still on the floor */}
+          <g transform="translate(250 1420) rotate(-14)" filter="url(#tornS)"><rect x={-70} y={-30} width={140} height={50} rx={22} fill={CP.ink} /><rect x={-70} y={-6} width={140} height={14} fill="#3a2a22" /></g>
+          <g transform={`translate(0 ${-hop})`}>
+            <CMilo x={600} y={1440} s={0.9} panic={0.75} tote={false} />
+            {/* one sock, one shoe */}
+            <rect x={600 - 62 * 0.9} y={1440 - 30 * 0.9} width={44 * 0.9} height={34} fill={CP.pink} filter="url(#tornS)" />
+            <rect x={600 + 10 * 0.9} y={1440 - 10} width={66} height={30} rx={12} fill={CP.ink} filter="url(#tornS)" />
+            <CueWig x={720} y={1180} r={0.85} rot={Math.sin(lf / 4) * 10} />
+          </g>
+        </svg>
+        <CueHud s={s} lf={lf} dur={dur} />
+        {label}
+      </AbsoluteFill>
+    );
+  }
+  if (s.beat === "door") {
+    const pull = 0.5 + 0.5 * Math.sin(lf / 3.2);
+    const snap = lf > dur * 0.62;
+    const mx = 700 + (snap ? 60 : 30 * pull);
+    return (
+      <AbsoluteFill>
+        <CueBeats s={s} o={o} dur={dur} />
+        <Sfx name="cine/toing" at={Math.round(dur * 0.62)} vol={0.55} />
+        <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+          <rect width={1080} height={1920} fill={CUE.room} filter="url(#fibre)" />
+          <rect x={-30} y={1360} width={1140} height={600} fill={CUE.roomFloor} filter="url(#torn)" />
+          {/* the dressing room door, a star on it */}
+          <rect x={90} y={660} width={300} height={720} fill={CUE.door} filter="url(#torn)" />
+          <path d="M240 760 l18 40 l44 4 l-34 28 l10 44 l-38 -24 l-38 24 l10 -44 l-34 -28 l44 -4 z" fill={CP.mustard} filter="url(#tornS)" />
+          <circle cx={350} cy={1060} r={20} fill={CP.mustard} filter="url(#tornS)" />
+          {/* the scarf, caught on the handle, stretched to his neck */}
+          <path d={`M352 1062 C ${460} ${1080 + 30 * pull}, ${560} ${1050 - 20 * pull}, ${mx - 60} ${1100}`} fill="none" stroke={CP.mustard} strokeWidth={34} strokeLinecap="round" filter="url(#tornS)" />
+          <g transform={`rotate(${snap ? -4 : 8 + 6 * pull} ${mx} 1450)`}>
+            <CMilo x={mx} y={1450} s={0.82} panic={snap ? 1 : 0.7} tote={false} flip />
+          </g>
+          {snap && [0, 1, 2].map((k) => <path key={k} d={`M${mx + 160} ${1000 + k * 60} l 90 ${-10 + k * 10}`} stroke={CP.cream} strokeWidth={8} strokeLinecap="round" />)}
+        </svg>
+        <CueHud s={s} lf={lf} dur={dur} />
+        {label}
+      </AbsoluteFill>
+    );
+  }
+  if (s.beat === "pin") {
+    const run = (lf / 30) * 220;
+    const shift = -(run % 360);
+    return (
+      <AbsoluteFill>
+        <CueBeats s={s} o={o} dur={dur} />
+        {[0, 1, 2, 3, 4, 5, 6].map((k) => <Sfx key={k} name="cine/tap" at={k * 10 + 2} vol={0.35} />)}
+        <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+          <rect width={1080} height={1920} fill={CUE.hall} filter="url(#fibre)" />
+          <rect x={-30} y={1380} width={1140} height={600} fill={CUE.hallFloor} filter="url(#torn)" />
+          {/* the corridor sliding past: doors and a QUIET sign */}
+          <g transform={`translate(${shift} 0)`}>
+            {[0, 1, 2, 3, 4].map((k) => (
+              <g key={k}>
+                <rect x={k * 360 + 40} y={760} width={170} height={620} fill={k % 2 ? CUE.door : "#5f6f86"} filter="url(#torn)" />
+                <rect x={k * 360 + 240} y={820} width={90} height={60} fill={CP.white} filter="url(#tornS)" />
+              </g>))}
+          </g>
+          {/* speed lines */}
+          {[0, 1, 2, 3].map((k) => <rect key={k} x={(-lf * 40 + k * 300) % 1200 + 1080 - 1200} y={900 + k * 120} width={160} height={8} fill={CP.white} opacity={0.6} />)}
+          <g transform={`translate(0 ${-Math.abs(Math.sin(lf / 3)) * 20})`}>
+            <CMilo x={700} y={1470} s={0.78} panic={0.9} tote={false} />
+          </g>
+          <g transform={`translate(0 ${-Math.abs(Math.sin(lf / 3 + 1)) * 20})`}>
+            <CPerson x={260} y={1470} s={0.88} dress={CP.pink} top={CP.green} hair={CP.hair2} hairStyle="bun" arms="down" seed={5} talk={0.5 + 0.5 * Math.sin(lf / 2)} />
+            <CuePin x={430} y={1250} rot={-6 + Math.sin(lf / 3) * 6} s={1.1} />
+          </g>
+        </svg>
+        <CueHud s={s} lf={lf} dur={dur} />
+        {label}
+      </AbsoluteFill>
+    );
+  }
+  if (s.beat === "sm") {
+    const mx = -200 + 1500 * Math.min(1, Math.max(0, (lf - dur * 0.15) / (dur * 0.55)));
+    return (
+      <AbsoluteFill>
+        <CueBeats s={s} o={o} dur={dur} />
+        <Sfx name="whoosh" at={Math.round(dur * 0.3)} vol={0.4} />
+        <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+          <rect width={1080} height={1920} fill={CUE.hall} filter="url(#fibre)" />
+          <rect x={-30} y={1380} width={1140} height={600} fill={CUE.hallFloor} filter="url(#torn)" />
+          {/* the stage manager: headset, clipboard, the glare */}
+          <CPerson x={600} y={1460} s={1.12} outfit="trousers" top={CP.ink} hair={CP.hair} hairStyle="short" arms="hip" seed={6} />
+          <g transform="translate(600 1460) scale(1.12)">
+            <path d="M-70 -440 q70 -80 140 0" fill="none" stroke={CUE.headset} strokeWidth={10} />
+            <rect x={-82} y={-450} width={22} height={44} rx={8} fill={CUE.headset} />
+            <path d="M-74 -410 q20 30 50 26" fill="none" stroke={CUE.headset} strokeWidth={6} />
+            {/* the glare: brows down hard */}
+            <rect x={-40} y={-446} width={36} height={9} fill={CP.hair} transform="rotate(18 -22 -442)" />
+            <rect x={4} y={-446} width={36} height={9} fill={CP.hair} transform="rotate(-18 22 -442)" />
+            <rect x={70} y={-300} width={110} height={150} fill={CP.white} filter="url(#tornS)" transform="rotate(8 125 -225)" />
+            <rect x={70} y={-312} width={110} height={18} fill="#9aa1ab" transform="rotate(8 125 -225)" />
+          </g>
+          {/* Milo zipping past in front, a blur */}
+          <g opacity={0.95} transform={`translate(${mx - 540} 0)`}>
+            {[1, 2, 3].map((k) => <rect key={k} x={540 - 120 - k * 70} y={1040 + k * 50} width={90} height={10} fill={CP.white} opacity={0.6} />)}
+            <CMilo x={540} y={1490} s={0.7} panic={0.6} tote={false} />
+          </g>
+        </svg>
+        <CueHud s={s} lf={lf} dur={dur} />
+        {label}
+      </AbsoluteFill>
+    );
+  }
+  // wings: he skids in from the dark, stops, and walks on into the light exactly on the word
+  const skid = Easing.out(Easing.cubic)(Math.min(1, Math.max(0, lf / (dur * 0.3))));
+  const walk = ease(Math.min(1, Math.max(0, (lf - dur * 0.5) / (dur * 0.35))));
+  const mx = -260 + 560 * skid + 260 * walk;
+  const lit = walk;
+  const onAt = Math.round(dur * 0.7);
+  const stamp = spring({ frame: lf - onAt, fps, config: { damping: 10, mass: 0.5 } });
+  return (
+    <AbsoluteFill>
+      <CueBeats s={{ ...s, bpm: lf < onAt ? s.bpm : 60 }} o={o} dur={Math.min(dur, onAt)} />
+      <Sfx name="slide" at={2} vol={0.6} />
+      <Sfx name="cine/reveal" at={onAt - 4} vol={0.45} />
+      <Sfx name="chime" at={onAt} vol={0.5} />
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        <rect width={1080} height={1920} fill={CUE.wings} />
+        <rect x={-30} y={1380} width={1140} height={600} fill={CUE.stage} filter="url(#torn)" />
+        {/* the light on stage, warming as he steps in */}
+        <path d="M640 160 L 940 1420 L 300 1420 Z" fill={CUE.light} opacity={0.18 + 0.45 * lit} />
+        <ellipse cx={620} cy={1420} rx={330} ry={40} fill={CUE.light} opacity={0.25 + 0.5 * lit} />
+        {/* the black flats of the wings */}
+        <rect x={-20} y={420} width={220} height={1000} fill="#08070c" filter="url(#torn)" />
+        <rect x={900} y={420} width={200} height={1000} fill="#08070c" filter="url(#torn)" />
+        {/* dust from the skid */}
+        {skid < 1 && [0, 1, 2].map((k) => <circle key={k} cx={mx - 140 - k * 50} cy={1420 - k * 10} r={30 + k * 10} fill={CP.cream} opacity={0.4 * (1 - skid)} />)}
+        <g transform={`rotate(${skid < 1 ? -10 * (1 - skid) : 0} ${mx} 1440)`}>
+          <CMilo x={mx} y={1440} s={0.8} panic={Math.max(0, 0.9 - walk)} tote={false} />
+        </g>
+      </svg>
+      <CueHud s={{ ...s, clock: [s.clock?.[0] ?? 1, 0] }} lf={Math.min(lf, onAt)} dur={onAt} />
+      {lf >= onAt && (
+        <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+          <g transform={`translate(540 560) rotate(-6) scale(${1.6 - 0.6 * stamp})`} opacity={Math.min(1, stamp * 2)}>
+            <rect x={-250} y={-70} width={500} height={140} fill={CP.cream} filter="url(#torn)" />
+            <text x={0} y={34} textAnchor="middle" fontFamily="ArchivoBlack" fontSize={96} fill={CP.red}>{s.label ?? "CALM."}</text>
+          </g>
+        </svg>
+      )}
+    </AbsoluteFill>
+  );
+};
+
 export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
   applyLook(spec.look ?? "paper");
   const frame = useCurrentFrame();
@@ -7898,6 +8150,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "casting" ? <CastingScene s={sc} /> :
       sc.type === "trailer" ? <TrailerScene s={sc} /> :
       sc.type === "roll" ? <RollScene s={sc} /> :
+      sc.type === "cue" ? <CueScene s={sc} /> :
       <EndScene s={sc} />;
   };
 
