@@ -1,0 +1,430 @@
+{
+  "id": "2026-12-16-chorus-whisper",
+  "look": "collage",
+  "music": {
+    "style": "beat",
+    "volume": 0.2,
+    "drop": 4
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "Two chorus members when the lead walks past.",
+        "say": "[playful] Two chorus members when the lead walks past.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 0.55,
+        "words": [
+          {
+            "w": "Two",
+            "s": 0.0,
+            "e": 0.213
+          },
+          {
+            "w": "chorus",
+            "s": 0.213,
+            "e": 0.6
+          },
+          {
+            "w": "members",
+            "s": 0.6,
+            "e": 1.025
+          },
+          {
+            "w": "when",
+            "s": 1.025,
+            "e": 1.163
+          },
+          {
+            "w": "the",
+            "s": 1.163,
+            "e": 1.25
+          },
+          {
+            "w": "lead",
+            "s": 1.25,
+            "e": 1.525
+          },
+          {
+            "w": "walks",
+            "s": 1.525,
+            "e": 1.825
+          },
+          {
+            "w": "past.",
+            "s": 1.825,
+            "e": 2.688
+          }
+        ],
+        "dur": 2.838
+      },
+      {
+        "text": "Opening is Friday, and she's still finding it.",
+        "say": "Opening is Friday, and she's still finding it.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 3.238,
+        "words": [
+          {
+            "w": "Opening",
+            "s": 0.0,
+            "e": 0.437
+          },
+          {
+            "w": "is",
+            "s": 0.437,
+            "e": 0.6
+          },
+          {
+            "w": "Friday,",
+            "s": 0.6,
+            "e": 1.112
+          },
+          {
+            "w": "and",
+            "s": 1.112,
+            "e": 1.237
+          },
+          {
+            "w": "she's",
+            "s": 1.237,
+            "e": 1.437
+          },
+          {
+            "w": "still",
+            "s": 1.437,
+            "e": 1.724
+          },
+          {
+            "w": "finding",
+            "s": 1.724,
+            "e": 2.162
+          },
+          {
+            "w": "it.",
+            "s": 2.162,
+            "e": 2.7
+          }
+        ],
+        "dur": 2.85
+      },
+      {
+        "text": "She asked where the stage is. She called line in the bows.",
+        "say": "She asked where the stage is. She called line in the bows.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 5.938,
+        "words": [
+          {
+            "w": "She",
+            "s": 0.0,
+            "e": 0.162
+          },
+          {
+            "w": "asked",
+            "s": 0.162,
+            "e": 0.512
+          },
+          {
+            "w": "where",
+            "s": 0.512,
+            "e": 0.649
+          },
+          {
+            "w": "the",
+            "s": 0.649,
+            "e": 0.75
+          },
+          {
+            "w": "stage",
+            "s": 0.75,
+            "e": 1.2
+          },
+          {
+            "w": "is.",
+            "s": 1.2,
+            "e": 1.837
+          },
+          {
+            "w": "She",
+            "s": 1.837,
+            "e": 1.987
+          },
+          {
+            "w": "called",
+            "s": 1.987,
+            "e": 2.325
+          },
+          {
+            "w": "line",
+            "s": 2.325,
+            "e": 2.649
+          },
+          {
+            "w": "in",
+            "s": 2.649,
+            "e": 2.725
+          },
+          {
+            "w": "the",
+            "s": 2.725,
+            "e": 2.812
+          },
+          {
+            "w": "bows.",
+            "s": 2.812,
+            "e": 3.612
+          }
+        ],
+        "dur": 3.762
+      },
+      {
+        "text": "Then the lead turned round. Yeah. That's me.",
+        "say": "Then the lead turned round. Yeah. That's me.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 9.55,
+        "words": [
+          {
+            "w": "Then",
+            "s": 0.0,
+            "e": 0.225
+          },
+          {
+            "w": "the",
+            "s": 0.225,
+            "e": 0.325
+          },
+          {
+            "w": "lead",
+            "s": 0.325,
+            "e": 0.613
+          },
+          {
+            "w": "turned",
+            "s": 0.613,
+            "e": 0.988
+          },
+          {
+            "w": "round.",
+            "s": 0.988,
+            "e": 1.838
+          },
+          {
+            "w": "Yeah.",
+            "s": 1.838,
+            "e": 2.175
+          },
+          {
+            "w": "That's",
+            "s": 2.175,
+            "e": 2.475
+          },
+          {
+            "w": "me.",
+            "s": 2.475,
+            "e": 3.062
+          }
+        ],
+        "dur": 3.212
+      },
+      {
+        "text": "So that night, I ran my lines in Ghost Light, with the lines hidden, till I was off book.",
+        "say": "So that night, I ran my lines in Ghost Light, with the lines hidden, till I was off book.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 12.612,
+        "words": [
+          {
+            "w": "So",
+            "s": 0.0,
+            "e": 0.213
+          },
+          {
+            "w": "that",
+            "s": 0.213,
+            "e": 0.438
+          },
+          {
+            "w": "night,",
+            "s": 0.438,
+            "e": 0.863
+          },
+          {
+            "w": "I",
+            "s": 0.863,
+            "e": 1.013
+          },
+          {
+            "w": "ran",
+            "s": 1.013,
+            "e": 1.263
+          },
+          {
+            "w": "my",
+            "s": 1.263,
+            "e": 1.438
+          },
+          {
+            "w": "lines",
+            "s": 1.438,
+            "e": 1.863
+          },
+          {
+            "w": "in",
+            "s": 1.863,
+            "e": 2.026
+          },
+          {
+            "w": "Ghost",
+            "s": 2.026,
+            "e": 2.413
+          },
+          {
+            "w": "Light,",
+            "s": 2.413,
+            "e": 2.963
+          },
+          {
+            "w": "with",
+            "s": 2.963,
+            "e": 3.1
+          },
+          {
+            "w": "the",
+            "s": 3.1,
+            "e": 3.213
+          },
+          {
+            "w": "lines",
+            "s": 3.213,
+            "e": 3.638
+          },
+          {
+            "w": "hidden,",
+            "s": 3.638,
+            "e": 4.138
+          },
+          {
+            "w": "till",
+            "s": 4.138,
+            "e": 4.275
+          },
+          {
+            "w": "I",
+            "s": 4.275,
+            "e": 4.388
+          },
+          {
+            "w": "was",
+            "s": 4.388,
+            "e": 4.563
+          },
+          {
+            "w": "off",
+            "s": 4.563,
+            "e": 4.851
+          },
+          {
+            "w": "book.",
+            "s": 4.851,
+            "e": 5.663
+          }
+        ],
+        "dur": 5.813
+      }
+    ],
+    "take_at": 0.3,
+    "speed": 1.25,
+    "takes": [
+      {
+        "audio": "voice/2026-12-16-chorus-whisper/take00.mp3",
+        "at": 0.3,
+        "voice": "narrator"
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "type": "whisper",
+      "beat": "hook",
+      "seconds": 3.14,
+      "line": "Two chorus members when the lead walks past.",
+      "hook": [
+        "Two chorus members",
+        "when the lead",
+        "walks past."
+      ],
+      "red": [
+        1
+      ]
+    },
+    {
+      "type": "whisper",
+      "beat": "friday",
+      "seconds": 2.7,
+      "line": "",
+      "in": "punch",
+      "label": "opening is friday."
+    },
+    {
+      "type": "whisper",
+      "beat": "bows",
+      "seconds": 3.61,
+      "line": "",
+      "in": "cut",
+      "label": "line? in the bows."
+    },
+    {
+      "type": "whisper",
+      "beat": "reveal",
+      "seconds": 3.06,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "screens",
+      "seconds": 6.41,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2026-12-16-chorus-whisper/run.png",
+          "at": 0,
+          "tap": {
+            "x": 0.29,
+            "y": 0.913,
+            "at": 75
+          }
+        },
+        {
+          "src": "story/2026-12-16-chorus-whisper/hidden.png",
+          "at": 86,
+          "fade": true
+        }
+      ]
+    }
+  ],
+  "cover_ms": 600,
+  "source": {
+    "plan": "Callboard row 2026-12-16 (Milo story, backstage, look collage, from inbox i82, redesign: sixteen bars design), the earliest planned row dated today or later on 2026-12-12 Istanbul",
+    "app": "real Ghost Light run screens (Joan, Saint Joan, Run it then Hide the lines) captured from the Ghost Light web preview on the demo account for 2026-12-03-director-says, reused",
+    "data": "Joan, Saint Joan, Bernard Shaw (published 1923, died 1950, public domain), as shown in the app",
+    "voice": "George (Kokoro bm_george), one take in Milo's first person, AI voice, labelled on every platform",
+    "new_scene_types": "whisper (collage): two chorus members behind the black flat of the wings lean in closer each beat while the lead, in a plum gown and a tall powdered wig, sweeps past (hook), stands on her mark still holding the script (friday), bows while they shake with laughter (bows), then turns round slowly: it is Milo, his mustard scarf poking out of the lace collar, and the wig slides off (reveal). Text: the hook, then two 4 word notes",
+    "end": "specs/2026-12-16-chorus-whisper-end.json, joined with scripts/join.sh",
+    "feature": "run-lines",
+    "buffer": {
+      "tiktok": "6b1cf110eb81417f37f3d089",
+      "instagram": "6b1cf111669944ad5fbc02ca",
+      "youtube": "6b1cf112669944ad5fbc0337"
+    }
+  },
+  "captions": {
+    "tiktok": "Two chorus members when the lead walks past. Tag your ensemble, you know who whispers. Voice is AI. Ensemble or lead: which one are you? #actorslife #theatre #actortok #backstage #musicaltheatre",
+    "youtube_title": "Two chorus members when the lead walks past.",
+    "youtube_description": "Tag your ensemble. You know who whispers.\nGhost Light, free on the App Store. Built by a working actor. Voice is AI.\n#actorslife #theatre #backstage #shorts\nEnsemble or lead: which one are you?",
+    "instagram": "Two chorus members when the lead walks past.\n\nTag your ensemble. You know who whispers.\n\nRun your lines with them hidden in Ghost Light, free on the App Store. Built by a working actor. Link in bio. Voice is AI.\n\n#actorslife #theatre #backstage #actorsofinstagram #musicaltheatre\n\nEnsemble or lead: which one are you?"
+  }
+}

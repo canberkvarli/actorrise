@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -8058,6 +8058,138 @@ const CueScene: React.FC<{ s: Cue }> = ({ s }) => {
   );
 };
 
+// ---------- whisper: two chorus members in the wings whisper about the lead, collage (2026-12-16, "Two chorus members when the lead walks past") ----------
+type Whisper = { type: "whisper"; beat: "hook" | "friday" | "bows" | "reveal"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  hook?: string[]; red?: number[];
+  /** one short handwritten line under the top safe zone (4 words at most), or none */ label?: string };
+const WH = { wings: "#15121c", flat: "#08070c", stage: "#6b4a33", light: "#fff1c4", gown: "#7a2e5a", gownDeep: "#5e2145", lace: "#f3ead8",
+  wig: "#f4ead0", wig2: "#e8d9b0" };
+/** The lead in a gown and a tall powdered wig. turn: -1 = back to us, 1 = facing us (a paper turn squashes through 0).
+ *  Facing us it is Milo: his face, and the mustard scarf poking out of the collar. wigOff 0..1 slides the wig away. */
+const WhLead: React.FC<{ x: number; y: number; s?: number; turn?: number; bow?: number; script?: boolean; wigOff?: number; panic?: number }> =
+  ({ x, y, s = 1, turn = -1, bow = 0, script = false, wigOff = 0, panic = 0 }) => {
+  const f = useCurrentFrame();
+  const front = turn > 0;
+  const sx = Math.max(0.04, Math.abs(turn));
+  const blink = f % 90 < 4 ? 0.15 : 1;
+  const sway = Math.sin(f / 11) * 1.5;
+  const wigX = wigOff * 260, wigY = wigOff * wigOff * 420, wigR = wigOff * 70;
+  const Wig = (
+    <g transform={`translate(${wigX} ${wigY}) rotate(${wigR} 0 -470)`} filter="url(#tornS)">
+      {[[-58, -430], [58, -430], [-50, -480], [50, -480], [-34, -530], [34, -530], [0, -565], [0, -500], [-66, -380], [66, -380]].map(([cx, cy], k) =>
+        <circle key={k} cx={cx} cy={cy} r={k > 7 ? 30 : 42} fill={k % 2 ? WH.wig2 : WH.wig} />)}
+      {!front && <circle cx={0} cy={-430} r={52} fill={WH.wig} />}
+      <circle cx={30} cy={-560} r={16} fill={CP.pink} />
+    </g>
+  );
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s * sx} ${s}) rotate(${sway + bow} 0 -150)`}>
+      <g filter="url(#torn)">
+        {/* the gown: a wide skirt, a bodice, puff sleeves */}
+        <path d="M-170 0 L170 0 L78 -262 L-78 -262 Z" fill={WH.gown} />
+        <path d="M-120 0 L-40 -250 L-20 -250 L-80 0 Z" fill={WH.gownDeep} />
+        <rect x={-64} y={-366} width={128} height={120} rx={26} fill={WH.gown} />
+        <circle cx={-70} cy={-346} r={36} fill={WH.gownDeep} /><circle cx={70} cy={-346} r={36} fill={WH.gownDeep} />
+        <g transform={`rotate(${script ? -50 : 8} -70 -340)`}><rect x={-86} y={-344} width={32} height={150} rx={15} fill={WH.gown} /><circle cx={-70} cy={-188} r={18} fill={CP.skin} /></g>
+        <g transform="rotate(-8 70 -340)"><rect x={54} y={-344} width={32} height={150} rx={15} fill={WH.gown} /><circle cx={70} cy={-188} r={18} fill={CP.skin} /></g>
+        {script && <rect x={-200} y={-330} width={110} height={140} fill={CP.white} transform="rotate(-12 -145 -260)" />}
+        <rect x={-14} y={-392} width={28} height={36} fill={CP.skin} />
+        {/* lace collar, and on the front the mustard scarf poking out of it: the tell */}
+        <path d="M-60 -370 q60 34 120 0 l0 22 q-60 30 -120 0 z" fill={WH.lace} />
+        {front && <rect x={22} y={-366} width={30} height={92} fill={CP.mustard} />}
+        <circle cx={0} cy={-430} r={62} fill={CP.skin} />
+        {/* Milo's own messy hair, under the wig */}
+        {front && <path transform="translate(0 -430) scale(0.69) translate(0 500)" d="M-96 -520 l22 -74 l30 32 l22 -56 l32 44 l30 -46 l22 54 l28 -12 l-6 66 q-84 -42 -180 -8 z" fill={CP.hair} />}
+      </g>
+      {front && (
+        <g filter="url(#tornS)" transform="translate(0 -430) scale(0.69) translate(0 500)">
+          <ellipse cx={-30} cy={-498} rx={11} ry={(11 + panic * 5) * blink} fill={CP.hair} />
+          <ellipse cx={30} cy={-498} rx={11} ry={(11 + panic * 5) * blink} fill={CP.hair} />
+          <rect x={-48} y={-540 - panic * 12} width={34} height={8} rx={4} fill={CP.hair} transform={`rotate(${-8 - panic * 10} -31 -536)`} />
+          <rect x={14} y={-540 - panic * 12} width={34} height={8} rx={4} fill={CP.hair} transform={`rotate(${8 + panic * 10} 31 -536)`} />
+          <path d="M-22 -452 q22 -12 44 0" fill="none" stroke={CP.hair} strokeWidth={8} strokeLinecap="round" />
+          <circle cx={-52} cy={-470} r={12} fill={CP.red} opacity={0.6} /><circle cx={52} cy={-470} r={12} fill={CP.red} opacity={0.6} />
+        </g>
+      )}
+      {Wig}
+    </g>
+  );
+};
+/** One chorus member: lean = degrees toward the other; laugh 0..1 shakes them; hand = a hand over the mouth. */
+const WhChorus: React.FC<{ x: number; y: number; s: number; lean: number; laugh?: number; hand?: boolean; talk?: number; seed: number;
+  dress: string; top?: string; hair: string; hairStyle: "long" | "bun" | "short" | "curly"; outfit?: "dress" | "trousers"; skin?: string }> =
+  ({ x, y, s, lean, laugh = 0, hand = false, talk = 0, seed, dress, top, hair, hairStyle, outfit = "dress", skin = CP.skin }) => {
+  const f = useCurrentFrame();
+  const jit = laugh * Math.sin((f + seed * 5) * 1.7) * 9;
+  return (
+    <g transform={`translate(0 ${-Math.abs(jit)}) rotate(${lean + jit * 0.3} ${x} ${y})`}>
+      <CPerson x={x} y={y} s={s} dress={dress} top={top} hair={hair} hairStyle={hairStyle} outfit={outfit} skin={skin} arms="down" seed={seed} talk={talk} />
+      {hand && <circle cx={x} cy={y - 386 * s} r={22 * s} fill={skin} filter="url(#tornS)" />}
+      {laugh > 0.3 && [0, 1].map((k) => <circle key={k} cx={x + (k ? 26 : -26) * s} cy={y - (404 - ((f + k * 7) % 14) * 2) * s} r={6 * s} fill="#9fd3e6" />)}
+    </g>
+  );
+};
+const WhisperScene: React.FC<{ s: Whisper }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const o = s.beat === "hook" ? PREROLL : 0;
+  const lf = f - o;
+  const dur = Math.max(1, Math.round(s.seconds * FPS));
+  const t = Math.min(1, Math.max(0, lf / dur));
+  // per beat: where the lead is and what the two in the wings do
+  let lead: React.ReactNode = null;
+  let leanA = 4, leanB = -4, laugh = 0, hand = false, talkA = 0, talkB = 0;
+  const lit = s.beat === "reveal" ? 0.85 : 0.6;
+  if (s.beat === "hook") {
+    const k = ease(Math.min(1, Math.max(0, (lf + 40) / (dur + 30))));
+    lead = <WhLead x={1300 - 900 * k} y={1430} s={1.3} turn={-1} />;
+    leanA = 6 + 4 * t; leanB = -6 - 4 * t; talkA = 0.5 + 0.5 * Math.sin(lf / 2.4);
+  } else if (s.beat === "friday") {
+    lead = <WhLead x={730} y={1430} s={1.3} turn={-1} script />;
+    leanA = 12; leanB = -12; talkB = 0.5 + 0.5 * Math.sin(lf / 2.2); hand = true;
+  } else if (s.beat === "bows") {
+    const bow = 18 * Math.max(0, Math.sin(Math.PI * Math.min(1, lf / (dur * 0.7))));
+    lead = <WhLead x={730} y={1430} s={1.3} turn={-1} bow={bow} />;
+    leanA = 16; leanB = -16; laugh = Math.min(1, lf / 12); talkA = 0.9; talkB = 0.9;
+  } else {
+    // the lead turns round slowly, it is Milo, and the wig slides off
+    const turnK = ease(Math.min(1, Math.max(0, lf / (dur * 0.42))));
+    const wig = ease(Math.min(1, Math.max(0, (lf - dur * 0.55) / (dur * 0.3))));
+    lead = <WhLead x={700} y={1430} s={1.36} turn={-1 + 2 * turnK} wigOff={wig} panic={0.3 + 0.5 * wig} />;
+    leanA = 16 * (1 - turnK); leanB = -16 * (1 - turnK); laugh = Math.max(0, 1 - lf / 10); hand = turnK > 0.5;
+  }
+  return (
+    <AbsoluteFill>
+      {s.beat === "hook" && <Sfx name="whoosh" at={o + Math.round(dur * 0.35)} vol={0.35} />}
+      {s.beat === "bows" && <Sfx name="pop" at={Math.round(dur * 0.35)} vol={0.4} />}
+      {s.beat === "reveal" && <Sfx name="pop" at={Math.round(dur * 0.44)} vol={0.5} />}
+      {s.beat === "reveal" && <Sfx name="punch" at={Math.round(dur * 0.8)} vol={0.5} />}
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        <rect width={1080} height={1920} fill={WH.wings} />
+        <rect x={-30} y={1380} width={1140} height={600} fill={WH.stage} filter="url(#torn)" />
+        {/* the light on stage, where the lead stands */}
+        <path d="M700 120 L 1060 1420 L 380 1420 Z" fill={WH.light} opacity={0.12 + 0.25 * lit} />
+        <ellipse cx={740} cy={1420} rx={340} ry={42} fill={WH.light} opacity={0.2 + 0.35 * lit} />
+        {lead}
+        {/* the black flat of the wings the two hide behind, and a rope with a sandbag */}
+        <rect x={-20} y={560} width={560} height={880} fill={WH.flat} filter="url(#torn)" />
+        <rect x={500} y={300} width={8} height={760} fill="#c9b48a" />
+        <rect x={478} y={1040} width={52} height={70} rx={10} fill="#8a7a5a" filter="url(#tornS)" />
+        <WhChorus x={150} y={1490} s={1.15} lean={leanA} laugh={laugh} hand={hand} talk={talkA} seed={3}
+          dress={CP.green} top={CP.cream} hair={CP.hair2} hairStyle="bun" />
+        <WhChorus x={385} y={1490} s={1.15} lean={leanB} laugh={laugh} hand={hand} talk={talkB} seed={8}
+          dress={CP.green} top={CP.cream} hair={CP.hair} hairStyle="curly" outfit="trousers" skin={CP.skin3} />
+      </svg>
+      {s.label && (
+        <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+          <CNote text={s.label} x={540} y={400} rot={-3} size={70} at={o + 3} />
+        </svg>
+      )}
+      {s.beat === "hook" && <CHook lines={s.hook ?? [s.line]} red={s.red} y={300} size={78} />}
+    </AbsoluteFill>
+  );
+};
+
 export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
   applyLook(spec.look ?? "paper");
   const frame = useCurrentFrame();
@@ -8158,6 +8290,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "trailer" ? <TrailerScene s={sc} /> :
       sc.type === "roll" ? <RollScene s={sc} /> :
       sc.type === "cue" ? <CueScene s={sc} /> :
+      sc.type === "whisper" ? <WhisperScene s={sc} /> :
       <EndScene s={sc} />;
   };
 
