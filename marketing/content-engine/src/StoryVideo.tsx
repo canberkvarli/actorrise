@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -8190,6 +8190,153 @@ const WhisperScene: React.FC<{ s: Whisper }> = ({ s }) => {
   );
 };
 
+// ---------- dinner: the family dinner asks about the acting thing, collage (2026-12-17, "Family dinner: still doing the acting thing?") ----------
+type Dinner = { type: "dinner"; beat: "hook" | "questions" | "line" | "netflix"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  hook?: string[]; red?: number[];
+  /** one short handwritten line (4 words at most), or none */ label?: string };
+const DN = { wall: "#7a2a2a", wall2: "#6a2222", cloth: "#f3ead8", clothShade: "#e3d6bd", wood: "#5a3a22", roast: "#a5602c", roastHi: "#c47a3c",
+  plate: "#fbf7ee", candle: "#f4ead0", flame: "#ffb43a", garland: ["#5f8f5a", "#c8361b", "#e2a72a"] };
+/** Milo's scarf pulling tight on its own (tight 0..1) and his face going red, drawn over CMilo at the same place and scale. */
+const DnTight: React.FC<{ x: number; y: number; s: number; tight: number }> = ({ x, y, s, tight }) => {
+  const f = useCurrentFrame();
+  const bob = Math.sin(f / 9) * 3;
+  const w = 100 - 30 * tight;
+  return (
+    <g transform={`translate(${x} ${y + bob}) scale(${s})`}>
+      <circle cx={0} cy={-500} r={90} fill={CP.red} opacity={0.32 * tight} />
+      <path d={`M${-w} -428 q${w} ${40 - 10 * tight} ${2 * w} 0 l0 ${40 + 14 * tight} q${-w} ${40} ${-2 * w} 0 z`} fill={CP.mustard} filter="url(#tornS)" />
+      {tight > 0.55 && [0, 1].map((k) => <ellipse key={k} cx={k ? 98 : -98} cy={-560 + ((f + k * 9) % 18) * 3} rx={8} ry={12} fill="#9fd3e6" filter="url(#tornS)" />)}
+    </g>
+  );
+};
+/** One relative at the table. lean = degrees toward Milo, talk 0..1, gasp = mouth wide open and still. */
+const DnRel: React.FC<{ x: number; y: number; s?: number; lean: number; talk?: number; seed: number; dress: string; top?: string; hair: string;
+  hairStyle: "long" | "bun" | "short" | "curly"; outfit?: "dress" | "trousers"; skin?: string; glasses?: boolean; arms?: "down" | "hip" | "wave" }> =
+  ({ x, y, s = 1.05, lean, talk = 0, seed, dress, top, hair, hairStyle, outfit = "dress", skin = CP.skin, glasses = false, arms = "down" }) => (
+  <g transform={`rotate(${lean} ${x} ${y})`}>
+    <CPerson x={x} y={y} s={s} dress={dress} top={top} hair={hair} hairStyle={hairStyle} outfit={outfit} skin={skin} arms={arms} seed={seed} talk={talk} />
+    {glasses && (
+      <g transform={`translate(${x} ${y}) scale(${s})`} fill="none" stroke={CP.ink} strokeWidth={5}>
+        <circle cx={-22} cy={-420} r={17} /><circle cx={22} cy={-420} r={17} /><path d="M-5 -420 h10" />
+      </g>
+    )}
+  </g>
+);
+const DnTable: React.FC<{ jolt?: number; quiet?: number }> = ({ jolt = 0, quiet = 0 }) => {
+  const f = useCurrentFrame();
+  const fl = (k: number) => (quiet > 0.5 ? 1 : 1 + 0.12 * Math.sin((f + k * 13) / 3));
+  return (
+    <g transform={`translate(0 ${-jolt * 18})`}>
+      {/* the long table, front on, a cloth that hangs to the floor */}
+      <rect x={-30} y={1225} width={1140} height={40} fill={DN.clothShade} filter="url(#torn)" />
+      <path d="M-30 1250 H1110 V1560 q-40 18 -80 0 q-40 18 -80 0 q-40 18 -80 0 q-40 18 -80 0 q-40 18 -80 0 q-40 18 -80 0 q-40 18 -80 0 q-40 18 -80 0 q-40 18 -80 0 q-40 18 -80 0 q-40 18 -80 0 q-40 18 -80 0 q-40 18 -80 0 q-40 18 -80 0 q-40 18 -80 0 Z"
+        fill={DN.cloth} filter="url(#torn)" />
+      {/* plates */}
+      {[170, 345, 735, 910].map((px, k) => <ellipse key={k} cx={px} cy={1238} rx={78} ry={16} fill={DN.plate} filter="url(#tornS)" />)}
+      {/* the paper roast in the middle, in front of Milo */}
+      <g filter="url(#torn)" transform={`translate(540 1226) scale(0.78) rotate(${jolt * 8})`}>
+        <ellipse cx={0} cy={14} rx={150} ry={22} fill={DN.plate} />
+        <ellipse cx={0} cy={-30} rx={116} ry={62} fill={DN.roast} />
+        <ellipse cx={-24} cy={-52} rx={56} ry={22} fill={DN.roastHi} />
+        <rect x={86} y={-58} width={70} height={22} rx={10} fill={DN.roast} transform="rotate(-24 86 -48)" />
+        <circle cx={154} cy={-84} r={14} fill={DN.plate} />
+        <rect x={-156} y={-58} width={70} height={22} rx={10} fill={DN.roast} transform={`rotate(${24 + jolt * 60} -86 -48)`} />
+        <circle cx={-154} cy={-84} r={14} fill={DN.plate} transform={`rotate(${jolt * 60} -86 -48)`} />
+      </g>
+      {/* two candles and two paper crackers */}
+      {[262, 818].map((cx, k) => (
+        <g key={k}>
+          <rect x={cx - 14} y={1080} width={28} height={150} fill={DN.candle} filter="url(#tornS)" />
+          <ellipse cx={cx} cy={1062} rx={14 * fl(k)} ry={28 * fl(k)} fill={DN.flame} filter="url(#tornS)" />
+        </g>
+      ))}
+      {[[430, CP.red], [650, CP.green]].map(([cx, col], k) => (
+        <g key={k} filter="url(#tornS)" transform={`rotate(${k ? 8 : -8} ${cx} 1222)`}>
+          <rect x={(cx as number) - 50} y={1208} width={100} height={28} fill={col as string} />
+          <path d={`M${(cx as number) - 50} 1208 l-22 -8 v44 l22 -8 z M${(cx as number) + 50} 1208 l22 -8 v44 l-22 -8 z`} fill={col as string} />
+        </g>
+      ))}
+    </g>
+  );
+};
+const DinnerScene: React.FC<{ s: Dinner }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const o = s.beat === "hook" ? PREROLL : 0;
+  const lf = f - o;
+  const dur = Math.max(1, Math.round(s.seconds * FPS));
+  const t = Math.min(1, Math.max(0, lf / dur));
+  const talking = (on: boolean, k = 2.3) => (on ? 0.5 + 0.5 * Math.sin(lf / k) : 0);
+  // who leans in and talks; Milo's smile, scarf and height
+  let lean = { gran: 0, aunt: 0, uncle: 0, cousin: 0 };
+  let talk = { gran: 0, aunt: 0, uncle: 0, cousin: 0 };
+  let tight = 0.12, panic = 0, miloTalk = 0, rise = 0, sink = 0, quiet = 0, jolt = 0, spot = 0;
+  let who: "gran" | "aunt" | "uncle" | "cousin" | null = null;
+  if (s.beat === "hook") {
+    const k = Math.min(1, Math.max(0, (lf + 30) / 30));
+    lean.aunt = 9 * k; talk.aunt = talking(lf > -20);
+  } else if (s.beat === "questions") {
+    // three relatives in turn, each leaning in harder, the scarf pulling tighter every time
+    const third = Math.min(2, Math.floor(t * 3));
+    who = (["aunt", "uncle", "gran"] as const)[third];
+    const kk = Math.min(1, (lf - third * dur / 3) / 6);
+    lean.aunt = third === 0 ? 14 * kk : 6; lean.uncle = third === 1 ? -16 * kk : third > 1 ? -6 : 0; lean.gran = third === 2 ? 16 * kk : 0;
+    talk[who] = talking(true, 2.1);
+    tight = 0.3 + 0.7 * t; panic = 0.15 + 0.35 * t;
+  } else if (s.beat === "line") {
+    // he stands up on his chair and does his monologue; everyone freezes, the candles stop flickering
+    rise = cease(lf, 0, 12); spot = cease(lf, 4, 16); quiet = 1;
+    miloTalk = lf > 10 ? 0.55 + 0.45 * Math.sin(lf / 2.6) : 0; tight = 0.2; panic = 0;
+    lean = { gran: -4, aunt: -6, uncle: 6, cousin: 4 };
+  } else {
+    // silence, then the uncle: "so, Netflix?" and Milo slides down under the table, the roast's leg drops off
+    quiet = 1; rise = 1 - cease(lf, 0, 8); spot = 1 - cease(lf, 0, 10);
+    const ask = dur * 0.42;
+    lean.uncle = lf > ask ? -14 * Math.min(1, (lf - ask) / 6) : 0; talk.uncle = lf > ask && lf < ask + 30 ? talking(true, 2) : 0;
+    sink = cease(lf, ask + 22, ask + 42); jolt = lf > ask + 34 ? Math.max(0, 1 - (lf - ask - 34) / 10) : 0; panic = 0.3 + 0.5 * sink; tight = 0.6;
+  }
+  const miloY = 1385 - 210 * rise + 270 * sink;
+  return (
+    <AbsoluteFill>
+      {s.beat === "hook" && <Sfx name="whoosh" at={o + Math.round(dur * 0.4)} vol={0.3} />}
+      {s.beat === "questions" && [0, 1, 2].map((k) => <Sfx key={k} name="pop" at={Math.round((k * dur) / 3) + 1} vol={0.4} />)}
+      {s.beat === "netflix" && <Sfx name="punch" at={Math.round(dur * 0.42 + 36)} vol={0.5} />}
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        <rect width={1080} height={1920} fill={DN.wall} filter="url(#fibre)" />
+        <rect x={-30} y={1560} width={1140} height={400} fill={DN.wood} filter="url(#torn)" />
+        {[0, 1, 2, 3, 4, 5].map((k) => <rect key={k} x={k * 200 + 60} y={0} width={70} height={1300} fill={DN.wall2} />)}
+        {/* a window with snow, and a paper garland */}
+        <g filter="url(#torn)"><rect x={380} y={700} width={320} height={260} fill="#1d2b4a" /><rect x={530} y={700} width={20} height={260} fill={DN.cloth} /><rect x={380} y={820} width={320} height={20} fill={DN.cloth} /></g>
+        {[0, 1, 2, 3, 4, 5, 6, 7].map((k) => <circle key={k} cx={400 + ((k * 97 + Math.floor(f / 2) * 3) % 290)} cy={720 + ((k * 61 + f * 2) % 230)} r={5} fill={DN.cloth} />)}
+        {Array.from({ length: 11 }, (_, k) => (
+          <path key={k} d={`M${k * 100 + 10} ${686 + 22 * Math.sin((k / 10) * Math.PI)} l60 0 l-30 52 z`} fill={DN.garland[k % 3]} filter="url(#tornS)" />
+        ))}
+        <g transform="translate(540 1250) scale(1.22) translate(-540 -1250)">
+        {/* the spotlight he imagines when he stands up */}
+        {spot > 0.02 && <path d="M540 640 L 860 1240 L 220 1240 Z" fill="#fff1c4" opacity={0.28 * spot} />}
+        {/* back chairs */}
+        {[170, 345, 540, 735, 910].map((cx, k) => <rect key={k} x={cx - 80} y={980} width={160} height={260} rx={20} fill={DN.wood} filter="url(#torn)" />)}
+        <DnRel x={170} y={1470} lean={lean.gran} talk={talk.gran} seed={2} dress={CP.navy} top="#8a6a9a" hair="#d9d4cc" hairStyle="bun" glasses />
+        <DnRel x={345} y={1470} lean={lean.aunt} talk={talk.aunt} seed={5} dress={CP.green} top={CP.pink} hair={CP.hair2} hairStyle="long" />
+        <DnRel x={735} y={1470} lean={lean.uncle} talk={talk.uncle} seed={9} dress={CP.ink} top={CP.rust} hair={CP.hair} hairStyle="short" outfit="trousers" skin={CP.skin2} />
+        <DnRel x={910} y={1470} lean={lean.cousin} talk={talk.cousin} seed={13} dress={CP.ink} top={CP.mustard} hair={CP.hair} hairStyle="curly" outfit="trousers" skin={CP.skin3} />
+        <clipPath id="dnclip"><rect x={-200} y={-200} width={1480} height={1740} /></clipPath>
+        <g clipPath="url(#dnclip)">
+          <CMilo x={540} y={miloY} s={1} panic={panic} talk={miloTalk} tote={false} />
+          <DnTight x={540} y={miloY} s={1} tight={tight} />
+        </g>
+        <DnTable jolt={jolt} quiet={quiet} />
+        </g>
+      </svg>
+      {s.label && (
+        <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+          <CNote text={s.label} x={540} y={420} rot={-3} size={74} at={s.beat === "netflix" ? Math.round(dur * 0.42) : 3} />
+        </svg>
+      )}
+      {s.beat === "hook" && <CHook lines={s.hook ?? [s.line]} red={s.red} y={290} size={80} />}
+    </AbsoluteFill>
+  );
+};
+
 export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
   applyLook(spec.look ?? "paper");
   const frame = useCurrentFrame();
@@ -8291,6 +8438,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "roll" ? <RollScene s={sc} /> :
       sc.type === "cue" ? <CueScene s={sc} /> :
       sc.type === "whisper" ? <WhisperScene s={sc} /> :
+      sc.type === "dinner" ? <DinnerScene s={sc} /> :
       <EndScene s={sc} />;
   };
 

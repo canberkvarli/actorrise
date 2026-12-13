@@ -1,0 +1,549 @@
+{
+  "id": "2026-12-17-family-dinner",
+  "look": "collage",
+  "music": {
+    "style": "beat",
+    "volume": 0.2,
+    "drop": 4
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "The family dinner asks if I'm still doing the acting thing.",
+        "say": "The family dinner asks if I'm still doing the acting thing.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 0.48,
+        "words": [
+          {
+            "w": "The",
+            "s": 0.0,
+            "e": 0.06
+          },
+          {
+            "w": "family",
+            "s": 0.06,
+            "e": 0.38
+          },
+          {
+            "w": "dinner",
+            "s": 0.38,
+            "e": 0.59
+          },
+          {
+            "w": "asks",
+            "s": 0.59,
+            "e": 0.9
+          },
+          {
+            "w": "if",
+            "s": 0.9,
+            "e": 0.99
+          },
+          {
+            "w": "I'm",
+            "s": 0.99,
+            "e": 1.14
+          },
+          {
+            "w": "still",
+            "s": 1.14,
+            "e": 1.36
+          },
+          {
+            "w": "doing",
+            "s": 1.36,
+            "e": 1.57
+          },
+          {
+            "w": "the",
+            "s": 1.57,
+            "e": 1.68
+          },
+          {
+            "w": "acting",
+            "s": 1.68,
+            "e": 1.96
+          },
+          {
+            "w": "thing.",
+            "s": 1.96,
+            "e": 2.42
+          }
+        ],
+        "dur": 2.54
+      },
+      {
+        "text": "Have I been on anything? Is it like Netflix? You could always teach.",
+        "say": "Have I been on anything? Is it like Netflix? You could always teach.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 2.9,
+        "words": [
+          {
+            "w": "Have",
+            "s": 0.0,
+            "e": 0.11
+          },
+          {
+            "w": "I",
+            "s": 0.11,
+            "e": 0.2
+          },
+          {
+            "w": "been",
+            "s": 0.2,
+            "e": 0.33
+          },
+          {
+            "w": "on",
+            "s": 0.33,
+            "e": 0.46
+          },
+          {
+            "w": "anything?",
+            "s": 0.46,
+            "e": 1.1
+          },
+          {
+            "w": "Is",
+            "s": 1.1,
+            "e": 1.21
+          },
+          {
+            "w": "it",
+            "s": 1.21,
+            "e": 1.28
+          },
+          {
+            "w": "like",
+            "s": 1.28,
+            "e": 1.46
+          },
+          {
+            "w": "Netflix?",
+            "s": 1.46,
+            "e": 2.1
+          },
+          {
+            "w": "You",
+            "s": 2.1,
+            "e": 2.21
+          },
+          {
+            "w": "could",
+            "s": 2.21,
+            "e": 2.29
+          },
+          {
+            "w": "always",
+            "s": 2.29,
+            "e": 2.57
+          },
+          {
+            "w": "teach.",
+            "s": 2.57,
+            "e": 3.08
+          }
+        ],
+        "dur": 3.2
+      },
+      {
+        "text": "So I stood up on my chair and did my monologue. Right there. At the table.",
+        "say": "So I stood up on my chair and did my monologue. Right there. At the table.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 5.98,
+        "words": [
+          {
+            "w": "So",
+            "s": 0.0,
+            "e": 0.11
+          },
+          {
+            "w": "I",
+            "s": 0.11,
+            "e": 0.2
+          },
+          {
+            "w": "stood",
+            "s": 0.2,
+            "e": 0.35
+          },
+          {
+            "w": "up",
+            "s": 0.35,
+            "e": 0.47
+          },
+          {
+            "w": "on",
+            "s": 0.47,
+            "e": 0.55
+          },
+          {
+            "w": "my",
+            "s": 0.55,
+            "e": 0.69
+          },
+          {
+            "w": "chair",
+            "s": 0.69,
+            "e": 0.91
+          },
+          {
+            "w": "and",
+            "s": 0.91,
+            "e": 0.99
+          },
+          {
+            "w": "did",
+            "s": 0.99,
+            "e": 1.09
+          },
+          {
+            "w": "my",
+            "s": 1.09,
+            "e": 1.22
+          },
+          {
+            "w": "monologue.",
+            "s": 1.22,
+            "e": 1.86
+          },
+          {
+            "w": "Right",
+            "s": 1.86,
+            "e": 2.08
+          },
+          {
+            "w": "there.",
+            "s": 2.08,
+            "e": 2.46
+          },
+          {
+            "w": "At",
+            "s": 2.46,
+            "e": 2.55
+          },
+          {
+            "w": "the",
+            "s": 2.55,
+            "e": 2.63
+          },
+          {
+            "w": "table.",
+            "s": 2.63,
+            "e": 3.02
+          }
+        ],
+        "dur": 3.14
+      },
+      {
+        "text": "Total silence. Then my uncle goes: so. Netflix?",
+        "say": "Total silence. Then my uncle goes: so. Netflix?",
+        "sub": false,
+        "voice": "narrator",
+        "at": 9.0,
+        "words": [
+          {
+            "w": "Total",
+            "s": 0.0,
+            "e": 0.29
+          },
+          {
+            "w": "silence.",
+            "s": 0.29,
+            "e": 1.04
+          },
+          {
+            "w": "Then",
+            "s": 1.04,
+            "e": 1.15
+          },
+          {
+            "w": "my",
+            "s": 1.15,
+            "e": 1.26
+          },
+          {
+            "w": "uncle",
+            "s": 1.26,
+            "e": 1.5
+          },
+          {
+            "w": "goes:",
+            "s": 1.5,
+            "e": 1.81
+          },
+          {
+            "w": "so.",
+            "s": 1.81,
+            "e": 2.17
+          },
+          {
+            "w": "Netflix?",
+            "s": 2.17,
+            "e": 2.87
+          }
+        ],
+        "dur": 2.99
+      },
+      {
+        "text": "So later, on the sofa, I ran my lines in Ghost Light, with the lines hidden. Next year, I'm on something.",
+        "say": "So later, on the sofa, I ran my lines in Ghost Light, with the lines hidden. Next year, I'm on something.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 11.87,
+        "words": [
+          {
+            "w": "So",
+            "s": 0.0,
+            "e": 0.17
+          },
+          {
+            "w": "later,",
+            "s": 0.17,
+            "e": 0.479
+          },
+          {
+            "w": "on",
+            "s": 0.479,
+            "e": 0.559
+          },
+          {
+            "w": "the",
+            "s": 0.559,
+            "e": 0.639
+          },
+          {
+            "w": "sofa,",
+            "s": 0.639,
+            "e": 0.959
+          },
+          {
+            "w": "I",
+            "s": 0.959,
+            "e": 1.07
+          },
+          {
+            "w": "ran",
+            "s": 1.07,
+            "e": 1.26
+          },
+          {
+            "w": "my",
+            "s": 1.26,
+            "e": 1.39
+          },
+          {
+            "w": "lines",
+            "s": 1.39,
+            "e": 1.73
+          },
+          {
+            "w": "in",
+            "s": 1.73,
+            "e": 1.85
+          },
+          {
+            "w": "Ghost",
+            "s": 1.85,
+            "e": 2.13
+          },
+          {
+            "w": "Light,",
+            "s": 2.13,
+            "e": 2.41
+          },
+          {
+            "w": "with",
+            "s": 2.41,
+            "e": 2.499
+          },
+          {
+            "w": "the",
+            "s": 2.499,
+            "e": 2.59
+          },
+          {
+            "w": "lines",
+            "s": 2.59,
+            "e": 2.93
+          },
+          {
+            "w": "hidden.",
+            "s": 2.93,
+            "e": 3.56
+          },
+          {
+            "w": "Next",
+            "s": 3.56,
+            "e": 3.81
+          },
+          {
+            "w": "year,",
+            "s": 3.81,
+            "e": 4.02
+          },
+          {
+            "w": "I'm",
+            "s": 4.02,
+            "e": 4.139
+          },
+          {
+            "w": "on",
+            "s": 4.139,
+            "e": 4.279
+          },
+          {
+            "w": "something.",
+            "s": 4.279,
+            "e": 4.87
+          }
+        ],
+        "dur": 4.99
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "say": "That's Ghost Light. Built by a working actor.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 16.74,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.24
+          },
+          {
+            "w": "Ghost",
+            "s": 0.24,
+            "e": 0.52
+          },
+          {
+            "w": "Light.",
+            "s": 0.52,
+            "e": 0.99
+          },
+          {
+            "w": "Built",
+            "s": 0.99,
+            "e": 1.24
+          },
+          {
+            "w": "by",
+            "s": 1.24,
+            "e": 1.38
+          },
+          {
+            "w": "a",
+            "s": 1.38,
+            "e": 1.46
+          },
+          {
+            "w": "working",
+            "s": 1.46,
+            "e": 1.78
+          },
+          {
+            "w": "actor.",
+            "s": 1.78,
+            "e": 2.54
+          }
+        ],
+        "dur": 2.66
+      }
+    ],
+    "take_at": 0.3,
+    "takes": [
+      {
+        "audio": "voice/2026-12-17-family-dinner/take00.mp3",
+        "at": 0.3,
+        "voice": "narrator"
+      }
+    ],
+    "speed": 1.25
+  },
+  "scenes": [
+    {
+      "type": "dinner",
+      "beat": "hook",
+      "seconds": 2.8,
+      "line": "Family dinner: still doing the acting thing?",
+      "hook": [
+        "Family dinner:",
+        "“still doing the",
+        "acting thing?”"
+      ],
+      "red": [
+        2
+      ]
+    },
+    {
+      "type": "dinner",
+      "beat": "questions",
+      "seconds": 3.08,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "dinner",
+      "beat": "line",
+      "seconds": 3.02,
+      "line": "",
+      "in": "cut"
+    },
+    {
+      "type": "dinner",
+      "beat": "netflix",
+      "seconds": 2.87,
+      "line": "",
+      "in": "punch",
+      "label": "so. netflix?"
+    },
+    {
+      "type": "screens",
+      "seconds": 4.82,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2026-12-17-family-dinner/run.png",
+          "at": 0,
+          "tap": {
+            "x": 0.29,
+            "y": 0.913,
+            "at": 75
+          }
+        },
+        {
+          "src": "story/2026-12-17-family-dinner/hidden.png",
+          "at": 86,
+          "fade": true
+        }
+      ]
+    }
+  ],
+  "cover_ms": 500,
+  "source": {
+    "plan": "Callboard row 2026-12-17 (POV, drawn-life, look collage, inbox i86, redesign: sixteen bars design), the earliest planned row dated today or later on 2026-12-13 Istanbul",
+    "app": "real Ghost Light run screens (Nora, In the Shadow of the Glen, Run it then Hide the lines) from the 2026-12-08 web preview capture, reused",
+    "data": "Nora, In the Shadow of the Glen, J. M. Synge (published 1903, died 1909, public domain), as shown in the app",
+    "voice": "George (Kokoro bm_george), one take in Milo's first person at 1.25x, AI voice, labelled on every platform; POV never spoken",
+    "new_scene_types": "dinner (collage): a long holiday table, grandma, aunt, uncle, cousin, Milo in the middle behind a paper roast, candles and crackers, snow in the window; the aunt asks (hook), three relatives lean in on pops while Milo's scarf pulls tighter and his face goes red (questions), he stands on his chair under an imagined spotlight and does his monologue as the candles freeze (line), silence, the uncle asks again, Milo slides under the table and the roast jolts (netflix). Text: the hook, then one 4 word note",
+    "end": "specs/2026-12-17-family-dinner-end.json, joined with scripts/join.sh",
+    "feature": "run-lines",
+    "buffer": {
+      "tiktok": "6b1e42b874fb133409388e06",
+      "instagram": "6b1e42bf57640054285fb2ed",
+      "youtube": "6b1e42c0cc218f1d978c74c0"
+    }
+  },
+  "captions": {
+    "tiktok": "Family dinner: \"still doing the acting thing?\" Send this to the actor going home for the holidays. Voice is AI. What's the question your family always asks? #actorslife #theatre #actortok #holidays #acting",
+    "youtube_title": "Family dinner: \"still doing the acting thing?\"",
+    "youtube_description": "Send this to the actor going home for the holidays.\nGhost Light, free on the App Store. Built by a working actor. Voice is AI.\n#actorslife #theatre #acting #shorts\nWhat's the question your family always asks?",
+    "instagram": "Family dinner: \"still doing the acting thing?\"\n\nSend this to the actor going home for the holidays.\n\nRun your lines with them hidden in Ghost Light, free on the App Store. Built by a working actor. Link in bio. Voice is AI.\n\n#actorslife #theatre #acting #actorsofinstagram #holidays\n\nWhat's the question your family always asks?"
+  }
+}
