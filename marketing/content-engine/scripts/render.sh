@@ -15,8 +15,16 @@ PROPS="$(python3 -c 'import json,sys; print(json.dumps({"spec": json.load(open(s
 if python3 -c 'import json,sys; s=json.load(open(sys.argv[1])); sys.exit(0 if s.get("voice") or any(b.get("kind")=="scene" for b in s.get("beats",[])) else 1)' "$SPEC"; then
   python3 scripts/voice.py "$SPEC" || echo "voices skipped (Kokoro could not run here); rendering without them"
 fi
+# A film in two parts (specs/<id>.json + specs/<id>-end.json, joined by join.sh) gets ONE music bed laid
+# under the whole joined film by join.sh, so the music never stops and restarts at the Ghost Light card
+# (Canberk, 2026-12-14: "something off with the audio, it's getting cut off"). Its parts render with no music.
+PART_OF_TWO=""
+if [ -z "${KEEP_PART_MUSIC:-}" ] && { [ -f "specs/${ID}-end.json" ] || [[ "$ID" == *-end && -f "specs/${ID%-end}.json" ]]; }; then
+  PART_OF_TWO=1
+  PROPS="$(python3 -c 'import json,sys; s=json.load(open(sys.argv[1])); s.pop("music",None); print(json.dumps({"spec": s}))' "$SPEC")"
+fi
 # Music bed, if the spec asks for one (public/music/<id>.wav).
-if python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("music") else 1)' "$SPEC"; then
+if [ -z "$PART_OF_TWO" ] && python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("music") else 1)' "$SPEC"; then
   # ElevenLabs Music when the key is here (licensed, sounds like a real track), else our sampled beds.
   python3 scripts/eleven.py music "$SPEC" || python3 scripts/make_music.py "$SPEC"
 fi

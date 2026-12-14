@@ -6808,13 +6808,19 @@ const SpeedrunScene: React.FC<{ s: Speedrun }> = ({ s }) => {
   );
 };
 
-const StoryCaptions: React.FC<{ lines: StoryVoice["lines"]; until: number }> = ({ lines, until }) => {
+/** Captions on everything that is said (Canberk, 2026-12-14: "we can put captions, the subtitle, on whatever
+ *  the person is saying"). The one line left out is the hook, which is already on screen big from frame 0.
+ *  "sub": false in older specs is ignored; set REMOTION_CAPTIONS=spec to go back to per-line choices. */
+const CAPTIONS_ALL = !(typeof process !== "undefined" && (process.env as Record<string, string | undefined>)?.REMOTION_CAPTIONS === "spec");
+const norm = (x?: string) => (x ?? "").toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
+const StoryCaptions: React.FC<{ lines: StoryVoice["lines"]; until: number; hook?: string; high?: [number, number][] }> = ({ lines, until, hook, high = [] }) => {
   const f = useCurrentFrame();
   const t = f / FPS;
   if (t >= until) return null;
   const dur = (l: StoryVoice["lines"][number]) => l.dur ?? (l.words?.length ? l.words[l.words.length - 1].e + 0.15 : l.text.split(" ").length * 0.36 + 0.4);
-  // A line with "sub": false has no captions (the app's own text is on screen: one text layer at a time).
-  const line = lines.find((l) => l.sub !== false && t >= l.at - 0.05 && t <= l.at + dur(l) + 0.25);
+  const isHook = (l: StoryVoice["lines"][number], i: number) => i === 0 && !!hook && (norm(hook).includes(norm(l.text)) || norm(l.text).includes(norm(hook)));
+  const shown = (l: StoryVoice["lines"][number], i: number) => (CAPTIONS_ALL ? !isHook(l, i) : l.sub !== false);
+  const line = lines.find((l, i) => shown(l, i) && t >= l.at - 0.05 && t <= l.at + dur(l) + 0.25);
   if (!line) return null;
   const lt = t - line.at;
   const all = line.words?.length ? line.words : line.text.split(" ").map((w, i) => ({ w, s: i * 0.34, e: i * 0.34 + 0.3 }));
@@ -6823,8 +6829,11 @@ const StoryCaptions: React.FC<{ lines: StoryVoice["lines"]; until: number }> = (
   for (let i = 0; i < all.length; i += 6) chunks.push(all.slice(i, i + 6));
   const chunk = chunks.find((c, i) => lt < (chunks[i + 1]?.[0].s ?? Infinity) - 0.02) ?? chunks[chunks.length - 1];
   const op = interpolate(lt, [-0.05, 0.1, dur(line) + 0.05, dur(line) + 0.25], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  // Over the app the phone fills the middle and the bottom: the caption sits above the phone instead
+  // (under the top safe zone), so it never covers the app.
+  const up = high.some(([a, b]) => t >= a && t < b);
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", padding: "0 170px 450px 80px", opacity: op, pointerEvents: "none" }}>
+    <AbsoluteFill style={{ justifyContent: up ? "flex-start" : "flex-end", alignItems: "center", padding: up ? "285px 150px 0 80px" : "0 170px 450px 80px", opacity: op, pointerEvents: "none" }}>
       <div style={{ background: DARK() ? "#05070f" : LOOK === "collage" ? "#1f2a2a" : C.ink, border: DARK() ? "2px solid rgba(243,239,230,0.28)" : undefined, borderRadius: 22, padding: "16px 28px", boxShadow: "0 8px 30px rgba(33,26,21,0.25)",
         textAlign: "center", fontFamily: F.serif, fontWeight: 600, fontSize: 50, lineHeight: 1.2, color: "#fbf7f0", maxWidth: 830 }}>
         {chunk.map((w, i) => {
@@ -8649,7 +8658,11 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       {spec.hud && <SpeedrunSplitSfx h={spec.hud} />}
       {LOOK === "riso" && <RisoGrain />}
       {spec.voice?.lines?.length && spec.voice.subtitles !== false ? (
-        <StoryCaptions lines={spec.voice.lines}
+        <StoryCaptions lines={spec.voice.lines} hook={(spec.scenes[0] as { line?: string } | undefined)?.line}
+          high={spec.scenes.reduce<{ t: number; r: [number, number][] }>((acc, sc) => {
+            if (sc.type === "screens") acc.r.push([acc.t, acc.t + sc.seconds]);
+            acc.t += sc.seconds; return acc;
+          }, { t: 0, r: [] }).r}
           until={spec.scenes[spec.scenes.length - 1]?.type === "end" ? spec.scenes.slice(0, -1).reduce((n, sc) => n + sc.seconds, 0) : 1e9} />
       ) : null}
     </AbsoluteFill>

@@ -3,6 +3,34 @@
 Canberk gives direction in the Content Studio session; it lands here. Newest first. When a line
 here disagrees with SKILL.md, this file wins.
 
+## 2026-12-14: captions on, the music lifts at the app, nothing cut off (wins over the text and sound rules below)
+
+Canberk: "something off with the audio, it's getting cut off. make sure it all sounds perfect", "we can
+put captions, the subtitle, on whatever the person is saying", "when we show the app it's different tones,
+more positive sounds, but we don't wanna show two polarities of negative and positive. holistic approach,
+yet the solution is Ghost Light".
+
+- **Captions on everything said**, word by word (`StoryCaptions`), except the hook line, which is already
+  big on screen from frame 0. Over the app they sit above the phone. `"sub": false` is ignored now.
+  Because the captions carry the words, a drawn beat needs no sign or label repeating what George says.
+- **One piece of music, it lifts at the app.** The signature bed plays the same tune all the way; where
+  the first `screens` scene starts, the same melody doubles an octave up on celesta and glockenspiel, a
+  soft string chord rises under it and the keys open up (about half a bar, no switch). The story part is
+  warm, never sad; the app part is brighter, never a jingle. The knock still lands on the card.
+- **What was cutting off, fixed in the engine:**
+  - the music stopped and restarted at the Ghost Light card (each part had its own bed). Now the parts
+    render without music and `join.sh` lays one bed under the whole film, ducked under the voice, with
+    a two-pass fixed-gain loudness and a 0.3 s fade at the very end.
+  - `fit_take.py` cut the narration 0.15 s before the card line by word timings and chopped the story's
+    last word when the read had no pause. It now cuts at the real pause it hears.
+    `scripts/recut_take.py` repairs a film fitted the old way.
+  - Kokoro chunks could start or stop on a loud sample: every chunk now eases in and out, and
+    `scripts/ease_gaps.py` eases the edges of real pauses in older takes.
+  - the tap clipped (peak above full scale) and the pop, punch and whoosh started on a hard edge: all four
+    re-cut with soft edges and lower peaks.
+- **Check before every upload:** `python3 scripts/check_audio.py out/<id>.mp4` must say OK (no sound that
+  stops dead, no click, a fade at the end, no noise bed, -16 LUFS). If it says FIX, fix it, never upload.
+
 ## 2026-12-11: the sixteen bars design, every film; clean sound; almost no text (wins over everything below)
 
 Canberk: "the background noises are terrible, inconsistent sounds", "follow the most viewed video, do that
@@ -25,8 +53,8 @@ film, 3,292 views (IG 1,595 with 17 saves, the most saves; TikTok 1,492; YouTube
 
 **Text, almost none:**
 - Frame 0: the hook, big, 8 words at most, one word in red. It is the cover.
-- After that, at most one short line per drawn beat (4 words at most) or none. No subtitle strip
-  (`"sub": false` on every line). No counters, timers, stamps, sticky notes, scraps, labels, POV blocks or
+- After that, at most one short line per drawn beat (4 words at most) or none. (Captions: see the
+  2026-12-14 block, they are on now.) No counters, timers, stamps, sticky notes, scraps, labels, POV blocks or
   signs with words on them. If the picture tells it, no words.
 
 **Sound, one family, enforced in code:**

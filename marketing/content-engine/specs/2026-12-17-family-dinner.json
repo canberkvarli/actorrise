@@ -462,7 +462,8 @@
         "voice": "narrator"
       }
     ],
-    "speed": 1.25
+    "speed": 1.25,
+    "recut": 0.17
   },
   "scenes": [
     {
@@ -503,7 +504,7 @@
     },
     {
       "type": "screens",
-      "seconds": 4.82,
+      "seconds": 4.99,
       "in": "whip",
       "line": "",
       "accent": "",

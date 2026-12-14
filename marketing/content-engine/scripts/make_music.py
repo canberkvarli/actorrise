@@ -268,6 +268,10 @@ def compose(spec):
     # Ghost Light card is a separate render joined on after it; the knock lands there, not here).
     di = drop if isinstance(drop, int) else len(types) if drop == "after" else (types.index(drop) if drop in types else len(types) - 1)
     t_drop = starts[di] if di < len(types) else total
+    # The lift (Canberk, 2026-12-14: "when we show the app it's different tones, more positive, but not two
+    # polarities, holistic, yet the solution is Ghost Light"): the same piece opens up where the app comes in.
+    li = m.get("lift", types.index("screens") if "screens" in types else None)
+    t_lift = starts[li] if isinstance(li, int) and 0 <= li < len(types) else t_drop
     bar0 = 240 / S["bpm"]
     if t_drop < bar0 / 2:  # a one-beat end card: no bars before the drop, just the knock and the bright notes
         bars_pre, bar = 0, bar0
@@ -308,6 +312,13 @@ def compose(spec):
                     mx.chord("keys", "pizzicato_strings", [n + 12 for n in ch[:2]], tb + x * beat, beat * 0.3, 0.07)
             for x, i, up in motif:
                 mx.note("lead", "marimba", ch[i] + up, tb + x * beat, beat * 0.7, 0.24 if mid else 0.16, 0.15)
+                # the same tune doubled an octave up on celesta and glockenspiel: silent in the story, it opens
+                # in at the lift (gain envelope below), so the app scenes sound brighter without a new song
+                mx.note("sparkle", "celesta", ch[i] + up + 12, tb + x * beat, beat * 0.6, 0.20, -0.25)
+                if x in (0, 2):
+                    mx.note("sparkle", "glockenspiel", ch[i] + up + 12, tb + x * beat, beat * 0.5, 0.09, 0.3)
+            # a warm pad that rises a little under the app: a held major ninth, the same chord as the bar
+            mx.chord("sparkle", "string_ensemble_1", [n + 12 for n in ch] + [ch[0] + 26], tb, bar * 0.98, 0.07, 0.0, 0.0)
         elif style == "sunny":
             mx.chord("keys", "electric_piano_1", ch, tb, beat * 1.6, 0.30)
             mx.chord("keys", "electric_piano_1", ch, tb + sw(1.5) * beat, beat * 1.4, 0.22)
@@ -493,6 +504,14 @@ def compose(spec):
     t = np.arange(n) / SR
     out = np.zeros((2, n), np.float32)
     for name, b in mx.bus.items():
+        if style == "signature":
+            open_ = np.clip((t - (t_lift - 0.25)) / max(0.6, bar * 0.5), 0, 1)  # eases in over about half a bar
+            if name == "sparkle":
+                b = b * open_
+            elif name in ("keys", "lead"):
+                # the story: the same notes, a little softer and rounder; the app: open and clear
+                soft = np.stack([filt(b[c], "low", 2600) for c in range(2)]) * 0.85
+                b = soft * (1 - open_) + b * open_
         if style == "bed" and name in ("pad", "keys", "bass"):  # soft and far away, never in front
             b = np.stack([filt(b[c], "low", 1800) for c in range(2)])
         if name in ("keys", "bass", "drums", "lead", "pad") and style in ("sunny", "festive"):
@@ -510,7 +529,7 @@ def compose(spec):
     f = int(0.05 * SR)  # sharp finish, no fade out (Canberk, 2026-11-04)
     out[:, -f:] *= np.linspace(1, 0, f) ** 1.5
     out /= max(1e-6, np.abs(out).max()) / 0.89
-    return out, dict(style=style, bpm=round(240 / bar, 1), open=round(t_open, 2), drop=round(t_drop, 2), total=round(total, 2))
+    return out, dict(style=style, bpm=round(240 / bar, 1), open=round(t_open, 2), lift=round(t_lift, 2), drop=round(t_drop, 2), total=round(total, 2))
 
 
 def write_wav(path, x):

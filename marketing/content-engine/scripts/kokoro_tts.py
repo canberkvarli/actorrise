@@ -83,7 +83,13 @@ def tts(text, voice="narrator", speed=1.0):
     text = re.sub(r"\s+", " ", re.sub(r"\[[^\]]*\]", " ", text)).strip()
     audio, words, off, cur = [], [], 0.0, None
     for r in _pipe(v[0])(text, voice=v, speed=speed):
-        a = np.asarray(r.audio, dtype=np.float32)
+        a = np.asarray(r.audio, dtype=np.float32).copy()
+        # Kokoro reads a sentence at a time and some chunks stop dead on their last sample: a 10 ms ease
+        # in and out on every chunk so no sentence ever clicks off (Canberk, 2026-12-14: "getting cut off").
+        k = min(len(a) // 4, int(0.01 * RATE))
+        if k > 1:
+            a[:k] *= np.linspace(0, 1, k, dtype=np.float32)
+            a[-k:] *= np.linspace(1, 0, k, dtype=np.float32)
         for t in r.tokens or []:
             # A word is the tokens up to the next whitespace, the way text.split() counts it ("night," is one).
             if cur is None:
