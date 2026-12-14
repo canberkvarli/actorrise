@@ -33,7 +33,11 @@ def check(path):
     dd = np.abs(x[1:-1] - (x[:-2] + x[2:]) / 2)
     k = int(0.005 * SR)
     local = np.convolve(dd, np.ones(2 * k) / (2 * k), "same")
-    jumps = np.where((dd > 0.05) & (dd > 10 * local))[0]
+    cand = np.where((dd > 0.05) & (dd > 10 * local))[0]
+    # and it stands alone: an "s" is a burst of many sharp samples, a tick is one
+    m = int(0.001 * SR)
+    jumps = [i for i in cand if dd[i] > 2.5 * max(np.max(dd[max(0, i - m): max(0, i - 2)], initial=0),
+                                                  np.max(dd[i + 3: i + m], initial=0))]
     if len(jumps):
         problems.append(f"{len(jumps)} click(s), first at {jumps[0] / SR:.2f}s")
     if db[-10:].mean() > -40:
