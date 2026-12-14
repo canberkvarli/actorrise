@@ -1,0 +1,428 @@
+{
+  "id": "2026-12-18-could-he-sing",
+  "look": "collage",
+  "music": {
+    "style": "beat",
+    "volume": 0.2,
+    "drop": 3
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "Could he sing? No.",
+        "say": "Could he sing? No.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 0.48,
+        "words": [
+          {
+            "w": "Could",
+            "s": 0.0,
+            "e": 0.09
+          },
+          {
+            "w": "he",
+            "s": 0.09,
+            "e": 0.2
+          },
+          {
+            "w": "sing?",
+            "s": 0.2,
+            "e": 0.6
+          },
+          {
+            "w": "No.",
+            "s": 0.6,
+            "e": 0.84
+          }
+        ],
+        "dur": 0.96
+      },
+      {
+        "text": "Could he dance? Also no.",
+        "say": "Could he dance? Also no.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 2.07,
+        "words": [
+          {
+            "w": "Could",
+            "s": 0.0,
+            "e": 0.11
+          },
+          {
+            "w": "he",
+            "s": 0.11,
+            "e": 0.2
+          },
+          {
+            "w": "dance?",
+            "s": 0.2,
+            "e": 0.8
+          },
+          {
+            "w": "Also",
+            "s": 0.8,
+            "e": 1.14
+          },
+          {
+            "w": "no.",
+            "s": 1.14,
+            "e": 1.48
+          }
+        ],
+        "dur": 1.6
+      },
+      {
+        "text": "Could he do the accent? Absolutely not.",
+        "say": "Could he do the accent? Absolutely not.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 4.15,
+        "words": [
+          {
+            "w": "Could",
+            "s": 0.0,
+            "e": 0.11
+          },
+          {
+            "w": "he",
+            "s": 0.11,
+            "e": 0.2
+          },
+          {
+            "w": "do",
+            "s": 0.2,
+            "e": 0.31
+          },
+          {
+            "w": "the",
+            "s": 0.31,
+            "e": 0.43
+          },
+          {
+            "w": "accent?",
+            "s": 0.43,
+            "e": 0.97
+          },
+          {
+            "w": "Absolutely",
+            "s": 0.97,
+            "e": 1.48
+          },
+          {
+            "w": "not.",
+            "s": 1.48,
+            "e": 2.02
+          }
+        ],
+        "dur": 2.14
+      },
+      {
+        "text": "But was he off book on day one? Every single line. Snacks at tech? Every night.",
+        "say": "But was he off book on day one? Every single line. Snacks at tech? Every night.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 6.87,
+        "words": [
+          {
+            "w": "But",
+            "s": 0.0,
+            "e": 0.11
+          },
+          {
+            "w": "was",
+            "s": 0.11,
+            "e": 0.21
+          },
+          {
+            "w": "he",
+            "s": 0.21,
+            "e": 0.3
+          },
+          {
+            "w": "off",
+            "s": 0.3,
+            "e": 0.47
+          },
+          {
+            "w": "book",
+            "s": 0.47,
+            "e": 0.65
+          },
+          {
+            "w": "on",
+            "s": 0.65,
+            "e": 0.8
+          },
+          {
+            "w": "day",
+            "s": 0.8,
+            "e": 1.02
+          },
+          {
+            "w": "one?",
+            "s": 1.02,
+            "e": 1.44
+          },
+          {
+            "w": "Every",
+            "s": 1.44,
+            "e": 1.71
+          },
+          {
+            "w": "single",
+            "s": 1.71,
+            "e": 2.04
+          },
+          {
+            "w": "line.",
+            "s": 2.04,
+            "e": 2.56
+          },
+          {
+            "w": "Snacks",
+            "s": 2.56,
+            "e": 2.92
+          },
+          {
+            "w": "at",
+            "s": 2.92,
+            "e": 3.05
+          },
+          {
+            "w": "tech?",
+            "s": 3.05,
+            "e": 3.48
+          },
+          {
+            "w": "Every",
+            "s": 3.48,
+            "e": 3.74
+          },
+          {
+            "w": "night.",
+            "s": 3.74,
+            "e": 4.3
+          }
+        ],
+        "dur": 4.42
+      },
+      {
+        "text": "Because he ran his lines in Ghost Light, with the lines hidden.",
+        "say": "Because he ran his lines in Ghost Light, with the lines hidden.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 11.52,
+        "words": [
+          {
+            "w": "Because",
+            "s": 0.0,
+            "e": 0.19
+          },
+          {
+            "w": "he",
+            "s": 0.19,
+            "e": 0.28
+          },
+          {
+            "w": "ran",
+            "s": 0.28,
+            "e": 0.48
+          },
+          {
+            "w": "his",
+            "s": 0.48,
+            "e": 0.62
+          },
+          {
+            "w": "lines",
+            "s": 0.62,
+            "e": 0.96
+          },
+          {
+            "w": "in",
+            "s": 0.96,
+            "e": 1.09
+          },
+          {
+            "w": "Ghost",
+            "s": 1.09,
+            "e": 1.38
+          },
+          {
+            "w": "Light,",
+            "s": 1.38,
+            "e": 1.7
+          },
+          {
+            "w": "with",
+            "s": 1.7,
+            "e": 1.82
+          },
+          {
+            "w": "the",
+            "s": 1.82,
+            "e": 1.92
+          },
+          {
+            "w": "lines",
+            "s": 1.92,
+            "e": 2.26
+          },
+          {
+            "w": "hidden.",
+            "s": 2.26,
+            "e": 2.83
+          }
+        ],
+        "dur": 2.95
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "say": "That's Ghost Light. Built by a working actor.",
+        "sub": false,
+        "voice": "narrator",
+        "at": 18.12,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.26
+          },
+          {
+            "w": "Ghost",
+            "s": 0.26,
+            "e": 0.57
+          },
+          {
+            "w": "Light.",
+            "s": 0.57,
+            "e": 1.06
+          },
+          {
+            "w": "Built",
+            "s": 1.06,
+            "e": 1.33
+          },
+          {
+            "w": "by",
+            "s": 1.33,
+            "e": 1.47
+          },
+          {
+            "w": "a",
+            "s": 1.47,
+            "e": 1.55
+          },
+          {
+            "w": "working",
+            "s": 1.55,
+            "e": 1.87
+          },
+          {
+            "w": "actor.",
+            "s": 1.87,
+            "e": 2.61
+          }
+        ],
+        "dur": 2.73
+      }
+    ],
+    "take_at": 0.3,
+    "takes": [
+      {
+        "audio": "voice/2026-12-18-could-he-sing/take00.mp3",
+        "at": 0.3,
+        "voice": "narrator"
+      }
+    ],
+    "speed": 1.25,
+    "padded": [
+      0.75,
+      0.6,
+      0.7,
+      0.35
+    ]
+  },
+  "scenes": [
+    {
+      "type": "spotlight",
+      "beat": "sing",
+      "seconds": 1.97,
+      "line": "Could he sing? No.",
+      "hook": [
+        "Could he sing?",
+        "No."
+      ],
+      "red": [
+        1
+      ]
+    },
+    {
+      "type": "spotlight",
+      "beat": "dance",
+      "seconds": 2.08,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "spotlight",
+      "beat": "accent",
+      "seconds": 2.72,
+      "line": "",
+      "in": "cut"
+    },
+    {
+      "type": "spotlight",
+      "beat": "turn",
+      "seconds": 4.65,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "screens",
+      "seconds": 6.6,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2026-12-18-could-he-sing/run.png",
+          "at": 0,
+          "tap": {
+            "x": 0.29,
+            "y": 0.913,
+            "at": 78
+          }
+        },
+        {
+          "src": "story/2026-12-18-could-he-sing/hidden.png",
+          "at": 88,
+          "fade": true
+        }
+      ]
+    }
+  ],
+  "cover_ms": 600,
+  "source": {
+    "plan": "Callboard row 2026-12-18 (copypasta, backstage, look collage, inbox i85, redesign: sixteen bars design), the earliest planned row dated today or later on 2026-12-14 Istanbul",
+    "app": "real Ghost Light run screens (Tanner, Man and Superman, Run it then Hide the lines) from the 2026-12-03 web preview capture used on 12-07, reused",
+    "data": "Tanner, Man and Superman, G. B. Shaw (published 1903, died 1950, public domain in the US), as shown in the app",
+    "voice": "George (Kokoro bm_george), one take at 1.25x with short pauses opened between lines; the copypasta stays in the third person as the row's hook is written; AI voice, labelled on every platform",
+    "new_scene_types": "spotlight (collage): Milo alone centre stage under one hard light, everything outside it masked dark; sing (notes float up, crack and drop), dance (a hop, the scarf tail wraps his legs, he falls flat in the pool), accent (paper moustache, the light walks off without him, the moustache drops), turn (the light widens and warms gold, four cast members lean in, someone hands him a doughnut). Text: the hook only",
+    "end": "specs/2026-12-18-could-he-sing-end.json, joined with scripts/join.sh",
+    "feature": "run-lines",
+    "buffer": {
+      "tiktok": "6b1f94805f81751efe5409dd",
+      "instagram": "6b1f9481cc218f1d97f192ea",
+      "youtube": "6b1f94824e5641fbcc0d0834"
+    }
+  },
+  "captions": {
+    "tiktok": "Could he sing? No.\n\nTag the cast member who carries the whole show on vibes.\n\nOff book on day one? Ghost Light runs your lines with them hidden, free on the App Store. Voice is AI.\n#actorslife #theatre #actortok #musicaltheatre #acting\n\nWhat's the one thing you CAN do? One word.",
+    "youtube_title": "Could he sing? No.",
+    "youtube_description": "Tag the cast member who carries the whole show on vibes.\nGhost Light, free on the App Store. Built by a working actor. Voice is AI.\n#actorslife #theatre #acting #shorts\nWhat's the one thing you CAN do? One word.",
+    "instagram": "Could he sing? No.\n\nTag the cast member who carries the whole show on vibes.\n\nOff book on day one is a talent too. Run your lines with them hidden in Ghost Light, free on the App Store. Built by a working actor. Link in bio. Voice is AI.\n\n#actorslife #theatre #acting #actorsofinstagram #musicaltheatre\n\nWhat's the one thing you CAN do? One word."
+  }
+}

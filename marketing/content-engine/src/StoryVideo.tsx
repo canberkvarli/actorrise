@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -8337,6 +8337,132 @@ const DinnerScene: React.FC<{ s: Dinner }> = ({ s }) => {
   );
 };
 
+// ---------- spotlight: the copypasta under one hard light, collage (2026-12-18, "Could he sing? No.") ----------
+type Spotlight = { type: "spotlight"; beat: "sing" | "dance" | "accent" | "turn"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  hook?: string[]; red?: number[];
+  /** one short handwritten line (4 words at most), or none */ label?: string };
+const SP = { black: "#0b0a0f", stage: "#4a3324", stageHi: "#5c4130", cool: "#eef3ff", gold: "#ffd98a", note: "#f3ead8", tache: "#3a2416", snack: "#d98a3a" };
+/** A paper music note. crack 0..1 splits it, fall 0..1 drops and spins it. */
+const SpNote: React.FC<{ x: number; y: number; s?: number; crack?: number; fall?: number; seed?: number }> = ({ x, y, s = 1, crack = 0, fall = 0, seed = 0 }) => {
+  const dy = 900 * fall * fall; const rot = (seed % 2 ? 1 : -1) * 220 * fall;
+  return (
+    <g transform={`translate(${x} ${y + dy}) rotate(${rot}) scale(${s})`} filter="url(#tornS)">
+      <g transform={`translate(${-10 * crack} 0) rotate(${-14 * crack})`}><ellipse cx={-6} cy={20} rx={22} ry={16} fill={SP.note} transform="rotate(-20 -6 20)" /></g>
+      <g transform={`translate(${10 * crack} ${-6 * crack}) rotate(${12 * crack})`}><rect x={12} y={-58} width={9} height={78} fill={SP.note} /><path d="M21 -58 q26 10 22 40 q-6 -18 -22 -20 z" fill={SP.note} /></g>
+    </g>
+  );
+};
+const SpotlightScene: React.FC<{ s: Spotlight }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const o = s.beat === "sing" ? PREROLL : 0;
+  const lf = f - o;
+  const dur = Math.max(1, Math.round(s.seconds * FPS));
+  const t = Math.min(1, Math.max(0, lf / dur));
+  const mid = `spm-${s.beat}`;
+  // the light: where its pool is, how wide, how warm, how dark the rest is
+  let spotX = 540, spotW = 250, warm = 0, dark = 0.93;
+  let miloX = 540, miloRot = 0, miloLift = 0, miloDrop = 0, panic = 0.1, talk = 0, tache = 0, tacheFall = 0, wrap = 0, cast = 0, snack = 0;
+  let notes: React.ReactNode = null;
+  if (s.beat === "sing") {
+    // he opens up to sing; the notes come out, crack, and drop
+    talk = lf > 8 ? 0.7 + 0.3 * Math.sin(lf / 2.2) : 0; panic = 0.1 + 0.5 * cease(lf, dur * 0.5, dur * 0.7);
+    const crack = cease(lf, dur * 0.42, dur * 0.5); const fall = Math.max(0, Math.min(1, (lf - dur * 0.52) / (dur * 0.5)));
+    notes = [0, 1, 2].map((k) => {
+      const up = cease(lf, 6 + k * 6, 24 + k * 6);
+      return lf > 4 + k * 6 ? <SpNote key={k} x={560 + (k - 1) * 120 + 20 * Math.sin((lf + k * 9) / 8)} y={760 - 220 * up - k * 40} s={1.4} crack={crack} fall={fall} seed={k} /> : null;
+    });
+  } else if (s.beat === "dance") {
+    // a big kick, the scarf tail wraps his legs, and over he goes
+    const hop = lf < dur * 0.4 ? Math.sin(Math.PI * Math.min(1, lf / (dur * 0.4))) : 0;
+    miloLift = 90 * hop; wrap = cease(lf, dur * 0.25, dur * 0.5);
+    const wob = lf > dur * 0.4 && lf < dur * 0.6 ? 10 * Math.sin((lf - dur * 0.4) / 1.6) : 0;
+    const fallK = cease(lf, dur * 0.58, dur * 0.72); miloRot = wob - 88 * fallK; miloDrop = 300 * fallK; panic = 0.2 + 0.7 * wrap;
+  } else if (s.beat === "accent") {
+    // a paper moustache for the accent; the light walks off without him, the moustache drops
+    tache = 1; talk = lf < dur * 0.6 ? 0.5 + 0.5 * Math.sin(lf / 2.4) : 0;
+    const walk = cease(lf, dur * 0.2, dur * 0.75);
+    spotX = 540 + 380 * walk; spotW = 250 - 90 * walk;
+    miloX = 540 + 120 * cease(lf, dur * 0.45, dur * 0.8);
+    tacheFall = cease(lf, dur * 0.7, dur * 0.88); panic = 0.2 + 0.6 * walk;
+  } else {
+    // the turn: the light comes back, warm and wide, the cast leans in, someone hands him a snack
+    const k = cease(lf, 0, 14);
+    spotW = 250 + 260 * k; warm = k; dark = 0.93 - 0.5 * k; cast = cease(lf, 6, 26); snack = cease(lf, dur * 0.45, dur * 0.65);
+    talk = 0; panic = 0;
+  }
+  const light = warm > 0 ? SP.gold : SP.cool;
+  const s0 = 1.15; const footY = 1470;
+  return (
+    <AbsoluteFill>
+      {s.beat === "sing" && <Sfx name="pop" at={o + Math.round(dur * 0.45)} vol={0.4} />}
+      {s.beat === "dance" && <Sfx name="punch" at={Math.round(dur * 0.7)} vol={0.55} />}
+      {s.beat === "accent" && <Sfx name="pop" at={Math.round(dur * 0.86)} vol={0.4} />}
+      {s.beat === "turn" && <Sfx name="pop" at={2} vol={0.45} />}
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <filter id={`${mid}-soft`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22" /></filter>
+          <mask id={mid} maskUnits="userSpaceOnUse" x={0} y={0} width={1080} height={1920}>
+            <rect width={1080} height={1920} fill="white" />
+            <g filter={`url(#${mid}-soft)`}>
+              <path d={`M${spotX - 40} 0 L ${spotX + spotW} ${footY} L ${spotX - spotW} ${footY} Z`} fill="black" />
+              <ellipse cx={spotX} cy={footY} rx={spotW + 30} ry={70} fill="black" />
+            </g>
+          </mask>
+        </defs>
+        <rect width={1080} height={1920} fill="#2a2433" />
+        <rect x={-30} y={1400} width={1140} height={560} fill={SP.stage} filter="url(#torn)" />
+        {[0, 1, 2, 3, 4, 5, 6].map((k) => <rect key={k} x={-20} y={1440 + k * 70} width={1120} height={6} fill={SP.stageHi} />)}
+        {/* back curtain folds */}
+        {[0, 1, 2, 3, 4, 5].map((k) => <rect key={k} x={k * 190 + 20} y={0} width={90} height={1400} fill="#3a2f40" />)}
+        {/* the light itself, a soft cone and a pool */}
+        <path d={`M${spotX - 40} 0 L ${spotX + spotW} ${footY} L ${spotX - spotW} ${footY} Z`} fill={light} opacity={0.16 + 0.08 * warm} />
+        <ellipse cx={spotX} cy={footY} rx={spotW + 10} ry={56} fill={light} opacity={0.38 + 0.1 * warm} />
+        {/* the cast, leaning into the light from both sides (turn only) */}
+        {cast > 0.01 && (
+          <g>
+            {[[110, -1, CP.green, CP.hair2, "long", 3], [250, -1, CP.rust, CP.hair, "short", 7], [830, 1, CP.pink, CP.hair, "curly", 11], [970, 1, CP.teal, CP.hair2, "bun", 5]].map(([cx, side, col, hair, hs, seed], k) => (
+              <g key={k} transform={`translate(${(side as number) * 160 * (1 - cast)} 0) rotate(${-(side as number) * 12 * cast} ${cx} 1500)`}>
+                <CPerson x={cx as number} y={1500} s={1.0} dress={CP.ink} top={col as string} hair={hair as string} hairStyle={hs as "long"} outfit={k % 2 ? "trousers" : "dress"}
+                  skin={[CP.skin, CP.skin2, CP.skin3, CP.skin][k]} arms={k === 1 ? "wave" : "down"} seed={seed as number} />
+              </g>
+            ))}
+          </g>
+        )}
+        {/* Milo */}
+        <g transform={`translate(0 ${miloDrop - miloLift}) rotate(${miloRot} ${miloX} ${footY - 330})`}>
+          <CMilo x={miloX} y={footY} s={s0} panic={panic} talk={talk} tote={false} />
+          {wrap > 0.02 && (
+            <g transform={`translate(${miloX} ${footY}) scale(${s0})`} filter="url(#tornS)">
+              <path d={`M-80 -150 q80 ${-30 * wrap} 160 0 l0 34 q-80 -30 -160 0 z`} fill={CP.mustard} opacity={wrap} />
+              <path d={`M-80 -80 q80 ${-30 * wrap} 160 0 l0 30 q-80 -30 -160 0 z`} fill={CP.mustard} opacity={Math.max(0, wrap * 2 - 1)} />
+            </g>
+          )}
+          {tache > 0 && (
+            <g transform={`translate(${miloX} ${footY + 700 * tacheFall * tacheFall}) scale(${s0}) rotate(${200 * tacheFall} 0 -472)`} filter="url(#tornS)">
+              <path d="M-52 -466 q26 -26 52 -6 q26 -20 52 6 q-26 14 -52 -2 q-26 16 -52 2 z" fill={SP.tache} />
+            </g>
+          )}
+          {snack > 0.02 && (
+            <g transform={`translate(${miloX + 150 - 40 * snack} ${footY - 430 - 40 * snack}) rotate(${20 - 20 * snack})`} filter="url(#tornS)" opacity={Math.min(1, snack * 2)}>
+              <circle r={34} fill={SP.snack} /><circle r={12} fill={SP.stage} />
+              {[0, 1, 2, 3, 4].map((k) => <rect key={k} x={-22 + k * 10} y={-24 + (k % 2) * 8} width={7} height={3} fill={k % 2 ? CP.pink : CP.cream} />)}
+            </g>
+          )}
+        </g>
+        {notes}
+        {/* everything outside the light goes dark */}
+        <rect width={1080} height={1920} fill={SP.black} opacity={dark} mask={`url(#${mid})`} />
+      </svg>
+      {s.label && (
+        <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+          <CNote text={s.label} x={540} y={420} rot={-3} size={74} at={3} />
+        </svg>
+      )}
+      {s.beat === "sing" && <CHook lines={s.hook ?? [s.line]} red={s.red} y={300} size={96} />}
+    </AbsoluteFill>
+  );
+};
+
 export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
   applyLook(spec.look ?? "paper");
   const frame = useCurrentFrame();
@@ -8439,6 +8565,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "cue" ? <CueScene s={sc} /> :
       sc.type === "whisper" ? <WhisperScene s={sc} /> :
       sc.type === "dinner" ? <DinnerScene s={sc} /> :
+      sc.type === "spotlight" ? <SpotlightScene s={sc} /> :
       <EndScene s={sc} />;
   };
 
