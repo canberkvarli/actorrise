@@ -219,6 +219,11 @@ they are here. When he gives a new standing rule, add it here, not to a memory f
 - A monologue run starts on the actor's first line: no "hear it read first" step.
 - Admin dashboards leave staff out (`services/admin_filters.test_user_filter`).
 - Keep ScenePartner, voice and `/practice` work in its own session; it is the riskiest code.
+- **Cue has to be up to date always (Canberk, 2026-12-15).** Cue knows only
+  `backend/app/services/cue/facts.md` and its tools. A change that alters what an actor can do,
+  where something is, what is free or paid, a trial, a language, or the app updates `facts.md`
+  in the same commit. On 2026-12-14 Cue could not say how to change the language, three weeks
+  after Turkish came back to the web. The daily checkup fills any hole a handoff shows.
 
 # Answers go in the chat, not in report files
 

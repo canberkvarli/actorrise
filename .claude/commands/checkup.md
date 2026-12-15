@@ -209,7 +209,14 @@ yesterday: `cd backend && uv run python scripts/cue_report.py` (read only; `--da
   neither does the draft. Anything with a link follows the Gmail link-wrapping rule.
 - **Repeated questions** (asked by two or more actors) mean the fact sheet
   (`backend/app/services/cue/facts.md`) or the app is missing something. List them in the summary
-  with a one-line suggestion each. Do not edit the fact sheet in the loop; Canberk decides.
+  with a one-line suggestion each.
+- **Cue has to be up to date always** (Canberk, 2026-12-15). A handoff where Cue said it did not
+  know something about the product (not a question only Canberk can answer: billing, refunds,
+  teachers, a missing piece) is a hole in the fact sheet. Fix `facts.md` in the same run: a
+  plain fact, checked against the code, never a promise or a number that a tool already gives.
+  Run the backend suite and push it (the one push this run makes, `facts.md` only, nothing
+  else in the commit); it is a backend change, so Render deploys it. Say in the
+  summary which fact went in. A product decision Cue cannot know yet stays a suggestion.
 - Never quote a Cue conversation outside the summary, and never name the actor in
   `docs/metrics/user-voice.md`.
 
