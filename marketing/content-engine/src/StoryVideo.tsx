@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -8472,6 +8472,205 @@ const SpotlightScene: React.FC<{ s: Spotlight }> = ({ s }) => {
   );
 };
 
+// ---------- carol: types of actors in every Christmas Carol cast, collage (2026-12-19, "Types of actors in every Christmas Carol cast.") ----------
+type Carol = { type: "carol"; beat: "hook" | "scrooge" | "tim" | "hats" | "snow"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  hook?: string[]; red?: number[] };
+const CA = { wall: "#24223b", house1: "#3b3658", house2: "#4a3a52", house3: "#33405a", roof: "#1c1a2c", win: "#ffd98a", floor: "#4a3324", floorHi: "#5c4130",
+  snow: "#fbf7ee", gown: "#efe6d2", cap: "#a8321e", grey: "#ece6da", hat: "#16141c", beard: "#6b4a2c", flame: "#ffb43a", shawl: "#9d4f7a", apron: "#f6f1e4" };
+/** The painted street, the lamp post, the floor and the footlights: the Christmas Carol set. */
+const CarolSet: React.FC<{ f: number; snowRate?: number }> = ({ f, snowRate = 1 }) => (
+  <g>
+    <rect width={1080} height={1920} fill={CA.wall} />
+    <circle cx={880} cy={690} r={70} fill={CP.cream} opacity={0.9} filter="url(#torn)" />
+    {[[0, 230, 560, CA.house1], [210, 250, 640, CA.house2], [440, 220, 590, CA.house3], [640, 230, 660, CA.house1], [850, 260, 600, CA.house2]].map(([x, w, h, col], k) => (
+      <g key={k} filter="url(#torn)">
+        <rect x={x as number} y={1400 - (h as number)} width={w as number} height={h as number} fill={col as string} />
+        <path d={`M${(x as number) - 10} ${1400 - (h as number)} L ${(x as number) + (w as number) / 2} ${1400 - (h as number) - 110} L ${(x as number) + (w as number) + 10} ${1400 - (h as number)} Z`} fill={CA.roof} />
+        {[0, 1].map((r) => [0, 1].map((c) => (
+          <rect key={`${r}${c}`} x={(x as number) + 40 + c * ((w as number) - 130)} y={1400 - (h as number) + 90 + r * 170} width={50} height={70} fill={CA.win} opacity={(k + r + c) % 3 === 0 ? 0.35 : 0.85} />
+        )))}
+      </g>
+    ))}
+    {/* lamp post */}
+    <g filter="url(#torn)">
+      <rect x={96} y={790} width={22} height={620} fill={CP.ink} />
+      <rect x={70} y={730} width={74} height={70} fill={CP.ink} />
+      <rect x={80} y={740} width={54} height={50} fill={CA.win} />
+    </g>
+    <circle cx={107} cy={765} r={90} fill={CA.win} opacity={0.12} />
+    {/* the stage floor and the footlights */}
+    <rect x={-30} y={1400} width={1140} height={560} fill={CA.floor} filter="url(#torn)" />
+    {[0, 1, 2, 3, 4, 5, 6].map((k) => <rect key={k} x={-20} y={1440 + k * 70} width={1120} height={6} fill={CA.floorHi} />)}
+    {/* paper snow */}
+    {Array.from({ length: 46 }).map((_, k) => {
+      const x = (k * 197 + 40) % 1080 + 18 * Math.sin((f + k * 11) / 16);
+      const y = ((k * 331 + f * (2.4 + (k % 3)) * snowRate) % 1560) - 60;
+      return <circle key={k} cx={x} cy={y} r={5 + (k % 4) * 2.5} fill={CA.snow} opacity={0.85} />;
+    })}
+  </g>
+);
+/** Scrooge in his nightgown and nightcap, with his candle. flame 1..0 (0 = out). */
+const CScrooge: React.FC<{ x: number; y: number; s: number; talk?: number; lean?: number; flame?: number }> = ({ x, y, s, talk = 0, lean = 0, flame = 1 }) => {
+  const f = useCurrentFrame();
+  return (
+    <g transform={`rotate(${lean} ${x} ${y})`}>
+      <CPerson x={x} y={y} s={s} dress={CA.gown} top={CA.gown} hair={CA.grey} hairStyle="short" outfit="dress" skin={CP.skin} arms="down" talk={talk} seed={4} />
+      <g transform={`translate(${x} ${y}) scale(${s})`} filter="url(#tornS)">
+        {/* the nightcap, drooping, with a bobble */}
+        <path d="M-66 -456 q60 -90 132 -6 q40 40 70 120 l-20 8 q-40 -70 -80 -86 q-50 -14 -102 -36 z" fill={CA.cap} />
+        <circle cx={130} cy={-334} r={18} fill={CA.snow} />
+        {/* the candle in a holder, held out front */}
+        <rect x={-150} y={-262} width={70} height={14} rx={6} fill={CP.mustard} />
+        <rect x={-126} y={-330} width={22} height={70} fill={CA.snow} />
+        {flame > 0.02 && <path d={`M-115 -332 q${-14 * flame} ${-26 * flame} 0 ${-52 * flame} q${14 * flame} ${26 * flame} 0 ${52 * flame} z`} fill={CA.flame} transform={`rotate(${6 * Math.sin(f / 3)} -115 -332)`} />}
+        {flame < 0.3 && <path d="M-115 -340 q-16 -30 6 -56 q20 -26 -2 -60" stroke="#8b8794" strokeWidth={6} fill="none" opacity={0.7 * (1 - flame / 0.3)} />}
+      </g>
+      {flame > 0.02 && <circle cx={x - 115 * s} cy={y - 360 * s} r={70 * flame} fill={CA.flame} opacity={0.18} />}
+    </g>
+  );
+};
+/** A top hat sat on a head whose crown is at (x, y). */
+const CTopHat: React.FC<{ x: number; y: number; s?: number; rot?: number }> = ({ x, y, s = 1, rot = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} filter="url(#tornS)">
+    <rect x={-92} y={-18} width={184} height={22} rx={8} fill={CA.hat} />
+    <rect x={-60} y={-150} width={120} height={136} fill={CA.hat} />
+    <rect x={-60} y={-46} width={120} height={18} fill={CP.rust} />
+  </g>
+);
+const CarolScene: React.FC<{ s: Carol }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const o = s.beat === "hook" ? PREROLL : 0;
+  const lf = f - o;
+  const dur = Math.max(1, Math.round(s.seconds * FPS));
+  const footY = 1470;
+  let body: React.ReactNode = null;
+  let snowRate = 1;
+  if (s.beat === "hook") {
+    // the whole cast takes the stage for the bow, under the snow
+    const bow = Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, lf - 10) / 30)));
+    body = (
+      <g>
+        <CScrooge x={250} y={footY} s={1.05} lean={-10 * bow} />
+        <g transform={`rotate(${14 * bow} 840 ${footY})`}>
+          <CPerson x={850} y={footY - 330} s={1.0} dress={CP.ink} top={CP.green} hair={CP.hair2} hairStyle="short" outfit="trousers" skin={CP.skin2} arms="wave" seed={9} />
+          <CPerson x={840} y={footY} s={0.95} dress={CP.ink} top={CP.rust} hair={CP.hair} hairStyle="short" outfit="trousers" skin={CP.skin} arms="down" seed={2} />
+        </g>
+        <g transform={`rotate(${12 * bow} 540 ${footY})`}>
+          <CMilo x={540} y={footY} s={1.0} tote={false} talk={0} />
+          <CTopHat x={540} y={footY - 572} s={0.85} rot={-6} />
+        </g>
+      </g>
+    );
+  } else if (s.beat === "scrooge") {
+    // nine years in the part: he starts, sails along, freezes, looks to the wings; the candle gutters out
+    const frz = cease(lf, dur * 0.42, dur * 0.52);
+    const talk = frz < 0.5 ? 0.6 + 0.4 * Math.sin(lf / 2.2) : 0;
+    const flame = 1 - cease(lf, dur * 0.6, dur * 0.85);
+    const prompt = cease(lf, dur * 0.55, dur * 0.72);
+    body = (
+      <g>
+        <CScrooge x={500} y={footY} s={1.45} talk={talk} lean={8 * frz} flame={flame} />
+        {/* the prompt script slides in from the wings, on a stage manager's arm */}
+        <g transform={`translate(${380 * (1 - prompt)} 0)`} filter="url(#torn)">
+          <rect x={860} y={930} width={260} height={46} rx={20} fill={CP.ink} />
+          <circle cx={862} cy={953} r={28} fill={CP.skin3} />
+          <rect x={760} y={880} width={110} height={140} fill={CP.white} transform="rotate(-8 815 950)" />
+          {[0, 1, 2, 3].map((k) => <rect key={k} x={778} y={906 + k * 26} width={70 - (k % 2) * 20} height={6} fill="#b9b2a4" transform="rotate(-8 815 950)" />)}
+        </g>
+      </g>
+    );
+  } else if (s.beat === "tim") {
+    // Tiny Tim is twenty three, with a beard; Bob Cratchit's knees give way under him
+    const sink = cease(lf, dur * 0.15, dur * 0.8);
+    const wob = 4 * Math.sin(lf / 2.0) * sink;
+    const sq = 1 - 0.16 * sink;
+    const shoulder = footY - 330 * 1.05 * sq;
+    body = (
+      <g transform={`rotate(${wob} 540 ${footY})`}>
+        {/* Tim on Bob's shoulders, behind Bob's head */}
+        <g transform={`translate(0 ${shoulder - (footY - 330 * 1.05)})`}>
+          <CPerson x={540} y={footY - 330 * 1.05 + 40} s={1.2} dress={CP.ink} top={CP.green} hair={CP.hair2} hairStyle="short" outfit="trousers" skin={CP.skin2} arms="wave" seed={9} />
+          <g transform={`translate(540 ${footY - 330 * 1.05 + 40}) scale(1.2)`} filter="url(#tornS)">
+            {/* the beard of a grown man */}
+            <path d="M-62 -414 q0 70 62 92 q62 -22 62 -92 q-20 34 -62 34 q-42 0 -62 -34 z" fill={CA.beard} />
+            {/* a tiny flat cap and a tiny crutch */}
+            <path d="M-60 -470 q60 -44 120 0 l14 10 l-130 0 z" fill={CA.roof} />
+            <g transform={`rotate(${-20 + 18 * Math.sin(lf / 5)} 90 -300)`}>
+              <rect x={86} y={-300} width={8} height={130} fill={CP.kraft} />
+              <rect x={70} y={-300} width={40} height={8} fill={CP.kraft} />
+            </g>
+          </g>
+        </g>
+        <g transform={`translate(0 ${footY * (1 - sq)}) scale(1 ${sq})`}>
+          <CPerson x={540} y={footY} s={1.05} dress={CP.ink} top={CP.rust} hair={CP.hair} hairStyle="short" outfit="trousers" skin={CP.skin} arms="hip" talk={0} seed={2} />
+        </g>
+      </g>
+    );
+  } else if (s.beat === "hats") {
+    // one hat, six Victorians: on, off, swap, faster every time
+    const swaps = [0.08, 0.3, 0.47, 0.6, 0.7, 0.78, 0.84, 0.89, 0.93, 0.96];
+    let n = 0; for (const t of swaps) if (lf > t * dur) n++;
+    const last = n > 0 ? swaps[n - 1] * dur : 0;
+    const lift = n > 0 ? Math.max(0, 1 - (lf - last) / 5) : 0;
+    const side = n % 2 ? 1 : -1;
+    const x = 540 + side * 150;
+    const prop = n % 6;
+    body = (
+      <g>
+        <g transform={`translate(${x} 0)`}>
+          <CMilo x={0} y={footY} s={1.2} tote={false} flip={side > 0} panic={Math.min(0.9, n * 0.1)} talk={0} />
+          <g transform={`translate(0 ${footY}) scale(1.2)`} filter="url(#tornS)">
+            {prop === 1 && <path d="M-52 -466 q26 -26 52 -6 q26 -20 52 6 q-26 14 -52 -2 q-26 16 -52 2 z" fill={CP.hair} />}
+            {prop === 2 && <path d="M-110 -420 l220 0 l-110 190 z" fill={CA.shawl} />}
+            {prop === 3 && <rect x={-80} y={-330} width={160} height={150} fill={CA.apron} />}
+            {prop === 4 && <g fill="none" stroke={CP.hair} strokeWidth={6}><circle cx={-30} cy={-498} r={24} /><circle cx={30} cy={-498} r={24} /><path d="M-6 -498 h12" /></g>}
+            {prop === 5 && <path d="M-60 -440 q0 40 -30 70 l30 -10 q40 20 80 0 l30 10 q-30 -30 -30 -70 z" fill={CA.snow} />}
+          </g>
+          <CTopHat x={0} y={footY - 600 * 1.2 / 1.0 + 30 - 130 * lift} s={1.0} rot={side * 8 + 40 * lift * side} />
+        </g>
+      </g>
+    );
+  } else {
+    // the snow bag: he looks up, the sack tips, and the whole winter lands on him; the hat lands on top
+    const look = cease(lf, 0, dur * 0.2);
+    const tip = cease(lf, dur * 0.18, dur * 0.32);
+    const pour = Math.max(0, Math.min(1, (lf - dur * 0.28) / (dur * 0.45)));
+    const hatK = cease(lf, dur * 0.7, dur * 0.88);
+    snowRate = 1 + 2 * pour;
+    const moundH = 760 * pour;
+    body = (
+      <g>
+        <CMilo x={540} y={footY} s={1.2} tote={false} panic={0.3 + 0.7 * look} talk={look > 0.5 && pour < 0.5 ? 0.9 : 0} />
+        {/* the sack on its rope */}
+        <g transform={`rotate(${120 * tip} 540 250)`} filter="url(#torn)">
+          <rect x={536} y={0} width={8} height={250} fill={CP.kraft} />
+          <path d="M440 250 q100 -40 200 0 l20 190 q-120 40 -240 0 z" fill={CP.kraft} />
+        </g>
+        {/* the pour: a column of paper snow */}
+        {pour > 0 && pour < 1 && <rect x={470} y={300} width={140} height={1150} fill={CA.snow} opacity={0.75 * (1 - pour * 0.6)} filter="url(#torn)" />}
+        {/* the drift that buries him */}
+        <path d={`M140 ${footY + 10} q120 ${-moundH * 0.7} 400 ${-moundH} q280 ${moundH * 0.3} 400 ${moundH} z`} fill={CA.snow} filter="url(#torn)" />
+        {/* the scarf tail still poking out, and the hat landing on top */}
+        {pour > 0.85 && <rect x={600} y={footY - 140} width={40} height={130} fill={CP.mustard} transform={`rotate(24 620 ${footY - 80})`} filter="url(#tornS)" />}
+        {hatK > 0.01 && <CTopHat x={540} y={footY - moundH - 900 * (1 - hatK) + 10} s={1.0} rot={-12 + 380 * (1 - hatK)} />}
+      </g>
+    );
+  }
+  return (
+    <AbsoluteFill>
+      {s.beat === "scrooge" && <Sfx name="pop" at={Math.round(dur * 0.84)} vol={0.35} />}
+      {s.beat === "tim" && <Sfx name="punch" at={Math.round(dur * 0.78)} vol={0.5} />}
+      {s.beat === "hats" && <Sfx name="pop" at={Math.round(dur * 0.47)} vol={0.3} />}
+      {s.beat === "snow" && <Sfx name="punch" at={Math.round(dur * 0.72)} vol={0.55} />}
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        <CarolSet f={f} snowRate={snowRate} />
+        <g transform={s.beat === "hook" ? undefined : `translate(540 ${footY}) scale(1.18) translate(-540 ${-footY})`}>{body}</g>
+      </svg>
+      {s.beat === "hook" && <CHook lines={s.hook ?? [s.line]} red={s.red} y={300} size={96} />}
+    </AbsoluteFill>
+  );
+};
+
 export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
   applyLook(spec.look ?? "paper");
   const frame = useCurrentFrame();
@@ -8575,6 +8774,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "whisper" ? <WhisperScene s={sc} /> :
       sc.type === "dinner" ? <DinnerScene s={sc} /> :
       sc.type === "spotlight" ? <SpotlightScene s={sc} /> :
+      sc.type === "carol" ? <CarolScene s={sc} /> :
       <EndScene s={sc} />;
   };
 

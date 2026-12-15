@@ -1,0 +1,486 @@
+{
+  "id": "2026-12-19-christmas-carol-types",
+  "look": "collage",
+  "music": {
+    "style": "beat",
+    "volume": 0.2,
+    "drop": 5
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "Types of actors in every Christmas Carol cast.",
+        "say": "Types of actors in every Christmas Carol cast.",
+        "voice": "narrator",
+        "at": 0.5,
+        "words": [
+          {
+            "w": "Types",
+            "s": 0.0,
+            "e": 0.19
+          },
+          {
+            "w": "of",
+            "s": 0.19,
+            "e": 0.29
+          },
+          {
+            "w": "actors",
+            "s": 0.29,
+            "e": 0.64
+          },
+          {
+            "w": "in",
+            "s": 0.64,
+            "e": 0.77
+          },
+          {
+            "w": "every",
+            "s": 0.77,
+            "e": 1.05
+          },
+          {
+            "w": "Christmas",
+            "s": 1.05,
+            "e": 1.43
+          },
+          {
+            "w": "Carol",
+            "s": 1.43,
+            "e": 1.72
+          },
+          {
+            "w": "cast.",
+            "s": 1.72,
+            "e": 2.4
+          }
+        ],
+        "dur": 2.52
+      },
+      {
+        "text": "The Scrooge on his ninth year, who still calls line.",
+        "say": "The Scrooge on his ninth year, who still calls line.",
+        "voice": "narrator",
+        "at": 3.15,
+        "words": [
+          {
+            "w": "The",
+            "s": 0.0,
+            "e": 0.08
+          },
+          {
+            "w": "Scrooge",
+            "s": 0.08,
+            "e": 0.41
+          },
+          {
+            "w": "on",
+            "s": 0.41,
+            "e": 0.49
+          },
+          {
+            "w": "his",
+            "s": 0.49,
+            "e": 0.62
+          },
+          {
+            "w": "ninth",
+            "s": 0.62,
+            "e": 0.86
+          },
+          {
+            "w": "year,",
+            "s": 0.86,
+            "e": 1.11
+          },
+          {
+            "w": "who",
+            "s": 1.11,
+            "e": 1.22
+          },
+          {
+            "w": "still",
+            "s": 1.22,
+            "e": 1.44
+          },
+          {
+            "w": "calls",
+            "s": 1.44,
+            "e": 1.7
+          },
+          {
+            "w": "line.",
+            "s": 1.7,
+            "e": 2.33
+          }
+        ],
+        "dur": 2.45
+      },
+      {
+        "text": "Tiny Tim, who is clearly twenty three.",
+        "say": "Tiny Tim, who is clearly twenty three.",
+        "voice": "narrator",
+        "at": 6.03,
+        "words": [
+          {
+            "w": "Tiny",
+            "s": 0.0,
+            "e": 0.32
+          },
+          {
+            "w": "Tim,",
+            "s": 0.32,
+            "e": 0.61
+          },
+          {
+            "w": "who",
+            "s": 0.61,
+            "e": 0.72
+          },
+          {
+            "w": "is",
+            "s": 0.72,
+            "e": 0.83
+          },
+          {
+            "w": "clearly",
+            "s": 0.83,
+            "e": 1.11
+          },
+          {
+            "w": "twenty",
+            "s": 1.11,
+            "e": 1.381
+          },
+          {
+            "w": "three.",
+            "s": 1.381,
+            "e": 1.71
+          }
+        ],
+        "dur": 1.83
+      },
+      {
+        "text": "And me. Ensemble. Six Victorians, one hat.",
+        "say": "And me. Ensemble. Six Victorians, one hat.",
+        "voice": "narrator",
+        "at": 8.34,
+        "words": [
+          {
+            "w": "And",
+            "s": 0.0,
+            "e": 0.14
+          },
+          {
+            "w": "me.",
+            "s": 0.14,
+            "e": 0.57
+          },
+          {
+            "w": "Ensemble.",
+            "s": 0.57,
+            "e": 1.31
+          },
+          {
+            "w": "Six",
+            "s": 1.31,
+            "e": 1.52
+          },
+          {
+            "w": "Victorians,",
+            "s": 1.52,
+            "e": 2.14
+          },
+          {
+            "w": "one",
+            "s": 2.14,
+            "e": 2.32
+          },
+          {
+            "w": "hat.",
+            "s": 2.32,
+            "e": 2.78
+          }
+        ],
+        "dur": 2.9
+      },
+      {
+        "text": "By act two, I forget which one I am.",
+        "say": "By act two, I forget which one I am.",
+        "voice": "narrator",
+        "at": 11.52,
+        "words": [
+          {
+            "w": "By",
+            "s": 0.0,
+            "e": 0.14
+          },
+          {
+            "w": "act",
+            "s": 0.14,
+            "e": 0.33
+          },
+          {
+            "w": "two,",
+            "s": 0.33,
+            "e": 0.59
+          },
+          {
+            "w": "I",
+            "s": 0.59,
+            "e": 0.7
+          },
+          {
+            "w": "forget",
+            "s": 0.7,
+            "e": 0.98
+          },
+          {
+            "w": "which",
+            "s": 0.98,
+            "e": 1.14
+          },
+          {
+            "w": "one",
+            "s": 1.14,
+            "e": 1.32
+          },
+          {
+            "w": "I",
+            "s": 1.32,
+            "e": 1.48
+          },
+          {
+            "w": "am.",
+            "s": 1.48,
+            "e": 2.01
+          }
+        ],
+        "dur": 2.13
+      },
+      {
+        "text": "So I run my lines in Ghost Light, with the lines hidden.",
+        "say": "So I run my lines in Ghost Light, with the lines hidden.",
+        "voice": "narrator",
+        "at": 14.28,
+        "words": [
+          {
+            "w": "So",
+            "s": 0.0,
+            "e": 0.141
+          },
+          {
+            "w": "I",
+            "s": 0.141,
+            "e": 0.25
+          },
+          {
+            "w": "run",
+            "s": 0.25,
+            "e": 0.4
+          },
+          {
+            "w": "my",
+            "s": 0.4,
+            "e": 0.53
+          },
+          {
+            "w": "lines",
+            "s": 0.53,
+            "e": 0.89
+          },
+          {
+            "w": "in",
+            "s": 0.89,
+            "e": 1.02
+          },
+          {
+            "w": "Ghost",
+            "s": 1.02,
+            "e": 1.31
+          },
+          {
+            "w": "Light,",
+            "s": 1.31,
+            "e": 1.63
+          },
+          {
+            "w": "with",
+            "s": 1.63,
+            "e": 1.74
+          },
+          {
+            "w": "the",
+            "s": 1.74,
+            "e": 1.83
+          },
+          {
+            "w": "lines",
+            "s": 1.83,
+            "e": 2.17
+          },
+          {
+            "w": "hidden.",
+            "s": 2.17,
+            "e": 2.69
+          }
+        ],
+        "dur": 2.81
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "say": "That's Ghost Light. Built by a working actor.",
+        "voice": "narrator",
+        "at": 20.9,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.23
+          },
+          {
+            "w": "Ghost",
+            "s": 0.23,
+            "e": 0.54
+          },
+          {
+            "w": "Light.",
+            "s": 0.54,
+            "e": 1.07
+          },
+          {
+            "w": "Built",
+            "s": 1.07,
+            "e": 1.32
+          },
+          {
+            "w": "by",
+            "s": 1.32,
+            "e": 1.46
+          },
+          {
+            "w": "a",
+            "s": 1.46,
+            "e": 1.54
+          },
+          {
+            "w": "working",
+            "s": 1.54,
+            "e": 1.86
+          },
+          {
+            "w": "actor.",
+            "s": 1.86,
+            "e": 2.6
+          }
+        ],
+        "dur": 2.72
+      }
+    ],
+    "take_at": 0.3,
+    "takes": [
+      {
+        "audio": "voice/2026-12-19-christmas-carol-types/take00.mp3",
+        "at": 0.3,
+        "voice": "narrator"
+      }
+    ],
+    "speed": 1.25,
+    "padded": [
+      0.25,
+      0.55,
+      0.6,
+      0.4,
+      0.75
+    ]
+  },
+  "scenes": [
+    {
+      "type": "carol",
+      "beat": "hook",
+      "seconds": 3.05,
+      "line": "Types of actors in every Christmas Carol cast.",
+      "hook": [
+        "Types of actors",
+        "in every",
+        "Christmas Carol",
+        "cast."
+      ],
+      "red": [
+        2
+      ]
+    },
+    {
+      "type": "carol",
+      "beat": "scrooge",
+      "seconds": 2.88,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "carol",
+      "beat": "tim",
+      "seconds": 2.31,
+      "line": "",
+      "in": "cut"
+    },
+    {
+      "type": "carol",
+      "beat": "hats",
+      "seconds": 3.18,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "carol",
+      "beat": "snow",
+      "seconds": 2.76,
+      "line": "",
+      "in": "cut"
+    },
+    {
+      "type": "screens",
+      "seconds": 6.6,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2026-12-19-christmas-carol-types/hidden.png",
+          "at": 0,
+          "tap": {
+            "x": 0.29,
+            "y": 0.913,
+            "at": 120
+          }
+        },
+        {
+          "src": "story/2026-12-19-christmas-carol-types/shown.png",
+          "at": 130,
+          "fade": true
+        }
+      ]
+    }
+  ],
+  "cover_ms": 300,
+  "source": {
+    "plan": "Callboard row 2026-12-19 (types of, backstage, look collage, inbox i88, redesign: sixteen bars design), the earliest planned row dated today or later on 2026-12-15 Istanbul",
+    "app": "real Ghost Light run screens (Higgins, Pygmalion: lines hidden, then Show the lines) from the 2026-12-06 web preview capture, reused; the web preview clones a repo outside this run's GitHub scope, so no new capture",
+    "data": "Higgins, Pygmalion, G. B. Shaw (published 1913, died 1950, public domain in the US), as shown in the app",
+    "voice": "George (Kokoro bm_george), one take, Milo's first person; AI voice, labelled on every platform",
+    "new_scene_types": "carol (collage): the Christmas Carol set (painted Victorian street, lamp post, footlights, paper snow); hook (the cast bows: Scrooge, Tim on Bob's shoulders, Milo in the top hat), scrooge (nightcap and candle, freezes mid speech, a prompt script slides in from the wings, the candle gutters out), tim (a bearded grown Tiny Tim on Bob Cratchit's shoulders, Bob's knees give), hats (one top hat swapped on and off between six Victorians, faster each time), snow (the snow bag tips and buries him, scarf tail out, the hat lands on top). Text: the hook only",
+    "end": "specs/2026-12-19-christmas-carol-types-end.json, joined with scripts/join.sh",
+    "feature": "run-lines",
+    "buffer": {
+      "tiktok": "6b20e5a280293ebbbd3ee96c",
+      "instagram": "6b20e5a974ffe4dab460e910",
+      "youtube": "6b20e5a9b81aed2a34641264"
+    }
+  },
+  "captions": {
+    "tiktok": "Types of actors in every Christmas Carol cast.\n\nTag your Christmas Carol cast.\n\nSix Victorians, one hat? Ghost Light runs your lines with them hidden, free on the App Store. Voice is AI.\n#actorslife #theatre #christmascarol #actortok #acting\n\nWhich one are you? One word.",
+    "youtube_title": "Types of actors in every Christmas Carol cast.",
+    "youtube_description": "Tag your Christmas Carol cast.\nGhost Light, free on the App Store. Built by a working actor. Voice is AI.\n#actorslife #theatre #christmascarol #shorts\nWhich one are you? One word.",
+    "instagram": "Types of actors in every Christmas Carol cast.\n\nTag your Christmas Carol cast.\n\nNine years as Scrooge or one hat for six Victorians, run your lines with them hidden in Ghost Light, free on the App Store. Built by a working actor. Link in bio. Voice is AI.\n\n#actorslife #theatre #christmascarol #actorsofinstagram #acting\n\nWhich one are you? One word."
+  }
+}
