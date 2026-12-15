@@ -12,6 +12,15 @@
 - /billing: the actor's plan, receipts, and the Stripe portal to change or cancel a plan.
 - /help: help and short how-to videos.
 - /pricing: the plans.
+- /settings: account settings, including Language.
+
+## Language
+
+- {brand} comes in two languages: English and Turkish. Nothing else yet.
+- To switch: Settings, then Language, tap EN or TR. The same EN / TR switch is at the bottom of the home page. In the iPhone app: Settings, then Language.
+- The language picks the library. In Turkish the actor sees only Turkish pieces, and that side is small for now (mostly Hamlet in translation, plus a few scenes). In English they see only English pieces. Pieces are not translated one by one: there is no button that turns an English monologue into another language.
+- ScenePartner works in Turkish too, on a script the actor uploads in Turkish.
+- An actor who wants another language: say plainly it is English and Turkish for now, ask which language they want, and hand off as "asked" so Canberk sees the demand.
 
 ## Plans (wording only; numbers always come from the pricing and my_account tools)
 
