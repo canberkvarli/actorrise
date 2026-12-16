@@ -1,0 +1,458 @@
+{
+  "id": "2026-12-20-run-lines-ranked",
+  "look": "collage",
+  "music": {
+    "style": "beat",
+    "volume": 0.2,
+    "drop": 4
+  },
+  "voice": {
+    "take_at": 0.3,
+    "lines": [
+      {
+        "text": "Every place actors run lines, ranked.",
+        "say": "Every place actors run lines, ranked.",
+        "voice": "narrator",
+        "at": 0.5,
+        "words": [
+          {
+            "w": "Every",
+            "s": 0.0,
+            "e": 0.2
+          },
+          {
+            "w": "place",
+            "s": 0.2,
+            "e": 0.46
+          },
+          {
+            "w": "actors",
+            "s": 0.46,
+            "e": 0.76
+          },
+          {
+            "w": "run",
+            "s": 0.76,
+            "e": 0.94
+          },
+          {
+            "w": "lines,",
+            "s": 0.94,
+            "e": 1.32
+          },
+          {
+            "w": "ranked.",
+            "s": 1.32,
+            "e": 1.8
+          }
+        ],
+        "dur": 1.92
+      },
+      {
+        "text": "The shower. Great acoustics. S tier.",
+        "say": "The shower. Great acoustics. S tier.",
+        "voice": "narrator",
+        "at": 2.6,
+        "words": [
+          {
+            "w": "The",
+            "s": 0.0,
+            "e": 0.11
+          },
+          {
+            "w": "shower.",
+            "s": 0.11,
+            "e": 0.5
+          },
+          {
+            "w": "Great",
+            "s": 0.5,
+            "e": 0.7
+          },
+          {
+            "w": "acoustics.",
+            "s": 0.7,
+            "e": 1.48
+          },
+          {
+            "w": "S",
+            "s": 1.48,
+            "e": 1.65
+          },
+          {
+            "w": "tier.",
+            "s": 1.65,
+            "e": 1.96
+          }
+        ],
+        "dur": 2.08
+      },
+      {
+        "text": "The bus. I mouth the whole speech. Nobody sits next to me. B.",
+        "say": "The bus. I mouth the whole speech. Nobody sits next to me. B.",
+        "voice": "narrator",
+        "at": 5.16,
+        "words": [
+          {
+            "w": "The",
+            "s": 0.0,
+            "e": 0.08
+          },
+          {
+            "w": "bus.",
+            "s": 0.08,
+            "e": 0.52
+          },
+          {
+            "w": "I",
+            "s": 0.52,
+            "e": 0.64
+          },
+          {
+            "w": "mouth",
+            "s": 0.64,
+            "e": 0.86
+          },
+          {
+            "w": "the",
+            "s": 0.86,
+            "e": 0.94
+          },
+          {
+            "w": "whole",
+            "s": 0.94,
+            "e": 1.15
+          },
+          {
+            "w": "speech.",
+            "s": 1.15,
+            "e": 1.75
+          },
+          {
+            "w": "Nobody",
+            "s": 1.75,
+            "e": 2.03
+          },
+          {
+            "w": "sits",
+            "s": 2.03,
+            "e": 2.28
+          },
+          {
+            "w": "next",
+            "s": 2.28,
+            "e": 2.49
+          },
+          {
+            "w": "to",
+            "s": 2.49,
+            "e": 2.56
+          },
+          {
+            "w": "me.",
+            "s": 2.56,
+            "e": 2.92
+          },
+          {
+            "w": "B.",
+            "s": 2.92,
+            "e": 3.06
+          }
+        ],
+        "dur": 3.18
+      },
+      {
+        "text": "Dinner with my date. The big speech slips out. She leaves. F.",
+        "say": "Dinner with my date. The big speech slips out. She leaves. F.",
+        "voice": "narrator",
+        "at": 8.92,
+        "words": [
+          {
+            "w": "Dinner",
+            "s": 0.0,
+            "e": 0.2
+          },
+          {
+            "w": "with",
+            "s": 0.2,
+            "e": 0.32
+          },
+          {
+            "w": "my",
+            "s": 0.32,
+            "e": 0.48
+          },
+          {
+            "w": "date.",
+            "s": 0.48,
+            "e": 0.98
+          },
+          {
+            "w": "The",
+            "s": 0.98,
+            "e": 1.06
+          },
+          {
+            "w": "big",
+            "s": 1.06,
+            "e": 1.24
+          },
+          {
+            "w": "speech",
+            "s": 1.24,
+            "e": 1.57
+          },
+          {
+            "w": "slips",
+            "s": 1.57,
+            "e": 1.84
+          },
+          {
+            "w": "out.",
+            "s": 1.84,
+            "e": 2.25
+          },
+          {
+            "w": "She",
+            "s": 2.25,
+            "e": 2.38
+          },
+          {
+            "w": "leaves.",
+            "s": 2.38,
+            "e": 3.0
+          },
+          {
+            "w": "F.",
+            "s": 3.0,
+            "e": 3.13
+          }
+        ],
+        "dur": 3.25
+      },
+      {
+        "text": "Or Ghost Light, in my pocket. Lines hidden, one tap to peek. S tier.",
+        "say": "Or Ghost Light, in my pocket. Lines hidden, one tap to peek. S tier.",
+        "voice": "narrator",
+        "at": 12.95,
+        "words": [
+          {
+            "w": "Or",
+            "s": 0.0,
+            "e": 0.09
+          },
+          {
+            "w": "Ghost",
+            "s": 0.09,
+            "e": 0.37
+          },
+          {
+            "w": "Light,",
+            "s": 0.37,
+            "e": 0.6
+          },
+          {
+            "w": "in",
+            "s": 0.6,
+            "e": 0.659
+          },
+          {
+            "w": "my",
+            "s": 0.659,
+            "e": 0.8
+          },
+          {
+            "w": "pocket.",
+            "s": 0.8,
+            "e": 1.4
+          },
+          {
+            "w": "Lines",
+            "s": 1.4,
+            "e": 1.73
+          },
+          {
+            "w": "hidden,",
+            "s": 1.73,
+            "e": 2.03
+          },
+          {
+            "w": "one",
+            "s": 2.03,
+            "e": 2.22
+          },
+          {
+            "w": "tap",
+            "s": 2.22,
+            "e": 2.45
+          },
+          {
+            "w": "to",
+            "s": 2.45,
+            "e": 2.55
+          },
+          {
+            "w": "peek.",
+            "s": 2.55,
+            "e": 3.059
+          },
+          {
+            "w": "S",
+            "s": 3.059,
+            "e": 3.259
+          },
+          {
+            "w": "tier.",
+            "s": 3.259,
+            "e": 3.65
+          }
+        ],
+        "dur": 3.77
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "say": "That's Ghost Light. Built by a working actor.",
+        "voice": "narrator",
+        "at": 14.1,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.22
+          },
+          {
+            "w": "Ghost",
+            "s": 0.22,
+            "e": 0.52
+          },
+          {
+            "w": "Light.",
+            "s": 0.52,
+            "e": 1.03
+          },
+          {
+            "w": "Built",
+            "s": 1.03,
+            "e": 1.28
+          },
+          {
+            "w": "by",
+            "s": 1.28,
+            "e": 1.42
+          },
+          {
+            "w": "a",
+            "s": 1.42,
+            "e": 1.5
+          },
+          {
+            "w": "working",
+            "s": 1.5,
+            "e": 1.82
+          },
+          {
+            "w": "actor.",
+            "s": 1.82,
+            "e": 2.56
+          }
+        ],
+        "dur": 2.68
+      }
+    ],
+    "takes": [
+      {
+        "audio": "voice/2026-12-20-run-lines-ranked/take00.mp3",
+        "at": 0.3,
+        "voice": "narrator"
+      }
+    ],
+    "speed": 1.25,
+    "padded": [
+      0.3,
+      0.6,
+      0.7,
+      0.9
+    ]
+  },
+  "scenes": [
+    {
+      "type": "places",
+      "beat": "hook",
+      "seconds": 2.5,
+      "line": "Every place actors run lines, ranked.",
+      "hook": [
+        "Every place",
+        "actors run lines,",
+        "ranked."
+      ],
+      "red": [
+        2
+      ]
+    },
+    {
+      "type": "places",
+      "beat": "shower",
+      "seconds": 2.56,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "places",
+      "beat": "bus",
+      "seconds": 3.76,
+      "line": "",
+      "in": "cut"
+    },
+    {
+      "type": "places",
+      "beat": "date",
+      "seconds": 4.03,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "screens",
+      "seconds": 6.6,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2026-12-20-run-lines-ranked/hidden.png",
+          "at": 0,
+          "tap": {
+            "x": 0.29,
+            "y": 0.913,
+            "at": 70
+          }
+        },
+        {
+          "src": "story/2026-12-20-run-lines-ranked/shown.png",
+          "at": 78,
+          "fade": true
+        }
+      ]
+    }
+  ],
+  "cover_ms": 1200,
+  "captions": {
+    "tiktok": "Every place actors run lines, ranked.\n\nTag who you've caught running lines in public.\n\nThe shower is S tier. So is Ghost Light, your lines hidden in your pocket, free on the App Store. Voice is AI.\n#actorslife #theatre #runninglines #actortok #acting\n\nWhere do you run yours? One word.",
+    "youtube_title": "Every place actors run lines, ranked.",
+    "youtube_description": "Tag who you've caught running lines in public.\nGhost Light, free on the App Store. Built by a working actor. Voice is AI.\n#actorslife #theatre #runninglines #shorts\nWhere do you run yours? One word.",
+    "instagram": "Every place actors run lines, ranked.\n\nTag who you've caught running lines in public.\n\nShower, S. Bus, B. Dinner with your date, F. Ghost Light hides your lines and lets you peek with one tap, right in your pocket, free on the App Store. Built by a working actor. Link in bio. Voice is AI.\n\n#actorslife #theatre #runninglines #actorsofinstagram #acting\n\nWhere do you run yours? One word."
+  },
+  "source": {
+    "plan": "Callboard row 2026-12-20 (tier list, backstage, inbox i91, redesign: sixteen bars design), the earliest planned row dated today or later on 2026-12-16 Istanbul",
+    "app": "real Ghost Light run screens (Arkadina, The Sea-Gull: lines hidden, then Show the lines) from the 2026-12-05 web preview capture, reused; every run screen capture has been shown within 30 days, this one least recently",
+    "data": "Arkadina, The Sea-Gull, Chekhov (public domain), as shown in the app",
+    "voice": "George (Kokoro bm_george), one take at 1.25x, pauses opened between lines (0.3, 0.6, 0.7, 0.9 s) at the quietest point with 30 ms fades; AI voice, labelled on every platform",
+    "new_scene_types": "places (collage): hook (the empty S to F board, Milo slaps a rubber duck picture card into S), shower (tiles, steam, the pink curtain, he performs to a rubber duck that turns to look; S lands), bus (he mouths the speech, the bus fills in three waves and everyone squeezes away from the empty seat beside him; B lands), date (string lights, the speech slips out, she slides away, his arm yanks the tablecloth and the plates and candle fly; F lands). Text: the hook and the three tier letters only; cards are pictures",
+    "end": "specs/2026-12-20-run-lines-ranked-end.json, joined with scripts/join.sh",
+    "feature": "run-lines",
+    "buffer": {
+      "tiktok": "6b22381aff6a69206476ede6",
+      "instagram": "6b22382115fab30c3c619890",
+      "youtube": "6b22382339263067904af677"
+    }
+  }
+}

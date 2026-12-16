@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -8671,6 +8671,190 @@ const CarolScene: React.FC<{ s: Carol }> = ({ s }) => {
   );
 };
 
+// ---------- places: every place actors run lines, ranked, collage (2026-12-20, "Every place actors run lines, ranked.") ----------
+/** A tier list told as three drawn beats that get worse (sixteen bars design). "hook": the empty S to F board, Milo slaps a
+ *  picture card (a rubber duck) into S. "shower": he performs to a rubber duck in the steam, S lands. "bus": he mouths the
+ *  whole speech, the bus fills up and everyone squeezes away from the empty seat next to him, B lands. "date": the big
+ *  speech slips out at dinner, his date leaves, his arm yanks the tablecloth and everything flies, F lands. The tier
+ *  letters are the only text after the hook; the cards are pictures, never words. */
+type Places = { type: "places"; beat: "hook" | "shower" | "bus" | "date"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  hook?: string[]; red?: number[] };
+const PL = { tile: "#bcd6d6", tileLine: "#a2c2c3", curtain: "#e98aa0", curtainDk: "#c96d85", rail: "#8b8f94", steam: "#fbf7ee", duck: "#f2c230", beak: "#e0782a",
+  busWall: "#2b3550", busWin: "#9fc3d6", seat: "#b5532e", seatDk: "#8e3f22", pole: "#c9c3b4",
+  rest: "#5a1f26", restDk: "#3f151b", cloth: "#fbf7ee", plate: "#e9e3d6", wood: "#6a4128", bulb: "#ffd98a", flame: "#ffb43a" };
+/** A picture card (no words): a duck, a bus, a plate, centred on (0, 0). */
+const PCard: React.FC<{ kind: "duck" | "bus" | "plate"; w?: number; h?: number }> = ({ kind, w = 200, h = 82 }) => (
+  <g>
+    <rect x={-w / 2} y={-h / 2} width={w} height={h} fill={CP.cream} filter="url(#torn)" />
+    {kind === "duck" && <g transform="scale(0.55)"><ellipse cx={0} cy={18} rx={58} ry={34} fill={PL.duck} /><circle cx={26} cy={-24} r={28} fill={PL.duck} /><path d="M50 -26 l30 6 l-30 8 z" fill={PL.beak} /><circle cx={32} cy={-32} r={5} fill={CP.ink} /></g>}
+    {kind === "bus" && <g transform="scale(0.55)"><rect x={-70} y={-48} width={140} height={90} rx={14} fill={CP.red} /><rect x={-56} y={-36} width={112} height={34} fill={PL.busWin} /><circle cx={-40} cy={48} r={14} fill={CP.ink} /><circle cx={40} cy={48} r={14} fill={CP.ink} /></g>}
+    {kind === "plate" && <g transform="scale(0.55)"><circle cx={0} cy={0} r={52} fill={PL.plate} stroke={CP.ink} strokeWidth={4} /><circle cx={0} cy={0} r={30} fill={CP.white} /><rect x={-84} y={-44} width={8} height={88} fill={CP.ink} /><rect x={76} y={-44} width={8} height={88} fill={CP.ink} /></g>}
+  </g>
+);
+/** One tier letter slapped onto the scene at frame `at`: lands big, shakes, settles. */
+const PStamp: React.FC<{ tier: string; at: number; x?: number; y?: number; size?: number }> = ({ tier, at, x = 790, y = 560, size = 210 }) => {
+  const f = useCurrentFrame();
+  if (f < at - 4) return null;
+  const t = Math.min(1, Math.max(0, (f - (at - 4)) / 4)), e = t * t;
+  const sc = 2.4 - 1.4 * e, wob = f >= at ? Math.sin((f - at) / 1.5) * Math.max(0, 6 - (f - at)) * 1.4 : 0;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${-8 + wob}) scale(${sc})`} opacity={Math.min(1, t * 2.5)}>
+      <rect x={-size / 2 - 8} y={-size / 2 + 10} width={size + 16} height={size} fill="rgba(0,0,0,0.25)" filter="url(#torn)" />
+      <rect x={-size / 2} y={-size / 2} width={size} height={size} fill={TCOL[tier]} filter="url(#torn)" />
+      <text x={0} y={size * 0.22} textAnchor="middle" fontFamily="ArchivoBlack" fontSize={size * 0.66} fill={CP.cream}>{tier}</text>
+    </g>
+  );
+};
+const PlacesScene: React.FC<{ s: Places }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const o = s.beat === "hook" ? PREROLL : 0;
+  const lf = f - o;
+  const dur = Math.max(1, Math.round(s.seconds * FPS));
+  const footY = 1500;
+  const stampAt = Math.round(dur * 0.72);
+  let back: React.ReactNode = null, body: React.ReactNode = null, front: React.ReactNode = null;
+  if (s.beat === "hook") {
+    // the empty board; Milo slaps the rubber duck card into S
+    const BX = 300, BY = 760, RH = 110, LW = 112, cw = 236;
+    const slap = cease(lf, 18, 30);
+    const cx = BX + LW + 30 + cw / 2, cy = BY + RH / 2;
+    back = <CollageBg wall={CP.tealDeep} floor={CP.rust} floorY={1400} />;
+    body = (
+      <g>
+        <TBoard x={BX} y={BY} w={620} rowH={RH} placed={[]} glow={PREROLL + 30} />
+        <g transform={`translate(${cx + (1 - slap) * -330} ${cy + (1 - slap) * 640}) rotate(${-4 + (1 - slap) * -18}) scale(${1 + (1 - slap) * 0.4})`}><PCard kind="duck" w={cw - 20} h={RH - 30} /></g>
+        <CMilo x={170} y={footY + 40} s={0.8} tote={false} talk={0} panic={0.1} />
+      </g>
+    );
+  } else if (s.beat === "shower") {
+    // steam rises, he performs to the rubber duck, the duck finally turns to look at him
+    const steam = Math.min(1, lf / (dur * 0.8));
+    const duckTurn = lf > dur * 0.55;
+    back = (
+      <g>
+        <rect width={1080} height={1920} fill={PL.tile} />
+        {Array.from({ length: 12 }).map((_, k) => <rect key={`h${k}`} x={0} y={k * 160} width={1080} height={5} fill={PL.tileLine} />)}
+        {Array.from({ length: 8 }).map((_, k) => <rect key={`v${k}`} x={k * 160} y={0} width={5} height={1920} fill={PL.tileLine} />)}
+        {/* the shower head and the water */}
+        <g filter="url(#tornS)"><rect x={250} y={560} width={16} height={140} fill={PL.rail} /><path d="M200 700 h120 l-20 40 h-80 z" fill={PL.rail} /></g>
+        {Array.from({ length: 14 }).map((_, k) => { const y = 760 + ((k * 97 + f * 22) % 520); return <rect key={k} x={215 + (k % 5) * 20} y={y} width={5} height={34} rx={2} fill={CP.white} opacity={0.7} />; })}
+      </g>
+    );
+    body = <CMilo x={430} y={footY - 70} s={1.12} tote={false} talk={lf < dur * 0.68 ? 0.55 + 0.45 * Math.abs(Math.sin(lf / 2.2)) : 0} panic={0.05} />;
+    front = (
+      <g>
+        {/* the curtain on its rail, the ledge, the duck */}
+        <rect x={60} y={1020} width={960} height={12} fill={PL.rail} />
+        <path d={`M80 1030 ${Array.from({ length: 9 }).map((_, k) => `q50 ${30 + 10 * Math.sin((f + k * 7) / 8)} 100 0`).join(" ")} L 980 1560 L 80 1560 z`} fill={PL.curtain} filter="url(#torn)" />
+        {[0, 1, 2, 3, 4, 5, 6, 7].map((k) => <rect key={k} x={140 + k * 110} y={1060} width={14} height={480} fill={PL.curtainDk} opacity={0.55} />)}
+        <rect x={700} y={968} width={300} height={22} fill={CP.white} filter="url(#tornS)" />
+        <g transform={`translate(850 930) scale(${duckTurn ? -1 : 1} 1)`} filter="url(#tornS)">
+          <ellipse cx={0} cy={18} rx={58} ry={34} fill={PL.duck} /><circle cx={26} cy={-24} r={28} fill={PL.duck} /><path d="M50 -26 l30 6 l-30 8 z" fill={PL.beak} /><circle cx={32} cy={-32} r={5} fill={CP.ink} />
+        </g>
+        {/* the steam, thicker every second */}
+        {Array.from({ length: 16 }).map((_, k) => { const y = 1200 - ((k * 131 + f * 3) % 900); return <circle key={k} cx={120 + (k * 173) % 860 + 30 * Math.sin((f + k * 9) / 18)} cy={y} r={70 + (k % 4) * 22} fill={PL.steam} opacity={(Math.abs(120 + (k * 173) % 860 - 430) < 170 && y < 1100 ? 0.04 : 0.1) + 0.22 * steam} />; })}
+        <PStamp tier="S" at={stampAt} />
+      </g>
+    );
+  } else if (s.beat === "bus") {
+    // he mouths the whole speech; the bus fills; everyone squeezes away from the empty seat next to him
+    const wave1 = cease(lf, dur * 0.1, dur * 0.22), wave2 = cease(lf, dur * 0.32, dur * 0.44), wave3 = cease(lf, dur * 0.5, dur * 0.62);
+    const scroll = (f * 18) % 400;
+    back = (
+      <g>
+        <rect width={1080} height={1920} fill={PL.busWall} />
+        {[0, 1, 2].map((k) => <rect key={k} x={40 + k * 350} y={560} width={300} height={360} fill={PL.busWin} filter="url(#tornS)" />)}
+        {[0, 1, 2, 3, 4].map((k) => <rect key={k} x={((k * 400 - scroll + 2000) % 2000) - 400} y={720} width={180} height={10} fill={CP.white} opacity={0.6} />)}
+        <rect x={-20} y={1440} width={1120} height={500} fill="#3b3a44" filter="url(#torn)" />
+        <rect x={0} y={460} width={1080} height={14} fill={PL.pole} />
+      </g>
+    );
+    const ppl = [
+      { x: 110, w: wave1, top: CP.green, hair: CP.hair2, st: "bun" as const, skin: CP.skin2, sd: 3, from: -1 },
+      { x: 960, w: wave1, top: CP.mustard, hair: CP.hair, st: "short" as const, skin: CP.skin3, sd: 5, from: 1 },
+      { x: 220, w: wave2, top: CP.pink, hair: CP.hair, st: "curly" as const, skin: CP.skin, sd: 7, from: -1 },
+      { x: 860, w: wave2, top: CP.navy, hair: CP.hair2, st: "long" as const, skin: CP.skin, sd: 9, from: 1 },
+      { x: 60, w: wave3, top: CP.red, hair: CP.hair2, st: "short" as const, skin: CP.skin3, sd: 11, from: -1 },
+      { x: 1010, w: wave3, top: CP.white, hair: CP.hair, st: "bun" as const, skin: CP.skin2, sd: 13, from: 1 },
+    ];
+    body = (
+      <g>
+        {ppl.map((p, k) => p.w > 0.01 && (
+          <g key={k} transform={`translate(${p.from * 420 * (1 - p.w)} 0) rotate(${p.from * 6 * p.w} ${p.x} ${footY})`}>
+            <CPerson x={p.x} y={footY + 40} s={0.95} top={p.top} dress={CP.ink} outfit="trousers" hair={p.hair} hairStyle={p.st} skin={p.skin} arms="down" seed={p.sd} />
+          </g>
+        ))}
+        {/* the seats: Milo on the left one, the empty one beside him */}
+        <CMilo x={430} y={footY - 60} s={0.95} tote={false} talk={0.6 + 0.4 * Math.abs(Math.sin(lf / 2.0))} panic={0.1} />
+        <g filter="url(#torn)">
+          <rect x={300} y={1180} width={240} height={330} fill={PL.seat} />
+          <rect x={560} y={1180} width={240} height={330} fill={PL.seat} />
+          <rect x={290} y={1460} width={520} height={60} fill={PL.seatDk} />
+        </g>
+        <rect x={580} y={1200} width={200} height={240} fill={CP.white} opacity={0.08 + 0.1 * Math.abs(Math.sin(f / 6)) * wave3} />
+      </g>
+    );
+    front = <PStamp tier="B" at={stampAt} />;
+  } else {
+    // dinner: the big speech slips out, she leaves, his arm yanks the tablecloth, everything flies
+    const stand = cease(lf, dur * 0.05, dur * 0.18);
+    const leave = cease(lf, dur * 0.22, dur * 0.45);
+    const yank = cease(lf, dur * 0.5, dur * 0.6);
+    const fly = Math.max(0, Math.min(1, (lf - dur * 0.55) / (dur * 0.3)));
+    back = (
+      <g>
+        <rect width={1080} height={1920} fill={PL.rest} />
+        <rect x={0} y={0} width={1080} height={180} fill={PL.restDk} />
+        {Array.from({ length: 11 }).map((_, k) => <circle key={k} cx={40 + k * 100} cy={470 + 40 * Math.sin(k * 0.9)} r={14} fill={PL.bulb} opacity={0.75 + 0.25 * Math.sin((f + k * 5) / 6)} />)}
+        <path d="M0 470 q100 60 200 0 q100 -60 200 0 q100 60 200 0 q100 -60 200 0 q100 60 200 0" stroke={CP.ink} strokeWidth={4} fill="none" />
+        <rect x={-20} y={1440} width={1120} height={500} fill={PL.wood} filter="url(#torn)" />
+      </g>
+    );
+    const plateY = (k: number) => 1180 - 760 * Math.sin(Math.PI * Math.min(1, fly) * 0.9) * (1 - 0.2 * k) + 1200 * fly * fly * 0.3;
+    body = (
+      <g>
+        {/* her chair and her, sliding away to the right */}
+        <g transform={`translate(${520 * leave} 0)`}>
+          <rect x={760} y={1060} width={30} height={420} fill={PL.wood} filter="url(#tornS)" />
+          <CPerson x={820} y={footY - 20} s={0.95} dress={CP.navy} top={CP.navy} hair={CP.hair2} hairStyle="long" skin={CP.skin} arms={leave > 0.1 ? "down" : "hip"} seed={6} />
+        </g>
+        <g transform={`translate(0 ${-60 * stand})`}>
+          <CMilo x={260} y={footY + 20} s={1.0} tote={false} panic={0.15 + 0.7 * yank} talk={yank < 0.5 ? 0.6 + 0.4 * Math.abs(Math.sin(lf / 2.0)) : 0} flip />
+        </g>
+        {/* the table, the cloth that gets yanked, the plates and the candle */}
+        <rect x={360} y={1220} width={360} height={30} fill={PL.wood} filter="url(#tornS)" />
+        <rect x={420} y={1240} width={24} height={250} fill={PL.wood} /><rect x={636} y={1240} width={24} height={250} fill={PL.wood} />
+        <g transform={`translate(${-560 * yank} ${-40 * Math.sin(Math.PI * yank)}) rotate(${-30 * yank} 540 1220)`}>
+          <path d="M340 1200 h400 l20 130 q-220 30 -440 0 z" fill={PL.cloth} filter="url(#torn)" />
+        </g>
+        {[0, 1].map((k) => (
+          <g key={k} transform={`translate(${(k ? 610 : 470) + (k ? 240 : -200) * fly} ${fly > 0 ? plateY(k) : 1180}) rotate(${fly * (k ? 540 : -480)})`}>
+            <ellipse cx={0} cy={0} rx={58} ry={18} fill={PL.plate} stroke={CP.ink} strokeWidth={3} />
+          </g>
+        ))}
+        <g transform={`translate(${540 + 60 * fly} ${fly > 0 ? 1150 - 900 * Math.sin(Math.PI * Math.min(1, fly) * 0.85) + 600 * fly * fly : 1150}) rotate(${fly * 300})`}>
+          <rect x={-10} y={-70} width={20} height={80} fill={CP.white} />
+          {fly < 0.15 && <path d="M0 -72 q-12 -22 0 -44 q12 22 0 44 z" fill={PL.flame} />}
+        </g>
+      </g>
+    );
+    front = <PStamp tier="F" at={stampAt} />;
+  }
+  return (
+    <AbsoluteFill>
+      {s.beat === "hook" && <Sfx name="pop" at={PREROLL + 30} vol={0.4} />}
+      {s.beat !== "hook" && <Sfx name={s.beat === "date" ? "punch" : "pop"} at={stampAt} vol={s.beat === "date" ? 0.55 : 0.4} />}
+      {s.beat === "date" && <Sfx name="whoosh" at={Math.round(dur * 0.5)} vol={0.3} />}
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        {back}
+        {body}
+        {front}
+      </svg>
+      {s.beat === "hook" && <CHook lines={s.hook ?? [s.line]} red={s.red} y={300} size={96} />}
+    </AbsoluteFill>
+  );
+};
+
 export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
   applyLook(spec.look ?? "paper");
   const frame = useCurrentFrame();
@@ -8775,6 +8959,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "dinner" ? <DinnerScene s={sc} /> :
       sc.type === "spotlight" ? <SpotlightScene s={sc} /> :
       sc.type === "carol" ? <CarolScene s={sc} /> :
+      sc.type === "places" ? <PlacesScene s={sc} /> :
       <EndScene s={sc} />;
   };
 
