@@ -26,6 +26,7 @@ import { ConfirmSheet } from '../../../../src/components/ConfirmSheet';
 import { KeepSheet } from '../../../../src/components/KeepSheet';
 import { SortableList } from '../../../../src/components/SortableList';
 import { SwipeRow } from '../../../../src/components/SwipeRow';
+import { ToolButton } from '../../../../src/components/ToolButton';
 import { KEY_WORDS, firstScenes } from '../../../../src/lib/demo';
 import { aboutLeft } from '../../../../src/lib/scriptSteps';
 import { markTouched } from '../../../../src/lib/scriptTouched';
@@ -654,17 +655,19 @@ function ScriptRow({ script, startOpen, left, why, onTouch, onOpen }: { script: 
           })}
           </View>
           ))}
-          {/* The rest of the script: the map again, what is built ticked and locked. */}
-          {!script.is_sample ? (
-            <Pressable onPress={() => { Haptics.selectionAsync().catch(() => {}); router.push({ pathname: '/more-scenes', params: { id: String(script.id), title: script.title } }); }} accessibilityRole="button"
-              accessibilityLabel={L(`Choose more scenes from ${script.title}`, `Daha çok sahne seç: ${script.title}`)} style={({ pressed }) => ({ minHeight: 40, justifyContent: 'center', marginTop: 4, opacity: pressed ? 0.7 : 1 })}>
-              <StageDirection link>{L('(choose more scenes.)', '(daha çok sahne seç.)')}</StageDirection>
-            </Pressable>
-          ) : null}
-          <Pressable onPress={() => editMap()} accessibilityRole="button" accessibilityLabel={L(`Edit the map of ${script.title}`, `Haritayı düzenle: ${script.title}`)}
-            style={({ pressed }) => ({ minHeight: 40, justifyContent: 'center', opacity: pressed ? 0.7 : 1 })}>
-            <StageDirection link>{L('(edit the map.)', '(haritayı düzenle.)')}</StageDirection>
-          </Pressable>
+          {/* What you do to a script, as buttons that say so: they were stage directions in brackets, one under the other. */}
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10, marginBottom: 8 }}>
+            {!script.is_sample ? (
+              <ToolButton icon="add" label={L('More scenes', 'Daha çok sahne')} accessibilityLabel={L(`Choose more scenes from ${script.title}`, `Daha çok sahne seç: ${script.title}`)}
+                onPress={() => router.push({ pathname: '/more-scenes', params: { id: String(script.id), title: script.title } })} />
+            ) : null}
+            <ToolButton icon="pencil" label={L('Edit', 'Düzenle')} accessibilityLabel={L(`Edit ${script.title}`, `Düzenle: ${script.title}`)} onPress={() => editMap()} />
+            {!script.is_sample ? (
+              <ToolButton icon="document-text-outline" label={L('Original', 'Özgün metin')} accessibilityLabel={L(`The original text of ${script.title}`, `Özgün metin: ${script.title}`)}
+                onPress={() => router.push({ pathname: '/original', params: { id: String(script.id), title: script.title } })} />
+            ) : null}
+            <ToolButton icon="bookmark-outline" label={L('Add to a list', 'Listeye ekle')} accessibilityLabel={L(`Keep ${script.title} in a list`, `Listeye ekle: ${script.title}`)} onPress={() => setKeeping(true)} />
+          </View>
           {makeMine.isPending ? (
             <View style={{ minHeight: 32, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
               <ActivityIndicator size="small" color={c.mutedForeground} />
@@ -673,11 +676,6 @@ function ScriptRow({ script, startOpen, left, why, onTouch, onOpen }: { script: 
           ) : copyFailed ? (
             <StageDirection style={{ minHeight: 32, color: c.accentText }}>{L("(I couldn't make your copy. try again.)", '(kopyanı hazırlayamadım. bir daha dene.)')}</StageDirection>
           ) : null}
-          {/* The Book's lists hold sides too: two contrasting, this term's class, the callback. */}
-          <Pressable onPress={() => { Haptics.selectionAsync().catch(() => {}); setKeeping(true); }} accessibilityRole="button"
-            accessibilityLabel={L(`Keep ${script.title} in a list`, `Listeye ekle: ${script.title}`)} style={({ pressed }) => ({ minHeight: 40, justifyContent: 'center', opacity: pressed ? 0.7 : 1 })}>
-            <StageDirection link>{L('(keep these sides in a list.)', '(bu metni bir listede tut.)')}</StageDirection>
-          </Pressable>
         </Animated.View>
       ) : open && detail.isLoading ? (
         <View style={{ paddingLeft: 68, paddingBottom: 12, flexDirection: 'row', alignItems: 'center', gap: 10 }}>

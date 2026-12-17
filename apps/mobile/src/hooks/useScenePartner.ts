@@ -8,7 +8,7 @@ import { infiniteQueryOptions, queryOptions, useInfiniteQuery, useMutation, useQ
 
 import {
   cancelExtraction, deleteScript, getGuided, getLatestRun, getRehearsalScene, getRunStats, getScript, getScriptProgress, listScenes, listScripts,
-  uploadScriptBackground, getSceneMap, addScenes, setScriptLayout, renameScriptScene, resetScriptLayout, deleteScriptScene, listDeletedScripts, restoreScript, getShelf,
+  uploadScriptBackground, getSceneMap, renameScript, getScriptOriginal, addScenes, setScriptLayout, renameScriptScene, resetScriptLayout, deleteScriptScene, listDeletedScripts, restoreScript, getShelf,
   type ShelfSortKey,
   type ShelfPage,
   type Sendable,
@@ -186,6 +186,26 @@ export function useScriptProgress(id: number | null, every = 2000) {
       return st === 'completed' || st === 'failed' ? false : every;
     },
     retry: false,
+  });
+}
+
+/** The script renamed: the shelf and the opened script read again. */
+export function useRenameScript() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (v: { id: number; title: string }) => renameScript(v.id, v.title),
+    onSuccess: (_s, v) => {
+      void qc.invalidateQueries({ queryKey: SCRIPTS_KEY });
+      void qc.invalidateQueries({ queryKey: ['script', v.id] });
+      void qc.invalidateQueries({ queryKey: ['latest-run'] });
+    },
+  });
+}
+
+/** The script's text as it came in. It does not change, so it is asked for once. */
+export function useScriptOriginal(id: number | null) {
+  return useQuery({
+    queryKey: ['script-original', id], queryFn: ({ signal }) => getScriptOriginal(id as number, signal), enabled: id !== null, staleTime: Infinity, retry: 1,
   });
 }
 

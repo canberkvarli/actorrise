@@ -1784,6 +1784,27 @@ async def make_sample_mine(
     )
 
 
+@router.get("/{script_id}/original")
+async def get_script_original(
+    script_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """The script's text as it came in, for its owner to check a scene against."""
+    from app.services.script_original import original_of
+
+    script = db.query(UserScript).filter(
+        UserScript.id == script_id,
+        UserScript.user_id == current_user.id,
+    ).first()
+    if not script:
+        raise HTTPException(status_code=404, detail="Script not found")
+    original = original_of(script)
+    if original is None:
+        raise HTTPException(status_code=404, detail="The original was not kept")
+    return original
+
+
 @router.patch("/{script_id}", response_model=UserScriptResponse)
 async def update_script_metadata(
     script_id: int,

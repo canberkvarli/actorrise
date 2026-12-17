@@ -1,17 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as Haptics from 'expo-haptics';
 import { Ionicons } from '@expo/vector-icons';
 
 import { StageBackdrop } from '../src/components/StageBackdrop';
-import { StageDirection } from '../src/components/StageDirection';
 import { BackHeader } from '../src/components/BackHeader';
 import { PrimaryPill } from '../src/components/PrimaryPill';
 import { SortableList } from '../src/components/SortableList';
+import { ToolButton } from '../src/components/ToolButton';
 import { useStageMotion } from '../src/hooks/useStageMotion';
-import { useResetScriptMap, useSaveScriptMap, useScript } from '../src/hooks/useScenePartner';
+import { useDeleteScript, useRenameScript, useResetScriptMap, useSaveScriptMap, useScript } from '../src/hooks/useScenePartner';
 import { ChoiceSheet, type Choice } from '../src/components/ChoiceSheet';
 import { ConfirmSheet } from '../src/components/ConfirmSheet';
 import { NameSheet } from '../src/components/BookSections';
@@ -27,11 +27,16 @@ import { lower } from '../src/i18n/pick';
 import { useL } from '../src/i18n';
 
 const SERIF = 'InstrumentSerif_400Regular';
-const SERIF_I = 'InstrumentSerif_400Regular_Italic';
 const CAP = 'CourierPrime_700Bold';
 const SANS = 'BricolageGrotesque_500Medium';
 
 /**
+ * The script, managed in one place: its name, its original text, deleting it,
+ * and below that its map. What the screen says about itself is in the
+ * interface's type, as buttons and one plain line: it used to be five stage
+ * directions in brackets and read as a page of notes (Canberk, 2026-12-17:
+ * "too chaotic, I need order").
+ *
  * The script's map, put right by hand. The reader gets headings wrong now and
  * then (an episode split in two, a scene filed under the act before it), so
  * here every scene can be held and dragged, moved under another act or
@@ -42,6 +47,9 @@ export default function EditMap() {
   const { colors: c } = useTheme();
   const L = useL();
   const goBack = useGoBack('/rehearse');
+  const router = useRouter();
+  const rename = useRenameScript();
+  const drop = useDeleteScript();
   const { tiltX, tiltY } = useStageMotion();
   const { id: raw, scene: focus } = useLocalSearchParams<{ id?: string; scene?: string }>();
   const id = raw ? Number(raw) : null;
@@ -64,7 +72,8 @@ export default function EditMap() {
     | { k: 'delete'; sc: LayoutScene }
     | { k: 'name'; title: string; accent: string; initial: string; placeholder: string; done: (v: string) => void }
     | { k: 'leave' }
-    | { k: 'reset' };
+    | { k: 'reset' }
+    | { k: 'drop' };
   const [sheet, setSheet] = useState<Sheet | null>(null);
   const next = (s: Sheet) => { setSheet(null); setTimeout(() => setSheet(s), 280); };
   const close = () => setSheet(null);
@@ -136,25 +145,41 @@ export default function EditMap() {
         <BackHeader label={L('Scene partner', 'Sahne partneri')} onPress={leave} />
         <ScrollView scrollEnabled={!holding} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 22, paddingBottom: 40 }}>
           <View style={{ paddingTop: 8, paddingHorizontal: 2 }}>
-            <Text numberOfLines={1} style={{ fontFamily: SERIF, fontSize: 44, lineHeight: 52, letterSpacing: -0.8, color: c.foreground }}>
-              {L('The ', 'Metnin ')}<Text style={{ fontFamily: SERIF_I, color: c.accentText }}>{L('map.', 'haritası.')}</Text>
+            <Text numberOfLines={2} style={{ fontFamily: SERIF, fontSize: 34, lineHeight: 40, letterSpacing: -0.6, color: c.foreground }}>
+              {detail.data?.title ?? L('The script', 'Metin')}
             </Text>
-            {detail.data ? <StageDirection numberOfLines={2} style={{ marginTop: 6 }}>({detail.data.title})</StageDirection> : null}
+            {detail.data && id !== null ? (
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 }}>
+                <ToolButton icon="pencil" label={L('Rename', 'Yeniden adlandır')} disabled={rename.isPending}
+                  onPress={() => ask(L('The', 'Metnin'), L('script.', 'adı.'), detail.data?.title ?? '', L('What you call it', 'Ona ne diyorsun'), v => { const t = v.trim(); if (t && t !== detail.data?.title) rename.mutate({ id, title: t }); })} />
+                {!detail.data.is_sample ? (
+                  <ToolButton icon="document-text-outline" label={L('Original', 'Özgün metin')}
+                    onPress={() => router.push({ pathname: '/original', params: { id: String(id), title: detail.data?.title ?? '' } })} />
+                ) : null}
+                <ToolButton icon="trash-outline" label={L('Delete', 'Sil')} danger onPress={() => setSheet({ k: 'drop' })} />
+              </View>
+            ) : null}
+            {rename.isError ? <Text style={{ marginTop: 10, fontFamily: SANS, fontSize: 13, color: c.accentText }}>{L('The name did not save. Try again.', 'Ad kaydedilmedi. Yeniden dene.')}</Text> : null}
           </View>
 
           {!rows ? (
             detail.isError ? (
-              <StageDirection style={{ marginTop: 36 }}>{L('(it would not open. try again.)', '(açılmadı. bir daha dene.)')}</StageDirection>
+              <Text style={{ marginTop: 36, fontFamily: SANS, fontSize: 14, color: c.mutedForeground }}>{L('It would not open. Try again.', 'Açılmadı. Bir daha dene.')}</Text>
             ) : (
               <View style={{ marginTop: 36, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                 <ActivityIndicator size="small" color={c.mutedForeground} />
-                <StageDirection>{L('(opening the sides.)', '(metin açılıyor.)')}</StageDirection>
+                <Text style={{ fontFamily: SANS, fontSize: 14, color: c.mutedForeground }}>{L('Opening', 'Açılıyor')}</Text>
               </View>
             )
           ) : (
             <>
-              <StageDirection numberOfLines={3} style={{ marginTop: 18 }}>{L('(hold a scene to drag it under any heading. the pencil renames, moves or deletes it. tap a heading to rename it.)', '(bir sahneyi başka bir başlığa sürüklemek için basılı tut. kalem onu yeniden adlandırır, taşır ya da siler. başlığı değiştirmek için ona dokun.)')}</StageDirection>
-              <View style={{ marginTop: 14 }}>
+              <View style={{ marginTop: 26, flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 }}>
+                <Text style={{ fontFamily: CAP, fontSize: 11, letterSpacing: 1.4, color: c.mutedForeground }}>
+                  {L(`SCENES · ${rows.filter(r => r.kind === 'scene').length}`, `SAHNELER · ${rows.filter(r => r.kind === 'scene').length}`)}
+                </Text>
+                <Text numberOfLines={1} style={{ flexShrink: 1, fontFamily: SANS, fontSize: 12, color: c.mutedForeground }}>{L('Tap to edit. Hold to move.', 'Düzenlemek için dokun. Taşımak için basılı tut.')}</Text>
+              </View>
+              <View style={{ marginTop: 4 }}>
                 <SortableList
                   items={rows}
                   keyOf={r => r.key}
@@ -172,29 +197,19 @@ export default function EditMap() {
                     <Pressable onPress={() => sceneSheet(r.scene)} accessibilityRole="button" accessibilityHint={L('Hold to drag it', 'Sürüklemek için basılı tut')}
                       style={({ pressed }) => ({ minHeight: 50, flexDirection: 'row', alignItems: 'center', gap: 12, borderBottomWidth: 1, borderBottomColor: c.divider, backgroundColor: c.background, opacity: pressed ? 0.7 : 1 })}>
                       <Text numberOfLines={2} style={{ flex: 1, fontFamily: SANS, fontSize: 15, lineHeight: 21, color: c.foreground }}>{r.scene.title}</Text>
-                      <Pressable onPress={() => sceneSheet(r.scene)} hitSlop={10} accessibilityRole="button" accessibilityLabel={L(`Edit ${r.scene.title}`, `Düzenle: ${r.scene.title}`)}
-                        style={({ pressed }) => ({ width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.divider : 'transparent' })}>
-                        <Ionicons name="pencil" size={15} color={c.accentText} />
-                      </Pressable>
                       <Ionicons name="reorder-three" size={20} color={c.mutedForeground} />
                     </Pressable>,
                   )}
                 />
               </View>
-              <Pressable onPress={() => { Haptics.selectionAsync().catch(() => {}); ask(L('A new', 'Yeni bir'), L('heading.', 'başlık.'), '', L('Act 2, Episode 3, Prologue', 'Perde 2, Bölüm 3, Önsöz'), v => setRows(r => r && addAct(r, v))); }}
-                accessibilityRole="button" style={{ marginTop: 16, alignSelf: 'flex-start', minHeight: 40, justifyContent: 'center' }}>
-                <StageDirection link>{L('(add an act or episode.)', '(perde ya da bölüm ekle.)')}</StageDirection>
-              </Pressable>
-              <PrimaryPill label={save.isPending ? L('Saving', 'Kaydediliyor') : L('Save', 'Kaydet')} onPress={onSave} disabled={!dirty || save.isPending} style={{ marginTop: 14, alignSelf: 'flex-start' }} />
-              {failed ? <StageDirection numberOfLines={3} style={{ marginTop: 12, color: c.accentText }}>({failed})</StageDirection> : null}
-              <View style={{ marginTop: 34, paddingTop: 16, borderTopWidth: 1, borderTopColor: c.divider }}>
-                <Pressable onPress={() => { Haptics.selectionAsync().catch(() => {}); setSheet({ k: 'reset' }); }} accessibilityRole="button" accessibilityLabel={L('Reset the map', 'Haritayı sıfırla')}
-                  style={({ pressed }) => ({ alignSelf: 'flex-start', minHeight: 40, flexDirection: 'row', alignItems: 'center', gap: 8, opacity: pressed ? 0.7 : 1 })}>
-                  <Ionicons name="refresh" size={15} color={c.mutedForeground} />
-                  <StageDirection link>{L('(reset the map to how it was read.)', '(haritayı okunduğu hâline döndür.)')}</StageDirection>
-                </Pressable>
-                {reset.isError ? <StageDirection numberOfLines={2} style={{ marginTop: 6, color: c.accentText }}>{L('(it did not reset. try again.)', '(sıfırlanmadı. yeniden dene.)')}</StageDirection> : null}
+              <View style={{ marginTop: 16, flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+                <ToolButton icon="add" label={L('Add a heading', 'Başlık ekle')} accessibilityLabel={L('Add an act or episode', 'Perde ya da bölüm ekle')}
+                  onPress={() => ask(L('A new', 'Yeni bir'), L('heading.', 'başlık.'), '', L('Act 2, Episode 3, Prologue', 'Perde 2, Bölüm 3, Önsöz'), v => setRows(r => r && addAct(r, v)))} />
+                <ToolButton icon="refresh" label={L('Reset the order', 'Sırayı sıfırla')} accessibilityLabel={L('Reset the map to how it was read', 'Haritayı okunduğu hâline döndür')} onPress={() => setSheet({ k: 'reset' })} />
               </View>
+              {reset.isError ? <Text style={{ marginTop: 10, fontFamily: SANS, fontSize: 13, color: c.accentText }}>{L('It did not reset. Try again.', 'Sıfırlanmadı. Yeniden dene.')}</Text> : null}
+              <PrimaryPill label={save.isPending ? L('Saving', 'Kaydediliyor') : L('Save', 'Kaydet')} onPress={onSave} disabled={!dirty || save.isPending} style={{ marginTop: 22, alignSelf: 'flex-start' }} />
+              {failed ? <Text numberOfLines={3} style={{ marginTop: 12, fontFamily: SANS, fontSize: 13, color: c.accentText }}>{failed}</Text> : null}
             </>
           )}
         </ScrollView>
@@ -211,6 +226,10 @@ export default function EditMap() {
         body={sheet?.k === 'delete' ? L(`${sheet.sc.title} comes off the map when you save, with its lines and your runs of it. Choose more scenes can build it again.`, `${sheet.sc.title} kaydedince haritadan çıkar, replikleri ve provalarıyla. "Daha fazla sahne seç" onu yeniden kurabilir.`) : ''}
         confirm={L('Delete', 'Sil')} cancel={L('Keep it', 'Kalsın')}
         onConfirm={() => { if (sheet?.k === 'delete') { const sid = sheet.sc.id; setRows(r => r && removeScene(r, sid)); } close(); }} onCancel={close} />
+      <ConfirmSheet open={sheet?.k === 'drop'} danger title={L('Delete this', 'Bu metin')} accent={L('script?', 'silinsin mi?')}
+        body={L(`${detail.data?.title ?? 'This script'} comes off your shelf with all its scenes. It stays in Recently deleted for thirty days, and you can put it back from there.`, `${detail.data?.title ?? 'Bu metin'} bütün sahneleriyle rafından kalkar. Otuz gün Son silinenler'de durur, oradan geri alabilirsin.`)}
+        confirm={drop.isPending ? L('Deleting', 'Siliniyor') : L('Delete', 'Sil')} busy={drop.isPending} cancel={L('Keep it', 'Kalsın')}
+        onConfirm={() => { if (id === null) return; drop.mutate(id, { onSuccess: () => { close(); setTimeout(goBack, 200); } }); }} onCancel={close} />
       <ConfirmSheet open={sheet?.k === 'leave'} title={L('Leave without', 'Kaydetmeden')} accent={L('saving?', 'çıkılsın mı?')}
         body={L('What you moved, renamed or deleted here is not on the shelf yet. Leave and it is gone.', 'Burada taşıdığın, adını değiştirdiğin ya da sildiğin şeyler henüz rafta değil. Çıkarsan gider.')}
         confirm={L('Keep editing', 'Düzenlemeye devam')} cancel={L('Leave', 'Çık')} onConfirm={close} onCancel={() => { close(); setTimeout(goBack, 200); }} />

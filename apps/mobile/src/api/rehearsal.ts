@@ -181,6 +181,12 @@ export interface ScriptDetail extends ScriptSummary { scenes: ScriptScene[] }
 
 export const listScripts = (signal?: AbortSignal) => call<ScriptSummary[]>('/api/scripts/', {}, signal);
 export const getScript = (id: number, signal?: AbortSignal) => call<ScriptDetail>(`/api/scripts/${id}`, {}, signal);
+/** The script's own name, changed by the actor (PATCH /api/scripts/{id}). */
+export const renameScript = (id: number, title: string) =>
+  call<ScriptSummary>(`/api/scripts/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title }) });
+/** The script as it came in: its text, whole when the whole was kept. The file itself is not kept. */
+export interface ScriptOriginal { title: string; filename: string | null; file_type: string | null; whole: boolean; text: string }
+export const getScriptOriginal = (id: number, signal?: AbortSignal) => call<ScriptOriginal>(`/api/scripts/${id}/original`, {}, signal);
 export const deleteScript = (id: number, forever = false) => call<void>(`/api/scripts/${id}${forever ? '?forever=true' : ''}`, { method: 'DELETE' });
 /** A sample made the actor's own so it can be edited: every actor shares the sample, so the edit goes to a copy. Twice is once. */
 export interface MadeMine { script: ScriptDetail; scene_ids: Record<string, number>; created: boolean }
