@@ -11,8 +11,10 @@
  * word said just before the turn counts. Outside a turn the engine is told
  * what it overhears, counted from the partner's beat, and decides whether
  * the actor has come in on their line. The partner's own voice through the
- * speaker is kept out of the microphone by the voice-chat mode's echo
- * cancellation; the engine's cut-in rule is the second guard.
+ * speaker IS heard here: the session runs in the plain mode, with no echo
+ * cancelling (see start()). The engine takes it back out: the partner's last
+ * words off the front of the actor's turn, and the beat's own words out of
+ * what is overheard (engine.ts, echoEnd and overhear).
  *
  * Apple ends a recognition task on its own (a final result, or about a
  * minute). While the run is still listening that is not the end of anything:
@@ -71,6 +73,8 @@ export class Mic {
   private startedAt = 0;
   private lastLevelAt = 0;
   private restarts = 0;
+  /** Recognition tasks started since the hook made this microphone: Apple ends one on its own after a pause, and the next takes most of a second to hear. */
+  starts = 0;
   private watch: ReturnType<typeof setInterval> | null = null;
   /** The script's language (speech-language.ts), as the recogniser's locale. */
   private lang = 'en-US';
@@ -216,6 +220,7 @@ export class Mic {
       volumeChangeEventOptions: { enabled: true, intervalMillis: LEVEL_EVERY_MS },
     };
     this.startedAt = Date.now();
+    this.starts += 1;
     if (__DEV__) console.log('[mic] start, keywords', this.keywords.length, 'onDevice', this.onDevice);
     try { ExpoSpeechRecognitionModule.start(options); } catch (e) { if (__DEV__) console.log('[mic] start threw', e); this.cb.onFailed(e instanceof Error ? e.message : String(e)); }
   }

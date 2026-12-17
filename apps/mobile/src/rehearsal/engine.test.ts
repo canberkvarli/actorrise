@@ -23,10 +23,9 @@ const fire = (upTo: number) => {
   }
 };
 
-function fakePorts() {
+function fakePorts(durations: Record<number, number> = { 0: 1.0, 1: 0.5, 3: 0.4 }) {
   let now = 100;
   const scheduled: { line: number; at: number }[] = [];
-  const durations: Record<number, number> = { 0: 1.0, 1: 0.5, 3: 0.4 };
   /** Plays and listener notifications, in the order they happened. */
   const calls: string[] = [];
   const ports: EnginePorts & { now: () => number; tick: (s: number) => void; scheduled: typeof scheduled; calls: string[] } = {
@@ -431,5 +430,114 @@ describe('Engine', () => {
     const t0 = performance.now();
     for (let i = 0; i < 10; i++) liveRead(words, transcript);
     expect((performance.now() - t0) / 10).toBeLessThan(5);
+  });
+});
+
+
+/**
+ * The partner comes out of the phone's speaker and the recogniser hears it.
+ * Prod, run 1141: "Can I have the dragon roll?" was answered by "Why do you
+ * always get the last dragon roll?", and the line was taken 1.8 seconds after
+ * it opened on three words nobody in the room had said: the, dragon, roll.
+ */
+describe('Engine, the partner heard through the speaker', () => {
+  const SCENE = [
+    L(0, 'ESTHER', 'Okay okay I am back. Can I have the dragon roll?'),
+    L(1, 'MARK', 'Why do you always get the last dragon roll?'),
+    L(2, 'ESTHER', 'It is frightening.'),
+    L(3, 'MARK', 'What?'),
+    L(4, 'ESTHER', 'Why do you care so much about it?'),
+    L(5, 'MARK', 'Why do you always lie?'),
+    L(6, 'ESTHER', 'Go.'),
+  ];
+  let ports: ReturnType<typeof fakePorts>;
+  let engine: Engine;
+  beforeEach(() => {
+    timers = [];
+    ports = fakePorts({ 0: 3, 2: 1, 4: 2, 6: 0.5 });
+    engine = new Engine(buildScript(SCENE, 'MARK'), ports);
+  });
+  /** The first beat, heard through the speaker as it plays, up to the actor's turn. */
+  const toFirstTurn = (leak = true) => {
+    engine.begin();
+    ports.tick(2);
+    if (leak) engine.overhear('okay okay i am back can i have');
+    ports.tick(1); fire(103);
+    expect(engine.snapshot()).toMatchObject({ state: 'actor', lineIndex: 1 });
+  };
+
+  it('the partner\'s last words, landing in the actor\'s turn, are not the actor\'s', () => {
+    toFirstTurn();
+    ports.tick(0.3); engine.delta('the dragon roll');
+    expect(engine.snapshot().read.matched.size).toBe(0);
+    engine.quiet();
+    expect(engine.snapshot()).toMatchObject({ state: 'actor', lineIndex: 1 });
+  });
+
+  it('the actor then reads the line and it is theirs, echo in front or not', () => {
+    toFirstTurn();
+    ports.tick(0.3); engine.delta('the dragon roll');
+    ports.tick(3); engine.delta('the dragon roll why do you always get the last dragon roll');
+    expect(engine.snapshot()).toMatchObject({ state: 'partner', lineIndex: 2 });
+    expect(ports.journal.emit).toHaveBeenCalledWith('actor_line_read', 1, expect.any(Number),
+      expect.objectContaining({ ended_by: 'last_word', score: 1, echo_n: 3, heard_n: 9 }));
+  });
+
+  it('a garbled word in front of the echo goes with it', () => {
+    toFirstTurn();
+    ports.tick(0.3); engine.delta('half the dragon roll');
+    expect(engine.snapshot().read.matched.size).toBe(0);
+    engine.quiet();
+    expect(engine.snapshot().state).toBe('actor');
+  });
+
+  it('on headphones nothing is overheard, and nothing is taken off the actor\'s words', () => {
+    toFirstTurn(false);
+    ports.tick(0.3); engine.delta('the dragon roll');
+    expect(engine.snapshot().read.matched.size).toBe(3);
+  });
+
+  it('words that come after the echo could have are the actor\'s, whatever they are', () => {
+    toFirstTurn();
+    ports.tick(2); engine.delta('the dragon roll');
+    expect(engine.snapshot().read.matched.size).toBe(3);
+  });
+
+  it('a one-word line goes on anything the actor said once they stop, but never on the echo alone', () => {
+    toFirstTurn();
+    ports.tick(3); engine.delta('why do you always get the last dragon roll');
+    ports.tick(1); fire(200); // "It is frightening." has played
+    expect(engine.snapshot()).toMatchObject({ state: 'actor', lineIndex: 3 });
+    ports.tick(0.2); engine.delta('is frightening');
+    engine.quiet();
+    expect(engine.snapshot()).toMatchObject({ state: 'actor', lineIndex: 3 });
+    ports.tick(1); engine.delta('is frightening but');
+    expect(engine.snapshot().state).toBe('actor');
+    engine.quiet();
+    expect(engine.snapshot()).toMatchObject({ state: 'partner', lineIndex: 4 });
+    expect(ports.journal.emit).toHaveBeenCalledWith('actor_line_read', 3, expect.any(Number),
+      expect.objectContaining({ ended_by: 'quiet', heard_n: 1, heard: 'but' }));
+  });
+
+  it('the echo alone never takes a one-word line, even before a leak is known', () => {
+    engine.begin(2); // straight to "It is frightening.": too short to tell a leak by
+    ports.tick(1); fire(200);
+    expect(engine.snapshot()).toMatchObject({ state: 'actor', lineIndex: 3 });
+    ports.tick(0.2); engine.delta('frightening');
+    engine.quiet();
+    expect(engine.snapshot()).toMatchObject({ state: 'actor', lineIndex: 3 });
+  });
+
+  it('the partner\'s own words do not cut the partner off', () => {
+    toFirstTurn();
+    ports.tick(3); engine.delta('why do you always get the last dragon roll');
+    ports.tick(1); fire(200);
+    ports.tick(1); engine.delta('what');
+    expect(engine.snapshot()).toMatchObject({ state: 'partner', lineIndex: 4 });
+    ports.tick(1); engine.overhear('why do you');
+    expect(engine.snapshot()).toMatchObject({ state: 'partner', lineIndex: 4 });
+    // the actor really coming in, over the echo, still takes the line
+    engine.overhear('why do you care why do you always');
+    expect(engine.snapshot()).toMatchObject({ state: 'actor', lineIndex: 5 });
   });
 });

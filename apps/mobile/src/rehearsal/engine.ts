@@ -15,13 +15,61 @@
  * Pause stops everything at the clock; resume goes on from the line it was on
  * (mid-beat, the line sounding or the next one due), never from the top.
  */
-import { liveRead, shouldHandOver, type LiveRead, EMPTY_READ } from './live-read';
+import { lineWords, liveRead, shouldHandOver, type LiveRead, EMPTY_READ } from './live-read';
 import type { EventType } from './contract';
 import type { ActorTurn, PartnerTurn, Script } from './script';
+import type { SpeechLang } from './speech-language';
 import { Timeline } from './timeline';
+import { alignMatches, tokenize, wordsMatch } from './word-match';
 
 /** The pause between two partner lines in one beat. */
 export const BREATH_S = 0.3;
+
+/**
+ * How long after the actor's turn opens the partner's last words can still be
+ * arriving from the recogniser. Words first heard later than this are the
+ * actor's, whatever they are.
+ */
+export const ECHO_WINDOW_S = 1.2;
+
+/** A line this short cannot be told from a mishearing of it: see quiet(). */
+export const SHORT_LINE_WORDS = 2;
+
+/** Words overheard from a beat that are the beat's own, before the speaker counts as heard by the microphone. */
+const LEAK_WORDS = 3;
+
+/**
+ * How many of the turn's first words are the partner's last ones, come back
+ * through the speaker. The phone plays the partner out loud with no echo
+ * cancelling (native/mic.ts says why), so the recogniser hears the partner,
+ * and the end of the partner's line lands at the front of the actor's turn:
+ * inside the lead, or late, after the turn has opened. Prod, run 1141: "Can I
+ * have the dragon roll?" then "Why do you always get the last dragon roll?",
+ * and the actor's line was taken on the, dragon, roll before he spoke.
+ *
+ * The echo is a run of the turn's first words that is also the run the
+ * partner's line ends on (its last word, or the one before: the recogniser
+ * drops last words). A word or two of something else may sit in front of it,
+ * the recogniser's guess at the word the lead cut in half. Returns the count
+ * of words to take off the front, 0 when there is no such run.
+ */
+export function echoEnd(heard: string[], tail: string[], lang: SpeechLang = 'en'): number {
+  const P = tail.length;
+  if (!P) return 0;
+  for (let start = 0; start <= 2 && start < heard.length; start++) {
+    for (let k = Math.min(heard.length - start, P); k >= 1; k--) {
+      if (k === 1 && start > 0 && P > 1) continue; // one word, not at the front: could be anything
+      for (const end of [P, P - 1]) {
+        const from = end - k;
+        if (from < 0) continue;
+        let same = true;
+        for (let i = 0; i < k && same; i++) same = wordsMatch(tail[from + i], heard[start + i], lang);
+        if (same) return start + k;
+      }
+    }
+  }
+  return 0;
+}
 
 export interface EnginePorts {
   clock: { now: () => number; outputLatency: () => number };
@@ -38,6 +86,8 @@ export interface EnginePorts {
     /** The recogniser runs from here until stop(): through the partner's lines too, so a cut-in is heard. */
     listen: () => void;
     stop: () => void;
+    /** How many times the recogniser has been started this run, for the journal. Optional. */
+    starts?: () => number;
     /** The actor's turn: words from here on (and a breath before) are the line being read. */
     open: () => void;
     close: () => void;
@@ -78,8 +128,27 @@ export class Engine {
   private resumeFrom = 0; // position in the beat that resume goes on from; -1 = the next turn
   private primed = -1; // the actor turn last primed for; cleared with the mic
   private listeners = new Set<() => void>();
+  private lang: SpeechLang;
+  private textOf = new Map<number, string>();
+  /** The words of the beat sounding now, from the line it started on. */
+  private beatWords: string[] = [];
+  /** The microphone has heard the partner this run: the phone is on its speaker. Cleared by a pause (headphones may go in). */
+  private leak = false;
+  /** The last partner line's words, when the turn opened on the beat's own end. Null after a jump, a cut-in, a resume. */
+  private echoTail: string[] | null = null;
+  /** Of the turn's words: how many were the partner's (echoN), and the actor's own (heard). */
+  private echoN = 0;
+  private echoSuspects = 0;
+  private said: string[] = [];
 
-  constructor(private script: Script, private ports: EnginePorts) {}
+  constructor(private script: Script, private ports: EnginePorts) {
+    this.lang = script.lang ?? 'en';
+    for (const l of script.lines) this.textOf.set(l.index, l.text);
+  }
+
+  private wordsOf(lines: number[]): string[] {
+    return lines.flatMap(l => lineWords(this.textOf.get(l) ?? '', this.lang));
+  }
 
   // ── reading ──
 
@@ -128,6 +197,7 @@ export class Engine {
     this.resumeFrom = this.beat.find(b => b.end > now)?.position ?? this.waiting?.position ?? (this.state === 'partner' ? -1 : 0);
     this.silence();
     this.ports.mic.stop();
+    this.leak = false;
     this.state = 'paused';
     this.ports.journal.emit('paused', this.snapshot().lineIndex, this.atMs());
     this.changed();
@@ -141,6 +211,7 @@ export class Engine {
     if (this.resumeFrom < 0) { this.enter(this.turnIndex + 1); return; } // the beat had finished
     const turn = this.script.turns[this.turnIndex];
     this.read = EMPTY_READ;
+    this.clearHeard();
     this.waiting = null;
     this.timeline.reset();
     if (turn.kind === 'partner') this.startBeat(turn, this.resumeFrom); else this.openMic(turn);
@@ -198,9 +269,22 @@ export class Engine {
     const now = this.ports.clock.now();
     this.timeline.mark('delta', now);
     if (this.timeline.get('first_delta') === undefined) this.timeline.mark('first_delta', now);
+    // The partner's last words, back through the speaker, come off the front
+    // (echoEnd). Only while they can still be arriving: after that the count
+    // stands, and a revision of the transcript cannot move it.
+    const tokens = tokenize(transcript, this.lang);
+    const open = this.timeline.get('mic_open') ?? now;
+    if (this.echoTail && now - open <= ECHO_WINDOW_S) {
+      this.echoSuspects = echoEnd(tokens, this.echoTail, this.lang);
+      // Taken off the read only once the speaker is known to reach the
+      // microphone: on headphones the same words are the actor's.
+      this.echoN = this.leak ? this.echoSuspects : 0;
+    }
+    const mine = tokens.slice(Math.min(this.echoN, tokens.length));
+    this.said = tokens.slice(Math.min(Math.max(this.echoN, this.echoSuspects), tokens.length));
     // The read carries on from the last delta of this turn, so the reading
     // position only moves forward; enter() and resume() reset it to EMPTY_READ.
-    this.read = liveRead(turn.words, transcript, this.read, this.script.lang ?? 'en');
+    this.read = liveRead(turn.words, mine.join(' '), this.read, this.lang);
     if (shouldHandOver({ ...this.read, turnEnded: false })) {
       this.finishActorTurn('last_word');
       return;
@@ -218,9 +302,20 @@ export class Engine {
    */
   overhear(transcript: string) {
     if (this.state !== 'partner') return;
+    let tokens = tokenize(transcript, this.lang);
+    // The beat's own words, heard back: the phone is on its speaker. From
+    // then on they are taken out of what is overheard, so the partner saying
+    // "why do you" cannot cut itself off for an actor whose line starts the same.
+    const own = this.beatWords.length ? alignMatches(this.beatWords, tokens, { lang: this.lang }) : [];
+    if (!this.leak && own.length >= LEAK_WORDS) this.leak = true;
+    if (this.leak && own.length) {
+      const echo = new Set<number>();
+      for (const m of own) for (let j = m.transcriptStart; j < m.transcriptEnd; j++) echo.add(j);
+      tokens = tokens.filter((_, j) => !echo.has(j));
+    }
     const next = this.script.turns[this.turnIndex + 1];
     if (!next || next.kind !== 'actor') return;
-    const read = liveRead(next.words, transcript, EMPTY_READ, this.script.lang ?? 'en');
+    const read = liveRead(next.words, tokens.join(' '), EMPTY_READ, this.lang);
     const need = Math.min(3, next.words.length);
     if (read.matched.size < need || !(read.matched.has(0) || read.matched.has(1))) return;
     const from = this.snapshot().lineIndex;
@@ -236,7 +331,14 @@ export class Engine {
   /** The transcript has stopped growing (QUIET_AFTER_WORDS_MS). */
   quiet() {
     if (this.state !== 'actor') return;
-    if (shouldHandOver({ ...this.read, turnEnded: true })) this.finishActorTurn('quiet');
+    if (shouldHandOver({ ...this.read, turnEnded: true })) { this.finishActorTurn('quiet'); return; }
+    // "What?" The recogniser is at its worst on a lone word: prod, a one-word
+    // line took a median 6.3s to be heard against 2.3s for two words, and one
+    // in five was skipped by hand. There is nothing to match a mishearing
+    // against, so on a line this short the actor having said anything of
+    // their own (never the partner's echo) and stopped is the line said.
+    const turn = this.script.turns[this.turnIndex] as ActorTurn;
+    if (turn.words.length <= SHORT_LINE_WORDS && this.said.length > 0) this.finishActorTurn('quiet');
   }
 
   /** A partner line the engine was holding on has decoded: the beat goes on from it. */
@@ -254,6 +356,8 @@ export class Engine {
 
   private silence() { this.clearTimers(); this.ports.player.stopAll(); this.ports.mic.close(); this.primed = -1; }
 
+  private clearHeard() { this.echoTail = null; this.echoN = 0; this.echoSuspects = 0; this.said = []; }
+
   /** Start turn `t` at now. `finished` journals the actor line just read, once its partner is scheduled. */
   private enter(t: number, finished?: (scheduled: boolean) => void, position = 0) {
     this.clearTimers();
@@ -261,6 +365,7 @@ export class Engine {
     if (!turn) { finished?.(false); this.end(); return; } // past the last turn; the snapshot stays on it
     this.turnIndex = t;
     this.read = EMPTY_READ;
+    this.clearHeard();
     // The line the beat starts on is the live one from now, not only once its
     // audio is due: a jump into a beat must not show its first line meanwhile.
     this.sounding = turn.kind === 'partner' ? turn.lineIndices[position] : null;
@@ -277,6 +382,7 @@ export class Engine {
   /** True if the line at `position` was scheduled; false if it is held cold. */
   private startBeat(turn: PartnerTurn, position: number): boolean {
     this.state = 'partner';
+    this.beatWords = this.wordsOf(turn.lineIndices.slice(position));
     const scheduled = this.playBeat(turn, position, this.ports.clock.now());
     // Primed as the beat starts (after play, so it never delays the sound),
     // so the transcriber is ready when the mic opens.
@@ -325,7 +431,12 @@ export class Engine {
       start = end + BREATH_S;
     }
     this.timeline.mark('partner_end', end);
-    this.cancels.push(this.ports.schedule(end, () => this.enter(this.turnIndex + 1)));
+    this.cancels.push(this.ports.schedule(end, () => {
+      // The turn opens on the beat's own end: its last line is what may still be arriving.
+      const tail = this.wordsOf(turn.lineIndices.slice(-1));
+      this.enter(this.turnIndex + 1);
+      if (this.state === 'actor') this.echoTail = tail;
+    }));
     return true;
   }
 
@@ -335,6 +446,9 @@ export class Engine {
     this.timeline.mark('handover', this.ports.clock.now());
     this.heard.set(turn.lineIndex, new Set(this.read.matched));
     const marks = this.timeline, read = this.read;
+    const heard = this.said, echoN = this.echoN;
+    const openedAt = marks.get('mic_open');
+    const now = this.ports.clock.now();
     // The next beat is scheduled at now by enter(), in this same call. The mark
     // is set only once play() has taken its first line: refused, it stays unset.
     this.enter(this.turnIndex + 1, (scheduled) => {
@@ -346,6 +460,14 @@ export class Engine {
         // null when nothing was measured (a skip with no delta, a cold or refused partner line).
         handover_ms: marks.handoverMs(),
         output_latency_ms: Math.round(this.ports.clock.outputLatency() * 1000),
+        // What the turn was made of, so a line that would not take can be read
+        // back: the actor's own words, the partner's taken off the front, how
+        // long the turn stood open, and the recogniser's starts so far.
+        heard_n: heard.length,
+        echo_n: echoN,
+        open_ms: openedAt === undefined ? null : Math.round((now - openedAt) * 1000),
+        ...(read.score < 1 && heard.length ? { heard: heard.slice(-8).join(' ') } : {}),
+        ...(this.ports.mic.starts ? { mic_starts: this.ports.mic.starts() } : {}),
       });
     });
   }
