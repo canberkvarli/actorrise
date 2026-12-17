@@ -28,7 +28,6 @@ from __future__ import annotations
 import hashlib
 import logging
 import os
-import queue
 import re
 import threading
 from datetime import datetime, timedelta, timezone
@@ -41,7 +40,8 @@ from sqlalchemy import func
 from app.core.config import settings
 from app.models.rehearsal import PartnerAudio
 from app.services.rehearsal.delivery import LineVoice
-from app.services.rehearsal.synth import model_for, synthesize
+from app.services.rehearsal.line_queue import HELD_BACK, LineQueue
+from app.services.rehearsal.synth import gemini_spare_in, model_for, synthesize
 from app.services.storage import get_supabase_client
 
 logger = logging.getLogger(__name__)
@@ -389,35 +389,43 @@ def delete_row(db: Session, key: str) -> None:
 
 # ── the worker ───────────────────────────────────────────────────────────────
 #
-# Lines are voiced by one thread, in the order asked for. With Gemini's
-# per-minute limit a fresh scene takes a couple of minutes to voice, and a
+# Lines are voiced by one thread: the ones an actor is waiting on first, the
+# ones a scene open guessed after (line_queue.py). With Gemini's per-minute
+# limit a fresh scene takes a couple of minutes to voice, and a
 # BackgroundTask per request would park a request-pool thread for each waiting
 # line, which is the pool every other route runs on.
 
-_jobs: "queue.Queue[tuple[list[str], dict[str, LineVoice]]]" = queue.Queue()
+_jobs = LineQueue()
 _worker: threading.Thread | None = None
 _worker_lock = threading.Lock()
 
 
-def enqueue(keys: list[str], line_for: dict[str, LineVoice]) -> None:
-    """Voice these lines, soon, off the request. Safe to call twice for the
-    same key: a row is claimed before work and a ready row is skipped."""
+def enqueue(keys: list[str], line_for: dict[str, LineVoice], waiting: bool = False) -> None:
+    """Voice these lines, soon, off the request. `waiting` is an actor asking
+    for the line itself; without it the lines are a scene open's guess. Safe
+    to call twice for the same key: a row is claimed before work and a ready
+    row is skipped."""
     global _worker
-    _jobs.put((list(keys), dict(line_for)))
+    _jobs.put(list(keys), line_for, waiting)
     with _worker_lock:
         if _worker is None or not _worker.is_alive():
             _worker = threading.Thread(target=_run, name="partner-audio", daemon=True)
             _worker.start()
 
 
+def waited_on(key: str) -> None:
+    """An actor's phone is polling for this line: voice it before the guesses."""
+    _jobs.promote(key)
+
+
 def _run() -> None:
     from app.core.database import SessionLocal
 
     while True:
-        keys, line_for = _jobs.get()
+        key, line = _jobs.take(lambda: gemini_spare_in(HELD_BACK))
         db = SessionLocal()
         try:
-            synthesise_pending(db, keys, line_for)
+            synthesise_pending(db, [key], {key: line})
         except Exception:  # noqa: BLE001  (one bad job must not stop the worker)
             logger.exception("partner audio worker job failed")
         finally:

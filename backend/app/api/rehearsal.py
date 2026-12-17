@@ -79,9 +79,11 @@ def _audio_plan(lines: list[RehearsalLine], actor: str, voices: dict[str, str],
     return out
 
 
-def schedule_synthesis(keys: list[str], line_for: dict[str, LineVoice]) -> None:
-    """Hand the lines to the partner-audio worker (one thread, rate limited)."""
-    partner_audio.enqueue(keys, line_for)
+def schedule_synthesis(keys: list[str], line_for: dict[str, LineVoice], waiting: bool = False) -> None:
+    """Hand the lines to the partner-audio worker (one thread, rate limited).
+    `waiting`: an actor asked for these lines, so they go before a scene
+    open's guesses."""
+    partner_audio.enqueue(keys, line_for, waiting)
 
 
 def _wants_synthesis(row: PartnerAudio, now: datetime) -> bool:
@@ -351,7 +353,7 @@ def audio_for_line(
     if row.status == "ready" and row.storage_path:
         return {"key": key, "url": partner_audio.signed_url(row.storage_path)}
     if _wants_synthesis(row, datetime.now(timezone.utc)):
-        background.add_task(schedule_synthesis, [key], {key: spec})
+        background.add_task(schedule_synthesis, [key], {key: spec}, True)
     return {"key": key, "url": None}
 
 
@@ -370,6 +372,8 @@ def get_audio(key: str, db: Session = Depends(get_db), user: User = Depends(get_
         return {"key": key, "url": partner_audio.signed_url(row.storage_path)}
     if row.status == "failed":
         raise HTTPException(status_code=502, detail="This line could not be synthesised")
+    # A phone polls only for the lines it is about to play.
+    partner_audio.waited_on(row.key)
     return Response(status_code=202)
 
 

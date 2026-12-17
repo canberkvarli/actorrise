@@ -66,6 +66,18 @@ def _wait_for_gemini_slot() -> None:
         time.sleep(wait)
 
 
+def gemini_spare_in(held_back: int) -> float:
+    """Seconds until this minute has more than `held_back` slots left; 0 when
+    it does now. For work nobody is waiting on, which leaves that many free."""
+    with _slot_lock:
+        now = time.monotonic()
+        live = [t for t in _slots if now - t < 60]
+        room = max(GEMINI_RPM - held_back, 1)
+        if len(live) < room:
+            return 0.0
+        return 60 - (now - live[len(live) - room]) + 0.05
+
+
 def _retry_after(text: str) -> float:
     """Seconds Gemini asks us to wait ("Please retry in 48s"), within reason."""
     m = re.search(r"retry in ([0-9.]+)s", text or "")

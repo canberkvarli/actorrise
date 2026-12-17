@@ -398,7 +398,7 @@ class Api(unittest.TestCase):
         api.schedule_synthesis.reset_mock()
         r = self.client.post("/api/rehearsal/audio", json={"scene_id": self.scene.id, "line_index": 0, "voice": "ash"})
         self.assertEqual((r.status_code, r.json()["url"]), (200, None))
-        api.schedule_synthesis.assert_called_once_with([key], {key: BEN_LINE})
+        api.schedule_synthesis.assert_called_once_with([key], {key: BEN_LINE}, True)
 
     def test_failed_audio_is_queued_again_after_ten_minutes(self):
         self._retries(timedelta(minutes=10))
