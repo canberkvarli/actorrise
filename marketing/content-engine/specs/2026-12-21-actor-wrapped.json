@@ -1,0 +1,483 @@
+{
+  "id": "2026-12-21-actor-wrapped",
+  "look": "collage",
+  "music": {
+    "style": "beat",
+    "volume": 0.2,
+    "drop": 4
+  },
+  "voice": {
+    "take_at": 0.3,
+    "lines": [
+      {
+        "text": "Milo's Actor Wrapped. Twenty twenty six.",
+        "say": "Milo's Actor Wrapped. Twenty twenty six.",
+        "voice": "narrator",
+        "at": 0.5,
+        "words": [
+          {
+            "w": "Milo's",
+            "s": 0.0,
+            "e": 0.34
+          },
+          {
+            "w": "Actor",
+            "s": 0.34,
+            "e": 0.6
+          },
+          {
+            "w": "Wrapped.",
+            "s": 0.6,
+            "e": 1.04
+          },
+          {
+            "w": "Twenty",
+            "s": 1.04,
+            "e": 1.28
+          },
+          {
+            "w": "twenty",
+            "s": 1.28,
+            "e": 1.53
+          },
+          {
+            "w": "six.",
+            "s": 1.53,
+            "e": 2.16
+          }
+        ],
+        "dur": 2.28
+      },
+      {
+        "text": "My top monologue this year? The same one. Four hundred and twelve times.",
+        "say": "My top monologue this year? The same one. Four hundred and twelve times.",
+        "voice": "narrator",
+        "at": 2.96,
+        "words": [
+          {
+            "w": "My",
+            "s": 0.0,
+            "e": 0.14
+          },
+          {
+            "w": "top",
+            "s": 0.14,
+            "e": 0.34
+          },
+          {
+            "w": "monologue",
+            "s": 0.34,
+            "e": 0.72
+          },
+          {
+            "w": "this",
+            "s": 0.72,
+            "e": 0.89
+          },
+          {
+            "w": "year?",
+            "s": 0.89,
+            "e": 1.34
+          },
+          {
+            "w": "The",
+            "s": 1.34,
+            "e": 1.45
+          },
+          {
+            "w": "same",
+            "s": 1.45,
+            "e": 1.72
+          },
+          {
+            "w": "one.",
+            "s": 1.72,
+            "e": 2.09
+          },
+          {
+            "w": "Four",
+            "s": 2.09,
+            "e": 2.28
+          },
+          {
+            "w": "hundred",
+            "s": 2.28,
+            "e": 2.55
+          },
+          {
+            "w": "and",
+            "s": 2.55,
+            "e": 2.64
+          },
+          {
+            "w": "twelve",
+            "s": 2.64,
+            "e": 2.91
+          },
+          {
+            "w": "times.",
+            "s": 2.91,
+            "e": 3.48
+          }
+        ],
+        "dur": 3.6
+      },
+      {
+        "text": "My top genre? Crying in the car after callbacks.",
+        "say": "My top genre? Crying in the car after callbacks.",
+        "voice": "narrator",
+        "at": 7.04,
+        "words": [
+          {
+            "w": "My",
+            "s": 0.0,
+            "e": 0.14
+          },
+          {
+            "w": "top",
+            "s": 0.14,
+            "e": 0.34
+          },
+          {
+            "w": "genre?",
+            "s": 0.34,
+            "e": 0.86
+          },
+          {
+            "w": "Crying",
+            "s": 0.86,
+            "e": 1.13
+          },
+          {
+            "w": "in",
+            "s": 1.13,
+            "e": 1.19
+          },
+          {
+            "w": "the",
+            "s": 1.19,
+            "e": 1.26
+          },
+          {
+            "w": "car",
+            "s": 1.26,
+            "e": 1.5
+          },
+          {
+            "w": "after",
+            "s": 1.5,
+            "e": 1.74
+          },
+          {
+            "w": "callbacks.",
+            "s": 1.74,
+            "e": 2.52
+          }
+        ],
+        "dur": 2.64
+      },
+      {
+        "text": "And I'm in the top one percent of actors who say, I'm still finding it.",
+        "say": "And I'm in the top one percent of actors who say, I'm still finding it.",
+        "voice": "narrator",
+        "at": 10.06,
+        "words": [
+          {
+            "w": "And",
+            "s": 0.0,
+            "e": 0.11
+          },
+          {
+            "w": "I'm",
+            "s": 0.11,
+            "e": 0.23
+          },
+          {
+            "w": "in",
+            "s": 0.23,
+            "e": 0.29
+          },
+          {
+            "w": "the",
+            "s": 0.29,
+            "e": 0.36
+          },
+          {
+            "w": "top",
+            "s": 0.36,
+            "e": 0.6
+          },
+          {
+            "w": "one",
+            "s": 0.6,
+            "e": 0.78
+          },
+          {
+            "w": "percent",
+            "s": 0.78,
+            "e": 1.07
+          },
+          {
+            "w": "of",
+            "s": 1.07,
+            "e": 1.14
+          },
+          {
+            "w": "actors",
+            "s": 1.14,
+            "e": 1.41
+          },
+          {
+            "w": "who",
+            "s": 1.41,
+            "e": 1.53
+          },
+          {
+            "w": "say,",
+            "s": 1.53,
+            "e": 1.84
+          },
+          {
+            "w": "I'm",
+            "s": 1.84,
+            "e": 2.0
+          },
+          {
+            "w": "still",
+            "s": 2.0,
+            "e": 2.23
+          },
+          {
+            "w": "finding",
+            "s": 2.23,
+            "e": 2.58
+          },
+          {
+            "w": "it.",
+            "s": 2.58,
+            "e": 2.9
+          }
+        ],
+        "dur": 3.02
+      },
+      {
+        "text": "Or find a new one in Ghost Light. Twenty twenty seven is waiting.",
+        "say": "Or find a new one in Ghost Light. Twenty twenty seven is waiting.",
+        "voice": "narrator",
+        "at": 13.96,
+        "words": [
+          {
+            "w": "Or",
+            "s": 0.0,
+            "e": 0.12
+          },
+          {
+            "w": "find",
+            "s": 0.12,
+            "e": 0.33
+          },
+          {
+            "w": "a",
+            "s": 0.33,
+            "e": 0.38
+          },
+          {
+            "w": "new",
+            "s": 0.38,
+            "e": 0.53
+          },
+          {
+            "w": "one",
+            "s": 0.53,
+            "e": 0.68
+          },
+          {
+            "w": "in",
+            "s": 0.68,
+            "e": 0.8
+          },
+          {
+            "w": "Ghost",
+            "s": 0.8,
+            "e": 1.08
+          },
+          {
+            "w": "Light.",
+            "s": 1.08,
+            "e": 1.64
+          },
+          {
+            "w": "Twenty",
+            "s": 1.64,
+            "e": 1.88
+          },
+          {
+            "w": "twenty",
+            "s": 1.88,
+            "e": 2.13
+          },
+          {
+            "w": "seven",
+            "s": 2.13,
+            "e": 2.45
+          },
+          {
+            "w": "is",
+            "s": 2.45,
+            "e": 2.59
+          },
+          {
+            "w": "waiting.",
+            "s": 2.59,
+            "e": 3.18
+          }
+        ],
+        "dur": 3.3
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "say": "That's Ghost Light. Built by a working actor.",
+        "voice": "narrator",
+        "at": 14.74,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.24
+          },
+          {
+            "w": "Ghost",
+            "s": 0.24,
+            "e": 0.52
+          },
+          {
+            "w": "Light.",
+            "s": 0.52,
+            "e": 1.01
+          },
+          {
+            "w": "Built",
+            "s": 1.01,
+            "e": 1.26
+          },
+          {
+            "w": "by",
+            "s": 1.26,
+            "e": 1.4
+          },
+          {
+            "w": "a",
+            "s": 1.4,
+            "e": 1.48
+          },
+          {
+            "w": "working",
+            "s": 1.48,
+            "e": 1.8
+          },
+          {
+            "w": "actor.",
+            "s": 1.8,
+            "e": 2.54
+          }
+        ],
+        "dur": 2.66
+      }
+    ],
+    "takes": [
+      {
+        "audio": "voice/2026-12-21-actor-wrapped/take00.mp3",
+        "at": 0.3,
+        "voice": "narrator"
+      }
+    ],
+    "speed": 1.25,
+    "padded": [
+      0.3,
+      0.6,
+      0.5,
+      1.0
+    ]
+  },
+  "scenes": [
+    {
+      "type": "wrapped",
+      "beat": "hook",
+      "seconds": 2.86,
+      "line": "Milo's Actor Wrapped. Twenty twenty six.",
+      "hook": [
+        "Milo's Actor",
+        "Wrapped",
+        "2026"
+      ],
+      "red": [
+        1
+      ]
+    },
+    {
+      "type": "wrapped",
+      "beat": "top",
+      "seconds": 4.08,
+      "line": "",
+      "in": "slide"
+    },
+    {
+      "type": "wrapped",
+      "beat": "car",
+      "seconds": 3.02,
+      "line": "",
+      "in": "slide"
+    },
+    {
+      "type": "wrapped",
+      "beat": "trophy",
+      "seconds": 3.9,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "screens",
+      "seconds": 6.6,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2026-12-21-actor-wrapped/results.png",
+          "at": 0,
+          "tap": {
+            "x": 0.5,
+            "y": 0.36,
+            "at": 70
+          }
+        },
+        {
+          "src": "story/2026-12-21-actor-wrapped/open.png",
+          "at": 78,
+          "fade": true
+        }
+      ]
+    }
+  ],
+  "cover_ms": 900,
+  "captions": {
+    "tiktok": "Milo's Actor Wrapped 2026.\n\nSend this to the actor whose Wrapped would look exactly like this.\n\nYour next piece is waiting in Ghost Light, free on the App Store. Voice is AI.\n#actorslife #actortok #theatre #audition #monologue\n\nWhat's your top monologue this year?",
+    "youtube_title": "Milo's Actor Wrapped 2026.",
+    "youtube_description": "Send this to the actor whose Wrapped would look exactly like this.\nGhost Light, free on the App Store. Built by a working actor. Voice is AI.\n#actorslife #theatre #monologue #shorts\nWhat's your top monologue this year?",
+    "instagram": "Milo's Actor Wrapped 2026.\n\nSend this to the actor whose Wrapped would look exactly like this.\n\nSame monologue all year, crying in the car after callbacks, and still finding it. Your next piece is waiting in Ghost Light, free on the App Store. Built by a working actor. Link in bio. Voice is AI.\n\n#actorslife #theatre #monologue #actorsofinstagram #audition\n\nWhat's your top monologue this year?"
+  },
+  "source": {
+    "plan": "Callboard row 2026-12-21 (wrapped, backstage, inbox i103, redesign: sixteen bars design), the earliest planned row dated today or later on 2026-12-17 Istanbul",
+    "app": "real Ghost Light search screens (search 'Viola': 30 monologues, best pick Viola, Twelfth Night, then the piece open) from the 2026-11-16 web preview capture, reused; last shown in the 2026-11-21 film, over 30 days ago",
+    "data": "Viola, Twelfth Night, Shakespeare (public domain), as shown in the app",
+    "voice": "George (Kokoro bm_george), one take at 1.25x, pauses opened between lines (0.3, 0.6, 0.5, 1.0 s) at the quietest point with 30 ms fades; AI voice, labelled on every platform",
+    "new_scene_types": "wrapped (collage): flat bold recap slides with drifting torn shapes. hook (purple, Milo pops up under confetti), top (green, the same page multiplies until it wallpapers the slide and piles at his knees), car (pink, crying in the car after a callback, wipers going, the car fills with tears to his chin, the scarf floats), trophy (orange rays, a giant gold trophy lowers onto him, flattens him, two confetti cannons bury him to the scarf tail). Text: the hook only; every number is Milo's, in the narration, plainly a joke",
+    "end": "specs/2026-12-21-actor-wrapped-end.json, joined with scripts/join.sh",
+    "feature": "search",
+    "buffer": {
+      "tiktok": "6b2388d47f34d5a51fe0d98a",
+      "instagram": "6b2388db9e2b71323a204afd",
+      "youtube": "6b2388dc9e2b71323a204afe"
+    }
+  }
+}

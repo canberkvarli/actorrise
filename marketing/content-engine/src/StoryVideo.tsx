@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -8855,6 +8855,166 @@ const PlacesScene: React.FC<{ s: Places }> = ({ s }) => {
   );
 };
 
+// ---------- wrapped: an actor's year end recap, collage (2026-12-21, "Milo's Actor Wrapped 2026.") ----------
+/** A year end recap told as three drawn slides that get worse (sixteen bars design). Each slide is a flat bold
+ *  colour with big torn paper shapes drifting, the way a recap swipes. "hook": a purple slide, Milo pops up proud
+ *  under a few confetti scraps. "top": a green slide, he holds up one page proudly and the same page multiplies
+ *  behind him until the slide is wallpapered and the pile reaches his knees. "car": a pink slide, Milo in a paper car
+ *  after a callback, the wipers going, tears that fill the car to his chin while his scarf floats. "trophy": an
+ *  orange slide with turning rays, a giant gold trophy lowers into his arms, it is too heavy, he folds flat, and two
+ *  confetti cannons bury him until only the scarf tail sticks out. No numbers and no words on screen after the
+ *  hook: the captions carry the joke. */
+type Wrapped = { type: "wrapped"; beat: "hook" | "top" | "car" | "trophy"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  hook?: string[]; red?: number[] };
+const WR = { purple: "#5b2a86", purpleLt: "#8a4fc0", green: "#2f8a4e", lime: "#c4e05a", pink: "#e2557f", pinkLt: "#f6a6bd",
+  orange: "#e8692a", sun: "#f7c23a", gold: "#e9b52d", goldDk: "#b9861a", car: "#2d3e66", glass: "#bfe0ef", water: "#5fa8d8" };
+/** Big torn paper shapes that drift slowly on a flat slide: the recap look. */
+const WSlide: React.FC<{ bg: string; a: string; b: string }> = ({ bg, a, b }) => {
+  const f = useCurrentFrame();
+  return (
+    <g>
+      <rect width={1080} height={1920} fill={bg} />
+      <circle cx={880 + 30 * Math.sin(f / 40)} cy={300 + 20 * Math.cos(f / 35)} r={330} fill={a} filter="url(#torn)" />
+      <rect x={-160 + 25 * Math.cos(f / 45)} y={1180} width={620} height={620} fill={b} transform={`rotate(${18 + f * 0.15} 150 1490)`} filter="url(#torn)" />
+      <circle cx={140} cy={760 + 30 * Math.sin(f / 30)} r={90} fill={b} filter="url(#tornS)" />
+    </g>
+  );
+};
+const WPage: React.FC<{ x: number; y: number; r?: number; s?: number }> = ({ x, y, r = 0, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
+    <rect x={-80} y={-104} width={160} height={208} fill={CP.white} filter="url(#tornS)" />
+    {[0, 1, 2, 3, 4, 5].map((k) => <rect key={k} x={-56} y={-74 + k * 26} width={k === 5 ? 60 : 112} height={7} rx={3} fill={CP.ink} opacity={0.35} />)}
+  </g>
+);
+const WrappedScene: React.FC<{ s: Wrapped }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const o = s.beat === "hook" ? PREROLL : 0;
+  const lf = f - o;
+  const dur = Math.max(1, Math.round(s.seconds * FPS));
+  const footY = 1560;
+  let back: React.ReactNode = null, body: React.ReactNode = null, front: React.ReactNode = null;
+  let sfx: React.ReactNode = null;
+  if (s.beat === "hook") {
+    const up = cease(f, 6, 22);
+    back = <WSlide bg={WR.purple} a={WR.purpleLt} b={CP.mustard} />;
+    body = (
+      <g>
+        {Array.from({ length: 18 }).map((_, k) => { const t = ((f + k * 23) % 140) / 140; return <rect key={k} x={60 + (k * 137) % 960} y={700 + t * 900} width={22} height={34} fill={[CP.mustard, CP.pink, CP.white, WR.lime][k % 4]} transform={`rotate(${f * 4 + k * 40} ${71 + (k * 137) % 960} ${717 + t * 900})`} opacity={0.9} />; })}
+        <CMilo x={540} y={footY + 60 + (1 - up) * 700} s={1.05} tote={false} talk={0} panic={0} />
+      </g>
+    );
+    sfx = <Sfx name="pop" at={14} vol={0.4} />;
+  } else if (s.beat === "top") {
+    // the same page, again and again, until it wallpapers the slide and piles to his knees
+    const n = Math.min(44, Math.floor(Math.pow(lf / (dur * 0.85), 1.6) * 44));
+    const pile = cease(lf, dur * 0.45, dur * 0.95);
+    back = <WSlide bg={WR.green} a={WR.lime} b={CP.teal} />;
+    body = (
+      <g>
+        {Array.from({ length: n }).map((_, k) => {
+          const x = 90 + ((k * 211) % 900), y = 560 + ((k * 337) % 900);
+          const pop = Math.min(1, (lf - Math.pow(k / 44, 1 / 1.6) * dur * 0.85) / 4);
+          return <WPage key={k} x={x} y={y} r={((k * 47) % 50) - 25} s={0.8 * Math.max(0, pop)} />;
+        })}
+        <CMilo x={540} y={footY} s={1.05} tote={false} talk={0} panic={0.25 * pile} />
+        <WPage x={430} y={footY - 290} r={-8} s={1.05} />
+        {/* the pile at his feet */}
+        {Array.from({ length: 16 }).map((_, k) => <WPage key={`p${k}`} x={200 + ((k * 173) % 680)} y={footY + 70 - pile * (20 + (k % 4) * 45)} r={((k * 61) % 70) - 35} s={0.9} />)}
+      </g>
+    );
+    sfx = <Sfx name="whoosh" at={Math.round(dur * 0.4)} vol={0.25} />;
+  } else if (s.beat === "car") {
+    // after the callback: the car, the wipers, the tears, and the car filling up to his chin
+    const fill = cease(lf, dur * 0.25, dur * 0.9);
+    const wipe = Math.sin(lf / 5) * 38;
+    const waterY = 1500 - fill * 390;
+    back = <WSlide bg={WR.pink} a={WR.pinkLt} b={CP.navy} />;
+    body = (
+      <g>
+        {/* the car body and the windscreen */}
+        <g filter="url(#torn)">
+          <path d="M110 900 q40 -170 200 -190 h460 q160 20 200 190 v640 h-860 z" fill={WR.car} />
+          <rect x={170} y={760} width={740} height={420} rx={30} fill={WR.glass} />
+        </g>
+        <clipPath id="wrWin"><rect x={170} y={760} width={740} height={420} rx={30} /></clipPath>
+        <g clipPath="url(#wrWin)">
+          <CMilo x={540} y={1590} s={1.0} tote={false} talk={0} panic={0.3} />
+          {/* tears */}
+          {Array.from({ length: 8 }).map((_, k) => { const t = ((lf + k * 9) % 36) / 36; const side = k % 2 ? 1 : -1; return <ellipse key={k} cx={540 + side * (34 + t * 26)} cy={1070 + t * 160} rx={8} ry={13} fill={WR.water} opacity={1 - t * 0.4} />; })}
+          {/* the water rising inside, the scarf tail floating on it */}
+          <rect x={150} y={waterY} width={780} height={500} fill={WR.water} opacity={0.75} />
+          <path d={`M150 ${waterY} ${Array.from({ length: 8 }).map((_, k) => `q50 ${12 * Math.sin((f + k * 6) / 5)} 100 0`).join(" ")}`} stroke={CP.white} strokeWidth={6} fill="none" opacity={0.8} />
+          {fill > 0.5 && <rect x={600} y={waterY - 14} width={150} height={30} fill={CP.mustard} transform={`rotate(${4 * Math.sin(f / 6)} 670 ${waterY})`} filter="url(#tornS)" />}
+          {/* rain on the glass */}
+          {Array.from({ length: 22 }).map((_, k) => { const y = 760 + ((k * 89 + f * 20) % 440); return <rect key={k} x={190 + (k * 131) % 700} y={y} width={4} height={26} rx={2} fill={CP.white} opacity={0.55} />; })}
+        </g>
+        {/* the wipers */}
+        <g filter="url(#tornS)">
+          <rect x={300} y={1150} width={14} height={300} fill={CP.ink} transform={`rotate(${-60 + wipe} 307 1170)`} />
+          <rect x={700} y={1150} width={14} height={300} fill={CP.ink} transform={`rotate(${-60 + wipe} 707 1170)`} />
+        </g>
+        <rect x={110} y={1180} width={860} height={60} fill={CP.ink} filter="url(#tornS)" />
+        {[290, 790].map((cx, k) => <g key={k} filter="url(#torn)"><circle cx={cx} cy={1560} r={92} fill={CP.ink} /><circle cx={cx} cy={1560} r={38} fill={CP.kraft} /></g>)}
+      </g>
+    );
+    sfx = <Sfx name="whoosh" at={Math.round(dur * 0.3)} vol={0.2} />;
+  } else {
+    // the top one percent: the trophy lowers into his arms, flattens him, and the confetti buries him
+    const lower = cease(lf, 2, dur * 0.3);
+    const squash = cease(lf, dur * 0.38, dur * 0.48);
+    const boom = Math.max(0, (lf - dur * 0.5) / (dur * 0.3));
+    const cy = footY - 800 + squash * 560;
+    back = (
+      <g>
+        <rect width={1080} height={1920} fill={WR.orange} />
+        {Array.from({ length: 12 }).map((_, k) => <path key={k} d="M540 1000 L 440 -400 L 640 -400 z" fill={WR.sun} opacity={0.35} transform={`rotate(${k * 30 + f * 0.6} 540 1000)`} />)}
+        <rect x={-20} y={footY - 10} width={1120} height={420} fill={CP.rust} filter="url(#torn)" />
+      </g>
+    );
+    body = (
+      <g>
+        <g transform={`translate(540 ${footY}) scale(${1 + squash * 0.35} ${1 - squash * 0.62}) translate(-540 ${-footY})`}>
+          <CMilo x={540} y={footY} s={1.05} tote={false} talk={0} panic={0.2 + 0.8 * squash} />
+        </g>
+        {/* the trophy */}
+        <g transform={`translate(540 ${cy - (1 - lower) * 1400}) rotate(${squash * -6}) scale(0.8)`} filter="url(#torn)">
+          <path d="M-190 -330 h380 q0 260 -190 300 q-190 -40 -190 -300 z" fill={WR.gold} />
+          <path d="M-190 -290 q-110 0 -100 90 q10 80 110 90" stroke={WR.goldDk} strokeWidth={30} fill="none" />
+          <path d="M190 -290 q110 0 100 90 q-10 80 -110 90" stroke={WR.goldDk} strokeWidth={30} fill="none" />
+          <rect x={-40} y={-30} width={80} height={110} fill={WR.goldDk} />
+          <rect x={-150} y={80} width={300} height={80} fill={WR.goldDk} />
+          <rect x={-120} y={-300} width={40} height={180} fill={CP.white} opacity={0.35} />
+        </g>
+        {/* the confetti cannons, then the pile */}
+        {boom > 0 && Array.from({ length: 140 }).map((_, k) => {
+          const side = k % 2 ? 1 : -1, sp = 0.9 + ((k * 37) % 40) / 80, t = Math.min(1, boom * sp);
+          const sx = 540 + side * 620, tx = 300 + ((k * 53) % 480);
+          const restY = footY - 30 - ((k * 29) % 300);
+          const x = sx + (tx - sx) * Math.min(1, t);
+          const y = t >= 1 ? restY : 1050 + (restY - 1050) * t - 820 * Math.sin(Math.PI * t);
+          return <rect key={k} x={x} y={y} width={34} height={48} fill={[CP.mustard, CP.pink, CP.white, WR.lime, CP.red, WR.purpleLt][k % 6]} transform={`rotate(${k * 37 + (t < 1 ? f * 6 : 0)} ${x + 17} ${y + 24})`} />;
+        })}
+        {boom > 0.75 && <rect x={590} y={footY - 430} width={40} height={130} fill={CP.mustard} transform={`rotate(${8 * Math.sin(f / 5)} 610 ${footY - 250})`} filter="url(#tornS)" />}
+      </g>
+    );
+    sfx = <>
+      <Sfx name="punch" at={Math.round(dur * 0.42)} vol={0.55} />
+      <Sfx name="pop" at={Math.round(dur * 0.5)} vol={0.4} />
+    </>;
+  }
+  return (
+    <AbsoluteFill>
+      {sfx}
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        {back}
+        {body}
+        {front}
+      </svg>
+      {s.beat === "hook" && <CHook lines={s.hook ?? [s.line]} red={s.red} y={300} size={110} />}
+    </AbsoluteFill>
+  );
+};
+
 export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
   applyLook(spec.look ?? "paper");
   const frame = useCurrentFrame();
@@ -8960,6 +9120,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "spotlight" ? <SpotlightScene s={sc} /> :
       sc.type === "carol" ? <CarolScene s={sc} /> :
       sc.type === "places" ? <PlacesScene s={sc} /> :
+      sc.type === "wrapped" ? <WrappedScene s={sc} /> :
       <EndScene s={sc} />;
   };
 
