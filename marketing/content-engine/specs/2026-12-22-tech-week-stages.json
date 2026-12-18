@@ -1,0 +1,527 @@
+{
+  "id": "2026-12-22-tech-week-stages",
+  "look": "collage",
+  "music": {
+    "style": "beat",
+    "volume": 0.2,
+    "drop": 4
+  },
+  "voice": {
+    "take_at": 0.3,
+    "lines": [
+      {
+        "text": "The stages of tech week.",
+        "say": "The stages of tech week.",
+        "voice": "narrator",
+        "at": 0.48,
+        "words": [
+          {
+            "w": "The",
+            "s": 0.0,
+            "e": 0.08
+          },
+          {
+            "w": "stages",
+            "s": 0.08,
+            "e": 0.43
+          },
+          {
+            "w": "of",
+            "s": 0.43,
+            "e": 0.52
+          },
+          {
+            "w": "tech",
+            "s": 0.52,
+            "e": 0.72
+          },
+          {
+            "w": "week.",
+            "s": 0.72,
+            "e": 1.21
+          }
+        ],
+        "dur": 1.33
+      },
+      {
+        "text": "Stage one. I've got a coffee. This is going to be so smooth.",
+        "say": "Stage one. I've got a coffee. This is going to be so smooth.",
+        "voice": "narrator",
+        "at": 1.99,
+        "words": [
+          {
+            "w": "Stage",
+            "s": 0.0,
+            "e": 0.33
+          },
+          {
+            "w": "one.",
+            "s": 0.33,
+            "e": 0.73
+          },
+          {
+            "w": "I've",
+            "s": 0.73,
+            "e": 0.87
+          },
+          {
+            "w": "got",
+            "s": 0.87,
+            "e": 0.999
+          },
+          {
+            "w": "a",
+            "s": 0.999,
+            "e": 1.07
+          },
+          {
+            "w": "coffee.",
+            "s": 1.07,
+            "e": 1.61
+          },
+          {
+            "w": "This",
+            "s": 1.61,
+            "e": 1.77
+          },
+          {
+            "w": "is",
+            "s": 1.77,
+            "e": 1.87
+          },
+          {
+            "w": "going",
+            "s": 1.87,
+            "e": 2.039
+          },
+          {
+            "w": "to",
+            "s": 2.039,
+            "e": 2.099
+          },
+          {
+            "w": "be",
+            "s": 2.099,
+            "e": 2.199
+          },
+          {
+            "w": "so",
+            "s": 2.199,
+            "e": 2.41
+          },
+          {
+            "w": "smooth.",
+            "s": 2.41,
+            "e": 3.039
+          }
+        ],
+        "dur": 3.159
+      },
+      {
+        "text": "Stage two. Hour nine of cue to cue. I've eaten one pretzel since Tuesday.",
+        "say": "Stage two. Hour nine of cue to cue. I've eaten one pretzel since Tuesday.",
+        "voice": "narrator",
+        "at": 5.63,
+        "words": [
+          {
+            "w": "Stage",
+            "s": 0.0,
+            "e": 0.321
+          },
+          {
+            "w": "two.",
+            "s": 0.321,
+            "e": 0.75
+          },
+          {
+            "w": "Hour",
+            "s": 0.75,
+            "e": 0.93
+          },
+          {
+            "w": "nine",
+            "s": 0.93,
+            "e": 1.1
+          },
+          {
+            "w": "of",
+            "s": 1.1,
+            "e": 1.19
+          },
+          {
+            "w": "cue",
+            "s": 1.19,
+            "e": 1.37
+          },
+          {
+            "w": "to",
+            "s": 1.37,
+            "e": 1.481
+          },
+          {
+            "w": "cue.",
+            "s": 1.481,
+            "e": 1.91
+          },
+          {
+            "w": "I've",
+            "s": 1.91,
+            "e": 2.05
+          },
+          {
+            "w": "eaten",
+            "s": 2.05,
+            "e": 2.27
+          },
+          {
+            "w": "one",
+            "s": 2.27,
+            "e": 2.45
+          },
+          {
+            "w": "pretzel",
+            "s": 2.45,
+            "e": 2.79
+          },
+          {
+            "w": "since",
+            "s": 2.79,
+            "e": 2.97
+          },
+          {
+            "w": "Tuesday.",
+            "s": 2.97,
+            "e": 3.58
+          }
+        ],
+        "dur": 3.7
+      },
+      {
+        "text": "Stage three. Opening night. I fall asleep standing up in the wings, and that's my cue.",
+        "say": "Stage three. Opening night. I fall asleep standing up in the wings, and that's my cue.",
+        "voice": "narrator",
+        "at": 9.71,
+        "words": [
+          {
+            "w": "Stage",
+            "s": 0.0,
+            "e": 0.341
+          },
+          {
+            "w": "three.",
+            "s": 0.341,
+            "e": 0.73
+          },
+          {
+            "w": "Opening",
+            "s": 0.73,
+            "e": 1.07
+          },
+          {
+            "w": "night.",
+            "s": 1.07,
+            "e": 1.55
+          },
+          {
+            "w": "I",
+            "s": 1.55,
+            "e": 1.67
+          },
+          {
+            "w": "fall",
+            "s": 1.67,
+            "e": 1.85
+          },
+          {
+            "w": "asleep",
+            "s": 1.85,
+            "e": 2.17
+          },
+          {
+            "w": "standing",
+            "s": 2.17,
+            "e": 2.5
+          },
+          {
+            "w": "up",
+            "s": 2.5,
+            "e": 2.62
+          },
+          {
+            "w": "in",
+            "s": 2.62,
+            "e": 2.681
+          },
+          {
+            "w": "the",
+            "s": 2.681,
+            "e": 2.75
+          },
+          {
+            "w": "wings,",
+            "s": 2.75,
+            "e": 3.081
+          },
+          {
+            "w": "and",
+            "s": 3.081,
+            "e": 3.161
+          },
+          {
+            "w": "that's",
+            "s": 3.161,
+            "e": 3.37
+          },
+          {
+            "w": "my",
+            "s": 3.37,
+            "e": 3.541
+          },
+          {
+            "w": "cue.",
+            "s": 3.541,
+            "e": 4.061
+          }
+        ],
+        "dur": 4.181
+      },
+      {
+        "text": "So now I run my lines in Ghost Light, with the lines hidden, before tech even starts.",
+        "say": "So now I run my lines in Ghost Light, with the lines hidden, before tech even starts.",
+        "voice": "narrator",
+        "at": 14.67,
+        "words": [
+          {
+            "w": "So",
+            "s": 0.0,
+            "e": 0.13
+          },
+          {
+            "w": "now",
+            "s": 0.13,
+            "e": 0.28
+          },
+          {
+            "w": "I",
+            "s": 0.28,
+            "e": 0.39
+          },
+          {
+            "w": "run",
+            "s": 0.39,
+            "e": 0.539
+          },
+          {
+            "w": "my",
+            "s": 0.539,
+            "e": 0.67
+          },
+          {
+            "w": "lines",
+            "s": 0.67,
+            "e": 1.01
+          },
+          {
+            "w": "in",
+            "s": 1.01,
+            "e": 1.13
+          },
+          {
+            "w": "Ghost",
+            "s": 1.13,
+            "e": 1.39
+          },
+          {
+            "w": "Light,",
+            "s": 1.39,
+            "e": 1.69
+          },
+          {
+            "w": "with",
+            "s": 1.69,
+            "e": 1.779
+          },
+          {
+            "w": "the",
+            "s": 1.779,
+            "e": 1.87
+          },
+          {
+            "w": "lines",
+            "s": 1.87,
+            "e": 2.21
+          },
+          {
+            "w": "hidden,",
+            "s": 2.21,
+            "e": 2.499
+          },
+          {
+            "w": "before",
+            "s": 2.499,
+            "e": 2.799
+          },
+          {
+            "w": "tech",
+            "s": 2.799,
+            "e": 3.02
+          },
+          {
+            "w": "even",
+            "s": 3.02,
+            "e": 3.239
+          },
+          {
+            "w": "starts.",
+            "s": 3.239,
+            "e": 3.95
+          }
+        ],
+        "dur": 4.07
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "say": "That's Ghost Light. Built by a working actor.",
+        "voice": "narrator",
+        "at": 16.32,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.24
+          },
+          {
+            "w": "Ghost",
+            "s": 0.24,
+            "e": 0.54
+          },
+          {
+            "w": "Light.",
+            "s": 0.54,
+            "e": 1.05
+          },
+          {
+            "w": "Built",
+            "s": 1.05,
+            "e": 1.3
+          },
+          {
+            "w": "by",
+            "s": 1.3,
+            "e": 1.44
+          },
+          {
+            "w": "a",
+            "s": 1.44,
+            "e": 1.52
+          },
+          {
+            "w": "working",
+            "s": 1.52,
+            "e": 1.84
+          },
+          {
+            "w": "actor.",
+            "s": 1.84,
+            "e": 2.6
+          }
+        ],
+        "dur": 2.72
+      }
+    ],
+    "takes": [
+      {
+        "audio": "voice/2026-12-22-tech-week-stages/take00.mp3",
+        "at": 0.3,
+        "voice": "narrator"
+      }
+    ],
+    "speed": 1.25,
+    "padded": [
+      0.3,
+      0.6,
+      0.5,
+      0.9
+    ]
+  },
+  "scenes": [
+    {
+      "type": "tech",
+      "beat": "hook",
+      "seconds": 1.89,
+      "line": "The stages of tech week.",
+      "hook": [
+        "The stages of",
+        "tech week"
+      ],
+      "red": [
+        1
+      ]
+    },
+    {
+      "type": "tech",
+      "beat": "smooth",
+      "seconds": 3.64,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "tech",
+      "beat": "cue",
+      "seconds": 4.08,
+      "line": "",
+      "in": "cut"
+    },
+    {
+      "type": "tech",
+      "beat": "opening",
+      "seconds": 4.96,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "screens",
+      "seconds": 6.5,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2026-12-22-tech-week-stages/run.png",
+          "at": 0,
+          "tap": {
+            "x": 0.29,
+            "y": 0.913,
+            "at": 80
+          }
+        },
+        {
+          "src": "story/2026-12-22-tech-week-stages/hidden.png",
+          "at": 88,
+          "fade": true
+        }
+      ]
+    }
+  ],
+  "source": {
+    "plan": "Callboard row 2026-12-22 (stages, backstage, inbox i96, redesign: sixteen bars design), the earliest planned row dated today or later on 2026-12-18 Istanbul. The row's six stages are cut to three drawn beats per the redesign note, so the hook says 'The stages of tech week.' instead of 'The 6 stages of tech week.'",
+    "app": "real Ghost Light run screens (Orlando, As You Like It: Run it with the lines shown, tap Hide the lines, the lines hidden) from the 2026-11-18 web preview capture for 2026-11-23-one-am-off-book, reused; last shown over 30 days ago",
+    "data": "Orlando, As You Like It, Shakespeare (public domain), as shown in the app",
+    "voice": "George (Kokoro bm_george), one take, Milo first person; AI voice, labelled on every platform; Kokoro venv torch pinned to 2.6.0 CPU (torch 2.16 dropped torch.jit.script and Kokoro would not load); pauses opened between lines (0.3, 0.6, 0.5, 0.9 s) at the quietest point with 30 ms fades",
+    "new_scene_types": "tech (collage): hook (the bare stage at night, the ghost light lamp, Milo walks on with a coffee), smooth (stage one: warm work light, coffee steaming, two castmates waving, the clock ticking calmly), cue (stage two: hour nine of cue to cue, the light pool flips colour, the clock spins, cups pile up, one pretzel, eyelids sinking), opening (stage three: asleep standing in the wings, the curtain flies out, the spotlight hits, he snaps awake and his scarf caught in the curtain hem lifts him off the floor). Text: the hook only",
+    "end": "specs/2026-12-22-tech-week-stages-end.json, joined with scripts/join.sh",
+    "feature": "run-lines",
+    "buffer": {
+      "tiktok": "6b24da7393eccca857bb8994",
+      "instagram": "6b24da7993eccca857bb8ba2",
+      "youtube": "6b24da7a081fd37b14ab8dcc"
+    }
+  },
+  "cover_ms": 600,
+  "captions": {
+    "tiktok": "The stages of tech week.\n\nTag your stage manager. They lived every stage with you.\n\nRun your lines in Ghost Light with the lines hidden before tech even starts, free on the App Store. Voice is AI.\n#actorslife #techweek #theatre #actortok #backstage\n\nWhich stage are you in right now?",
+    "youtube_title": "The stages of tech week.",
+    "youtube_description": "Tag your stage manager. They lived every stage with you.\nGhost Light, free on the App Store. Built by a working actor. Voice is AI.\n#actorslife #theatre #techweek #shorts\nWhich stage are you in right now?",
+    "instagram": "The stages of tech week.\n\nTag your stage manager. They lived every stage with you.\n\nSo smooth, then hour nine of cue to cue on one pretzel, then asleep in the wings on opening night. Run your lines in Ghost Light with the lines hidden before tech even starts, free on the App Store. Built by a working actor. Link in bio. Voice is AI.\n\n#actorslife #techweek #theatre #actorsofinstagram #backstage\n\nWhich stage are you in right now?"
+  }
+}

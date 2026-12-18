@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -9015,6 +9015,192 @@ const WrappedScene: React.FC<{ s: Wrapped }> = ({ s }) => {
   );
 };
 
+// ---------- tech: the stages of tech week, collage (2026-12-22, "The stages of tech week.") ----------
+/** Tech week in three drawn stages that get worse (sixteen bars design). "hook": the bare stage at night, the ghost
+ *  light lamp glowing centre stage, Milo walks on proud with a coffee. "smooth": stage one, warm work light, Milo
+ *  beaming with his coffee steaming, two castmates waving, the wall clock ticking calmly. "cue": stage two, hour
+ *  nine of cue to cue: Milo frozen on his mark while the light pool flips colour, the clock hands spin, empty cups
+ *  pile at his feet, one pretzel in his hand, his eyelids sinking. "opening": stage three, opening night in the
+ *  wings: Milo asleep standing up, the main curtain flies out, the spotlight hits him, he snaps awake, and his scarf
+ *  is caught in the curtain hem, so it lifts him off the floor, legs kicking. No words on screen after the hook. */
+type Tech = { type: "tech"; beat: "hook" | "smooth" | "cue" | "opening"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  hook?: string[]; red?: number[] };
+const TK = { night: "#14181f", stage: "#5a3a26", stageDk: "#3e281a", warm: "#f6d49a", blackFlat: "#1c1c22", curtain: "#9e1f22",
+  curtainDk: "#741518", pretzel: "#a8642a", cup: "#f3ead8", lid: "#7a4a2a" };
+const TCup: React.FC<{ x: number; y: number; s?: number; r?: number; steam?: boolean }> = ({ x, y, s = 1, r = 0, steam }) => {
+  const f = useCurrentFrame();
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
+      {steam && [0, 1].map((k) => <path key={k} d={`M${-10 + k * 20} -60 q${10 * Math.sin((f + k * 10) / 6)} -30 0 -60`} stroke={CP.white} strokeWidth={6} fill="none" opacity={0.6} />)}
+      <g filter="url(#tornS)"><path d="M-30 -50 h60 l-8 70 h-44 z" fill={TK.cup} /><rect x={-34} y={-62} width={68} height={14} fill={TK.lid} /><rect x={-27} y={-22} width={54} height={18} fill={CP.mustard} /></g>
+    </g>
+  );
+};
+const TClock: React.FC<{ x: number; y: number; spin: number }> = ({ x, y, spin }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <g filter="url(#torn)"><circle r={110} fill={CP.white} /><circle r={16} fill={CP.ink} /></g>
+    {Array.from({ length: 12 }).map((_, k) => <rect key={k} x={-4} y={-98} width={8} height={18} fill={CP.ink} transform={`rotate(${k * 30})`} />)}
+    <rect x={-6} y={-62} width={12} height={62} rx={6} fill={CP.ink} transform={`rotate(${spin / 12})`} />
+    <rect x={-4} y={-90} width={8} height={90} rx={4} fill={CP.red} transform={`rotate(${spin})`} />
+  </g>
+);
+const TPretzel: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+  <g transform={`translate(${x} ${y})`} filter="url(#tornS)">
+    <path d="M0 20 C -60 -40 -50 -70 -15 -55 C 10 -45 15 0 -30 20 M0 20 C 60 -40 50 -70 15 -55 C -10 -45 -15 0 30 20" stroke={TK.pretzel} strokeWidth={14} fill="none" strokeLinecap="round" />
+  </g>
+);
+/** A ghost light: the one bulb on a stand left burning on an empty stage. */
+const TGhostLamp: React.FC<{ x: number; y: number }> = ({ x, y }) => {
+  const f = useCurrentFrame();
+  const g = 0.85 + 0.15 * Math.sin(f / 7);
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <circle cx={0} cy={-420} r={260} fill={TK.warm} opacity={0.18 * g} />
+      <circle cx={0} cy={-420} r={140} fill={TK.warm} opacity={0.25 * g} />
+      <g filter="url(#torn)">
+        <rect x={-8} y={-400} width={16} height={400} fill={CP.ink} />
+        <path d="M-80 0 l80 -40 l80 40 z" fill={CP.ink} />
+        <path d="M-40 -460 h80 v30 h-80 z" fill={CP.ink} opacity={0.5} />
+      </g>
+      <circle cx={0} cy={-420} r={34} fill={CP.white} />
+    </g>
+  );
+};
+const TechScene: React.FC<{ s: Tech }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const o = s.beat === "hook" ? PREROLL : 0;
+  const lf = f - o;
+  const dur = Math.max(1, Math.round(s.seconds * FPS));
+  const footY = 1560, MS = 1.0;
+  // where Milo's left hand is (CMilo: hand at (-92, -206) after a 12 degree arm swing), for the cup and pretzel
+  const handX = (x: number) => x - 92 * MS - 12, handY = (y: number) => y - 206 * MS + 10;
+  let back: React.ReactNode = null, body: React.ReactNode = null, front: React.ReactNode = null, sfx: React.ReactNode = null;
+  if (s.beat === "hook") {
+    const walk = cease(f, 4, 26);
+    const mx = 300 + walk * 120;
+    back = (
+      <g>
+        <rect width={1080} height={1920} fill={TK.night} />
+        <rect x={-30} y={1380} width={1140} height={600} fill={TK.stage} filter="url(#torn)" />
+        <rect x={-30} y={1380} width={1140} height={26} fill={TK.stageDk} />
+      </g>
+    );
+    body = (
+      <g>
+        <TGhostLamp x={760} y={1500} />
+        <CMilo x={mx} y={footY} s={MS} tote talk={0} panic={0} />
+        <TCup x={handX(mx)} y={handY(footY)} steam />
+      </g>
+    );
+    sfx = <Sfx name="pop" at={14} vol={0.35} />;
+  } else if (s.beat === "smooth") {
+    back = (
+      <g>
+        <rect width={1080} height={1920} fill={CP.teal} filter="url(#fibre)" />
+        <path d="M540 -40 L 120 1460 L 960 1460 z" fill={TK.warm} opacity={0.22} />
+        <rect x={-30} y={1380} width={1140} height={600} fill={TK.stage} filter="url(#torn)" />
+        <TClock x={810} y={560} spin={lf * 2} />
+      </g>
+    );
+    body = (
+      <g>
+        <Place at={4} from="left"><CPerson x={190} y={1470} s={0.72} dress={CP.pink} hairStyle="curly" arms="wave" seed={2} /></Place>
+        <Place at={8} from="right"><CPerson x={890} y={1470} s={0.72} outfit="trousers" top={CP.green} hairStyle="short" arms="wave" seed={5} skin={CP.skin3} /></Place>
+        <CMilo x={540} y={footY} s={MS} tote talk={0.4 + 0.4 * Math.abs(Math.sin(lf / 5))} panic={0} />
+        <TCup x={handX(540)} y={handY(footY)} steam />
+      </g>
+    );
+    sfx = <Sfx name="pop" at={6} vol={0.3} />;
+  } else if (s.beat === "cue") {
+    // hour nine of cue to cue: the light flips colour, the clock spins, the cups pile, the eyelids sink
+    const cols = [TK.warm, "#7fb2e8", "#e98aa0", "#9ed27a", "#c79ae8"];
+    const col = cols[Math.floor(lf / 9) % cols.length];
+    const sink = cease(lf, dur * 0.2, dur * 0.95);
+    const cups = Math.min(9, Math.floor(lf / (dur / 10)));
+    back = (
+      <g>
+        <rect width={1080} height={1920} fill={TK.night} />
+        <rect x={-30} y={1380} width={1140} height={600} fill={TK.stageDk} filter="url(#torn)" />
+        <TClock x={810} y={520} spin={lf * 38} />
+        <path d="M540 -40 L 250 1500 L 830 1500 z" fill={col} opacity={0.35} />
+        <ellipse cx={540} cy={1530} rx={320} ry={70} fill={col} opacity={0.55} />
+      </g>
+    );
+    body = (
+      <g>
+        {Array.from({ length: cups }).map((_, k) => <TCup key={k} x={170 + ((k * 197) % 760)} y={1640 - (k % 3) * 36} r={k % 2 ? 90 : -10 + k * 3} s={0.8} />)}
+        <g transform={`translate(540 ${footY}) scale(${1 + sink * 0.04} ${1 - sink * 0.08}) translate(-540 ${-footY})`}>
+          <CMilo x={540} y={footY} s={MS} tote={false} talk={0} panic={0.15} />
+          {/* eyelids sinking */}
+          <g filter="url(#tornS)">
+            {[-30, 30].map((dx) => <rect key={dx} x={540 + dx - 16} y={footY - 498 * MS - 18} width={32} height={2 + sink * 18} fill={CP.skin} />)}
+          </g>
+          <TPretzel x={handX(540) + 10} y={handY(footY) - 10} />
+        </g>
+      </g>
+    );
+    sfx = <Sfx name="whoosh" at={Math.round(dur * 0.35)} vol={0.2} />;
+  } else {
+    // opening night: asleep standing in the wings, the curtain flies out, the light hits, the scarf is caught
+    const fly = cease(lf, dur * 0.3, dur * 0.55);
+    const hit = lf > dur * 0.42;
+    const lift = cease(lf, dur * 0.55, dur * 0.85);
+    const MX = 330;
+    const hemY = 1600 - fly * 700 - lift * 420;
+    const my = footY - lift * 420;
+    const kick = hit ? Math.sin(lf / 2.2) * 16 * lift : 0;
+    const zz = !hit;
+    back = (
+      <g>
+        <rect width={1080} height={1920} fill={TK.night} />
+        <rect x={-30} y={1380} width={1140} height={600} fill={TK.stage} filter="url(#torn)" />
+        <rect x={-40} y={0} width={150} height={1420} fill={TK.blackFlat} filter="url(#torn)" />
+        {/* the audience glow behind the curtain */}
+        <rect x={520} y={0} width={600} height={1400} fill={TK.warm} opacity={0.12 + 0.2 * fly} />
+        {hit && <path d={`M1100 -40 L ${MX - 230} ${my + 20} L ${MX + 230} ${my + 40} z`} fill={CP.white} opacity={0.3} />}
+        {hit && <ellipse cx={MX} cy={footY + 10} rx={220} ry={55} fill={CP.white} opacity={0.3} />}
+      </g>
+    );
+    front = (
+      <g>
+        <g filter="url(#torn)">
+          <rect x={540} y={hemY - 1900} width={600} height={1900} fill={TK.curtain} />
+          {Array.from({ length: 4 }).map((_, k) => <rect key={k} x={580 + k * 140} y={hemY - 1900} width={30} height={1900} fill={TK.curtainDk} />)}
+        </g>
+        {/* the scarf tail, tucked into the curtain hem: it rises with it */}
+        {(() => { const sx = MX + 64, sy = my - 300, ex = 580 + kick * 0.3, ey = hemY - 30;
+          const ang = Math.atan2(ey - sy, ex - sx) * 180 / Math.PI, len = Math.hypot(ex - sx, ey - sy);
+          return <rect x={0} y={-22} width={len} height={44} fill={CP.mustard} transform={`translate(${sx} ${sy}) rotate(${ang})`} filter="url(#tornS)" />; })()}
+      </g>
+    );
+    body = (
+      <g>
+        <g transform={`rotate(${hit ? kick * 0.4 : -6} ${MX} ${my - 400})`}>
+          <CMilo x={MX} y={my} s={MS} tote={false} talk={hit ? 0.8 : 0} panic={hit ? 1 : 0} />
+        </g>
+        {zz && [0, 1, 2].map((k) => { const t = ((lf + k * 14) % 42) / 42; return <circle key={k} cx={MX - 60 - t * 120} cy={footY - 620 - t * 200} r={12 + t * 18} fill={CP.white} opacity={0.8 * (1 - t)} filter="url(#tornS)" />; })}
+        {zz && [-30, 30].map((dx) => <rect key={dx} x={MX + dx - 16} y={footY - 498 * MS - 16} width={32} height={22} fill={CP.skin} filter="url(#tornS)" />)}
+      </g>
+    );
+    sfx = <>
+      <Sfx name="whoosh" at={Math.round(dur * 0.3)} vol={0.25} />
+      <Sfx name="punch" at={Math.round(dur * 0.42)} vol={0.55} />
+      <Sfx name="whoosh" at={Math.round(dur * 0.56)} vol={0.2} />
+    </>;
+  }
+  return (
+    <AbsoluteFill>
+      {sfx}
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        {back}
+        {body}
+        {front}
+      </svg>
+      {s.beat === "hook" && <CHook lines={s.hook ?? [s.line]} red={s.red} y={300} size={110} />}
+    </AbsoluteFill>
+  );
+};
+
 export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
   applyLook(spec.look ?? "paper");
   const frame = useCurrentFrame();
@@ -9121,6 +9307,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "carol" ? <CarolScene s={sc} /> :
       sc.type === "places" ? <PlacesScene s={sc} /> :
       sc.type === "wrapped" ? <WrappedScene s={sc} /> :
+      sc.type === "tech" ? <TechScene s={sc} /> :
       <EndScene s={sc} />;
   };
 
