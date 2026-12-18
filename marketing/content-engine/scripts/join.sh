@@ -16,7 +16,18 @@ args=(); filt=""; i=0
 for p in "$@"; do args+=(-i "$p"); filt+="[$i:v:0]scale=1080:1920,setsar=1,fps=30[v$i];[$i:a:0]aresample=48000,aformat=channel_layouts=stereo[a$i];"; i=$((i+1)); done
 cat=""; for ((k=0;k<i;k++)); do cat+="[v$k][a$k]"; done
 
-main="$(basename "$1" .mp4)"; spec="specs/${main}.json"
+# Which film is this? The parts can be named anything (out/<id>.mp4, out/<id>-story.mp4, a tmp copy...);
+# the spec is found from any part's name, with or without -end/-story/-main/-part1, so the bed is never
+# skipped by a file name (2026-12-18: a film went out with no music and dead air because of exactly that).
+main=""
+for p in "$@"; do
+  b="$(basename "$p" .mp4)"
+  for c in "$b" "${b%-end}" "${b%-story}" "${b%-main}" "${b%-part1}" "${b%-part2}"; do
+    if [ -z "$main" ] && [ -f "specs/${c}.json" ] && [ -f "specs/${c}-end.json" ]; then main="$c"; fi
+  done
+done
+[ -z "$main" ] && main="$(basename "$1" .mp4)"
+spec="specs/${main}.json"
 durs=(); for p in "$@"; do durs+=("$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$p")"); done
 total="$(python3 -c 'import sys; print(sum(map(float, sys.argv[1:])))' "${durs[@]}")"
 
@@ -42,13 +53,13 @@ EOF
   bed="public/music/${main}-bed.wav"
 fi
 
-fade_at="$(python3 -c "print(max(0.0, $total - 0.3))")"
+fade_at="$(python3 -c "print(max(0.0, $total - 0.35))")"
 if [ -n "$bed" ]; then
   args+=(-i "$bed")
   # [vo] is voice + effects (the parts as rendered); the bed ducks under it by about 9 dB while anyone speaks.
-  graph="${filt}${cat}concat=n=$i:v=1:a=1[v][vo];[vo]asplit=2[vk][vm];[$i:a:0]aresample=48000,aformat=channel_layouts=stereo,volume=${vol},atrim=0:${total}[bd];[bd][vk]sidechaincompress=threshold=0.02:ratio=8:attack=25:release=400:makeup=1[bdk];[vm][bdk]amix=inputs=2:normalize=0:duration=first,afade=t=out:st=${fade_at}:d=0.3[a]"
+  graph="${filt}${cat}concat=n=$i:v=1:a=1[v][vo];[vo]asplit=2[vk][vm];[$i:a:0]aresample=48000,aformat=channel_layouts=stereo,volume=${vol},atrim=0:${total}[bd];[bd][vk]sidechaincompress=threshold=0.02:ratio=8:attack=25:release=400:makeup=1[bdk];[vm][bdk]amix=inputs=2:normalize=0:duration=first,apad,atrim=0:${total},afade=t=out:st=${fade_at}:d=0.3[a]"
 else
-  graph="${filt}${cat}concat=n=$i:v=1:a=1[v][vo];[vo]afade=t=out:st=${fade_at}:d=0.3[a]"
+  graph="${filt}${cat}concat=n=$i:v=1:a=1[v][vo];[vo]apad,atrim=0:${total},afade=t=out:st=${fade_at}:d=0.3[a]"
 fi
 
 # Pass 1: measure the joined mix. Pass 2: one fixed gain to -16 LUFS, peaks under -1.5 dBTP.
@@ -59,3 +70,5 @@ ffmpeg -loglevel error -y "${args[@]}" -filter_complex "${graph};[a]${LN}[ao]" \
   -map "[v]" -map "[ao]" -c:v libx264 -preset slow -profile:v high -pix_fmt yuv420p -b:v 12M -maxrate 16M -bufsize 24M \
   -movflags +faststart -c:a aac -b:a 256k -ar 48000 "$out"
 echo "joined $i parts -> $out${bed:+ (one music bed under the whole film)}"
+# Never hand back a film with dead air: half a second of digital silence inside it means the bed is missing.
+python3 scripts/check_audio.py "$out" || { echo "join.sh: the joined film failed check_audio.py, do not upload it" >&2; exit 1; }

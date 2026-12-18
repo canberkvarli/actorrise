@@ -3,6 +3,30 @@
 Canberk gives direction in the Content Studio session; it lands here. Newest first. When a line
 here disagrees with SKILL.md, this file wins.
 
+## 2026-12-18: the voice is never cut, and never dead air (wins over everything below)
+
+Canberk: "sometimes the voice actor is getting cut off so badly. we gotta make sure this is not
+happening. I need that continuity please. very important."
+
+What was happening (measured): 12-19, 12-21 and 12-22 went out with NO music and up to 2.4 s of pure
+digital silence. The parts render without music and join.sh adds the bed, but join.sh looked the film up
+by the first part's file name; the run named the parts differently, so no bed, and every pause between
+lines became dead air, so each line sounded chopped off. The run had also been inserting its own pauses
+into the take by hand ("padded") at word timings that touch each other.
+
+**Rules, from now on:**
+- **Never edit the narration audio by hand.** No trimming, padding, splitting, speeding or splicing the
+  take with your own ffmpeg or Python. `scripts/voice.py` makes it: with Kokoro it reads EACH LINE WHOLE
+  at the final speed (`KOKORO_SPEED`, 1.2), keeps each line's natural tail, and lays real silence between
+  whole lines (0.42 s after the hook, 0.32 s between the others). The card's line is read into its own
+  file (`voice/<id>-end/end.mp3`) and written into `specs/<id>-end.json`. Nothing is ever cut.
+- **Want a longer or shorter pause?** Put `"pauses": [0.5, 0.3, ...]` (seconds after each story line) in
+  the spec's `voice`, delete `takes`, and run voice.py again. That is the only way to change timing.
+- `fit_take.py` does nothing for these (it says so and exits 0). Do not run it with a speed.
+- **join.sh now finds the film from any part's name** and runs `check_audio.py` on the result; it fails on
+  dead air (more than 0.3 s of digital silence inside the film). If join.sh fails, do not upload.
+- Write `specs/<id>-end.json` BEFORE running voice.py, so the card line lands in it.
+
 ## 2026-12-14: captions on, the music lifts at the app, nothing cut off (wins over the text and sound rules below)
 
 Canberk: "something off with the audio, it's getting cut off. make sure it all sounds perfect", "we can

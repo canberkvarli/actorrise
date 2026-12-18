@@ -6,6 +6,7 @@
 Fails (exit 1) on what Canberk heard as "getting cut off" and "noise" (2026-12-11, 12-14):
   - a sound that stops dead (from louder than -26 dB to under -60 dB inside 30 ms, and gone after it)
   - a click (a sample that leaps off the waveform, ten times sharper than the sound around it)
+  - dead air: pure digital silence for more than 0.3 s inside the film (the music bed is missing)
   - a film that ends loud (the last 100 ms above -40 dB) instead of fading out
   - a noise bed under the whole film (the quietest 5 percent of the film louder than -42 dB)
   - loudness off target (integrated outside -17.5 to -14.5 LUFS, or true peak above -1.0 dBTP)
@@ -42,6 +43,15 @@ def check(path):
         problems.append(f"{len(jumps)} click(s), first at {jumps[0] / SR:.2f}s")
     if db[-10:].mean() > -40:
         problems.append(f"ends loud ({db[-10:].mean():.0f} dB in the last 100 ms)")
+    # dead air: a stretch of pure digital silence after the first half second (no music, no voice)
+    z = (np.abs(x) < 1e-6).astype(np.int8)
+    start = int(0.5 * SR)
+    if len(z) > start:
+        zz = np.concatenate([[0], z[start:-int(0.4 * SR)] if len(z) > start + int(0.4 * SR) else z[start:], [0]])
+        d = np.diff(zz); runs = list(zip(np.where(d == 1)[0], np.where(d == -1)[0]))
+        dead = [(a + start) / SR for a, b in runs if (b - a) > 0.3 * SR]
+        if dead:
+            problems.append("dead air (no music, no voice) at " + ", ".join(f"{t:.2f}s" for t in dead[:5]))
     floor = np.percentile(db, 5)
     if floor > -42:
         problems.append(f"noise bed: the quietest moments sit at {floor:.0f} dB")

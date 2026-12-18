@@ -19,7 +19,7 @@ film renders without voices, and the subtitles fall back to the beat text).
 Voices (ElevenLabs premade, commercial use on paid plans): narrator George (the Dora film voice, Canberk 2026-11-10) with Liam as the second voice ("explainer"), partner Lily. Override
 per line with "voice": "<name or voice_id>", or per spec with "voices": {"narrator": id, "partner": id}.
 """
-import base64, json, os, re, sys, urllib.error, urllib.request
+import base64, json, os, re, subprocess, sys, urllib.error, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API = "https://api.elevenlabs.io/v1"
@@ -178,6 +178,8 @@ def voice_take(spec, key):
     if v.get("takes") and all(os.path.exists(os.path.join(ROOT, "public", x["audio"])) for x in v["takes"]):
         return False
     lead = float(v.get("take_at", 0.3))
+    if ENGINE == "kokoro" and len({(l.get("voice") or v.get("voice") or "narrator") for l in lines}) == 1:
+        return voice_lines(spec, lead)
     # Two voices can trade lines (Canberk, 2026-11-10: "him and another one switching"): each run of
     # consecutive lines in the same voice is one take; the runs follow each other with a short breath.
     runs = []
@@ -222,6 +224,119 @@ def voice_take(spec, key):
             sc[-1]["seconds"] = sc[-1].get("seconds", 2.4)
     else:
         print(f"WARNING: {len(lines)} voice lines for {len(sc)} scenes; write one line per scene so the picture follows the voice", file=sys.stderr)
+    return True
+
+
+READ_SPEED = float(os.environ.get("KOKORO_SPEED", "1.2"))
+PAUSE = 0.32       # between two story lines: a breath, never a cut
+PAUSE_HOOK = 0.42  # after the hook, so it lands
+END_LEAD = 0.12    # silence before "That's Ghost Light" in the card's own file
+
+
+def _decode(b64):
+    """mp3 (base64) -> mono float32 at 48 kHz."""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", "pipe:0", "-ac", "1", "-ar", "48000", "-f", "f32le", "-"],
+                         input=base64.b64decode(b64), capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).copy()
+
+
+def _write(x, path):
+    import numpy as np, tempfile
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with tempfile.TemporaryDirectory() as d:
+        r = os.path.join(d, "a.f32"); x.astype(np.float32).tofile(r)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", "48000", "-ac", "1", "-i", r,
+                        "-b:a", "192k", path], check=True)
+
+
+def _trim_silence(x, words):
+    """Kokoro pads a read with silence at both ends; keep 40 ms before the first sound and the whole natural
+    tail after the last word (to where it is really silent), so nothing is ever cut inside a word."""
+    import numpy as np
+    sr = 48000
+    a = np.abs(x)
+    loud = np.where(a > 10 ** (-50 / 20))[0]
+    if not len(loud):
+        return x, 0.0
+    s = max(0, loud[0] - int(0.04 * sr))
+    last_word_end = int((words[-1]["e"] if words else len(x) / sr) * sr)
+    e = max(loud[-1] + int(0.06 * sr), last_word_end + int(0.08 * sr))
+    e = min(len(x), e)
+    y = x[s:e].copy()
+    f = min(len(y) // 4, int(0.006 * sr))
+    if f > 1:
+        y[:f] *= np.linspace(0, 1, f)
+        tail = min(len(y) // 4, int(0.025 * sr))
+        y[-tail:] *= np.linspace(1, 0, tail)
+    return y, s / sr
+
+
+def voice_lines(spec, lead):
+    """Kokoro, one line at a time, joined with real silence (Canberk, 2026-12-18: "sometimes the voice actor
+    is getting cut off so badly... I need that continuity"). Kokoro reads a sentence at a time anyway, so
+    a single take kept no energy; what it did do was force every later step (speed up, pauses, the end card
+    split) to CUT the take at word timings that touch each other, which chopped words. Here nothing is ever
+    cut: each line is read whole at the final speed, its natural tail kept, and the pauses are silence laid
+    between whole lines. The end card's line is read into its own file. Word timings are exact per line."""
+    import numpy as np
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import kokoro_tts
+    v = spec["voice"]; lines = v["lines"]; sc = spec["scenes"]
+    who = lines[0].get("voice") or v.get("voice") or "narrator"
+    over = (spec.get("voices") or {}).get(who)
+    name = over if over and re.match(r"^[ab][fm]_\w+$", over) else who
+    has_end = len(lines) == len(sc) + 1
+    story = lines[:-1] if has_end else lines
+    pauses = v.get("pauses") or []
+    sr = 48000
+    parts, t = [np.zeros(int(lead * sr), np.float32)], lead
+    for k, l in enumerate(story):
+        res = kokoro_tts.tts(spoken(l.get("say") or l["text"]), name, speed=READ_SPEED)
+        x, off = _trim_silence(_decode(res["audio_base64"]), res["words"])
+        ws = [{"w": w["w"], "s": round(max(0.0, w["s"] - off), 3), "e": round(w["e"] - off, 3)} for w in res["words"]]
+        l["at"], l["words"], l["dur"] = round(t, 3), ws, round(len(x) / sr, 3)
+        l.pop("audio", None)
+        parts.append(x); t += len(x) / sr
+        if k + 1 < len(story):
+            gap = float(pauses[k]) if k < len(pauses) else (PAUSE_HOOK if k == 0 else PAUSE)
+            parts.append(np.zeros(int(gap * sr), np.float32)); t += gap
+    parts.append(np.zeros(int(0.3 * sr), np.float32))
+    rel = f"voice/{spec['id']}/take00.mp3"
+    _write(np.concatenate(parts), os.path.join(ROOT, "public", rel))
+    v["takes"], v["take_at"] = [{"audio": rel, "at": 0.0, "voice": who}], lead
+    v["speed"] = READ_SPEED  # read at this speed already: fit_take.py has nothing to speed up or cut
+    v["lines_voiced"] = True
+    v.pop("take", None); v.pop("padded", None)
+    # scene k starts 0.1 s before its line; the last story scene holds 0.45 s after the last word
+    narrated = sc[:-1] if sc and sc[-1].get("type") == "end" and len(story) == len(sc) - 1 else sc
+    if len(story) == len(narrated):
+        for k, scene in enumerate(narrated):
+            start = 0 if k == 0 else story[k]["at"] - 0.1
+            end = story[k + 1]["at"] - 0.1 if k + 1 < len(story) else story[k]["at"] + story[k]["dur"] + 0.45
+            scene["seconds"] = round(max(1.2, end - start), 3)
+    else:
+        print(f"WARNING: {len(story)} voice lines for {len(narrated)} scenes; write one line per scene", file=sys.stderr)
+    if has_end:
+        el = lines[-1]
+        res = kokoro_tts.tts(spoken(el.get("say") or el["text"]), name, speed=READ_SPEED)
+        x, off = _trim_silence(_decode(res["audio_base64"]), res["words"])
+        ews = [{"w": w["w"], "s": round(max(0.0, w["s"] - off) + END_LEAD, 3), "e": round(w["e"] - off + END_LEAD, 3)} for w in res["words"]]
+        erel = f"voice/{spec['id']}-end/end.mp3"
+        _write(np.concatenate([np.zeros(int(END_LEAD * sr), np.float32), x, np.zeros(int(0.3 * sr), np.float32)]),
+               os.path.join(ROOT, "public", erel))
+        el["at"] = round(sum(s_["seconds"] for s_ in sc), 3)  # after the story: no caption, no sound in part 1
+        el["words"] = [{"w": w["w"], "s": round(w["s"] - END_LEAD, 3), "e": round(w["e"] - END_LEAD, 3)} for w in ews]
+        el["dur"] = round(len(x) / sr, 3)
+        el.pop("audio", None)
+        ep = os.path.join(ROOT, "specs", spec["id"] + "-end.json")
+        if os.path.exists(ep):
+            e = json.load(open(ep)); eline = e["voice"]["lines"][0]
+            eline.update({"text": el["text"], "at": 0.0, "audio": erel, "dur": round(len(x) / sr + END_LEAD, 3), "words": ews})
+            json.dump(e, open(ep, "w"), indent=2, ensure_ascii=False)
+        else:
+            print(f"note: no specs/{spec['id']}-end.json yet; the card's line is in {erel}", file=sys.stderr)
+    spec["voice"] = v
     return True
 
 

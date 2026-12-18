@@ -15,6 +15,8 @@ path, speed = sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1.15
 spec = json.load(open(path)); v = spec["voice"]; lines = v["lines"]; sc = spec["scenes"]
 assert len(v["takes"]) == 1 and len(lines) == len(sc) + 1, "one take, one line per scene plus the end line"
 take = os.path.join(ROOT, "public", v["takes"][0]["audio"]); orig = take.replace(".mp3", ".orig.mp3")
+if v.get("lines_voiced"):
+    print("read line by line by voice.py: nothing to speed up or cut"); sys.exit(0)
 if v.get("speed"): sys.exit("already fitted")
 lead = v["takes"][0]["at"]
 os.replace(take, orig)
