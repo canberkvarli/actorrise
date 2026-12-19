@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -9201,6 +9201,144 @@ const TechScene: React.FC<{ s: Tech }> = ({ s }) => {
   );
 };
 
+// ---------- rate: rate this audition from 1 to 10, from the panel's side, collage (2026-12-23, "Rate this audition from 1 to 10.") ----------
+/** A one word quiz from behind the casting table, in three drawn auditions that get worse (sixteen bars design). Milo sits
+ *  on the panel side of a long table on the right with the reader beside him and a tall stack of headshots; the actor
+ *  stands on a taped X on the left. "hook": the actor walks onto the X, Milo sits up with his pen. "slate": the slate
+ *  goes on and on, the actor talking and waving, the wall clock's hand racing, Milo sinking onto his hand until the pen
+ *  drops. "sneeze": the big moment, the actor's arms up, and the reader sneezes on it: a burst of paper specks and her
+ *  pages flying; the actor keeps going, Milo nods. "sorry": a perfect read under a warm light, Milo rises in awe, the
+ *  actor shrinks into a tiny bow ("sorry"), Milo keels over onto the table and the headshot stack slides down and buries
+ *  him, only his scarf tail sticking out. No words on screen after the hook; no number cards (George says the numbers). */
+type Rate = { type: "rate"; beat: "hook" | "slate" | "sneeze" | "sorry"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  hook?: string[]; red?: number[] };
+const RT = { wall: "#2f5f6b", wall2: "#28525d", floor: "#8a6a4a", floorDk: "#6e5338", table: "#6b4a30", tableTop: "#7d5838", tape: "#f0d23a",
+  light: "#fff1c4", head: ["#fbf7ee", "#f3ead8", "#e9dcc2"] };
+const RClock: React.FC<{ x: number; y: number; spin: number }> = ({ x, y, spin }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <g filter="url(#torn)"><circle r={78} fill={CP.white} /><circle r={11} fill={CP.ink} /></g>
+    {Array.from({ length: 12 }).map((_, k) => <rect key={k} x={-3} y={-70} width={6} height={13} fill={CP.ink} transform={`rotate(${k * 30})`} />)}
+    <rect x={-5} y={-44} width={10} height={44} rx={5} fill={CP.ink} transform={`rotate(${spin / 12})`} />
+    <rect x={-3} y={-64} width={6} height={64} rx={3} fill={CP.red} transform={`rotate(${spin})`} />
+  </g>
+);
+/** One headshot: a cream sheet with a little drawn face, centred on (0, 0). */
+const RShot: React.FC<{ x: number; y: number; r: number; k: number }> = ({ x, y, r, k }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r})`} filter="url(#tornS)">
+    <rect x={-62} y={-80} width={124} height={160} fill={RT.head[k % 3]} />
+    <rect x={-46} y={-62} width={92} height={96} fill={[CP.teal, CP.rust, CP.navy, CP.green][k % 4]} opacity={0.85} />
+    <circle cx={0} cy={-22} r={22} fill={[CP.skin, CP.skin2, CP.skin3][k % 3]} />
+    <rect x={-30} y={4} width={60} height={30} rx={14} fill={[CP.skin, CP.skin2, CP.skin3][k % 3]} />
+  </g>
+);
+const RateScene: React.FC<{ s: Rate }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const o = s.beat === "hook" ? PREROLL : 0;
+  const lf = f - o;
+  const dur = Math.max(1, Math.round(s.seconds * FPS));
+  const AX = 300, AY = 1500;          // the actor on the X
+  const MX = 750, MY = 1640;          // Milo behind the table (legs hidden by it)
+  const RX = 935, RY = 1620;         // the reader at the end of the table
+  const TOP = 1330;                    // table top
+  const talkA = (on: boolean, k = 2.2) => (on ? 0.5 + 0.5 * Math.sin(lf / k) : 0);
+  let aS = 0.95, aArms: "down" | "hip" | "wave" | "script" = "down", aTalk = 0, aBow = 0, aIn = 1;
+  let mPanic = 0, mTalk = 0, mSink = 0, mRise = 0, mKeel = 0, clock = lf * 2, warm = 0;
+  let rJolt = 0, sneeze = -1, slide = 0, penDrop = 0, bury = 0;
+  if (s.beat === "hook") {
+    aIn = cease(f, 4, 30); aArms = "wave";
+  } else if (s.beat === "slate") {
+    aArms = "wave"; aTalk = talkA(true, 1.8);
+    clock = lf * 30;
+    mSink = cease(lf, dur * 0.1, dur * 0.85);
+    penDrop = cease(lf, dur * 0.78, dur * 0.92);
+  } else if (s.beat === "sneeze") {
+    aArms = lf > dur * 0.25 ? "wave" : "hip"; aTalk = talkA(true, 2.6);
+    sneeze = Math.round(dur * 0.42);
+    rJolt = lf > sneeze ? Math.max(0, 1 - (lf - sneeze) / 14) : lf > sneeze - 10 ? (lf - sneeze + 10) / 10 * -0.4 : 0;
+    mPanic = lf > sneeze && lf < sneeze + 20 ? 0.8 : 0.1;
+  } else {
+    warm = cease(lf, 0, 12);
+    aTalk = lf < dur * 0.45 ? talkA(true, 2.8) : 0; aArms = lf < dur * 0.45 ? "wave" : "down";
+    mRise = cease(lf, dur * 0.12, dur * 0.4);
+    aBow = cease(lf, dur * 0.45, dur * 0.55);
+    if (lf > dur * 0.47 && lf < dur * 0.56) aTalk = 0.35;
+    mKeel = cease(lf, dur * 0.58, dur * 0.68);
+    slide = cease(lf, dur * 0.66, dur * 0.86);
+    bury = slide;
+    mPanic = mKeel > 0 ? 0.6 : 0;
+  }
+  const miloY = MY - mRise * 90 + mSink * 40;
+  const actorX = AX - (1 - aIn) * 520;
+  // the headshot stack: 14 sheets on the right end of the table; in "sorry" they slide over Milo
+  const stack = Array.from({ length: 11 }, (_, k) => {
+    const sx = 600 + ((k * 13) % 9) - 4, sy = TOP - 70 - k * 9, sr = ((k * 37) % 9) - 4;
+    const tx = 440 + ((k * 71) % 300), ty = 1170 + ((k * 53) % 190), tr = ((k * 47) % 70) - 35;
+    const kk = Math.min(1, Math.max(0, slide * 1.4 - k * 0.03));
+    return { x: sx + (tx - sx) * kk, y: sy + (ty - sy) * kk - Math.sin(kk * Math.PI) * 120, r: sr + (tr - sr) * kk, k };
+  });
+  return (
+    <AbsoluteFill>
+      {s.beat === "hook" && <Sfx name="pop" at={o + 30} vol={0.3} />}
+      {s.beat === "slate" && <Sfx name="pop" at={Math.round(dur * 0.85)} vol={0.35} />}
+      {s.beat === "sneeze" && <Sfx name="punch" at={sneeze} vol={0.55} />}
+      {s.beat === "sorry" && <><Sfx name="punch" at={Math.round(dur * 0.62)} vol={0.55} /><Sfx name="whoosh" at={Math.round(dur * 0.66)} vol={0.25} /></>}
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        <rect width={1080} height={1920} fill={RT.wall} filter="url(#fibre)" />
+        {[0, 1, 2, 3, 4].map((k) => <rect key={k} x={k * 240 + 40} y={0} width={90} height={1300} fill={RT.wall2} />)}
+        <g transform="translate(540 1450) scale(1.18) translate(-540 -1450)">
+        <rect x={-130} y={1290} width={1340} height={700} fill={RT.floor} filter="url(#torn)" />
+        <rect x={-30} y={1290} width={1140} height={20} fill={RT.floorDk} />
+        <RClock x={560} y={880} spin={clock} />
+        {/* a warm light on the actor for the perfect read */}
+        {warm > 0.02 && <path d={`M${AX} 200 L ${AX - 260} ${AY + 30} L ${AX + 260} ${AY + 30} z`} fill={RT.light} opacity={0.32 * warm} />}
+        {/* the taped X */}
+        <g transform={`translate(${AX} ${AY + 10})`} filter="url(#tornS)">
+          <rect x={-70} y={-9} width={140} height={18} fill={RT.tape} transform="rotate(14)" />
+          <rect x={-70} y={-9} width={140} height={18} fill={RT.tape} transform="rotate(-14)" />
+        </g>
+        {/* the actor: shrinks into a tiny bow on "sorry" */}
+        <g transform={`translate(${actorX} ${AY}) scale(${1 - aBow * 0.32}) rotate(${aBow * 22}) translate(${-actorX} ${-AY})`}>
+          <CPerson x={actorX} y={AY} s={aS} dress={CP.red} top={CP.mustard} hair={CP.hair2} hairStyle="curly" outfit="trousers" skin={CP.skin2} arms={aArms} talk={aTalk} seed={4} />
+        </g>
+        {/* the sneeze: paper specks burst from the reader toward the actor */}
+        {sneeze >= 0 && lf > sneeze && lf < sneeze + 26 && Array.from({ length: 16 }, (_, k) => {
+          const t = (lf - sneeze) / 26, a = (190 + ((k * 23) % 70)) * Math.PI / 180, d = 80 + t * (260 + (k % 5) * 40);
+          return <circle key={k} cx={RX - 20 + Math.cos(a) * d} cy={RY - 500 + Math.sin(a) * d * 0.6 + t * t * 120} r={7 + (k % 3) * 4} fill={CP.white} opacity={1 - t} filter="url(#tornS)" />;
+        })}
+        {/* the reader, at the far end of the table */}
+        <g transform={`rotate(${rJolt * -14} ${RX} ${RY - 300})`}>
+          <CPerson x={RX} y={RY} s={0.95} dress={CP.navy} top={CP.green} hair={CP.hair} hairStyle="bun" arms="script" skin={CP.skin} talk={sneeze >= 0 && lf > sneeze - 8 && lf < sneeze + 6 ? 1 : 0} seed={9} />
+        </g>
+        {/* her pages fly up on the sneeze */}
+        {sneeze >= 0 && lf > sneeze && [0, 1, 2].map((k) => {
+          const t = Math.min(1, (lf - sneeze) / 30);
+          return <rect key={k} x={RX - 60 + k * 30 - t * (120 + k * 90)} y={RY - 330 - t * (360 - k * 60) + t * t * 260} width={90} height={116} fill={CP.white}
+            transform={`rotate(${t * (200 + k * 120)} ${RX - 15 + k * 30 - t * (120 + k * 90)} ${RY - 272 - t * (360 - k * 60) + t * t * 260})`} filter="url(#tornS)" />;
+        })}
+        {/* Milo: sinks onto his hand in the slate, rises in awe, then keels over onto the table */}
+        <g transform={`rotate(${-68 * mKeel} ${MX} ${1420})`}>
+          <CMilo x={MX} y={miloY} s={0.95} tote={false} panic={mPanic} talk={mTalk} flip />
+          {s.beat === "slate" && mSink > 0.05 && [-28, 28].map((dx) => <rect key={dx} x={MX + dx - 15} y={miloY - 473 - 18} width={30} height={2 + mSink * 16} fill={CP.skin} filter="url(#tornS)" />)}
+        </g>
+        {/* the pen: in his hand, then it drops at the end of the slate */}
+        {s.beat !== "sorry" && <rect x={MX + 70} y={TOP - 70 + penDrop * 80} width={10} height={70} rx={4} fill={CP.red} transform={`rotate(${20 + penDrop * 70} ${MX + 75} ${TOP - 35 + penDrop * 80})`} filter="url(#tornS)" />}
+        {/* the table: a long top and a front panel that hides the legs */}
+        <g filter="url(#torn)">
+          <rect x={560} y={TOP} width={560} height={30} fill={RT.tableTop} />
+          <rect x={580} y={TOP + 30} width={520} height={330} fill={RT.table} />
+        </g>
+        <rect x={604} y={TOP + 52} width={470} height={10} fill={RT.tableTop} opacity={0.6} />
+        {/* the headshot stack, sliding over him on "sorry" */}
+        {stack.map((h) => <RShot key={h.k} x={h.x} y={h.y} r={h.r} k={h.k} />)}
+        {/* only his scarf tail sticks out of the pile */}
+        {bury > 0.85 && <rect x={730} y={1250} width={40} height={140} fill={CP.mustard} transform="rotate(-50 750 1250)" filter="url(#tornS)" />}
+        </g>
+      </svg>
+      {s.beat === "hook" && <CHook lines={s.hook ?? [s.line]} red={s.red} y={290} size={100} />}
+    </AbsoluteFill>
+  );
+};
+
 export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
   applyLook(spec.look ?? "paper");
   const frame = useCurrentFrame();
@@ -9308,6 +9446,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "places" ? <PlacesScene s={sc} /> :
       sc.type === "wrapped" ? <WrappedScene s={sc} /> :
       sc.type === "tech" ? <TechScene s={sc} /> :
+      sc.type === "rate" ? <RateScene s={sc} /> :
       <EndScene s={sc} />;
   };
 

@@ -1,0 +1,518 @@
+{
+  "id": "2026-12-23-rate-this-audition",
+  "look": "collage",
+  "music": {
+    "style": "beat",
+    "volume": 0.2,
+    "drop": 4
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "Rate this audition from one to ten.",
+        "say": "Rate this audition from one to ten.",
+        "voice": "narrator",
+        "at": 0.3,
+        "words": [
+          {
+            "w": "Rate",
+            "s": 0.0,
+            "e": 0.19
+          },
+          {
+            "w": "this",
+            "s": 0.19,
+            "e": 0.39
+          },
+          {
+            "w": "audition",
+            "s": 0.39,
+            "e": 1.102
+          },
+          {
+            "w": "from",
+            "s": 1.102,
+            "e": 1.315
+          },
+          {
+            "w": "one",
+            "s": 1.315,
+            "e": 1.59
+          },
+          {
+            "w": "to",
+            "s": 1.59,
+            "e": 1.728
+          },
+          {
+            "w": "ten.",
+            "s": 1.728,
+            "e": 2.515
+          }
+        ],
+        "dur": 2.595
+      },
+      {
+        "text": "Number one. His slate takes forty seconds. Name, agent, height, star sign. Four.",
+        "say": "Number one. His slate takes forty seconds. Name, agent, height, star sign. Four.",
+        "voice": "narrator",
+        "at": 3.315,
+        "words": [
+          {
+            "w": "Number",
+            "s": 0.0,
+            "e": 0.211
+          },
+          {
+            "w": "one.",
+            "s": 0.211,
+            "e": 0.686
+          },
+          {
+            "w": "His",
+            "s": 0.686,
+            "e": 0.836
+          },
+          {
+            "w": "slate",
+            "s": 0.836,
+            "e": 1.086
+          },
+          {
+            "w": "takes",
+            "s": 1.086,
+            "e": 1.361
+          },
+          {
+            "w": "forty",
+            "s": 1.361,
+            "e": 1.661
+          },
+          {
+            "w": "seconds.",
+            "s": 1.661,
+            "e": 2.424
+          },
+          {
+            "w": "Name,",
+            "s": 2.424,
+            "e": 2.836
+          },
+          {
+            "w": "agent,",
+            "s": 2.836,
+            "e": 3.211
+          },
+          {
+            "w": "height,",
+            "s": 3.211,
+            "e": 3.511
+          },
+          {
+            "w": "star",
+            "s": 3.511,
+            "e": 3.848
+          },
+          {
+            "w": "sign.",
+            "s": 3.848,
+            "e": 4.273
+          },
+          {
+            "w": "Four.",
+            "s": 4.273,
+            "e": 5.011
+          }
+        ],
+        "dur": 5.091
+      },
+      {
+        "text": "Number two. On the big moment, my reader sneezes. He keeps going. Seven.",
+        "say": "Number two. On the big moment, my reader sneezes. He keeps going. Seven.",
+        "voice": "narrator",
+        "at": 8.746,
+        "words": [
+          {
+            "w": "Number",
+            "s": 0.0,
+            "e": 0.248
+          },
+          {
+            "w": "two.",
+            "s": 0.248,
+            "e": 0.71
+          },
+          {
+            "w": "On",
+            "s": 0.71,
+            "e": 0.847
+          },
+          {
+            "w": "the",
+            "s": 0.847,
+            "e": 0.935
+          },
+          {
+            "w": "big",
+            "s": 0.935,
+            "e": 1.16
+          },
+          {
+            "w": "moment,",
+            "s": 1.16,
+            "e": 1.523
+          },
+          {
+            "w": "my",
+            "s": 1.523,
+            "e": 1.66
+          },
+          {
+            "w": "reader",
+            "s": 1.66,
+            "e": 1.973
+          },
+          {
+            "w": "sneezes.",
+            "s": 1.973,
+            "e": 2.76
+          },
+          {
+            "w": "He",
+            "s": 2.76,
+            "e": 2.91
+          },
+          {
+            "w": "keeps",
+            "s": 2.91,
+            "e": 3.21
+          },
+          {
+            "w": "going.",
+            "s": 3.21,
+            "e": 3.747
+          },
+          {
+            "w": "Seven.",
+            "s": 3.747,
+            "e": 4.56
+          }
+        ],
+        "dur": 4.64
+      },
+      {
+        "text": "Number three. Perfect. Then, at the very end, he says sorry.",
+        "say": "Number three. Perfect. Then, at the very end, he says sorry.",
+        "voice": "narrator",
+        "at": 13.726,
+        "words": [
+          {
+            "w": "Number",
+            "s": 0.0,
+            "e": 0.251
+          },
+          {
+            "w": "three.",
+            "s": 0.251,
+            "e": 0.713
+          },
+          {
+            "w": "Perfect.",
+            "s": 0.713,
+            "e": 1.538
+          },
+          {
+            "w": "Then,",
+            "s": 1.538,
+            "e": 1.875
+          },
+          {
+            "w": "at",
+            "s": 1.875,
+            "e": 1.951
+          },
+          {
+            "w": "the",
+            "s": 1.951,
+            "e": 2.038
+          },
+          {
+            "w": "very",
+            "s": 2.038,
+            "e": 2.313
+          },
+          {
+            "w": "end,",
+            "s": 2.313,
+            "e": 2.576
+          },
+          {
+            "w": "he",
+            "s": 2.576,
+            "e": 2.688
+          },
+          {
+            "w": "says",
+            "s": 2.688,
+            "e": 2.926
+          },
+          {
+            "w": "sorry.",
+            "s": 2.926,
+            "e": 3.713
+          }
+        ],
+        "dur": 3.793
+      },
+      {
+        "text": "Number four brought a piece I'd never heard. Ten. Ghost Light shows you which ones everyone brings.",
+        "say": "Number four brought a piece I'd never heard. Ten. Ghost Light shows you which ones everyone brings.",
+        "voice": "narrator",
+        "at": 18.019,
+        "words": [
+          {
+            "w": "Number",
+            "s": 0.0,
+            "e": 0.243
+          },
+          {
+            "w": "four",
+            "s": 0.243,
+            "e": 0.555
+          },
+          {
+            "w": "brought",
+            "s": 0.555,
+            "e": 0.792
+          },
+          {
+            "w": "a",
+            "s": 0.792,
+            "e": 0.855
+          },
+          {
+            "w": "piece",
+            "s": 0.855,
+            "e": 1.205
+          },
+          {
+            "w": "I'd",
+            "s": 1.205,
+            "e": 1.38
+          },
+          {
+            "w": "never",
+            "s": 1.38,
+            "e": 1.655
+          },
+          {
+            "w": "heard.",
+            "s": 1.655,
+            "e": 2.293
+          },
+          {
+            "w": "Ten.",
+            "s": 2.293,
+            "e": 2.955
+          },
+          {
+            "w": "Ghost",
+            "s": 2.955,
+            "e": 3.255
+          },
+          {
+            "w": "Light",
+            "s": 3.255,
+            "e": 3.543
+          },
+          {
+            "w": "shows",
+            "s": 3.543,
+            "e": 3.83
+          },
+          {
+            "w": "you",
+            "s": 3.83,
+            "e": 3.942
+          },
+          {
+            "w": "which",
+            "s": 3.942,
+            "e": 4.13
+          },
+          {
+            "w": "ones",
+            "s": 4.13,
+            "e": 4.418
+          },
+          {
+            "w": "everyone",
+            "s": 4.418,
+            "e": 4.88
+          },
+          {
+            "w": "brings.",
+            "s": 4.88,
+            "e": 5.755
+          }
+        ],
+        "dur": 5.835
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "say": "That's Ghost Light. Built by a working actor.",
+        "voice": "narrator",
+        "at": 24.304,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.224
+          },
+          {
+            "w": "Ghost",
+            "s": 0.224,
+            "e": 0.574
+          },
+          {
+            "w": "Light.",
+            "s": 0.574,
+            "e": 1.074
+          },
+          {
+            "w": "Built",
+            "s": 1.074,
+            "e": 1.349
+          },
+          {
+            "w": "by",
+            "s": 1.349,
+            "e": 1.524
+          },
+          {
+            "w": "a",
+            "s": 1.524,
+            "e": 1.624
+          },
+          {
+            "w": "working",
+            "s": 1.624,
+            "e": 1.999
+          },
+          {
+            "w": "actor.",
+            "s": 1.999,
+            "e": 2.824
+          }
+        ],
+        "dur": 2.904
+      }
+    ],
+    "pauses": [
+      0.42,
+      0.34,
+      0.34,
+      0.5
+    ],
+    "takes": [
+      {
+        "audio": "voice/2026-12-23-rate-this-audition/take00.mp3",
+        "at": 0.0,
+        "voice": "narrator"
+      }
+    ],
+    "take_at": 0.3,
+    "speed": 1.2,
+    "lines_voiced": true
+  },
+  "scenes": [
+    {
+      "type": "rate",
+      "beat": "hook",
+      "seconds": 3.215,
+      "line": "Rate this audition from one to ten.",
+      "hook": [
+        "Rate this",
+        "audition",
+        "from 1 to 10"
+      ],
+      "red": [
+        2
+      ]
+    },
+    {
+      "type": "rate",
+      "beat": "slate",
+      "seconds": 5.431,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "rate",
+      "beat": "sneeze",
+      "seconds": 4.98,
+      "line": "",
+      "in": "cut"
+    },
+    {
+      "type": "rate",
+      "beat": "sorry",
+      "seconds": 4.293,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "screens",
+      "seconds": 6.385,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2026-12-23-rate-this-audition/juliet.png",
+          "at": 0,
+          "tap": {
+            "x": 0.6,
+            "y": 0.475,
+            "at": 40
+          }
+        },
+        {
+          "src": "story/2026-12-23-rate-this-audition/typed.png",
+          "at": 78,
+          "fade": true,
+          "tap": {
+            "x": 0.856,
+            "y": 0.312,
+            "at": 104
+          }
+        },
+        {
+          "src": "story/2026-12-23-rate-this-audition/results.png",
+          "at": 124
+        }
+      ]
+    }
+  ],
+  "source": {
+    "plan": "Callboard row 2026-12-23 (quiz, backstage, inbox i87, redesign: sixteen bars design), the earliest planned row dated today or later on 2026-12-19 Istanbul. The row's five auditions are cut to three drawn beats per the redesign note (slate, reader sneeze, sorry at the end); no number cards or scorecards, George says the numbers and the captions carry them.",
+    "app": "real Ghost Light screens: the Juliet search with the EVERYONE BRINGS THIS mark (the app's overdone mark, overdone score 70 and up) from the 2026-12-08 web preview capture for 2026-12-12-casting-tired; then 'Charles Devereaux' typed and his results (Under a Veil) from the 2026-11-20 capture, reused. King (shown 12-12) is left out so no monologue repeats within 30 days.",
+    "data": "Juliet (Romeo and Juliet) shown only as the overdone example; Charles Devereaux, Under a Veil: A Comedietta in One Act (public domain), last shown 2026-11-20",
+    "voice": "George (Kokoro bm_george), each line read whole by voice.py at 1.2x with silence between lines (pauses 0.42, 0.34, 0.34, 0.5); Milo first person from the panel side; AI voice, labelled on every platform",
+    "new_scene_types": "rate (collage): hook (the audition room from the panel side, the actor walks onto a taped X, Milo behind the long table with his pen, the reader at the end, a tall headshot stack), slate (the slate goes on, the wall clock races, Milo sinks onto his hand, the pen drops), sneeze (the reader sneezes on the big moment, paper specks and her pages fly, the actor keeps going), sorry (a perfect read under a warm light, Milo rises in awe, the actor shrinks into a tiny bow, Milo keels over onto the table and the headshot stack slides down and buries him, only his scarf tail out). Text: the hook only",
+    "end": "specs/2026-12-23-rate-this-audition-end.json, joined with scripts/join.sh",
+    "feature": "overdone",
+    "buffer": {
+      "tiktok": "6b262cf84d1fecd24a91a979",
+      "instagram": "6b262cf94d1fecd24a91a97a",
+      "youtube": "6b262cf9b69b913abbab2e4d"
+    }
+  },
+  "cover_ms": 600,
+  "captions": {
+    "tiktok": "Rate this audition from 1 to 10.\n\nSend this to the friend who always says sorry at the end.\n\nGhost Light shows you which monologues everyone brings, free on the App Store. Voice is AI.\n#actorslife #audition #casting #actortok #theatre\n\nWhat's your number for number three? One number, comments.",
+    "youtube_title": "Rate this audition from 1 to 10.",
+    "youtube_description": "Send this to the friend who always says sorry at the end.\nGhost Light, free on the App Store. Built by a working actor. Voice is AI.\n#actorslife #audition #theatre #shorts\nWhat's your number for number three? One number, comments.",
+    "instagram": "Rate this audition from 1 to 10.\n\nSend this to the friend who always says sorry at the end.\n\nA forty second slate, a reader who sneezes on the big moment, then a perfect read that ends on sorry. Ghost Light shows you which monologues everyone brings, free on the App Store. Built by a working actor. Link in bio. Voice is AI.\n\n#actorslife #audition #casting #actorsofinstagram #theatre\n\nWhat's your number for number three? One number, comments."
+  }
+}
