@@ -1,0 +1,455 @@
+{
+  "id": "2026-12-24-holiday-break",
+  "look": "collage",
+  "music": {
+    "style": "beat",
+    "volume": 0.2,
+    "drop": 4
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "My holiday break plans, versus my holiday break.",
+        "voice": "narrator",
+        "at": 0.3,
+        "words": [
+          {
+            "w": "My",
+            "s": 0.0,
+            "e": 0.138
+          },
+          {
+            "w": "holiday",
+            "s": 0.138,
+            "e": 0.563
+          },
+          {
+            "w": "break",
+            "s": 0.563,
+            "e": 0.838
+          },
+          {
+            "w": "plans,",
+            "s": 0.838,
+            "e": 1.538
+          },
+          {
+            "w": "versus",
+            "s": 1.538,
+            "e": 1.963
+          },
+          {
+            "w": "my",
+            "s": 1.963,
+            "e": 2.138
+          },
+          {
+            "w": "holiday",
+            "s": 2.138,
+            "e": 2.538
+          },
+          {
+            "w": "break.",
+            "s": 2.538,
+            "e": 3.288
+          }
+        ],
+        "dur": 3.368
+      },
+      {
+        "text": "Day one. I fall asleep on the plays.",
+        "voice": "narrator",
+        "at": 4.368,
+        "words": [
+          {
+            "w": "Day",
+            "s": 0.0,
+            "e": 0.207
+          },
+          {
+            "w": "one.",
+            "s": 0.207,
+            "e": 0.657
+          },
+          {
+            "w": "I",
+            "s": 0.657,
+            "e": 0.807
+          },
+          {
+            "w": "fall",
+            "s": 0.807,
+            "e": 1.032
+          },
+          {
+            "w": "asleep",
+            "s": 1.032,
+            "e": 1.419
+          },
+          {
+            "w": "on",
+            "s": 1.419,
+            "e": 1.52
+          },
+          {
+            "w": "the",
+            "s": 1.52,
+            "e": 1.607
+          },
+          {
+            "w": "plays.",
+            "s": 1.607,
+            "e": 2.482
+          }
+        ],
+        "dur": 2.562
+      },
+      {
+        "text": "Day four. The plays are a coaster now.",
+        "voice": "narrator",
+        "at": 7.271,
+        "words": [
+          {
+            "w": "Day",
+            "s": 0.0,
+            "e": 0.208
+          },
+          {
+            "w": "four.",
+            "s": 0.208,
+            "e": 0.696
+          },
+          {
+            "w": "The",
+            "s": 0.696,
+            "e": 0.796
+          },
+          {
+            "w": "plays",
+            "s": 0.796,
+            "e": 1.221
+          },
+          {
+            "w": "are",
+            "s": 1.221,
+            "e": 1.308
+          },
+          {
+            "w": "a",
+            "s": 1.308,
+            "e": 1.409
+          },
+          {
+            "w": "coaster",
+            "s": 1.409,
+            "e": 1.821
+          },
+          {
+            "w": "now.",
+            "s": 1.821,
+            "e": 2.521
+          }
+        ],
+        "dur": 2.601
+      },
+      {
+        "text": "Day nine. An audition. Bring a new monologue. I have nothing.",
+        "voice": "narrator",
+        "at": 10.212,
+        "words": [
+          {
+            "w": "Day",
+            "s": 0.0,
+            "e": 0.181
+          },
+          {
+            "w": "nine.",
+            "s": 0.181,
+            "e": 0.656
+          },
+          {
+            "w": "An",
+            "s": 0.656,
+            "e": 0.756
+          },
+          {
+            "w": "audition.",
+            "s": 0.756,
+            "e": 1.481
+          },
+          {
+            "w": "Bring",
+            "s": 1.481,
+            "e": 1.694
+          },
+          {
+            "w": "a",
+            "s": 1.694,
+            "e": 1.756
+          },
+          {
+            "w": "new",
+            "s": 1.756,
+            "e": 1.956
+          },
+          {
+            "w": "monologue.",
+            "s": 1.956,
+            "e": 2.556
+          },
+          {
+            "w": "I",
+            "s": 2.556,
+            "e": 2.681
+          },
+          {
+            "w": "have",
+            "s": 2.681,
+            "e": 2.881
+          },
+          {
+            "w": "nothing.",
+            "s": 2.881,
+            "e": 3.681
+          }
+        ],
+        "dur": 3.761
+      },
+      {
+        "text": "So I asked Ghost Light for something funny that nobody else brings. Found one before dinner.",
+        "voice": "narrator",
+        "at": 14.473,
+        "words": [
+          {
+            "w": "So",
+            "s": 0.0,
+            "e": 0.111
+          },
+          {
+            "w": "I",
+            "s": 0.111,
+            "e": 0.262
+          },
+          {
+            "w": "asked",
+            "s": 0.262,
+            "e": 0.649
+          },
+          {
+            "w": "Ghost",
+            "s": 0.649,
+            "e": 0.999
+          },
+          {
+            "w": "Light",
+            "s": 0.999,
+            "e": 1.324
+          },
+          {
+            "w": "for",
+            "s": 1.324,
+            "e": 1.449
+          },
+          {
+            "w": "something",
+            "s": 1.449,
+            "e": 1.787
+          },
+          {
+            "w": "funny",
+            "s": 1.787,
+            "e": 2.249
+          },
+          {
+            "w": "that",
+            "s": 2.249,
+            "e": 2.399
+          },
+          {
+            "w": "nobody",
+            "s": 2.399,
+            "e": 2.737
+          },
+          {
+            "w": "else",
+            "s": 2.737,
+            "e": 2.974
+          },
+          {
+            "w": "brings.",
+            "s": 2.974,
+            "e": 3.737
+          },
+          {
+            "w": "Found",
+            "s": 3.737,
+            "e": 4.049
+          },
+          {
+            "w": "one",
+            "s": 4.049,
+            "e": 4.299
+          },
+          {
+            "w": "before",
+            "s": 4.299,
+            "e": 4.674
+          },
+          {
+            "w": "dinner.",
+            "s": 4.674,
+            "e": 5.399
+          }
+        ],
+        "dur": 5.479
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "voice": "narrator",
+        "at": 20.402,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.224
+          },
+          {
+            "w": "Ghost",
+            "s": 0.224,
+            "e": 0.574
+          },
+          {
+            "w": "Light.",
+            "s": 0.574,
+            "e": 1.074
+          },
+          {
+            "w": "Built",
+            "s": 1.074,
+            "e": 1.349
+          },
+          {
+            "w": "by",
+            "s": 1.349,
+            "e": 1.524
+          },
+          {
+            "w": "a",
+            "s": 1.524,
+            "e": 1.624
+          },
+          {
+            "w": "working",
+            "s": 1.624,
+            "e": 1.999
+          },
+          {
+            "w": "actor.",
+            "s": 1.999,
+            "e": 2.824
+          }
+        ],
+        "dur": 2.904
+      }
+    ],
+    "pauses": [
+      0.7,
+      0.34,
+      0.34,
+      0.5
+    ],
+    "takes": [
+      {
+        "audio": "voice/2026-12-24-holiday-break/take00.mp3",
+        "at": 0.0,
+        "voice": "narrator"
+      }
+    ],
+    "take_at": 0.3,
+    "speed": 1.2,
+    "lines_voiced": true
+  },
+  "scenes": [
+    {
+      "type": "holiday",
+      "beat": "hook",
+      "seconds": 4.268,
+      "line": "My holiday break plans, versus my holiday break.",
+      "hook": [
+        "My holiday",
+        "break plans",
+        "vs my holiday",
+        "break."
+      ],
+      "red": [
+        3
+      ]
+    },
+    {
+      "type": "holiday",
+      "beat": "asleep",
+      "seconds": 2.903,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "holiday",
+      "beat": "coaster",
+      "seconds": 2.941,
+      "line": "",
+      "in": "cut"
+    },
+    {
+      "type": "holiday",
+      "beat": "notice",
+      "seconds": 4.261,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "screens",
+      "seconds": 6.029,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2026-12-24-holiday-break/typed.png",
+          "at": 0,
+          "tap": {
+            "x": 0.86,
+            "y": 0.312,
+            "at": 34
+          }
+        },
+        {
+          "src": "story/2026-12-24-holiday-break/results.png",
+          "at": 50,
+          "fade": true,
+          "tap": {
+            "x": 0.5,
+            "y": 0.36,
+            "at": 96
+          }
+        },
+        {
+          "src": "story/2026-12-24-holiday-break/open.png",
+          "at": 112,
+          "fade": true
+        }
+      ]
+    }
+  ],
+  "source": {
+    "plan": "Callboard row 2026-12-24 (expectation vs reality, backstage, inbox i110, redesign: sixteen bars design, collage, three drawn beats that get worse, real app, card), the earliest planned row dated today or later on 2026-12-20 Istanbul. The row's dated beats are cut to three drawn beats (asleep on the plays, the plays as a coaster, the audition notice that topples the stack and the tree); the relative's question and the holiday films dropped as word props. The notice asks for 'a new monologue', not 'a contemporary', because CONTEXT.md says contemporary is where the library is thinnest.",
+    "app": "real Ghost Light search screens from the 2026-11-15 web preview capture (2026-11-15-inner-monologue), reused: typed 'something funny from an old play nobody else brings', 30 monologues, best pick Hirst, The Ghost of Jerry Bundler (W. W. Jacobs, 1899, public domain), then the piece open. Last shown in the 2026-11-15 film, 35 days ago.",
+    "voice": "Kokoro bm_george via scripts/voice.py, each line read whole, AI voice"
+  },
+  "captions": {
+    "tiktok": "My holiday break plans vs my holiday break.\n\nTag the actor who swore they'd learn a new piece over the holidays.\n\nGhost Light finds you a monologue by what you need, free on the App Store. Built by a working actor. Voice is AI.\n#actorslife #actortok #audition #theatre #holidays\n\nWhat's your holiday break plan, honestly?",
+    "instagram": "My holiday break plans vs my holiday break.\n\nTag the actor who swore they'd learn a new piece over the holidays.\n\nGhost Light finds you a monologue by what you need, free on the App Store, link in bio. Built by a working actor. Voice is AI.\n#actorslife #actorsofinstagram #audition #theatre #holidays\n\nWhat's your holiday break plan, honestly?",
+    "youtube_title": "My holiday break plans vs my holiday break.",
+    "youtube_description": "Tag the actor who swore they'd learn a new piece over the holidays.\nGhost Light, free on the App Store. Built by a working actor. Voice is AI.\n#actorslife #audition #theatre #shorts\nWhat's your holiday break plan, honestly?"
+  },
+  "cover_ms": 600
+}

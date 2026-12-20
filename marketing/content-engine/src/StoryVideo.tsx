@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -9339,6 +9339,190 @@ const RateScene: React.FC<{ s: Rate }> = ({ s }) => {
   );
 };
 
+// ---------- holiday: my holiday break plans vs my holiday break, collage (2026-12-24, "My holiday break plans vs my holiday break.") ----------
+/** Expectation vs reality in the sixteen bars design: one living room on a snowy night, a fire, a little tree and a tall
+ *  stack of plays. "hook": the plan, Milo calm by the fire with a steaming mug beside the neat stack. "asleep": day one,
+ *  he is face down asleep with his head on the plays, a snore bubble growing and popping. "coaster": day four, wrapped in
+ *  a blanket on the sofa in the blue flicker of the telly, a mug lands on the stack of plays and snack bowls pile up.
+ *  "notice": day nine, his phone buzzes on the sofa arm, he bolts up, the blanket flies, the stack topples and the tree
+ *  tips over onto him; only his scarf tail sticks out of the pile. No words on screen after the hook. */
+type Holiday = { type: "holiday"; beat: "hook" | "asleep" | "coaster" | "notice"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  hook?: string[]; red?: number[] };
+const HD = { wall: "#24405a", wall2: "#1f3850", floor: "#8a4b2c", floorDk: "#6f3a22", night: "#16263f", snow: "#fbf7ee",
+  brick: "#9a4a32", brickDk: "#7b3a27", mantel: "#5a3a22", fire1: "#f2a93b", fire2: "#e2602a", fire3: "#fff1c4",
+  tree: "#2f6b45", tree2: "#265a3a", sofa: "#a8553a", sofaDk: "#8a4430", blanket: "#e98aa0", blanket2: "#d7718a", tv: "#7fb4ff",
+  books: ["#c8361b", "#2d3e66", "#e2a72a", "#1f5c5a", "#5f8f5a", "#b5532e", "#f3ead8", "#2d3e66", "#c8361b", "#e2a72a"] };
+const HFLOOR = 1300;
+/** A play: a paper book lying flat, centred on (x, y). */
+const HBook: React.FC<{ x: number; y: number; r?: number; k: number; w?: number }> = ({ x, y, r = 0, k, w = 190 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r})`} filter="url(#tornS)">
+    <rect x={-w / 2} y={-15} width={w} height={30} fill={HD.books[k % HD.books.length]} />
+    <rect x={-w / 2 + 10} y={-6} width={w - 26} height={5} fill={CP.white} opacity={0.55} />
+  </g>
+);
+const HTree: React.FC<{ x: number; y: number; tip?: number }> = ({ x, y, tip = 0 }) => (
+  <g transform={`rotate(${tip} ${x} ${y})`}>
+    <g filter="url(#torn)">
+      <rect x={x - 18} y={y - 70} width={36} height={70} fill={CP.hair2} />
+      <path d={`M${x - 150} ${y - 60} L${x} ${y - 260} L${x + 150} ${y - 60} z`} fill={HD.tree} />
+      <path d={`M${x - 120} ${y - 190} L${x} ${y - 360} L${x + 120} ${y - 190} z`} fill={HD.tree2} />
+      <path d={`M${x - 86} ${y - 300} L${x} ${y - 440} L${x + 86} ${y - 300} z`} fill={HD.tree} />
+    </g>
+    {[[-80, -100, CP.red], [60, -130, CP.mustard], [-30, -220, CP.pink], [70, -230, CP.red], [-50, -330, CP.mustard], [20, -360, CP.white]].map(([dx, dy, c], k) =>
+      <circle key={k} cx={x + (dx as number)} cy={y + (dy as number)} r={17} fill={c as string} filter="url(#tornS)" />)}
+    <path d={`M${x} ${y - 490} l14 34 l36 2 l-28 22 l10 36 l-32 -20 l-32 20 l10 -36 l-28 -22 l36 -2 z`} fill={CP.mustard} filter="url(#tornS)" />
+  </g>
+);
+const HoliRoom: React.FC<{ f: number; fire: number; snowy?: boolean }> = ({ f, fire }) => (
+  <g>
+    <rect width={1080} height={1920} fill={HD.wall} filter="url(#fibre)" />
+    {[0, 1, 2, 3, 4].map((k) => <rect key={k} x={k * 240 + 60} y={0} width={70} height={HFLOOR} fill={HD.wall2} />)}
+    {/* the window with snow falling */}
+    <g filter="url(#torn)"><rect x={430} y={760} width={250} height={300} fill={CP.cream} /><rect x={446} y={776} width={218} height={268} fill={HD.night} /></g>
+    {Array.from({ length: 14 }, (_, k) => {
+      const sx = 456 + ((k * 61) % 200), sy = 780 + ((k * 97 + f * (2 + (k % 3))) % 260);
+      return <circle key={k} cx={sx + Math.sin((f + k * 9) / 12) * 6} cy={sy} r={5 + (k % 3) * 2} fill={HD.snow} />;
+    })}
+    <rect x={552} y={776} width={6} height={268} fill={CP.cream} /><rect x={446} y={906} width={218} height={6} fill={CP.cream} />
+    {/* the floor */}
+    <rect x={-30} y={HFLOOR} width={1140} height={700} fill={HD.floor} filter="url(#torn)" />
+    <rect x={-30} y={HFLOOR} width={1140} height={16} fill={HD.floorDk} />
+    {/* the fireplace on the right */}
+    <g filter="url(#torn)">
+      <rect x={720} y={1000} width={220} height={300} fill={HD.brick} />
+      <rect x={700} y={980} width={260} height={34} fill={HD.mantel} />
+      <rect x={760} y={1110} width={140} height={190} rx={60} fill={CP.ink} />
+    </g>
+    {fire > 0.02 && <g transform={`translate(830 1296) scale(${0.4 + 0.6 * fire} ${(0.4 + 0.6 * fire) * (1 + Math.sin(f / 3) * 0.06)})`} filter="url(#tornS)">
+      <path d="M-56 0 Q-70 -70 -20 -120 Q-24 -60 0 -40 Q10 -110 30 -150 Q40 -80 60 -60 Q74 -30 56 0 z" fill={HD.fire2} />
+      <path d="M-34 0 Q-40 -50 -8 -84 Q0 -40 14 -34 Q22 -80 36 -96 Q50 -40 34 0 z" fill={HD.fire1} />
+      <path d="M-14 0 Q-16 -30 4 -50 Q16 -24 14 0 z" fill={HD.fire3} />
+    </g>}
+  </g>
+);
+/** Closed, sleeping eyes drawn over CMilo (same place and scale, not flipped). */
+const HSleepEyes: React.FC<{ x: number; y: number; s: number; f: number }> = ({ x, y, s, f }) => (
+  <g transform={`translate(${x} ${y + Math.sin(f / 9) * 3}) scale(${s})`} filter="url(#tornS)">
+    {[-30, 30].map((dx) => <g key={dx}><ellipse cx={dx} cy={-498} rx={18} ry={18} fill={CP.skin} /><path d={`M${dx - 14} -500 q14 12 28 0`} stroke={CP.hair} strokeWidth={6} fill="none" /></g>)}
+  </g>
+);
+const HolidayScene: React.FC<{ s: Holiday }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const dur = Math.max(1, Math.round(s.seconds * FPS));
+  const glow = 0.5 + 0.5 * Math.sin(f / 5);
+  const sfx: React.ReactNode[] = [];
+  let body: React.ReactNode = null;
+  if (s.beat === "hook" || s.beat === "asleep") {
+    const asleep = s.beat === "asleep";
+    // the tall neat stack of plays to the left of the fire
+    const stack = Array.from({ length: asleep ? 4 : 10 }, (_, k) => <HBook key={k} x={asleep ? 600 + ((k * 7) % 5) - 2 : 560 + ((k * 7) % 5) - 2} y={HFLOOR + 40 - k * 30} k={k} />);
+    if (!asleep) {
+      const MX = 330, MY = 1440, MS = 0.86;
+      // his left hand (CMilo: (-92,-206) swung 12 degrees about the shoulder) holds the mug
+      const hx = MX - 132 * MS, hy = MY - 210 * MS;
+      sfx.push(<Sfx key="p" name="pop" at={14} vol={0.3} />);
+      body = (<g>
+        <HTree x={150} y={HFLOOR + 10} />
+        <Place at={6}>{stack}</Place>
+        <CMilo x={MX} y={MY} s={MS} tote={false} />
+        <g filter="url(#tornS)"><rect x={hx - 26} y={hy - 48} width={52} height={60} rx={8} fill={CP.white} /><rect x={hx + 22} y={hy - 34} width={18} height={30} rx={8} fill="none" stroke={CP.white} strokeWidth={8} /></g>
+        {[0, 1, 2].map((k) => { const t = ((f + k * 16) % 48) / 48; return <circle key={k} cx={hx + Math.sin(t * 6 + k) * 10} cy={hy - 70 - t * 120} r={9 + t * 8} fill={CP.white} opacity={0.75 * (1 - t)} />; })}
+        <circle cx={830} cy={1200} r={420} fill={HD.fire1} opacity={0.10 + 0.03 * glow} />
+      </g>);
+    } else {
+      // face down asleep, his head on the plays; a snore bubble grows and pops twice
+      const FX = 200, FY = 1400, MS = 0.86;
+      const pops = [Math.round(dur * 0.42), Math.round(dur * 0.86)];
+      pops.forEach((p, k) => sfx.push(<Sfx key={k} name="pop" at={p} vol={0.32} />));
+      const prev = f < pops[0] ? 0 : pops[0];
+      const next = f < pops[0] ? pops[0] : pops[1];
+      const grow = f >= pops[1] ? 0 : Math.max(0, (f - prev) / Math.max(1, next - prev));
+      body = (<g>
+        <HTree x={150} y={HFLOOR + 10} />
+        {stack}
+        <g transform={`rotate(60 ${FX} ${FY})`}>
+          <CMilo x={FX} y={FY} s={MS} tote={false} />
+          <HSleepEyes x={FX} y={FY} s={MS} f={f} />
+        </g>
+        {grow > 0.05 && <circle cx={660 - grow * 30} cy={1060 - grow * 90} r={14 + grow * 70} fill={CP.white} opacity={0.85} filter="url(#tornS)" />}
+        {f >= pops[0] && f < pops[0] + 8 && [0, 1, 2, 3, 4, 5].map((k) => <circle key={k} cx={630 + Math.cos(k) * (30 + (f - pops[0]) * 9)} cy={970 + Math.sin(k) * (30 + (f - pops[0]) * 9)} r={8} fill={CP.white} />)}
+      </g>);
+    }
+  } else {
+    // the sofa scenes: Milo in a blanket in the blue flicker of the telly
+    const coaster = s.beat === "coaster";
+    const MX = 470, MS = 0.82;
+    const buzz = coaster ? -1 : Math.round(dur * 0.12);
+    const jump = coaster ? 0 : cease(f, dur * 0.3, dur * 0.4);
+    const topple = coaster ? 0 : cease(f, dur * 0.42, dur * 0.62);
+    const tip = coaster ? 0 : cease(f, dur * 0.55, dur * 0.72);
+    const sink = coaster ? 0 : cease(f, dur * 0.62, dur * 0.8);
+    const mugAt = Math.round(dur * 0.3);
+    if (coaster) sfx.push(<Sfx key="m" name="pop" at={mugAt} vol={0.32} />);
+    else sfx.push(<Sfx key="b" name="pop" at={buzz} vol={0.3} />, <Sfx key="t" name="punch" at={Math.round(dur * 0.46)} vol={0.55} />, <Sfx key="w" name="whoosh" at={Math.round(dur * 0.56)} vol={0.25} />);
+    const MY = 1420 - jump * 130 * (1 - sink);
+    const flick = 0.12 + 0.08 * Math.abs(Math.sin(f / 2.3)) + 0.05 * Math.sin(f / 7);
+    // the stack of plays beside the sofa: a side table now (coaster), then it topples onto him
+    const books = Array.from({ length: 6 }, (_, k) => {
+      const sx = 190, sy = HFLOOR + 40 - k * 30;
+      const kk = Math.min(1, Math.max(0, topple * 1.3 - k * 0.05));
+      const tx = 360 + ((k * 83) % 260), ty = 1150 + ((k * 41) % 150), tr = ((k * 53) % 80) - 40;
+      return <HBook key={k} x={sx + (tx - sx) * kk} y={sy + (ty - sy) * kk - Math.sin(kk * Math.PI) * 220} r={tr * kk} k={k + 2} />;
+    });
+    const stackTop = HFLOOR + 40 - 5 * 30 - 15;
+    body = (<g>
+      <HTree x={coaster ? 120 : 130} y={HFLOOR + 10} tip={tip * 62} />
+      {/* sofa back */}
+      <g filter="url(#torn)"><rect x={300} y={1000} width={480} height={260} rx={40} fill={HD.sofaDk} /></g>
+      {/* Milo, then the blanket round him */}
+      <CMilo x={MX} y={MY} s={MS} tote={false} panic={coaster ? 0 : f > buzz ? 0.9 : 0} talk={coaster ? 0 : 0} />
+      <g transform={`translate(${jump * 160} ${-jump * 380}) rotate(${jump * 40} ${MX} 1180)`} opacity={1 - jump}>
+        <g filter="url(#torn)"><rect x={MX - 125} y={1092} width={250} height={230} rx={60} fill={HD.blanket} /></g>
+        {[0, 1, 2].map((k) => <rect key={k} x={MX - 112} y={1140 + k * 60} width={224} height={14} fill={HD.blanket2} />)}
+      </g>
+      {/* sofa seat, front and arms hide his legs */}
+      <g filter="url(#torn)">
+        <rect x={280} y={1230} width={520} height={180} rx={30} fill={HD.sofa} />
+        <rect x={260} y={1120} width={90} height={290} rx={36} fill={HD.sofaDk} />
+        <rect x={730} y={1120} width={90} height={290} rx={36} fill={HD.sofaDk} />
+      </g>
+      {/* the phone on the sofa arm: it buzzes and glows */}
+      {!coaster && (() => { const on = f > buzz && f < dur * 0.45; const sh = on ? Math.sin(f * 2.2) * 6 : 0;
+        return <g transform={`translate(${775 + sh} 1100) rotate(${-8 + sh})`}>
+          {on && [0, 1].map((k) => <circle key={k} cx={0} cy={0} r={50 + ((f * 3 + k * 25) % 50)} fill="none" stroke={CP.mustard} strokeWidth={6} opacity={0.7 - ((f * 3 + k * 25) % 50) / 80} />)}
+          <g filter="url(#tornS)"><rect x={-26} y={-46} width={52} height={92} rx={8} fill={CP.ink} /><rect x={-19} y={-38} width={38} height={70} fill={on ? "#f6d9a0" : "#3a4750"} /></g>
+        </g>; })()}
+      {books}
+      {/* the mug lands on the plays: a coaster now */}
+      {coaster && f >= mugAt - 1 && <Place at={mugAt}><g filter="url(#tornS)" transform={`translate(190 ${stackTop})`}><rect x={-28} y={-62} width={56} height={62} rx={8} fill={CP.white} /><rect x={24} y={-48} width={18} height={30} rx={8} fill="none" stroke={CP.white} strokeWidth={8} /></g></Place>}
+      {/* snack bowls pile up on the floor */}
+      {coaster && [0.15, 0.45, 0.6, 0.75].map((t, k) => <Place key={k} at={Math.round(dur * t)}><g filter="url(#tornS)" transform={`translate(${360 + k * 120} ${1470 + (k % 2) * 24})`}><path d="M-54 0 Q0 52 54 0 z" fill={[CP.mustard, CP.white, CP.green, CP.red][k]} /><circle cx={-14} cy={-6} r={12} fill={CP.mustard} /><circle cx={12} cy={-8} r={12} fill={CP.rust} /></g></Place>)}
+      {/* the pile lands on him; only the scarf tail sticks out */}
+      {!coaster && sink > 0.02 && Array.from({ length: 9 }, (_, k) => {
+        const kk = Math.min(1, Math.max(0, sink * 1.5 - k * 0.06));
+        const tx = MX - 150 + ((k * 67) % 300), ty = 930 + ((k * 37) % 220), tr = ((k * 59) % 90) - 45;
+        return <HBook key={"p" + k} x={tx} y={ty - (1 - kk) * 700} r={tr} k={k + 4} />;
+      })}
+      {!coaster && sink > 0.02 && <HTree x={130} y={HFLOOR + 10} tip={62} />}
+      {sink > 0.7 && <rect x={MX + 70} y={1150} width={42} height={160} fill={CP.mustard} transform={`rotate(-30 ${MX + 90} 1230)`} filter="url(#tornS)" />}
+      {/* the telly's blue flicker from off screen */}
+      <rect x={0} y={0} width={1080} height={1920} fill={HD.tv} opacity={(coaster ? flick : flick * (1 - jump)) * 0.7} style={{ mixBlendMode: "screen" }} />
+    </g>);
+  }
+  return (
+    <AbsoluteFill>
+      {sfx}
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        <g transform="translate(540 1180) scale(1.28) translate(-540 -1180)">
+          <HoliRoom f={f} fire={s.beat === "hook" ? 1 : s.beat === "asleep" ? 0.55 : 0.3} />
+          {body}
+        </g>
+      </svg>
+      {s.beat === "hook" && <CHook lines={s.hook ?? [s.line]} red={s.red} y={250} size={100} />}
+    </AbsoluteFill>
+  );
+};
+
 export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
   applyLook(spec.look ?? "paper");
   const frame = useCurrentFrame();
@@ -9447,6 +9631,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "wrapped" ? <WrappedScene s={sc} /> :
       sc.type === "tech" ? <TechScene s={sc} /> :
       sc.type === "rate" ? <RateScene s={sc} /> :
+      sc.type === "holiday" ? <HolidayScene s={sc} /> :
       <EndScene s={sc} />;
   };
 
