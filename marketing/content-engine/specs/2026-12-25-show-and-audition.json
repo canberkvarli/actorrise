@@ -1,0 +1,399 @@
+{
+  "id": "2026-12-25-show-and-audition",
+  "look": "collage",
+  "music": {
+    "style": "beat",
+    "volume": 0.2,
+    "drop": 3
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "Show opens Friday. New audition, Wednesday.",
+        "voice": "narrator",
+        "at": 0.3,
+        "words": [
+          {
+            "w": "Show",
+            "s": 0.017,
+            "e": 0.267
+          },
+          {
+            "w": "opens",
+            "s": 0.267,
+            "e": 0.629
+          },
+          {
+            "w": "Friday.",
+            "s": 0.629,
+            "e": 1.342
+          },
+          {
+            "w": "New",
+            "s": 1.342,
+            "e": 1.542
+          },
+          {
+            "w": "audition,",
+            "s": 1.542,
+            "e": 2.167
+          },
+          {
+            "w": "Wednesday.",
+            "s": 2.167,
+            "e": 3.117
+          }
+        ],
+        "dur": 3.197
+      },
+      {
+        "text": "Fine. I can learn both at once.",
+        "voice": "narrator",
+        "at": 4.097,
+        "words": [
+          {
+            "w": "Fine.",
+            "s": 0.0,
+            "e": 0.413
+          },
+          {
+            "w": "I",
+            "s": 0.413,
+            "e": 0.525
+          },
+          {
+            "w": "can",
+            "s": 0.525,
+            "e": 0.7
+          },
+          {
+            "w": "learn",
+            "s": 0.7,
+            "e": 0.975
+          },
+          {
+            "w": "both",
+            "s": 0.975,
+            "e": 1.262
+          },
+          {
+            "w": "at",
+            "s": 1.262,
+            "e": 1.35
+          },
+          {
+            "w": "once.",
+            "s": 1.35,
+            "e": 2.175
+          }
+        ],
+        "dur": 2.255
+      },
+      {
+        "text": "Dress rehearsal. Wrong speech. Wig's gone. I can not do two things at once.",
+        "voice": "narrator",
+        "at": 6.693,
+        "words": [
+          {
+            "w": "Dress",
+            "s": 0.0,
+            "e": 0.228
+          },
+          {
+            "w": "rehearsal.",
+            "s": 0.228,
+            "e": 0.953
+          },
+          {
+            "w": "Wrong",
+            "s": 0.953,
+            "e": 1.265
+          },
+          {
+            "w": "speech.",
+            "s": 1.265,
+            "e": 1.978
+          },
+          {
+            "w": "Wig's",
+            "s": 1.978,
+            "e": 2.253
+          },
+          {
+            "w": "gone.",
+            "s": 2.253,
+            "e": 2.803
+          },
+          {
+            "w": "I",
+            "s": 2.803,
+            "e": 2.928
+          },
+          {
+            "w": "can",
+            "s": 2.928,
+            "e": 3.04
+          },
+          {
+            "w": "not",
+            "s": 3.04,
+            "e": 3.228
+          },
+          {
+            "w": "do",
+            "s": 3.228,
+            "e": 3.415
+          },
+          {
+            "w": "two",
+            "s": 3.415,
+            "e": 3.653
+          },
+          {
+            "w": "things",
+            "s": 3.653,
+            "e": 3.903
+          },
+          {
+            "w": "at",
+            "s": 3.903,
+            "e": 4.003
+          },
+          {
+            "w": "once.",
+            "s": 4.003,
+            "e": 4.778
+          }
+        ],
+        "dur": 4.858
+      },
+      {
+        "text": "So now both live in Ghost Light, side by side. The audition one opens with a tap.",
+        "voice": "narrator",
+        "at": 12.05,
+        "words": [
+          {
+            "w": "So",
+            "s": 0.004,
+            "e": 0.179
+          },
+          {
+            "w": "now",
+            "s": 0.179,
+            "e": 0.354
+          },
+          {
+            "w": "both",
+            "s": 0.354,
+            "e": 0.604
+          },
+          {
+            "w": "live",
+            "s": 0.604,
+            "e": 0.854
+          },
+          {
+            "w": "in",
+            "s": 0.854,
+            "e": 1.004
+          },
+          {
+            "w": "Ghost",
+            "s": 1.004,
+            "e": 1.354
+          },
+          {
+            "w": "Light,",
+            "s": 1.354,
+            "e": 1.842
+          },
+          {
+            "w": "side",
+            "s": 1.842,
+            "e": 2.179
+          },
+          {
+            "w": "by",
+            "s": 2.179,
+            "e": 2.391
+          },
+          {
+            "w": "side.",
+            "s": 2.391,
+            "e": 3.079
+          },
+          {
+            "w": "The",
+            "s": 3.079,
+            "e": 3.229
+          },
+          {
+            "w": "audition",
+            "s": 3.229,
+            "e": 3.679
+          },
+          {
+            "w": "one",
+            "s": 3.679,
+            "e": 3.942
+          },
+          {
+            "w": "opens",
+            "s": 3.942,
+            "e": 4.354
+          },
+          {
+            "w": "with",
+            "s": 4.354,
+            "e": 4.492
+          },
+          {
+            "w": "a",
+            "s": 4.492,
+            "e": 4.591
+          },
+          {
+            "w": "tap.",
+            "s": 4.591,
+            "e": 5.329
+          }
+        ],
+        "dur": 5.409
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "voice": "narrator",
+        "at": 17.909,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.224
+          },
+          {
+            "w": "Ghost",
+            "s": 0.224,
+            "e": 0.574
+          },
+          {
+            "w": "Light.",
+            "s": 0.574,
+            "e": 1.074
+          },
+          {
+            "w": "Built",
+            "s": 1.074,
+            "e": 1.349
+          },
+          {
+            "w": "by",
+            "s": 1.349,
+            "e": 1.524
+          },
+          {
+            "w": "a",
+            "s": 1.524,
+            "e": 1.624
+          },
+          {
+            "w": "working",
+            "s": 1.624,
+            "e": 1.999
+          },
+          {
+            "w": "actor.",
+            "s": 1.999,
+            "e": 2.824
+          }
+        ],
+        "dur": 2.904
+      }
+    ],
+    "pauses": [
+      0.6,
+      0.34,
+      0.5
+    ],
+    "takes": [
+      {
+        "audio": "voice/2026-12-25-show-and-audition/take00.mp3",
+        "at": 0.0,
+        "voice": "narrator"
+      }
+    ],
+    "take_at": 0.3,
+    "speed": 1.2,
+    "lines_voiced": true
+  },
+  "scenes": [
+    {
+      "type": "juggle",
+      "beat": "hook",
+      "seconds": 3.997,
+      "line": "Show opens Friday. New audition, Wednesday.",
+      "hook": [
+        "Show opens",
+        "Friday.",
+        "New audition",
+        "Wednesday."
+      ],
+      "red": [
+        3
+      ]
+    },
+    {
+      "type": "juggle",
+      "beat": "swirl",
+      "seconds": 2.596,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "juggle",
+      "beat": "dress",
+      "seconds": 5.357,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "screens",
+      "seconds": 5.959,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2026-12-25-show-and-audition/sides.png",
+          "at": 0,
+          "tap": {
+            "x": 0.32,
+            "y": 0.695,
+            "at": 62
+          }
+        },
+        {
+          "src": "story/2026-12-25-show-and-audition/open.png",
+          "at": 78,
+          "fade": true,
+          "tap": {
+            "x": 0.46,
+            "y": 0.323,
+            "at": 128
+          }
+        }
+      ]
+    }
+  ],
+  "source": {
+    "plan": "Callboard row 2026-12-25 (three beats, backstage, inbox i105, sixteen bars design, collage), the earliest planned row dated today or later on 2026-12-21 Istanbul (12-21 to 12-24 were already made by earlier runs).",
+    "app": "real Ghost Light screens reused from earlier web preview captures (ghostlight-web/serve.sh, demo account): the Scene partner shelf 'Your sides (2)' with THE RIVALS (two scenes, the show) and The Bear (the audition piece) from 2026-11-19 (e-saved.png), then Smirnov's monologue from the same Chekhov play (The Boor, public domain) from 2026-11-26. No new capture this run: rebuilding the web preview to save pieces into a filled Book was not attempted. Smirnov was last shown 2026-11-26 (25 days); picked because it is the same play as The Bear on the shelf and a male piece; Millamant (37 days) is a female piece.",
+    "voice": "Kokoro bm_george via scripts/voice.py, each line read whole, AI voice"
+  },
+  "captions": {
+    "tiktok": "Show opens Friday. New audition Wednesday.\n\nSend this to the actor doing two shows at once this week.\n\nGhost Light keeps your show and your audition piece side by side, free on the App Store. Built by a working actor. Voice is AI.\n#actorslife #techweek #audition #actortok #theatre\n\nWhat's the most you've juggled in one week?",
+    "instagram": "Show opens Friday. New audition Wednesday.\n\nSend this to the actor doing two shows at once this week.\n\nGhost Light keeps your show and your audition piece side by side, free on the App Store, link in bio. Built by a working actor. Voice is AI.\n#actorslife #actorsofinstagram #techweek #audition #theatre\n\nWhat's the most you've juggled in one week?",
+    "youtube_title": "Show opens Friday. New audition Wednesday.",
+    "youtube_description": "Send this to the actor doing two shows at once this week.\nGhost Light, free on the App Store. Built by a working actor. Voice is AI.\n#actorslife #techweek #audition #shorts\nWhat's the most you've juggled in one week?"
+  },
+  "cover_ms": 600
+}

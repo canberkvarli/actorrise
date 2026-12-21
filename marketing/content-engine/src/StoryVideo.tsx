@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | Juggle | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -9523,6 +9523,167 @@ const HolidayScene: React.FC<{ s: Holiday }> = ({ s }) => {
   );
 };
 
+// ---------- juggle: show opens Friday, new audition Wednesday, collage (2026-12-25, "Show opens Friday. New audition Wednesday.") ----------
+/** Three beats in the sixteen bars design, on one tech week stage with a painted castle flat. "hook": Milo in full
+ *  costume (a powdered wig, a ruff, a red doublet) on the set, his script in one hand; the phone in the other lights
+ *  up and buzzes, his brows go up. "swirl": he tries to learn both: cream pages (the show) and pink pages (the
+ *  audition piece) orbit his head faster and faster like snow. "dress": the dress rehearsal under the red curtains,
+ *  a paper scene partner beside him; he opens his mouth and a pink page (the wrong speech) comes out in a bubble, the
+ *  partner leans away and side-eyes him, and his wig slides off and drops to the stage. No words after the hook. */
+type Juggle = { type: "juggle"; beat: "hook" | "swirl" | "dress"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  hook?: string[]; red?: number[] };
+const JG = { night: "#14181f", stage: "#5a3a26", stageDk: "#3e281a", warm: "#f6d49a", flat: "#3f6f6a", flatDk: "#2f5753",
+  stone: "#8fa9a2", doublet: "#a8262a", doubletDk: "#7e1a1e", gold: "#e2b23a", wig: "#f1e7d2", wig2: "#dccfb4", curtain: "#9e1f22", curtainDk: "#741518",
+  show: "#fbf7ee", aud: "#f2a3b6" };
+const JFOOT = 1560;
+/** The costume worn over CMilo, in Milo's own coordinates (same place, scale and idle bob). wig: 0 on, 1 fallen. */
+const JCostume: React.FC<{ x: number; y: number; s: number; wig?: number; wigDX?: number; wigDY?: number; wigR?: number }> = ({ x, y, s, wig = 0, wigDX = 0, wigDY = 0, wigR = 0 }) => {
+  const f = useCurrentFrame();
+  const bob = Math.sin(f / 9) * 3;
+  return (
+    <g transform={`translate(${x} ${y + bob}) scale(${s})`}>
+      <g filter="url(#torn)">
+        {/* the red doublet over the coat, gold buttons, then the scarf tail back on top */}
+        <rect x={-90} y={-404} width={180} height={226} rx={30} fill={JG.doublet} />
+        <rect x={-90} y={-230} width={180} height={52} rx={18} fill={JG.doubletDk} />
+        <rect x={42} y={-394} width={44} height={200} fill={CP.mustard} />
+      </g>
+      {[-370, -330, -290, -250].map((yy) => <circle key={yy} cx={0} cy={yy} r={9} fill={JG.gold} filter="url(#tornS)" />)}
+      {/* the ruff: a ring of white paper scallops round the neck */}
+      <g filter="url(#tornS)">
+        {Array.from({ length: 9 }, (_, k) => <ellipse key={k} cx={-96 + k * 24} cy={-418} rx={20} ry={26} fill={JG.show} />)}
+      </g>
+      {/* the powdered wig: cream curls over his hair; it can slide off */}
+      <g transform={`translate(${wigDX} ${wigDY}) rotate(${wigR} 0 -540)`} filter="url(#torn)">
+        <path d="M-100 -548 q100 -112 200 0 l0 14 q-100 -30 -200 0 z" fill={JG.wig} />
+        {[-90, -54, -18, 18, 54, 90].map((cx, k) => <circle key={k} cx={cx} cy={-606 + Math.abs(cx) * 0.3} r={32} fill={k % 2 ? JG.wig2 : JG.wig} />)}
+        {[-112, 112].map((cx) => [0, 1, 2].map((r) => <circle key={cx + "" + r} cx={cx} cy={-548 + r * 42} r={24} fill={r % 2 ? JG.wig2 : JG.wig} />))}
+      </g>
+    </g>
+  );
+};
+/** A paper page: a small torn sheet with a few grey lines (no words). */
+const JPage: React.FC<{ x: number; y: number; r?: number; s?: number; c: string }> = ({ x, y, r = 0, s = 1, c }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`} filter="url(#tornS)">
+    <rect x={-46} y={-60} width={92} height={120} fill={c} />
+    {[-36, -18, 0, 18, 36].map((yy) => <rect key={yy} x={-32} y={yy} width={yy === 36 ? 36 : 64} height={6} fill={CP.ink} opacity={0.28} />)}
+  </g>
+);
+/** The tech week set: night, the stage, a painted castle flat with an arched window, the work light. */
+const JSet: React.FC<{ glow?: number }> = ({ glow = 1 }) => (
+  <g>
+    <rect width={1080} height={1920} fill={JG.night} />
+    <g filter="url(#torn)">
+      <rect x={90} y={620} width={900} height={800} fill={JG.flat} />
+      {[0, 1, 2, 3, 4, 5].map((k) => <rect key={k} x={90 + k * 160} y={560} width={100} height={80} fill={JG.flat} />)}
+      <path d="M440 1000 v-180 q100 -120 200 0 v180 z" fill={JG.night} />
+    </g>
+    {[0, 1, 2, 3].map((r) => [0, 1, 2, 3].map((c) => <rect key={r + "-" + c} x={130 + c * 230 + (r % 2) * 110} y={700 + r * 160} width={120} height={14} fill={JG.flatDk} />))}
+    <rect x={-30} y={1380} width={1140} height={600} fill={JG.stage} filter="url(#torn)" />
+    <rect x={-30} y={1380} width={1140} height={26} fill={JG.stageDk} />
+    <path d="M540 -40 L 160 1520 L 920 1520 z" fill={JG.warm} opacity={0.16 * glow} />
+  </g>
+);
+const JuggleScene: React.FC<{ s: Juggle }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const dur = Math.max(1, Math.round(s.seconds * FPS));
+  const sfx: React.ReactNode[] = [];
+  let body: React.ReactNode = null;
+  let zoom = 1;
+  // CMilo hands at scale 1: left (-132, -210) holds the script, right (130, -220) the phone
+  if (s.beat === "hook") {
+    const MX = 540, MS = 1.0;
+    const buzz = 16;
+    const on = f >= buzz;
+    const sh = on && f < buzz + 30 ? Math.sin(f * 2.4) * 7 : 0;
+    sfx.push(<Sfx key="b" name="pop" at={buzz} vol={0.34} />);
+    const px = MX + 130 * MS, py = JFOOT - 220 * MS;
+    body = (<g>
+      <JSet />
+      <CMilo x={MX} y={JFOOT} s={MS} tote={false} panic={on ? cease(f, buzz, buzz + 8) * 0.9 : 0} />
+      <JCostume x={MX} y={JFOOT} s={MS} />
+      <JPage x={MX - 132 * MS} y={JFOOT - 230 * MS} r={-8} c={JG.show} />
+      <g transform={`translate(${px + sh} ${py - 30}) rotate(${-6 + sh})`}>
+        {on && [0, 1].map((k) => { const t = ((f - buzz) * 3 + k * 25) % 50; return <circle key={k} cx={0} cy={0} r={56 + t} fill="none" stroke={CP.mustard} strokeWidth={7} opacity={0.75 - t / 70} />; })}
+        <g filter="url(#tornS)"><rect x={-30} y={-54} width={60} height={108} rx={9} fill={CP.ink} /><rect x={-22} y={-45} width={44} height={84} fill={on ? "#f6d9a0" : "#3a4750"} /></g>
+        {on && <rect x={-16} y={-30} width={32} height={20} fill={JG.aud} filter="url(#tornS)" />}
+      </g>
+    </g>);
+  } else if (s.beat === "swirl") {
+    const MX = 540, MS = 1.0;
+    const spin = cease(f, 0, dur) ;
+    const headY = JFOOT - 500 * MS;
+    sfx.push(<Sfx key="w" name="whoosh" at={4} vol={0.22} />, <Sfx key="p" name="pop" at={Math.round(dur * 0.7)} vol={0.28} />);
+    const pages = Array.from({ length: 14 }, (_, k) => {
+      const a = k / 14 * Math.PI * 2 + f * (0.06 + spin * 0.16);
+      const rad = 210 + 60 * spin + (k % 3) * 26;
+      const appear = Math.min(1, Math.max(0, (f - k * 2) / 8));
+      const x = MX + Math.cos(a) * rad * appear, y = headY - 20 + Math.sin(a) * rad * 0.62 * appear + Math.sin(f / 5 + k) * 14;
+      return { k, x, y, r: (a * 57) % 360, c: k % 2 ? JG.aud : JG.show, back: Math.sin(a) < 0, op: appear };
+    });
+    const turn = Math.sin(f / 4) > 0;
+    body = (<g>
+      <JSet glow={0.8} />
+      {pages.filter((p) => p.back).map((p) => <g key={p.k} opacity={p.op}><JPage x={p.x} y={p.y} r={p.r} s={0.9} c={p.c} /></g>)}
+      <CMilo x={MX} y={JFOOT} s={MS} tote={false} flip={turn} panic={0.5 + 0.4 * spin} talk={0.3 + 0.5 * Math.abs(Math.sin(f / 3))} />
+      <JCostume x={MX} y={JFOOT} s={MS} />
+      {pages.filter((p) => !p.back).map((p) => <g key={p.k} opacity={p.op}><JPage x={p.x} y={p.y} r={p.r} s={1.05} c={p.c} /></g>)}
+    </g>);
+  } else {
+    // the dress rehearsal: the wrong speech comes out, the partner side-eyes him, the wig slides off
+    const MX = 400, MS = 0.95, PX = 780, PS = 0.95;
+    const speak = Math.round(dur * 0.05);
+    const lean = cease(f, dur * 0.16, dur * 0.3);
+    const slide = cease(f, dur * 0.33, dur * 0.52);
+    const punchAt = Math.round(dur * 0.5);
+    zoom = 1 + 0.06 * cease(f, punchAt - 2, punchAt + 4);
+    sfx.push(<Sfx key="s" name="pop" at={speak} vol={0.3} />, <Sfx key="w" name="whoosh" at={Math.round(dur * 0.34)} vol={0.2} />, <Sfx key="p" name="punch" at={punchAt} vol={0.55} />);
+    const bub = cease(f, speak, speak + 8);
+    // the wig slides off his head to the right and drops to the stage floor
+    const wigDX = -slide * 230, wigDY = slide * slide * 560, wigR = -slide * 80;
+    body = (<g>
+      <rect width={1080} height={1920} fill={JG.night} />
+      <rect x={-30} y={1380} width={1140} height={600} fill={JG.stage} filter="url(#torn)" />
+      <rect x={-30} y={1380} width={1140} height={26} fill={JG.stageDk} />
+      {/* the spotlight on the two of them */}
+      <path d="M560 -40 L 150 1540 L 1010 1540 z" fill={CP.white} opacity={0.13} />
+      <ellipse cx={580} cy={1560} rx={430} ry={80} fill={JG.warm} opacity={0.35} />
+      {/* the partner leans away and side-eyes him */}
+      <g transform={`rotate(${lean * 9} ${PX} ${JFOOT})`}>
+        <CPerson x={PX} y={JFOOT} s={PS} dress={CP.green} hairStyle="bun" arms={lean > 0.5 ? "hip" : "down"} seed={3} skin={CP.skin2} />
+        {lean > 0.3 && <g transform={`translate(${PX} ${JFOOT}) scale(${PS})`} filter="url(#tornS)">
+          {[-22, 22].map((dx) => <g key={dx}><ellipse cx={dx} cy={-420} rx={13} ry={11} fill={CP.white} /><circle cx={dx - 6} cy={-420} r={6} fill={CP.hair} />
+            <rect x={dx - 14} y={-446} width={28} height={7} rx={3} fill={CP.hair} transform={`rotate(${dx < 0 ? 14 : -14} ${dx} -442)`} /></g>)}
+        </g>}
+      </g>
+      <CMilo x={MX} y={JFOOT} s={MS} tote={false} panic={slide > 0.2 ? 1 : 0.2 + lean * 0.5} talk={f > speak && f < dur * 0.92 ? 0.5 + 0.5 * Math.abs(Math.sin(f / 2.6)) : 0} />
+      <JCostume x={MX} y={JFOOT} s={MS} wig={slide} wigDX={wigDX} wigDY={wigDY} wigR={wigR} />
+      {/* the speech bubble with the wrong (pink) page in it */}
+      {bub > 0.02 && <g transform={`translate(${MX + 150} ${JFOOT - 640 * MS}) scale(${bub})`}>
+        <g filter="url(#torn)"><ellipse cx={0} cy={0} rx={130} ry={100} fill={CP.white} /><path d="M-70 60 L-120 130 L-20 80 z" fill={CP.white} /></g>
+        <JPage x={0} y={0} r={-6} s={0.9} c={JG.aud} />
+      </g>}
+      {/* the red curtains framing the stage */}
+      <g filter="url(#torn)">
+        <rect x={-40} y={-40} width={170} height={1480} fill={JG.curtain} />
+        <rect x={950} y={-40} width={170} height={1480} fill={JG.curtain} />
+        <rect x={-40} y={-40} width={1160} height={170} fill={JG.curtainDk} />
+      </g>
+      {[30, 90].map((x) => <rect key={x} x={x} y={130} width={14} height={1300} fill={JG.curtainDk} />)}
+      {[990, 1050].map((x) => <rect key={x} x={x} y={130} width={14} height={1300} fill={JG.curtainDk} />)}
+    </g>);
+  }
+  return (
+    <AbsoluteFill>
+      {sfx}
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        <g transform={`translate(540 1180) scale(${zoom}) translate(-540 -1180)`}>{body}</g>
+      </svg>
+      {s.beat === "hook" && <CHook lines={s.hook ?? [s.line]} red={s.red} y={250} size={100} />}
+    </AbsoluteFill>
+  );
+};
+
 export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
   applyLook(spec.look ?? "paper");
   const frame = useCurrentFrame();
@@ -9632,6 +9793,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "tech" ? <TechScene s={sc} /> :
       sc.type === "rate" ? <RateScene s={sc} /> :
       sc.type === "holiday" ? <HolidayScene s={sc} /> :
+      sc.type === "juggle" ? <JuggleScene s={sc} /> :
       <EndScene s={sc} />;
   };
 
