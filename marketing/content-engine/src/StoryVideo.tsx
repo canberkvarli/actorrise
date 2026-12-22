@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | Juggle | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | Juggle | Duel | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -9684,6 +9684,196 @@ const JuggleScene: React.FC<{ s: Juggle }> = ({ s }) => {
   );
 };
 
+// ---------- duel: my scene partner learned the wrong scene, collage (2026-12-26, "My scene partner learned the wrong scene.") ----------
+/** Three beats in the sixteen bars design, in one rehearsal room (warm wall, a tall window, a wooden floor with
+ *  spike tape, a paper kitchen table between two chairs). "hook": Milo with his script at the table, his scene
+ *  partner across from him, calm. "run": the partner answers full voice and very sure, one arm flung up; the
+ *  bubble over him holds a paper crown and a skull (a completely different play), Milo side-eyes him over his page.
+ *  "director": the director walks in with a coffee and sits down in the foreground to watch; Milo sweats.
+ *  "sword": the partner pulls a paper sword, Milo grabs a frying pan, CLANG, and the kitchen table splits in two.
+ *  No words after the hook. */
+type Duel = { type: "duel"; beat: "hook" | "run" | "director" | "sword"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  hook?: string[]; red?: number[] };
+const DU = { wall: "#e9d6b4", wallDk: "#d8c09a", floor: "#9a6a43", floorDk: "#7d5434", sky: "#9fc4d6", frame: "#f6efe0",
+  tape: "#e2a72a", table: "#c7864f", tableDk: "#a56a3a", cloth: "#f3ead8", chair: "#5f8f5a", steel: "#cfd8dc", steelDk: "#9aa7ad",
+  gold: "#e2b23a", bone: "#f4efe2", pan: "#22262a", coffee: "#f6efe0", lid: "#b5532e" };
+const DFOOT = 1500;
+/** The rehearsal room: wall, a tall window, the floor, spike tape marks. */
+const DRoom: React.FC = () => (
+  <g>
+    <rect width={1080} height={1920} fill={DU.wall} />
+    <g filter="url(#torn)">
+      <rect x={640} y={600} width={280} height={420} fill={DU.frame} />
+      <rect x={664} y={624} width={232} height={372} fill={DU.sky} />
+    </g>
+    <rect x={775} y={624} width={10} height={372} fill={DU.frame} />
+    <rect x={664} y={800} width={232} height={10} fill={DU.frame} />
+    <rect x={0} y={1060} width={1080} height={30} fill={DU.wallDk} />
+    <rect x={-30} y={1080} width={1140} height={900} fill={DU.floor} filter="url(#torn)" />
+    {[1180, 1300, 1440, 1600, 1780].map((y) => <rect key={y} x={-30} y={y} width={1140} height={6} fill={DU.floorDk} opacity={0.5} />)}
+    {[[180, 1560], [880, 1580], [520, 1680]].map(([x, y]) => <g key={x} filter="url(#tornS)"><rect x={x - 40} y={y} width={80} height={14} fill={DU.tape} /><rect x={x - 7} y={y - 33} width={14} height={80} fill={DU.tape} /></g>)}
+  </g>
+);
+/** The kitchen table; split 0..1 breaks it down the middle, each half falling away. */
+const DTable: React.FC<{ x: number; y: number; split?: number }> = ({ x, y, split = 0 }) => {
+  const half = (side: -1 | 1) => (
+    <g transform={`translate(${side * split * 150} ${split * split * 120}) rotate(${side * split * 24} ${x + side * 10} ${y + 160})`}>
+      <g filter="url(#torn)">
+        <rect x={side < 0 ? x - 230 : x} y={y} width={230} height={34} fill={DU.table} />
+        <path d={side < 0 ? `M${x - 236} ${y - 6} h236 v50 l-20 8 l-30 -10 l-40 12 l-146 -6 z` : `M${x} ${y - 6} h236 v50 l-146 6 l-40 -12 l-30 10 l-20 -8 z`} fill={DU.cloth} opacity={0.9} />
+        <rect x={side < 0 ? x - 210 : x + 182} y={y + 34} width={28} height={190} fill={DU.tableDk} />
+      </g>
+    </g>
+  );
+  return <g>{half(-1)}{half(1)}</g>;
+};
+const DChair: React.FC<{ x: number; y: number; flip?: boolean }> = ({ x, y, flip }) => (
+  <g transform={`translate(${x} ${y}) scale(${flip ? -1 : 1} 1)`} filter="url(#torn)">
+    <rect x={-60} y={-300} width={22} height={300} fill={DU.chair} />
+    <rect x={-60} y={-130} width={130} height={22} fill={DU.chair} />
+    <rect x={48} y={-130} width={22} height={130} fill={DU.chair} />
+  </g>
+);
+/** A paper script page held up (no words). */
+const DPage: React.FC<{ x: number; y: number; r?: number; s?: number }> = ({ x, y, r = 0, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`} filter="url(#tornS)">
+    <rect x={-50} y={-66} width={100} height={132} fill={CP.white} />
+    {[-44, -24, -4, 16, 36].map((yy) => <rect key={yy} x={-36} y={yy} width={yy === 36 ? 40 : 72} height={6} fill={CP.ink} opacity={0.28} />)}
+  </g>
+);
+/** A raised arm drawn over a figure, from a shoulder (sx, sy) at an angle; the hand holds whatever is passed. */
+const DArm: React.FC<{ sx: number; sy: number; ang: number; c: string; skin?: string; len?: number; children?: React.ReactNode }> = ({ sx, sy, ang, c, skin = CP.skin, len = 170, children }) => (
+  <g transform={`translate(${sx} ${sy}) rotate(${ang})`}>
+    <g filter="url(#torn)"><rect x={-19} y={-len} width={38} height={len} rx={17} fill={c} /><circle cx={0} cy={-len - 4} r={21} fill={skin} /></g>
+    <g transform={`translate(0 ${-len - 4})`}>{children}</g>
+  </g>
+);
+const DuelScene: React.FC<{ s: Duel }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const dur = Math.max(1, Math.round(s.seconds * FPS));
+  const sfx: React.ReactNode[] = [];
+  let zoom = 1;
+  const MX = 300, PX = 790, S = 0.92, TX = 545, TY = 1250;
+  const partner = (arms: "down" | "script" | "hip" | "wave", talk = 0) =>
+    <CPerson x={PX} y={DFOOT} s={S} outfit="trousers" top={CP.rust} dress={CP.ink} hairStyle="curly" hair={CP.hair} skin={CP.skin2} arms={arms} talk={talk} seed={5} />;
+  let body: React.ReactNode = null;
+  let front: React.ReactNode = null;
+  if (s.beat === "hook") {
+    body = (<g>
+      <DRoom />
+      <DChair x={MX - 120} y={DFOOT - 10} /><DChair x={PX + 130} y={DFOOT - 10} flip />
+      {partner("script")}
+      <CMilo x={MX} y={DFOOT} s={S} tote={false} panic={0.15} />
+      <DPage x={MX - 85} y={DFOOT - 215 * S} r={-8} />
+      <DTable x={TX} y={TY} />
+    </g>);
+  } else if (s.beat === "run") {
+    // he answers full voice: arm flung up, a bubble with a crown and a skull (the wrong play); Milo side-eyes him
+    const big = cease(f, 4, 14);
+    sfx.push(<Sfx key="p" name="pop" at={6} vol={0.3} />);
+    const talk = 0.5 + 0.5 * Math.abs(Math.sin(f / 2.4));
+    body = (<g>
+      <DRoom />
+      <DChair x={MX - 120} y={DFOOT - 10} /><DChair x={PX + 130} y={DFOOT - 10} flip />
+      {partner("hip", talk)}
+      <DArm sx={PX - 58 * S} sy={DFOOT - 300 * S} ang={-28 - 10 * Math.sin(f / 5)} c={CP.rust} skin={CP.skin2} len={160} />
+      <CMilo x={MX} y={DFOOT} s={S} tote={false} panic={0.35 + 0.4 * big} />
+      <DPage x={MX - 85} y={DFOOT - 215 * S} r={-8 + 4 * big} />
+      {/* the side-eye: his pupils slide toward the partner */}
+      {big > 0.3 && <g transform={`translate(${MX} ${DFOOT}) scale(${S})`} filter="url(#tornS)">
+        {[-30, 30].map((dx) => <g key={dx}><ellipse cx={dx} cy={-498} rx={17} ry={14} fill={CP.white} /><circle cx={dx + 8} cy={-498} r={8} fill={CP.hair} /></g>)}
+      </g>}
+      <DTable x={TX} y={TY} />
+      {big > 0.02 && <g transform={`translate(${PX - 40} ${DFOOT - 700 * S}) scale(${big})`}>
+        <g filter="url(#torn)"><ellipse cx={0} cy={0} rx={175} ry={128} fill={CP.white} /><path d="M10 100 L40 190 L80 96 z" fill={CP.white} /></g>
+        {/* a crown and a skull: lines from a completely different play */}
+        <g filter="url(#tornS)" transform={`rotate(${Math.sin(f / 4) * 5})`}>
+          <path d="M-128 20 l0 -78 l34 34 l26 -50 l26 50 l34 -34 l0 78 z" fill={DU.gold} />
+          <circle cx={-94} cy={-48} r={8} fill={CP.red} /><circle cx={-42} cy={-74} r={8} fill={CP.red} />
+          <ellipse cx={70} cy={-14} rx={52} ry={50} fill={DU.bone} />
+          <rect x={44} y={26} width={52} height={30} rx={8} fill={DU.bone} />
+          <circle cx={50} cy={-14} r={14} fill={CP.ink} /><circle cx={90} cy={-14} r={14} fill={CP.ink} />
+          <path d="M70 6 l-8 14 h16 z" fill={CP.ink} />
+        </g>
+      </g>}
+    </g>);
+  } else if (s.beat === "director") {
+    // the director walks in with a coffee and sits in the foreground, back to us, to watch
+    const walk = cease(f, 2, Math.round(dur * 0.5));
+    const sit = cease(f, Math.round(dur * 0.5), Math.round(dur * 0.62));
+    sfx.push(<Sfx key="w" name="whoosh" at={3} vol={0.18} />, <Sfx key="p" name="pop" at={Math.round(dur * 0.6)} vol={0.26} />);
+    const DX = -260 + walk * 560, DY = 1940 + sit * 130;
+    const talk = 0.4 + 0.5 * Math.abs(Math.sin(f / 2.5));
+    body = (<g>
+      <DRoom />
+      <DChair x={MX - 120} y={DFOOT - 10} /><DChair x={PX + 130} y={DFOOT - 10} flip />
+      {partner("hip", talk)}
+      <DArm sx={PX - 58 * S} sy={DFOOT - 300 * S} ang={-34 + 8 * Math.sin(f / 4)} c={CP.rust} skin={CP.skin2} len={160} />
+      <CMilo x={MX} y={DFOOT} s={S} tote={false} panic={0.6 + 0.4 * sit} />
+      <DPage x={MX - 85} y={DFOOT - 215 * S} r={-4 + Math.sin(f / 1.5) * 3 * sit} />
+      {/* sweat drops once she sits */}
+      {sit > 0.5 && [0, 1].map((k) => { const t = ((f + k * 12) % 24) / 24; return <ellipse key={k} cx={MX + 70 + k * 18} cy={DFOOT - 560 * S + t * 60} rx={8} ry={12} fill={DU.sky} opacity={1 - t} filter="url(#tornS)" />; })}
+      <DTable x={TX} y={TY} />
+    </g>);
+    front = (<g>
+      {/* the director from behind, big in the foreground: grey bob, mustard-free cardigan, a coffee in hand */}
+      <g transform={`translate(${DX} ${DY})`} filter="url(#torn)">
+        <rect x={-140} y={-400} width={280} height={420} rx={70} fill="#6b5b7a" />
+        <circle cx={0} cy={-470} r={100} fill={CP.skin} />
+        <path d="M-108 -470 q0 -130 108 -130 q108 0 108 130 l0 70 l-216 0 z" fill="#8e8a86" />
+        <g transform={`rotate(${-10 + 6 * Math.sin(f / 6)} 120 -360)`}>
+          <rect x={110} y={-380} width={40} height={180} rx={18} fill="#6b5b7a" />
+          <rect x={104} y={-246} width={60} height={78} fill={DU.coffee} />
+          <rect x={98} y={-262} width={72} height={20} fill={DU.lid} />
+        </g>
+      </g>
+    </g>);
+  } else {
+    // the duel: a paper sword, a frying pan, CLANG, and the kitchen table splits in two
+    const draw = cease(f, 2, 10);
+    const clangAt = Math.round(dur * 0.3);
+    const split = cease(f, clangAt + 2, clangAt + 16);
+    const swing = f < clangAt ? cease(f, 10, clangAt) : 1;
+    zoom = 1 + 0.07 * cease(f, clangAt - 2, clangAt + 3) - 0.07 * cease(f, clangAt + 6, clangAt + 20);
+    sfx.push(<Sfx key="w" name="whoosh" at={10} vol={0.2} />, <Sfx key="p" name="punch" at={clangAt} vol={0.55} />, <Sfx key="q" name="pop" at={clangAt + 14} vol={0.26} />);
+    const shake = f > clangAt && f < clangAt + 10 ? Math.sin(f * 3) * 8 : 0;
+    const meet = { x: TX, y: DFOOT - 640 * S };
+    body = (<g transform={`translate(${shake} 0)`}>
+      <DRoom />
+      {partner("down")}
+      {/* his sword arm, raised then brought down to the middle */}
+      <DArm sx={PX - 58 * S} sy={DFOOT - 300 * S} ang={-20 - 30 * swing} c={CP.rust} skin={CP.skin2} len={160}>
+        <g transform={`rotate(${10 - 30 * swing}) scale(${draw * 1.25})`} filter="url(#tornS)">
+          <rect x={-14} y={-430} width={28} height={400} fill={DU.steel} /><rect x={-3} y={-420} width={6} height={380} fill={DU.steelDk} /><path d="M-14 -430 l14 -44 l14 44 z" fill={DU.steel} />
+          <rect x={-60} y={-34} width={120} height={20} fill={DU.gold} /><rect x={-12} y={-14} width={24} height={56} fill={CP.ink} />
+        </g>
+      </DArm>
+      <CMilo x={MX} y={DFOOT} s={S} tote={false} panic={1} talk={f > clangAt ? 0.6 : 0.2} />
+      {/* his frying pan arm */}
+      <DArm sx={MX + 70 * S} sy={DFOOT - 380 * S} ang={30 + 22 * swing} c={CP.navy} len={160}>
+        <g transform={`rotate(${-40 + 30 * swing}) scale(${draw})`} filter="url(#tornS)">
+          <rect x={-8} y={-120} width={16} height={120} fill={CP.ink} />
+          <ellipse cx={0} cy={-200} rx={92} ry={86} fill={DU.pan} /><ellipse cx={-10} cy={-210} rx={62} ry={56} fill="#3a4046" />
+        </g>
+      </DArm>
+      {f >= clangAt && f < clangAt + 12 && <g transform={`translate(${meet.x} ${meet.y}) scale(${cease(f, clangAt, clangAt + 5)})`} filter="url(#tornS)">
+        {Array.from({ length: 8 }, (_, k) => <rect key={k} x={-8} y={-150} width={16} height={70} fill={DU.gold} transform={`rotate(${k * 45})`} />)}
+      </g>}
+      <DTable x={TX} y={TY} split={split} />
+      {split > 0.3 && [0, 1, 2, 3].map((k) => <g key={k} transform={`translate(${TX - 60 + k * 40} ${TY + 40 + split * (80 + k * 20)}) rotate(${k * 37 + f * 3})`} filter="url(#tornS)"><rect x={-14} y={-6} width={28} height={12} fill={DU.tableDk} /></g>)}
+    </g>);
+  }
+  return (
+    <AbsoluteFill>
+      {sfx}
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        <g transform={`translate(540 1180) scale(${zoom}) translate(-540 -1180)`}>{body}{front}</g>
+      </svg>
+      {s.beat === "hook" && <CHook lines={s.hook ?? [s.line]} red={s.red} y={250} size={100} />}
+    </AbsoluteFill>
+  );
+};
+
 export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
   applyLook(spec.look ?? "paper");
   const frame = useCurrentFrame();
@@ -9794,6 +9984,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "rate" ? <RateScene s={sc} /> :
       sc.type === "holiday" ? <HolidayScene s={sc} /> :
       sc.type === "juggle" ? <JuggleScene s={sc} /> :
+      sc.type === "duel" ? <DuelScene s={sc} /> :
       <EndScene s={sc} />;
   };
 

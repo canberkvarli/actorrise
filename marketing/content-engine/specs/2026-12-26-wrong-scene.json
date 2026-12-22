@@ -1,0 +1,503 @@
+{
+  "id": "2026-12-26-wrong-scene",
+  "look": "collage",
+  "music": {
+    "style": "beat",
+    "volume": 0.2,
+    "drop": 4
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "My scene partner learned the wrong scene.",
+        "voice": "narrator",
+        "at": 0.3,
+        "words": [
+          {
+            "w": "My",
+            "s": 0.0,
+            "e": 0.13
+          },
+          {
+            "w": "scene",
+            "s": 0.13,
+            "e": 0.63
+          },
+          {
+            "w": "partner",
+            "s": 0.63,
+            "e": 1.017
+          },
+          {
+            "w": "learned",
+            "s": 1.017,
+            "e": 1.304
+          },
+          {
+            "w": "the",
+            "s": 1.304,
+            "e": 1.392
+          },
+          {
+            "w": "wrong",
+            "s": 1.392,
+            "e": 1.679
+          },
+          {
+            "w": "scene.",
+            "s": 1.679,
+            "e": 2.467
+          }
+        ],
+        "dur": 2.547
+      },
+      {
+        "text": "First run, and he is so confident. Every line, from a completely different play.",
+        "voice": "narrator",
+        "at": 3.267,
+        "words": [
+          {
+            "w": "First",
+            "s": 0.0,
+            "e": 0.299
+          },
+          {
+            "w": "run,",
+            "s": 0.299,
+            "e": 0.699
+          },
+          {
+            "w": "and",
+            "s": 0.699,
+            "e": 0.811
+          },
+          {
+            "w": "he",
+            "s": 0.811,
+            "e": 0.912
+          },
+          {
+            "w": "is",
+            "s": 0.912,
+            "e": 1.037
+          },
+          {
+            "w": "so",
+            "s": 1.037,
+            "e": 1.311
+          },
+          {
+            "w": "confident.",
+            "s": 1.311,
+            "e": 2.224
+          },
+          {
+            "w": "Every",
+            "s": 2.224,
+            "e": 2.549
+          },
+          {
+            "w": "line,",
+            "s": 2.549,
+            "e": 3.074
+          },
+          {
+            "w": "from",
+            "s": 3.074,
+            "e": 3.212
+          },
+          {
+            "w": "a",
+            "s": 3.212,
+            "e": 3.274
+          },
+          {
+            "w": "completely",
+            "s": 3.274,
+            "e": 3.849
+          },
+          {
+            "w": "different",
+            "s": 3.849,
+            "e": 4.174
+          },
+          {
+            "w": "play.",
+            "s": 4.174,
+            "e": 4.949
+          }
+        ],
+        "dur": 5.029
+      },
+      {
+        "text": "Then the director walks in with a coffee and sits down to watch.",
+        "voice": "narrator",
+        "at": 8.636,
+        "words": [
+          {
+            "w": "Then",
+            "s": 0.0,
+            "e": 0.128
+          },
+          {
+            "w": "the",
+            "s": 0.128,
+            "e": 0.215
+          },
+          {
+            "w": "director",
+            "s": 0.215,
+            "e": 0.665
+          },
+          {
+            "w": "walks",
+            "s": 0.665,
+            "e": 0.953
+          },
+          {
+            "w": "in",
+            "s": 0.953,
+            "e": 1.14
+          },
+          {
+            "w": "with",
+            "s": 1.14,
+            "e": 1.278
+          },
+          {
+            "w": "a",
+            "s": 1.278,
+            "e": 1.365
+          },
+          {
+            "w": "coffee",
+            "s": 1.365,
+            "e": 2.015
+          },
+          {
+            "w": "and",
+            "s": 2.015,
+            "e": 2.178
+          },
+          {
+            "w": "sits",
+            "s": 2.178,
+            "e": 2.49
+          },
+          {
+            "w": "down",
+            "s": 2.49,
+            "e": 2.765
+          },
+          {
+            "w": "to",
+            "s": 2.765,
+            "e": 2.89
+          },
+          {
+            "w": "watch.",
+            "s": 2.89,
+            "e": 3.665
+          }
+        ],
+        "dur": 3.745
+      },
+      {
+        "text": "So now I'm in a sword fight. With a frying pan.",
+        "voice": "narrator",
+        "at": 12.721,
+        "words": [
+          {
+            "w": "So",
+            "s": 0.005,
+            "e": 0.18
+          },
+          {
+            "w": "now",
+            "s": 0.18,
+            "e": 0.43
+          },
+          {
+            "w": "I'm",
+            "s": 0.43,
+            "e": 0.705
+          },
+          {
+            "w": "in",
+            "s": 0.705,
+            "e": 0.793
+          },
+          {
+            "w": "a",
+            "s": 0.793,
+            "e": 0.892
+          },
+          {
+            "w": "sword",
+            "s": 0.892,
+            "e": 1.243
+          },
+          {
+            "w": "fight.",
+            "s": 1.243,
+            "e": 1.78
+          },
+          {
+            "w": "With",
+            "s": 1.78,
+            "e": 1.943
+          },
+          {
+            "w": "a",
+            "s": 1.943,
+            "e": 2.017
+          },
+          {
+            "w": "frying",
+            "s": 2.017,
+            "e": 2.43
+          },
+          {
+            "w": "pan.",
+            "s": 2.43,
+            "e": 3.23
+          }
+        ],
+        "dur": 3.31
+      },
+      {
+        "text": "So now I run it in Ghost Light first. It reads the other part, the right one.",
+        "voice": "narrator",
+        "at": 16.532,
+        "words": [
+          {
+            "w": "So",
+            "s": 0.011,
+            "e": 0.186
+          },
+          {
+            "w": "now",
+            "s": 0.186,
+            "e": 0.461
+          },
+          {
+            "w": "I",
+            "s": 0.461,
+            "e": 0.611
+          },
+          {
+            "w": "run",
+            "s": 0.611,
+            "e": 0.799
+          },
+          {
+            "w": "it",
+            "s": 0.799,
+            "e": 0.911
+          },
+          {
+            "w": "in",
+            "s": 0.911,
+            "e": 1.073
+          },
+          {
+            "w": "Ghost",
+            "s": 1.073,
+            "e": 1.436
+          },
+          {
+            "w": "Light",
+            "s": 1.436,
+            "e": 1.674
+          },
+          {
+            "w": "first.",
+            "s": 1.674,
+            "e": 2.411
+          },
+          {
+            "w": "It",
+            "s": 2.411,
+            "e": 2.561
+          },
+          {
+            "w": "reads",
+            "s": 2.561,
+            "e": 2.849
+          },
+          {
+            "w": "the",
+            "s": 2.849,
+            "e": 2.986
+          },
+          {
+            "w": "other",
+            "s": 2.986,
+            "e": 3.236
+          },
+          {
+            "w": "part,",
+            "s": 3.236,
+            "e": 3.686
+          },
+          {
+            "w": "the",
+            "s": 3.686,
+            "e": 3.811
+          },
+          {
+            "w": "right",
+            "s": 3.811,
+            "e": 4.061
+          },
+          {
+            "w": "one.",
+            "s": 4.061,
+            "e": 4.736
+          }
+        ],
+        "dur": 4.816
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "voice": "narrator",
+        "at": 21.798,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.225
+          },
+          {
+            "w": "Ghost",
+            "s": 0.225,
+            "e": 0.575
+          },
+          {
+            "w": "Light.",
+            "s": 0.575,
+            "e": 1.075
+          },
+          {
+            "w": "Built",
+            "s": 1.075,
+            "e": 1.35
+          },
+          {
+            "w": "by",
+            "s": 1.35,
+            "e": 1.525
+          },
+          {
+            "w": "a",
+            "s": 1.525,
+            "e": 1.625
+          },
+          {
+            "w": "working",
+            "s": 1.625,
+            "e": 2.0
+          },
+          {
+            "w": "actor.",
+            "s": 2.0,
+            "e": 2.825
+          }
+        ],
+        "dur": 2.905
+      }
+    ],
+    "pauses": [
+      0.42,
+      0.34,
+      0.34,
+      0.5
+    ],
+    "takes": [
+      {
+        "audio": "voice/2026-12-26-wrong-scene/take00.mp3",
+        "at": 0.0,
+        "voice": "narrator"
+      }
+    ],
+    "take_at": 0.3,
+    "speed": 1.2,
+    "lines_voiced": true
+  },
+  "scenes": [
+    {
+      "type": "duel",
+      "beat": "hook",
+      "seconds": 3.167,
+      "line": "My scene partner learned the wrong scene.",
+      "hook": [
+        "My scene partner",
+        "learned the",
+        "wrong scene."
+      ],
+      "red": [
+        2
+      ]
+    },
+    {
+      "type": "duel",
+      "beat": "run",
+      "seconds": 5.369,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "duel",
+      "beat": "director",
+      "seconds": 4.085,
+      "line": "",
+      "in": "whip"
+    },
+    {
+      "type": "duel",
+      "beat": "sword",
+      "seconds": 3.811,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "screens",
+      "seconds": 5.366,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2026-12-26-wrong-scene/scene.png",
+          "at": 0,
+          "tap": {
+            "x": 0.32,
+            "y": 0.29,
+            "at": 40
+          }
+        },
+        {
+          "src": "story/2026-12-26-wrong-scene/cast.png",
+          "at": 56,
+          "fade": true,
+          "tap": {
+            "x": 0.45,
+            "y": 0.81,
+            "at": 100
+          }
+        }
+      ]
+    }
+  ],
+  "source": {
+    "plan": "Callboard row 2026-12-26 (Milo story, backstage, inbox i118, sixteen bars design, collage), the earliest planned row dated today or later on 2026-12-22 Istanbul (12-22 to 12-25 were already made by earlier runs).",
+    "app": "real Ghost Light screens reused from earlier web preview captures (demo account): the Scene partner tab with The Bear under Your sides (2026-11-19 scene.png), then The Bear's cast screen, 'who are you?', Mrs. Popov (you) and Smirnov read by the partner voice (2026-11-16 cast.png). No new capture this run. Scene, not a monologue; The Bear was last shown 2026-12-25 as a sides shelf entry.",
+    "voice": "Kokoro bm_george via scripts/voice.py, each line read whole, AI voice"
+  },
+  "captions": {
+    "tiktok": "(see Buffer draft 6b2a20ea57f52dcb11086502)",
+    "instagram": "(see Buffer draft 6b2a20ebb73269c5662c83a7)",
+    "youtube_title": "My scene partner learned the wrong scene."
+  },
+  "cover_ms": 500
+}
