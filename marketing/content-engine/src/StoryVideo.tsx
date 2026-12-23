@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | Juggle | Duel | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | Juggle | Duel | Strike | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -9874,6 +9874,178 @@ const DuelScene: React.FC<{ s: Duel }> = ({ s }) => {
   );
 };
 
+// ---------- strike: strike night, I said I'd stay one hour, collage (2026-12-27, "Strike night. I said I'd stay one hour.") ----------
+/** Three beats in the sixteen bars design, backstage after closing night (a dark stage, black drapes, the ghost
+ *  light on its stand, a tall loading door). "hook": Milo in his coat with his tote at the stage door, ready to go.
+ *  "drill": a hand from the wings pushes a drill into his hand, then a ladder leans on him, then a coil of cable
+ *  drops over his shoulder. "party": the loading door is open on the moon, the cast walks out in party hats,
+ *  waving; Milo stays with the drill. "wall": alone, both arms up, holding a whole flat that slowly leans onto
+ *  him, his scarf tail screwed to it. No words after the hook. */
+type Strike = { type: "strike"; beat: "hook" | "drill" | "party" | "wall"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  hook?: string[]; red?: number[] };
+const SK = { back: "#2b2530", drape: "#3a2f3d", drapeDk: "#2a222d", floor: "#5b4636", floorDk: "#47362a", lamp: "#f6d98a",
+  stand: "#1d1a1f", door: "#6d5a48", doorDk: "#54453a", night: "#1f3550", moon: "#f3ead0", flat: "#d9c7a3", flatDk: "#b9a27a",
+  drill: "#e0a526", drillDk: "#9b6d12", ladder: "#c9b38c", cable: "#2b2b2b", hat1: "#d9534f", hat2: "#4f9bd9", hat3: "#7cc36b" };
+const SFOOT = 1520;
+/** The stage after the show: drapes, a scuffed floor, the ghost light; open 0..1 slides the loading door up on the moon. */
+const SStage: React.FC<{ open?: number; lampX?: number }> = ({ open = 0, lampX = 190 }) => {
+  const f = useCurrentFrame();
+  const glow = 0.5 + 0.08 * Math.sin(f / 7);
+  return (
+    <g>
+      <rect width={1080} height={1920} fill={SK.back} />
+      {/* the loading door, right: a night sky and the moon behind it, the door slides up */}
+      <g filter="url(#torn)">
+        <rect x={640} y={560} width={380} height={560} fill={SK.doorDk} />
+        <rect x={664} y={584} width={332} height={536} fill={SK.night} />
+      </g>
+      <circle cx={860} cy={720} r={62} fill={SK.moon} filter="url(#tornS)" />
+      {[0, 1, 2, 3, 4].map((k) => <circle key={k} cx={700 + k * 70} cy={640 + (k % 2) * 160} r={4} fill={SK.moon} opacity={0.8} />)}
+      <g transform={`translate(0 ${-open * 520})`} filter="url(#torn)">
+        <rect x={664} y={584} width={332} height={536} fill={SK.door} />
+        {[660, 740, 820, 900, 980, 1060].map((y) => <rect key={y} x={664} y={y} width={332} height={8} fill={SK.doorDk} />)}
+      </g>
+      {/* drapes, left */}
+      <g filter="url(#torn)">
+        <path d="M-20 300 h240 q-30 400 0 820 h-260 z" fill={SK.drape} />
+        {[40, 110, 170].map((x) => <rect key={x} x={x} y={300} width={14} height={820} fill={SK.drapeDk} opacity={0.6} />)}
+      </g>
+      <rect x={-20} y={1100} width={1120} height={40} fill={SK.floorDk} />
+      <rect x={-30} y={1120} width={1140} height={860} fill={SK.floor} filter="url(#torn)" />
+      {[1250, 1390, 1560, 1760].map((y) => <rect key={y} x={-30} y={y} width={1140} height={6} fill={SK.floorDk} opacity={0.6} />)}
+      {/* the ghost light: a bare bulb in a cage on a stand, its warm pool on the floor */}
+      <ellipse cx={lampX} cy={1300} rx={260} ry={60} fill={SK.lamp} opacity={0.16 * glow + 0.06} />
+      <circle cx={lampX} cy={720} r={150} fill={SK.lamp} opacity={0.1 * glow} />
+      <g filter="url(#tornS)">
+        <rect x={lampX - 7} y={760} width={14} height={540} fill={SK.stand} />
+        <path d={`M${lampX - 70} 1300 l70 -40 l70 40 z`} fill={SK.stand} />
+        <circle cx={lampX} cy={720} r={34} fill={SK.lamp} />
+        <path d={`M${lampX - 40} 700 q40 -70 80 0 M${lampX - 40} 740 q40 50 80 0`} stroke={SK.stand} strokeWidth={6} fill="none" />
+      </g>
+    </g>
+  );
+};
+/** A cordless drill in paper; (x, y) is the grip. */
+const SDrill: React.FC<{ x: number; y: number; r?: number; s?: number; spin?: number }> = ({ x, y, r = 0, s = 1, spin = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`} filter="url(#tornS)">
+    <rect x={-22} y={-10} width={44} height={90} rx={10} fill={SK.drillDk} />
+    <rect x={-30} y={-70} width={130} height={64} rx={20} fill={SK.drill} />
+    <rect x={-34} y={72} width={68} height={30} rx={8} fill={SK.stand} />
+    <g transform={`translate(122 -38) rotate(${spin})`}><rect x={-22} y={-6} width={44} height={12} fill="#cfd8dc" /></g>
+  </g>
+);
+const StrikeScene: React.FC<{ s: Strike }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const dur = Math.max(1, Math.round(s.seconds * FPS));
+  const sfx: React.ReactNode[] = [];
+  let zoom = 1;
+  const MX = 470, S = 0.92;
+  let body: React.ReactNode = null;
+  if (s.beat === "hook") {
+    // ready to go: coat on, tote on his shoulder, half turned to the door
+    body = (<g>
+      <SStage />
+      <CMilo x={MX} y={SFOOT} s={S} tote panic={0.05} />
+    </g>);
+  } else if (s.beat === "drill") {
+    // a hand from the wings: the drill, then a ladder leaning on him, then a coil of cable over his shoulder
+    const t1 = 3, t2 = Math.round(dur * 0.36), t3 = Math.round(dur * 0.66);
+    const a1 = cease(f, t1, t1 + 8), a2 = cease(f, t2, t2 + 9), a3 = cease(f, t3, t3 + 8);
+    sfx.push(<Sfx key="a" name="pop" at={t1 + 6} vol={0.26} />, <Sfx key="b" name="pop" at={t2 + 7} vol={0.26} />, <Sfx key="c" name="punch" at={t3 + 7} vol={0.4} />);
+    const hand = f < t1 + 14 ? cease(f, t1 - 2, t1 + 6) - cease(f, t1 + 8, t1 + 14) : 0;
+    const sag = 0.2 * a2 + 0.4 * a3;
+    body = (<g>
+      <SStage />
+      {/* the ladder slides in from the right and leans on him */}
+      {a2 > 0 && <g transform={`translate(${(1 - a2) * 600} 0) rotate(${-14} ${MX + 260} ${SFOOT})`} filter="url(#torn)">
+        <rect x={MX + 120} y={SFOOT - 880} width={22} height={880} fill={SK.ladder} />
+        <rect x={MX + 250} y={SFOOT - 880} width={22} height={880} fill={SK.ladder} />
+        {[0, 1, 2, 3, 4, 5, 6].map((k) => <rect key={k} x={MX + 130} y={SFOOT - 820 + k * 120} width={132} height={16} fill={SK.ladder} />)}
+      </g>}
+      <g transform={`translate(0 ${sag * 30})`}>
+        <CMilo x={MX} y={SFOOT} s={S} tote panic={0.25 + 0.5 * a2 + 0.25 * a3} />
+      </g>
+      {/* the drill lands in his left hand */}
+      {a1 > 0 && <SDrill x={MX - 92 * S + (1 - a1) * -300} y={SFOOT - 210 * S + sag * 30} r={-8} s={0.8} spin={f * 20 * (f > t1 + 10 && f < t1 + 22 ? 1 : 0)} />}
+      {/* the hand from the wings */}
+      {hand > 0.01 && <g transform={`translate(${-200 + hand * 240} ${SFOOT - 260})`} filter="url(#torn)">
+        <rect x={-260} y={-22} width={260} height={44} rx={20} fill={CP.rust} /><circle cx={6} cy={0} r={24} fill={CP.skin2} />
+      </g>}
+      {/* the cable coil drops over his shoulder */}
+      {a3 > 0 && <g transform={`translate(${MX + 40 * S} ${SFOOT - 430 * S - (1 - a3) * 700 + sag * 30})`} filter="url(#tornS)">
+        {[0, 1, 2].map((k) => <ellipse key={k} cx={k * 8} cy={60 + k * 10} rx={90 - k * 8} ry={120 - k * 6} fill="none" stroke={SK.cable} strokeWidth={14} />)}
+      </g>}
+    </g>);
+  } else if (s.beat === "party") {
+    // the loading door opens on the moon; the cast walks out through it in party hats, waving; Milo stays
+    const open = cease(f, 2, 16);
+    const walk = cease(f, 8, dur - 6);
+    sfx.push(<Sfx key="w" name="whoosh" at={10} vol={0.2} />);
+    const cast = [{ x: 500, c: CP.red, h: SK.hat1, st: "long" as const, o: "dress" as const, sk: CP.skin },
+      { x: 640, c: "#4f7a5a", h: SK.hat2, st: "short" as const, o: "trousers" as const, sk: CP.skin2 },
+      { x: 780, c: "#7a5a8e", h: SK.hat3, st: "bun" as const, o: "dress" as const, sk: CP.skin }];
+    body = (<g>
+      <SStage open={open} />
+      {cast.map((c, k) => {
+        const w = Math.min(1, Math.max(0, walk * 1.25 - k * 0.12));
+        const x = c.x + w * (790 + k * 50 - c.x);
+        const y = 1480 - w * 340;
+        const sc = 0.78 - w * 0.36;
+        return (<g key={k} opacity={1 - cease(f, dur - 16 + k * 3, dur - 6 + k * 2)}>
+          <CPerson x={x} y={y} s={sc} outfit={c.o} top={c.c} dress={c.c} hairStyle={c.st} skin={c.sk} arms="wave" seed={k + 2} />
+          <path d={`M${x - 30 * sc} ${y - 545 * sc} l${30 * sc} ${-100 * sc} l${30 * sc} ${100 * sc} z`} fill={c.h} filter="url(#tornS)" />
+        </g>);
+      }).reverse()}
+      <CMilo x={260} y={SFOOT + 40} s={S} tote={false} panic={0.6} talk={0.3 + 0.3 * Math.abs(Math.sin(f / 3))} />
+      <SDrill x={260 - 92 * S} y={SFOOT + 40 - 210 * S} r={-8} s={0.8} />
+    </g>);
+  } else {
+    // alone, both arms up, holding a whole flat that leans onto him; his scarf tail is screwed to it
+    const hit = Math.round(dur * 0.55);
+    const lean = cease(f, 4, hit);
+    const slip = cease(f, hit, hit + 6);
+    sfx.push(<Sfx key="p" name="punch" at={hit} vol={0.55} />);
+    zoom = 1 + 0.05 * cease(f, hit - 2, hit + 3) - 0.05 * cease(f, hit + 6, hit + 20);
+    const ang = -6 - 4 * lean - 4 * slip; // tips left, onto him
+    const MXW = 320, PVX = 800, PVY = SFOOT + 20;
+    const squash = 1 - 0.07 * slip;
+    const rot = (x: number, y: number) => { const r = ang * Math.PI / 180, dx = x - PVX, dy = y - PVY;
+      return [PVX + dx * Math.cos(r) - dy * Math.sin(r), PVY + dx * Math.sin(r) + dy * Math.cos(r)]; };
+    const [scx, scy] = rot(470, SFOOT - 300);
+    const neckX = MXW + 64 * S, neckY = SFOOT - (380 * S) * squash;
+    body = (<g>
+      <SStage open={1} lampX={150} />
+      {/* the flat: a tall canvas frame, pivoting on its bottom right corner */}
+      <g transform={`rotate(${ang} ${PVX} ${PVY})`} filter="url(#torn)">
+        <rect x={PVX - 420} y={PVY - 1200} width={420} height={1200} fill={SK.flat} />
+        <rect x={PVX - 420} y={PVY - 1200} width={420} height={26} fill={SK.flatDk} />
+        <rect x={PVX - 420} y={PVY - 620} width={420} height={22} fill={SK.flatDk} />
+        <rect x={PVX - 26} y={PVY - 1200} width={26} height={1200} fill={SK.flatDk} />
+      </g>
+      <g transform={`translate(0 ${SFOOT}) scale(1 ${squash}) translate(0 ${-SFOOT})`}>
+        <CMilo x={MXW} y={SFOOT} s={S} tote={false} panic={0.7 + 0.3 * slip} talk={0.25} />
+      </g>
+      {/* the scarf tail runs from his neck to a screw in the flat */}
+      <path d={`M${neckX} ${neckY + 20} Q${(neckX + scx) / 2} ${Math.max(neckY, scy) + 60} ${scx} ${scy}`} stroke={CP.mustard} strokeWidth={38} fill="none" strokeLinecap="round" filter="url(#tornS)" />
+      <circle cx={scx} cy={scy} r={11} fill={CP.ink} />
+      <circle cx={scx} cy={scy} r={4} fill="#cfd8dc" />
+      {/* both arms up, palms on the flat */}
+      <DArm sx={MXW - 70 * S} sy={SFOOT - 395 * S * squash} ang={6 - 6 * slip} c={CP.navy} len={215} />
+      <DArm sx={MXW + 70 * S} sy={SFOOT - 395 * S * squash} ang={34 - 6 * slip} c={CP.navy} len={200} />
+      {slip > 0.5 && [0, 1].map((k) => { const t = ((f + k * 12) % 24) / 24; return <ellipse key={k} cx={MXW - 80 - k * 22} cy={SFOOT - 560 * S + t * 60} rx={8} ry={12} fill="#9fc4d6" opacity={1 - t} filter="url(#tornS)" />; })}
+    </g>);
+  }
+  return (
+    <AbsoluteFill>
+      {sfx}
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        <g transform={`translate(540 1180) scale(${zoom}) translate(-540 -1180)`}>{body}</g>
+      </svg>
+      {s.beat === "hook" && <CHook lines={s.hook ?? [s.line]} red={s.red} y={250} size={100} />}
+    </AbsoluteFill>
+  );
+};
+
 export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
   applyLook(spec.look ?? "paper");
   const frame = useCurrentFrame();
@@ -9985,6 +10157,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "holiday" ? <HolidayScene s={sc} /> :
       sc.type === "juggle" ? <JuggleScene s={sc} /> :
       sc.type === "duel" ? <DuelScene s={sc} /> :
+      sc.type === "strike" ? <StrikeScene s={sc} /> :
       <EndScene s={sc} />;
   };
 
