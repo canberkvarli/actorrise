@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | Juggle | Duel | Strike | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | Juggle | Duel | Strike | FreezeS | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -10046,6 +10046,198 @@ const StrikeScene: React.FC<{ s: Strike }> = ({ s }) => {
   );
 };
 
+// ---------- freeze: one second before disaster, theatre edition, collage (2026-12-28, "One second before disaster, theatre edition.") ----------
+/** Freeze frame in the sixteen bars design, in the wings during a show (blue backstage light, a costume rack, the
+ *  pin rail with its fly ropes, a cue light on the wall, tall flats seen from the back). Each beat stops dead on a
+ *  punch: the picture freezes (Remotion Freeze), a white flash, the colour drains a little, a cream border.
+ *  "hook": Milo mid quick change in a green tunic, tugging the zip. "zip": close, the zip climbs, the teeth start
+ *  to split at his belly, freeze. "lean": he leans on a flat to breathe, the flat is not fixed and starts to tip,
+ *  freeze. "cue": mid sip of water, the cue light turns green, he spits and runs for the stage, his scarf tail is
+ *  caught in a fly rope, the flats go down behind him like dominoes, freeze. No words after the hook. */
+type FreezeS = { type: "freeze"; beat: "hook" | "zip" | "lean" | "cue"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  hook?: string[]; red?: number[]; at?: number };
+const FZ = { back: "#1b2232", backDk: "#141a27", blue: "#6f9bd8", floor: "#4a3d33", floorDk: "#382e26", rail: "#7a5a3a", railDk: "#5a4129",
+  rope: "#d8c9a6", flat: "#d8c8a4", flatDk: "#a88f64", tunic: "#3f7a52", tunicDk: "#2d5a3c", zip: "#c9ccd1", under: "#f3ead8",
+  cueBox: "#2a2a2e", red: "#e0412b", green: "#58d26b", warm: "#f6d49a", cup: "#f1eee6", water: "#9fc4d6",
+  rack: "#8e8e94", g1: "#b5532e", g2: "#7a5a8e", g3: "#e2a72a", g4: "#2d3e66" };
+const FFOOT = 1560;
+/** The wings: blue light, the costume rack (left), the pin rail with ropes (right), the cue light, the stage glow at the left edge. */
+const FWings: React.FC<{ cue?: number; stage?: number }> = ({ cue = 0, stage = 0.5 }) => {
+  const f = useCurrentFrame();
+  return (
+    <g>
+      <rect width={1080} height={1920} fill={FZ.back} />
+      <rect x={0} y={0} width={1080} height={260} fill={FZ.backDk} />
+      {/* blue running light from above */}
+      <path d="M540 120 L 200 1600 L 880 1600 z" fill={FZ.blue} opacity={0.08} />
+      {/* the stage, through the left edge: warm light spilling in */}
+      <path d="M-40 520 L 260 640 L 260 1600 L -40 1700 z" fill={FZ.warm} opacity={0.12 + 0.12 * stage} />
+      {/* costume rack, left */}
+      <g filter="url(#torn)">
+        <rect x={40} y={700} width={400} height={14} fill={FZ.rack} />
+        <rect x={50} y={700} width={12} height={620} fill={FZ.rack} />
+        <rect x={420} y={700} width={12} height={620} fill={FZ.rack} />
+        {[FZ.g1, FZ.g2, FZ.g3, FZ.g4, FZ.g1].map((c, k) => (
+          <path key={k} d={`M${90 + k * 70} 716 l-34 60 l10 300 l52 0 l10 -300 z`} fill={c} transform={`rotate(${Math.sin((f + k * 20) / 30) * 1.5} ${90 + k * 70} 716)`} />
+        ))}
+      </g>
+      {/* pin rail, right: a timber rail with pins, ropes running up out of frame */}
+      {[930, 965, 1000, 1035].map((x, k) => <rect key={k} x={x} y={-20} width={8} height={1060} fill={FZ.rope} opacity={0.9} filter="url(#tornS)" />)}
+      <g filter="url(#torn)">
+        <rect x={900} y={1020} width={170} height={36} fill={FZ.rail} />
+        <rect x={1040} y={500} width={34} height={820} fill={FZ.railDk} />
+      </g>
+      {[934, 969, 1004, 1039].map((x) => <rect key={x} x={x - 4} y={1000} width={14} height={80} rx={6} fill={FZ.railDk} filter="url(#tornS)" />)}
+      {/* the cue light on the wall: red, then green */}
+      <g filter="url(#tornS)">
+        <rect x={780} y={560} width={110} height={150} rx={12} fill={FZ.cueBox} />
+        <circle cx={835} cy={612} r={30} fill={cue > 0.5 ? "#3a1a16" : FZ.red} />
+        <circle cx={835} cy={668} r={22} fill={cue > 0.5 ? FZ.green : "#1c3320"} />
+      </g>
+      {cue > 0.5 && <circle cx={835} cy={668} r={70} fill={FZ.green} opacity={0.18} />}
+      {cue <= 0.5 && <circle cx={835} cy={612} r={70} fill={FZ.red} opacity={0.14} />}
+      <rect x={-30} y={1300} width={1140} height={700} fill={FZ.floor} filter="url(#torn)" />
+      <rect x={-30} y={1300} width={1140} height={22} fill={FZ.floorDk} />
+      {[1420, 1560, 1740].map((y) => <rect key={y} x={-30} y={y} width={1140} height={6} fill={FZ.floorDk} opacity={0.6} />)}
+    </g>
+  );
+};
+/** The green costume tunic over CMilo (Milo's own coordinates, with his idle bob). zip 0..1 = the pull from belly to
+ *  collar; split 0..1 = the teeth opening in a V at his belly. */
+const FTunic: React.FC<{ x: number; y: number; s: number; zip?: number; split?: number }> = ({ x, y, s, zip = 1, split = 0 }) => {
+  const f = useCurrentFrame();
+  const bob = Math.sin(f / 9) * 3;
+  const top = -404, bot = -190;
+  const py = bot - 20 - zip * (bot - 20 - (top + 24));
+  const gap = split * 34;
+  return (
+    <g transform={`translate(${x} ${y + bob}) scale(${s})`}>
+      <g filter="url(#torn)">
+        <rect x={-92} y={top} width={184} height={bot - top + 10} rx={30} fill={FZ.tunic} />
+        <rect x={-92} y={bot - 40} width={184} height={50} rx={16} fill={FZ.tunicDk} />
+        {/* the V where the teeth part: his cream undershirt shows */}
+        {gap > 1 && <path d={`M${-gap} ${bot + 6} L0 ${bot - 30 - split * 110} L${gap} ${bot + 6} z`} fill={FZ.under} />}
+        <rect x={42} y={-394} width={44} height={200} fill={CP.mustard} />
+      </g>
+      {/* the zip teeth down the middle, the pull on them */}
+      <rect x={-5} y={top + 20} width={10} height={bot - top - 40 - split * 100} fill={FZ.zip} />
+      <g filter="url(#tornS)">
+        <rect x={-14} y={py - 12} width={28} height={30} rx={5} fill={FZ.zip} />
+        <rect x={-6} y={py + 14} width={12} height={26} rx={4} fill="#9aa0a8" />
+      </g>
+    </g>
+  );
+};
+/** A flat seen from backstage: a raw canvas panel with a timber frame and a diagonal brace, standing on (x, y) = its bottom-left. */
+const FFlat: React.FC<{ x: number; y: number; w?: number; h?: number; ang?: number; px?: "left" | "right" }> = ({ x, y, w = 360, h = 1080, ang = 0, px = "left" }) => (
+  <g transform={`rotate(${ang} ${px === "left" ? x : x + w} ${y})`} filter="url(#torn)">
+    <rect x={x} y={y - h} width={w} height={h} fill={FZ.flat} />
+    <rect x={x} y={y - h} width={w} height={24} fill={FZ.flatDk} />
+    <rect x={x} y={y - 24} width={w} height={24} fill={FZ.flatDk} />
+    <rect x={x} y={y - h} width={24} height={h} fill={FZ.flatDk} />
+    <rect x={x + w - 24} y={y - h} width={24} height={h} fill={FZ.flatDk} />
+    <rect x={x} y={y - h / 2 - 10} width={w} height={20} fill={FZ.flatDk} />
+    <path d={`M${x + 24} ${y - 24} L${x + w - 24} ${y - h / 2 + 10} l0 22 L${x + 24} ${y - 2} z`} fill={FZ.flatDk} opacity={0.8} />
+  </g>
+);
+const FreezeScene: React.FC<{ s: FreezeS }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const dur = Math.max(1, Math.round(s.seconds * FPS));
+  const fz = s.beat === "hook" ? dur + 100 : Math.round(dur * (s.at ?? (s.beat === "cue" ? 0.7 : 0.6)));
+  const frozen = f >= fz;
+  const sfx: React.ReactNode[] = [];
+  if (s.beat !== "hook") sfx.push(<Sfx key="fz" name="punch" at={fz} vol={0.5} />);
+  const MS = 0.95;
+  let body: React.ReactNode = null;
+  let cam = { x: 540, y: 1100, k: 1 };
+  if (s.beat === "hook") {
+    // mid quick change: the tunic half zipped, he tugs the pull up and down
+    const MX = 560, HS = 1.3, HY = FFOOT + 160;
+    const tug = 0.45 + 0.12 * Math.sin(f / 3);
+    body = (<g>
+      <FWings />
+      <CMilo x={MX} y={HY} s={HS} tote={false} panic={0.35} />
+      <FTunic x={MX} y={HY} s={HS} zip={tug} />
+    </g>);
+  } else if (s.beat === "zip") {
+    // close on him: the pull climbs to the collar, the teeth below start to part
+    const MX = 540;
+    const zip = cease(f, 2, Math.round(fz * 0.75));
+    const split = cease(f, Math.round(fz * 0.55), fz);
+    cam = { x: 540, y: FFOOT - 330 * MS, k: 1.55 };
+    sfx.push(<Sfx key="z" name="whoosh" at={4} vol={0.14} />);
+    body = (<g>
+      <FWings />
+      <CMilo x={MX} y={FFOOT} s={MS} tote={false} panic={0.2 + 0.6 * split} talk={0} />
+      <FTunic x={MX} y={FFOOT} s={MS} zip={zip} split={split * 0.5} />
+      {/* both hands on the pull */}
+      <DArm sx={MX - 74 * MS} sy={FFOOT - 392 * MS} ang={146 - 10 * zip} c={FZ.tunic} len={112} />
+      <DArm sx={MX + 74 * MS} sy={FFOOT - 392 * MS} ang={-146 + 10 * zip} c={FZ.tunic} len={112} />
+    </g>);
+  } else if (s.beat === "lean") {
+    // a breath: he leans his shoulder on the flat's edge; it is not braced, it starts to tip away
+    const lean = cease(f, 3, Math.round(fz * 0.5));
+    const tip = cease(f, Math.round(fz * 0.45), fz + 4);
+    const FX = 560, ang = 7 * tip;
+    const MX = 430 + 40 * lean;
+    body = (<g>
+      <FWings />
+      <FFlat x={FX} y={1330} ang={ang} px="right" />
+      <g transform={`rotate(${10 * lean + 6 * tip} ${MX} ${FFOOT})`}>
+        <CMilo x={MX} y={FFOOT} s={MS} tote={false} panic={0.1 + 0.8 * tip} talk={0.3 * (1 - tip) * lean} />
+        <FTunic x={MX} y={FFOOT} s={MS} zip={1} />
+      </g>
+    </g>);
+  } else {
+    // mid sip; the cue light turns green; he spits, runs left for the stage; his scarf tail is caught in a fly
+    // rope on the right, it yanks, and the two flats behind him go down like dominoes
+    const go = Math.round(fz * 0.22);
+    const run = cease(f, go + 3, fz);
+    const yank = cease(f, Math.round(fz * 0.55), fz);
+    sfx.push(<Sfx key="c" name="pop" at={go} vol={0.32} />, <Sfx key="w" name="whoosh" at={go + 4} vol={0.22} />);
+    const MX = 580 - 250 * run, lift = 60 * run;
+    const cup = f < go + 2;
+    const sprayT = f - go;
+    const neckX = MX + 64 * MS, neckY = FFOOT - lift - 380 * MS;
+    body = (<g>
+      <FWings cue={f >= go ? 1 : 0} stage={0.5 + 0.5 * run} />
+      {/* two flats behind him, the second tipping into the first, both going down to the left */}
+      <FFlat x={420} y={1330} w={300} h={980} ang={-62 * yank} px="left" />
+      <FFlat x={700} y={1330} w={300} h={980} ang={-34 * cease(f, Math.round(fz * 0.45), fz)} px="left" />
+      {/* the scarf tail stretched back to a rope on the pin rail */}
+      {run > 0.05 && <path d={`M${neckX} ${neckY + 20} Q${(neckX + 969) / 2} ${Math.min(neckY, 900) - 40 * (1 - yank)} 969 ${900 - 60 * yank}`} stroke={CP.mustard} strokeWidth={36} fill="none" strokeLinecap="round" filter="url(#tornS)" />}
+      <g transform={`rotate(${-18 * run} ${MX} ${FFOOT - lift})`}>
+        <CMilo x={MX} y={FFOOT - lift} s={MS} tote={false} panic={cup ? 0.05 : 1} talk={cup ? 0 : 0.8} />
+        <FTunic x={MX} y={FFOOT - lift} s={MS} zip={1} />
+      </g>
+      {/* the paper cup at his mouth, then flying off behind him */}
+      {cup ? <g transform={`translate(${MX - 70} ${FFOOT - 470 * MS}) rotate(-20)`} filter="url(#tornS)"><path d="M-26 -40 h52 l-8 80 h-36 z" fill={FZ.cup} /></g>
+           : <g transform={`translate(${MX + 60 + sprayT * 14} ${FFOOT - 470 * MS - sprayT * 10 + sprayT * sprayT * 0.8}) rotate(${sprayT * 25})`} filter="url(#tornS)"><path d="M-26 -40 h52 l-8 80 h-36 z" fill={FZ.cup} /></g>}
+      {/* the spray of water from his mouth */}
+      {!cup && sprayT < 16 && [0, 1, 2, 3, 4].map((k) => <ellipse key={k} cx={MX - 30 - sprayT * (8 + k * 3)} cy={FFOOT - lift - 455 * MS + (k - 2) * 14 + sprayT * 1.5} rx={9} ry={7} fill={FZ.water} opacity={1 - sprayT / 16} filter="url(#tornS)" />)}
+    </g>);
+  }
+  // the stop: a white flash, the colour drains a little, a slight push in, a cream border
+  const flash = frozen ? Math.max(0, 1 - (f - fz) / 6) : 0;
+  const push = frozen ? 1 + 0.035 * cease(f, fz, fz + 3) : 1;
+  const k = cam.k * push;
+  return (
+    <AbsoluteFill>
+      {sfx}
+      <AbsoluteFill style={{ filter: frozen ? "saturate(0.55) contrast(1.08)" : undefined }}>
+        <Freeze frame={Math.min(fz, dur)} active={(fr: number) => fr >= fz}>
+          <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+            <g transform={`translate(540 ${cam.k > 1 ? 1050 : cam.y}) scale(${k}) translate(${-cam.x} ${-cam.y})`}>{body}</g>
+          </svg>
+        </Freeze>
+      </AbsoluteFill>
+      {frozen && <AbsoluteFill style={{ border: "22px solid #f3ead8", boxSizing: "border-box" }} />}
+      {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: 0.7 * flash }} />}
+      {s.beat === "hook" && <CHook lines={s.hook ?? [s.line]} red={s.red} y={250} size={96} />}
+    </AbsoluteFill>
+  );
+};
+
 export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
   applyLook(spec.look ?? "paper");
   const frame = useCurrentFrame();
@@ -10158,6 +10350,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "juggle" ? <JuggleScene s={sc} /> :
       sc.type === "duel" ? <DuelScene s={sc} /> :
       sc.type === "strike" ? <StrikeScene s={sc} /> :
+      sc.type === "freeze" ? <FreezeScene s={sc} /> :
       <EndScene s={sc} />;
   };
 
