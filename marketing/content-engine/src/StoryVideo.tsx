@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | Juggle | Duel | Strike | FreezeS | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | Juggle | Duel | Strike | FreezeS | Resolve | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -10046,6 +10046,210 @@ const StrikeScene: React.FC<{ s: Strike }> = ({ s }) => {
   );
 };
 
+// ---------- resolve: my resolution, learn one new monologue, collage (2026-12-29, "My resolution: learn one new monologue.") ----------
+/** Stages of a resolution in the sixteen bars design, Milo's room in winter (a snowy window, a paper wall calendar
+ *  with a blank grid, no words, a desk, a door on the right). "hook": Milo behind the desk, a fresh play on it, a
+ *  pencil held high, very sure of himself. "jan1": closer, the play opens and the pencil scribbles. "jan15": the
+ *  play is folded under the wobbly desk leg holding it up, half the calendar crossed out, Milo squints at one page.
+ *  "feb": an audition notice slides under the door, the calendar sheds its pages one by one onto him until he is
+ *  buried to the scarf, then the whole calendar drops on his head. No words after the hook. */
+type Resolve = { type: "resolve"; beat: "hook" | "jan1" | "jan15" | "feb"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  hook?: string[]; red?: number[] };
+const RZ = { wall: "#2f5d63", wallDk: "#264e54", floor: "#8a5a3a", floorDk: "#6d4529", desk: "#b07444", deskDk: "#7f4c2a",
+  win: "#1f3550", snow: "#f4f1e8", frame: "#f3ead8", cal: "#fbf7ee", grid: "#cbbfa9", door: "#c9b08a", doorDk: "#a48a62",
+  play: "#f3ead8", playDk: "#d9cbb0", pencil: "#e2a72a", lead: "#2b2b2b", mug: "#c8361b" };
+const RFOOT = 1500;
+/** A paper wall calendar: a red binding strip and a cream page with a blank grid; crossed = how many days have a red X. */
+const RCal: React.FC<{ x: number; y: number; w?: number; h?: number; crossed?: number; ring?: boolean; r?: number }> = ({ x, y, w = 280, h = 320, crossed = 0, ring = false, r = 0 }) => {
+  const cw = (w - 40) / 7, ch = (h - 90) / 5;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${r} ${w / 2} 0)`} filter="url(#tornS)">
+      <rect x={0} y={0} width={w} height={h} fill={RZ.cal} />
+      <rect x={0} y={0} width={w} height={60} fill={CP.red} />
+      {[0.25, 0.5, 0.75].map((t) => <circle key={t} cx={w * t} cy={6} r={9} fill={CP.ink} />)}
+      {Array.from({ length: 35 }).map((_, k) => {
+        const cx = 20 + (k % 7) * cw, cy = 75 + Math.floor(k / 7) * ch;
+        return (<g key={k}>
+          <rect x={cx + 3} y={cy + 3} width={cw - 6} height={ch - 6} fill={RZ.grid} opacity={0.55} />
+          {k < crossed && <path d={`M${cx + 6} ${cy + 6} L${cx + cw - 6} ${cy + ch - 6} M${cx + cw - 6} ${cy + 6} L${cx + 6} ${cy + ch - 6}`} stroke={CP.red} strokeWidth={5} strokeLinecap="round" />}
+        </g>);
+      })}
+      {ring && <ellipse cx={20 + cw / 2} cy={75 + ch / 2} rx={cw * 0.62} ry={ch * 0.62} fill="none" stroke={CP.red} strokeWidth={6} />}
+    </g>
+  );
+};
+/** The room: a teal wall, a snowy window, a door (right), a wooden floor; cal = draw the wall calendar too. */
+const RRoom: React.FC<{ crossed?: number; ring?: boolean; cal?: boolean }> = ({ crossed = 0, ring = false, cal = true }) => {
+  const f = useCurrentFrame();
+  return (
+    <g>
+      <rect width={1080} height={1920} fill={RZ.wall} />
+      {[160, 420, 680, 940].map((x) => <rect key={x} x={x} y={0} width={10} height={1340} fill={RZ.wallDk} opacity={0.6} />)}
+      {/* the window, snow falling */}
+      <g filter="url(#torn)">
+        <rect x={590} y={700} width={280} height={290} fill={RZ.frame} />
+        <rect x={610} y={720} width={240} height={250} fill={RZ.win} />
+      </g>
+      {Array.from({ length: 12 }).map((_, k) => {
+        const yy = 720 + ((f * (2 + (k % 3)) + k * 47) % 250);
+        return <circle key={k} cx={620 + ((k * 61) % 220)} cy={yy} r={4 + (k % 2) * 2} fill={RZ.snow} opacity={0.9} />;
+      })}
+      <rect x={720} y={720} width={10} height={250} fill={RZ.frame} />
+      <rect x={610} y={840} width={240} height={10} fill={RZ.frame} />
+      {/* the door, right, with a gap at the bottom */}
+      <g filter="url(#torn)">
+        <rect x={900} y={760} width={200} height={575} fill={RZ.door} />
+        <rect x={925} y={790} width={150} height={220} fill={RZ.doorDk} opacity={0.5} />
+        <rect x={925} y={1050} width={150} height={240} fill={RZ.doorDk} opacity={0.5} />
+        <circle cx={925} cy={1060} r={12} fill={CP.mustard} />
+      </g>
+      <rect x={-20} y={1330} width={1120} height={20} fill={RZ.floorDk} />
+      <rect x={-30} y={1340} width={1140} height={640} fill={RZ.floor} filter="url(#torn)" />
+      {[1450, 1590, 1760].map((y) => <rect key={y} x={-30} y={y} width={1140} height={6} fill={RZ.floorDk} opacity={0.6} />)}
+      {cal && <RCal x={80} y={700} crossed={crossed} ring={ring} />}
+    </g>
+  );
+};
+/** The desk; wedge = the play folded under the front right leg, tilt in degrees. */
+const RDesk: React.FC<{ tilt?: number; wedge?: boolean; children?: React.ReactNode }> = ({ tilt = 0, wedge = false, children }) => (
+  <g transform={`rotate(${tilt} 200 1640)`}>
+    <g filter="url(#torn)">
+      <rect x={180} y={1290} width={34} height={350} fill={RZ.deskDk} />
+      <rect x={740} y={1290} width={34} height={wedge ? 255 : 350} fill={RZ.deskDk} />
+      <rect x={140} y={1250} width={680} height={50} fill={RZ.desk} />
+      <rect x={140} y={1292} width={680} height={14} fill={RZ.deskDk} />
+    </g>
+    {wedge && <g filter="url(#tornS)">
+      <path d="M690 1545 L830 1548 L836 1642 L684 1640 z" fill={RZ.play} />
+      <rect x={684} y={1545} width={150} height={12} fill={CP.red} />
+      {[1570, 1590, 1610, 1628].map((y) => <path key={y} d={`M690 ${y} L830 ${y + 2}`} stroke={RZ.playDk} strokeWidth={5} />)}
+    </g>}
+    {children}
+  </g>
+);
+/** A pencil, (0, 0) is where the hand holds it, pointing up at r = 0. */
+const RPencil: React.FC<{ r?: number }> = ({ r = 0 }) => (
+  <g transform={`rotate(${r})`} filter="url(#tornS)">
+    <rect x={-9} y={-110} width={18} height={130} fill={RZ.pencil} />
+    <path d="M-9 -110 L0 -140 L9 -110 z" fill={RZ.playDk} />
+    <path d="M-3 -130 L0 -140 L3 -130 z" fill={RZ.lead} />
+    <rect x={-9} y={20} width={18} height={16} fill={CP.pink} />
+  </g>
+);
+/** The play, a cream booklet lying on the desk; open 0..1 folds the cover back. */
+const RPlay: React.FC<{ x: number; y: number; open?: number; scrib?: number }> = ({ x, y, open = 0, scrib = 0 }) => (
+  <g transform={`translate(${x} ${y})`} filter="url(#tornS)">
+    {open > 0 && <rect x={-150 * open} y={-36} width={150 * open} height={40} fill={RZ.play} />}
+    <rect x={0} y={-36} width={150} height={40} fill={RZ.play} />
+    <rect x={0} y={-36} width={150} height={6} fill={open > 0.5 ? RZ.play : CP.red} />
+    {open > 0.5 && [0, 1, 2].map((k) => <rect key={k} x={16} y={-28 + k * 10} width={100 - k * 20} height={4} fill={RZ.playDk} />)}
+    {scrib > 0 && <path d={`M${20} ${-6} ${Array.from({ length: Math.round(scrib * 10) }).map((_, k) => `l12 ${k % 2 ? -8 : 8}`).join(" ")}`} stroke={RZ.lead} strokeWidth={3} fill="none" />}
+  </g>
+);
+const ResolveScene: React.FC<{ s: Resolve }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const dur = Math.max(1, Math.round(s.seconds * FPS));
+  const sfx: React.ReactNode[] = [];
+  let zoom = 1, zx = 540, zy = 1180;
+  const MX = 470, S = 0.95;
+  let body: React.ReactNode = null;
+  if (s.beat === "hook" || s.beat === "jan1") {
+    const jan1 = s.beat === "jan1";
+    if (jan1) { zoom = 1.18; zy = 1250; }
+    const open = jan1 ? cease(f, 4, 14) : 0;
+    const scrib = jan1 ? cease(f, 16, dur - 4) : 0;
+    const raise = jan1 ? 0 : cease(f, 2, 12);
+    const spark = cease(f, 8, 14) - cease(f, 18, 26);
+    if (!jan1) sfx.push(<Sfx key="p" name="pop" at={10} vol={0.24} />);
+    else sfx.push(<Sfx key="p" name="pop" at={6} vol={0.22} />);
+    const wig = jan1 ? 22 * Math.sin(f / 1.6) * (scrib > 0 && scrib < 1 ? 1 : 0) : 0;
+    body = (<g>
+      <RRoom ring />
+      <CMilo x={MX} y={RFOOT} s={S} tote={false} panic={0} talk={jan1 ? 0.2 + 0.2 * Math.abs(Math.sin(f / 3)) : 0} />
+      {/* the pencil arm: held high in the hook, writing on the play on January 1st */}
+      {jan1
+        ? <DArm sx={MX + 70 * S} sy={RFOOT - 395 * S} ang={150 + wig * 0.15} c={CP.navy} len={150}><RPencil r={160} /></DArm>
+        : <DArm sx={MX + 70 * S} sy={RFOOT - 395 * S} ang={-10 + 30 * (1 - raise)} c={CP.navy} len={200}><RPencil r={-12} /></DArm>}
+      <RDesk>
+        <RPlay x={jan1 ? 520 : 470} y={1252} open={open} scrib={scrib} />
+        <g filter="url(#tornS)"><rect x={250} y={1180} width={70} height={74} rx={8} fill={RZ.mug} /><path d="M320 1196 q34 0 34 22 q0 22 -34 22" stroke={RZ.mug} strokeWidth={12} fill="none" /></g>
+      </RDesk>
+      {spark > 0.01 && <g transform={`translate(${jan1 ? 600 : 545} ${1180}) scale(${spark})`} filter="url(#tornS)">
+        <path d="M0 -40 L10 -10 L40 0 L10 10 L0 40 L-10 10 L-40 0 L-10 -10 z" fill={CP.mustard} />
+      </g>}
+    </g>);
+  } else if (s.beat === "jan15") {
+    // the desk rocks, then settles on the play folded under its leg; Milo squints at one page
+    const settle = cease(f, 10, 18);
+    const tilt = (1 - settle) * 2.2 * Math.sin(f / 2.2);
+    sfx.push(<Sfx key="p" name="pop" at={16} vol={0.26} />);
+    zoom = 1 + 0.04 * cease(f, 14, 18) - 0.04 * cease(f, 20, 32);
+    body = (<g>
+      <RRoom crossed={15} />
+      <CMilo x={MX} y={RFOOT} s={S} tote={false} panic={0.35} talk={0.15 + 0.2 * Math.abs(Math.sin(f / 3))} />
+      <DArm sx={MX + 70 * S} sy={RFOOT - 395 * S} ang={38} c={CP.navy} len={150}>
+        <g filter="url(#tornS)" transform="rotate(-6)"><rect x={-70} y={-150} width={140} height={180} fill={RZ.play} />
+          <rect x={-50} y={-126} width={100} height={8} fill={RZ.lead} />
+          {[0, 1, 2, 3, 4].map((k) => <rect key={k} x={-50} y={-100 + k * 22} width={100 - (k % 2) * 30} height={5} fill={RZ.playDk} />)}</g>
+      </DArm>
+      <RDesk tilt={tilt} wedge>
+        <g filter="url(#tornS)"><rect x={250} y={1180} width={70} height={74} rx={8} fill={RZ.mug} /><path d="M320 1196 q34 0 34 22 q0 22 -34 22" stroke={RZ.mug} strokeWidth={12} fill="none" /></g>
+        <RPencil r={84} />
+      </RDesk>
+    </g>);
+  } else {
+    // February: the notice slides under the door; the calendar sheds its pages onto him; then it drops on his head
+    const MXF = 560;
+    const slide = cease(f, 2, 14);
+    const t0 = Math.round(dur * 0.28), hit = Math.round(dur * 0.78);
+    const N = 13;
+    sfx.push(<Sfx key="n" name="pop" at={12} vol={0.24} />, <Sfx key="w" name="whoosh" at={t0} vol={0.2} />, <Sfx key="h" name="punch" at={hit + 6} vol={0.55} />);
+    const calDrop = cease(f, hit, hit + 7);
+    zoom = 1 + 0.06 * cease(f, hit + 4, hit + 8) - 0.06 * cease(f, hit + 10, hit + 24);
+    const slot = (k: number) => ({ x: MXF - 180 + ((k * 53) % 90) - 45, y: RFOOT - 70 - k * 22, r: ((k * 7) % 15) - 7 });
+    const pages: React.ReactNode[] = [];
+    let landed = 0;
+    for (let k = 0; k < N; k++) {
+      const tk = t0 + Math.round((k * (hit - t0)) / N);
+      const p = cease(f, tk, tk + 9);
+      if (p <= 0) continue;
+      if (p >= 1) landed++;
+      const sl = slot(k);
+      const x = 120 + (sl.x - 120) * p, y = 780 + (sl.y - 780) * p - Math.sin(p * Math.PI) * 120;
+      const rr = sl.r + (1 - p) * (k % 2 ? 160 : -160);
+      pages.push(<g key={k} transform={`translate(${x} ${y}) rotate(${rr} 180 50)`} filter="url(#tornS)">
+        <rect x={0} y={0} width={360} height={100} fill={RZ.cal} />
+        {[0, 1, 2, 3, 4, 5].map((c) => <rect key={c} x={18 + c * 56} y={20} width={44} height={60} fill={RZ.grid} opacity={0.55} />)}
+      </g>);
+    }
+    const panic = 0.3 + 0.4 * slide + 0.3 * (landed / N);
+    body = (<g>
+      <RRoom cal={false} />
+      <CMilo x={MXF} y={RFOOT} s={S} tote={false} panic={panic} talk={0.2 + 0.25 * Math.abs(Math.sin(f / 3))} />
+      {/* the notice: white paper, a red star, grey lines, slides from under the door to his feet */}
+      <g transform={`translate(${940 - slide * 360} ${1330 + slide * 150}) rotate(${-8 + slide * 14})`} filter="url(#tornS)" opacity={f < 2 ? 0 : 1}>
+        <rect x={-90} y={-60} width={180} height={120} fill={CP.white} />
+        <path d="M-60 -38 l8 18 l20 2 l-15 13 l5 20 l-18 -11 l-18 11 l5 -20 l-15 -13 l20 -2 z" fill={CP.red} />
+        {[0, 1, 2].map((k) => <rect key={k} x={-10} y={-34 + k * 22} width={80 - k * 16} height={8} fill={RZ.grid} />)}
+      </g>
+      {pages}
+      {/* the calendar itself, which comes off the wall last and lands on his head */}
+      <g transform={`translate(${(MXF - 220) * calDrop} ${(RFOOT - 575 * S - 290 - 700) * calDrop})`}>
+        <RCal x={80} y={700} crossed={31} r={calDrop * 12} />
+      </g>
+    </g>);
+  }
+  return (
+    <AbsoluteFill>
+      {sfx}
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        <g transform={`translate(${zx} ${zy}) scale(${zoom}) translate(${-zx} ${-zy})`}>{body}</g>
+      </svg>
+      {s.beat === "hook" && <CHook lines={s.hook ?? [s.line]} red={s.red} y={250} size={100} />}
+    </AbsoluteFill>
+  );
+};
+
 // ---------- freeze: one second before disaster, theatre edition, collage (2026-12-28, "One second before disaster, theatre edition.") ----------
 /** Freeze frame in the sixteen bars design, in the wings during a show (blue backstage light, a costume rack, the
  *  pin rail with its fly ropes, a cue light on the wall, tall flats seen from the back). Each beat stops dead on a
@@ -10351,6 +10555,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "duel" ? <DuelScene s={sc} /> :
       sc.type === "strike" ? <StrikeScene s={sc} /> :
       sc.type === "freeze" ? <FreezeScene s={sc} /> :
+      sc.type === "resolve" ? <ResolveScene s={sc} /> :
       <EndScene s={sc} />;
   };
 

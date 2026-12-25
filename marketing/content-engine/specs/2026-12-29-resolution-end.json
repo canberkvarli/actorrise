@@ -1,0 +1,86 @@
+{
+  "id": "2026-12-29-resolution-end",
+  "look": "collage",
+  "cut": "hard",
+  "music": {
+    "style": "beat",
+    "volume": 0.2
+  },
+  "voice": {
+    "volume": 1,
+    "lines": [
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "say": "[warmly] That's Ghost Light. Built by a working actor.",
+        "at": 0.0,
+        "sub": false,
+        "dur": 3.022,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.12,
+            "e": 0.342
+          },
+          {
+            "w": "Ghost",
+            "s": 0.342,
+            "e": 0.692
+          },
+          {
+            "w": "Light.",
+            "s": 0.692,
+            "e": 1.192
+          },
+          {
+            "w": "Built",
+            "s": 1.192,
+            "e": 1.467
+          },
+          {
+            "w": "by",
+            "s": 1.467,
+            "e": 1.642
+          },
+          {
+            "w": "a",
+            "s": 1.642,
+            "e": 1.742
+          },
+          {
+            "w": "working",
+            "s": 1.742,
+            "e": 2.117
+          },
+          {
+            "w": "actor.",
+            "s": 2.117,
+            "e": 2.942
+          }
+        ],
+        "audio": "voice/2026-12-29-resolution-end/end.mp3"
+      }
+    ]
+  },
+  "beats": [
+    {
+      "kind": "end",
+      "seconds": 2.8,
+      "brand": "Ghost Light",
+      "line": "Built by a working actor.",
+      "action": "Free on the App Store",
+      "bg": "ink",
+      "store": true,
+      "snap": true,
+      "sfx": [],
+      "beats": [
+        0,
+        0.55,
+        1.1
+      ]
+    }
+  ],
+  "source": {
+    "part_of": "2026-12-29-resolution",
+    "why": "the sharp Ghost Light card, joined after the story with scripts/join.sh"
+  }
+}

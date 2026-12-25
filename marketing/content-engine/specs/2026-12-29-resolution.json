@@ -1,0 +1,438 @@
+{
+  "id": "2026-12-29-resolution",
+  "look": "collage",
+  "music": {
+    "style": "beat",
+    "volume": 0.2,
+    "drop": 4
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "My resolution: learn one new monologue.",
+        "voice": "narrator",
+        "at": 0.3,
+        "words": [
+          {
+            "w": "My",
+            "s": 0.0,
+            "e": 0.116
+          },
+          {
+            "w": "resolution:",
+            "s": 0.116,
+            "e": 1.016
+          },
+          {
+            "w": "learn",
+            "s": 1.016,
+            "e": 1.303
+          },
+          {
+            "w": "one",
+            "s": 1.303,
+            "e": 1.591
+          },
+          {
+            "w": "new",
+            "s": 1.591,
+            "e": 1.791
+          },
+          {
+            "w": "monologue.",
+            "s": 1.791,
+            "e": 2.741
+          }
+        ],
+        "dur": 2.821
+      },
+      {
+        "text": "January first. Fresh play. Sharp pencil. This is the year.",
+        "voice": "narrator",
+        "at": 3.541,
+        "words": [
+          {
+            "w": "January",
+            "s": 0.0,
+            "e": 0.405
+          },
+          {
+            "w": "first.",
+            "s": 0.405,
+            "e": 1.067
+          },
+          {
+            "w": "Fresh",
+            "s": 1.067,
+            "e": 1.342
+          },
+          {
+            "w": "play.",
+            "s": 1.342,
+            "e": 1.805
+          },
+          {
+            "w": "Sharp",
+            "s": 1.805,
+            "e": 2.117
+          },
+          {
+            "w": "pencil.",
+            "s": 2.117,
+            "e": 2.742
+          },
+          {
+            "w": "This",
+            "s": 2.742,
+            "e": 2.967
+          },
+          {
+            "w": "is",
+            "s": 2.967,
+            "e": 3.117
+          },
+          {
+            "w": "the",
+            "s": 3.117,
+            "e": 3.254
+          },
+          {
+            "w": "year.",
+            "s": 3.254,
+            "e": 4.017
+          }
+        ],
+        "dur": 4.097
+      },
+      {
+        "text": "Mid January. I know the first line. Very well.",
+        "voice": "narrator",
+        "at": 7.978,
+        "words": [
+          {
+            "w": "Mid",
+            "s": 0.0,
+            "e": 0.198
+          },
+          {
+            "w": "January.",
+            "s": 0.198,
+            "e": 0.961
+          },
+          {
+            "w": "I",
+            "s": 0.961,
+            "e": 1.086
+          },
+          {
+            "w": "know",
+            "s": 1.086,
+            "e": 1.248
+          },
+          {
+            "w": "the",
+            "s": 1.248,
+            "e": 1.348
+          },
+          {
+            "w": "first",
+            "s": 1.348,
+            "e": 1.686
+          },
+          {
+            "w": "line.",
+            "s": 1.686,
+            "e": 2.186
+          },
+          {
+            "w": "Very",
+            "s": 2.186,
+            "e": 2.461
+          },
+          {
+            "w": "well.",
+            "s": 2.461,
+            "e": 3.161
+          }
+        ],
+        "dur": 3.241
+      },
+      {
+        "text": "February. They want something new. And the calendar wins.",
+        "voice": "narrator",
+        "at": 11.619,
+        "words": [
+          {
+            "w": "February.",
+            "s": 0.001,
+            "e": 0.438
+          },
+          {
+            "w": "They",
+            "s": 0.438,
+            "e": 0.601
+          },
+          {
+            "w": "want",
+            "s": 0.601,
+            "e": 0.801
+          },
+          {
+            "w": "something",
+            "s": 0.801,
+            "e": 1.201
+          },
+          {
+            "w": "new.",
+            "s": 1.201,
+            "e": 1.751
+          },
+          {
+            "w": "And",
+            "s": 1.751,
+            "e": 1.888
+          },
+          {
+            "w": "the",
+            "s": 1.888,
+            "e": 1.976
+          },
+          {
+            "w": "calendar",
+            "s": 1.976,
+            "e": 2.439
+          },
+          {
+            "w": "wins.",
+            "s": 2.439,
+            "e": 3.301
+          }
+        ],
+        "dur": 3.381
+      },
+      {
+        "text": "So now Ghost Light gives me one speech a night. A few lines at a time.",
+        "voice": "narrator",
+        "at": 15.5,
+        "words": [
+          {
+            "w": "So",
+            "s": 0.005,
+            "e": 0.155
+          },
+          {
+            "w": "now",
+            "s": 0.155,
+            "e": 0.33
+          },
+          {
+            "w": "Ghost",
+            "s": 0.33,
+            "e": 0.68
+          },
+          {
+            "w": "Light",
+            "s": 0.68,
+            "e": 1.03
+          },
+          {
+            "w": "gives",
+            "s": 1.03,
+            "e": 1.243
+          },
+          {
+            "w": "me",
+            "s": 1.243,
+            "e": 1.38
+          },
+          {
+            "w": "one",
+            "s": 1.38,
+            "e": 1.617
+          },
+          {
+            "w": "speech",
+            "s": 1.617,
+            "e": 2.017
+          },
+          {
+            "w": "a",
+            "s": 2.017,
+            "e": 2.105
+          },
+          {
+            "w": "night.",
+            "s": 2.105,
+            "e": 2.755
+          },
+          {
+            "w": "A",
+            "s": 2.755,
+            "e": 2.855
+          },
+          {
+            "w": "few",
+            "s": 2.855,
+            "e": 3.055
+          },
+          {
+            "w": "lines",
+            "s": 3.055,
+            "e": 3.392
+          },
+          {
+            "w": "at",
+            "s": 3.392,
+            "e": 3.468
+          },
+          {
+            "w": "a",
+            "s": 3.468,
+            "e": 3.555
+          },
+          {
+            "w": "time.",
+            "s": 3.555,
+            "e": 4.355
+          }
+        ],
+        "dur": 4.435
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "voice": "narrator",
+        "at": 20.385,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.222
+          },
+          {
+            "w": "Ghost",
+            "s": 0.222,
+            "e": 0.572
+          },
+          {
+            "w": "Light.",
+            "s": 0.572,
+            "e": 1.072
+          },
+          {
+            "w": "Built",
+            "s": 1.072,
+            "e": 1.347
+          },
+          {
+            "w": "by",
+            "s": 1.347,
+            "e": 1.522
+          },
+          {
+            "w": "a",
+            "s": 1.522,
+            "e": 1.622
+          },
+          {
+            "w": "working",
+            "s": 1.622,
+            "e": 1.997
+          },
+          {
+            "w": "actor.",
+            "s": 1.997,
+            "e": 2.822
+          }
+        ],
+        "dur": 2.902
+      }
+    ],
+    "pauses": [
+      0.42,
+      0.34,
+      0.4,
+      0.5
+    ],
+    "takes": [
+      {
+        "audio": "voice/2026-12-29-resolution/take00.mp3",
+        "at": 0.0,
+        "voice": "narrator"
+      }
+    ],
+    "take_at": 0.3,
+    "speed": 1.2,
+    "lines_voiced": true
+  },
+  "scenes": [
+    {
+      "type": "resolve",
+      "beat": "hook",
+      "seconds": 3.441,
+      "line": "My resolution: learn one new monologue.",
+      "hook": [
+        "My resolution:",
+        "learn one new",
+        "monologue."
+      ],
+      "red": [
+        0
+      ]
+    },
+    {
+      "type": "resolve",
+      "beat": "jan1",
+      "seconds": 4.437,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "resolve",
+      "beat": "jan15",
+      "seconds": 3.641,
+      "line": "",
+      "in": "whip"
+    },
+    {
+      "type": "resolve",
+      "beat": "feb",
+      "seconds": 3.881,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "screens",
+      "seconds": 4.985,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2026-12-29-resolution/home.png",
+          "at": 0,
+          "tap": {
+            "x": 0.163,
+            "y": 0.65,
+            "at": 50
+          }
+        },
+        {
+          "src": "story/2026-12-29-resolution/open.png",
+          "at": 66,
+          "fade": true
+        }
+      ]
+    }
+  ],
+  "source": {
+    "plan": "Callboard row 2026-12-29 (stages, backstage, inbox i126, sixteen bars design, collage), the earliest planned row dated today or later on 2026-12-25 Istanbul (12-25 to 12-28 were already made by earlier runs).",
+    "app": "real Ghost Light screens reused from the 2026-11-28 web preview capture (demo account): Tonight's speech card on the Search tab, tap Read it, the piece opens (Van, What Happened to the Dollar, Sam Graber; text blurred in the capture, only the title shows). Same capture as 2026-12-27; it is the only Tonight's speech capture in the repo.",
+    "voice": "Kokoro bm_george via scripts/voice.py, each line read whole, AI voice"
+  },
+  "captions": {
+    "tiktok": "(see Buffer draft 6b2e15221190b2fe847c082d)",
+    "instagram": "(see Buffer draft 6b2e15233b7750b7ea72d6a1)",
+    "youtube_title": "My resolution: learn one new monologue."
+  },
+  "cover_ms": 600
+}
