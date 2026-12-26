@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | Juggle | Duel | Strike | FreezeS | Resolve | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | Juggle | Duel | Strike | FreezeS | Resolve | Blank | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -10250,6 +10250,185 @@ const ResolveScene: React.FC<{ s: Resolve }> = ({ s }) => {
   );
 };
 
+// ---------- blank: the only line I know is the first one, collage (2026-12-30, "The only line I know is the first one.") ----------
+/** Three beats in the sixteen bars design, a paper audition room (a plum wall, a hanging lamp, a red tape X on the
+ *  wood floor, the casting director behind a long table with a paper cup and a stack of headshots, pen in hand).
+ *  "hook": Milo on his X, chin up, ready. "first": he nails the first line with a big flourish, the casting director
+ *  nods and writes, a mustard spark. "second": the second line is gone: his mouth stays open, the room dims, her pen
+ *  stops in mid air and she looks up, a slow push in, a drop of sweat. "walls": he says the first line again, louder,
+ *  and the walls (two giant script pages) fold in on him like a closing book until only his scarf sticks out of the
+ *  seam, waggling. No words after the hook. */
+type Blank = { type: "blank"; beat: "hook" | "first" | "second" | "walls"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  hook?: string[]; red?: number[] };
+const BZ = { wall: "#5e4558", wallDk: "#4d3848", floor: "#9a6a44", floorDk: "#7a5032", table: "#3b2f2a", tableDk: "#2a211d",
+  cup: "#fbf7ee", shot: "#e9e2d2", lamp: "#f6d49a", cord: "#2a211d", page: "#f6f0e2", pageDk: "#d8ccb4", rule: "#c9bca2",
+  cd: "#2f6f6a", sweat: "#9fc4d6" };
+const BFOOT = 1500;
+/** The room: wall panels, a hanging lamp (dim 0..1 darkens its glow), the floor, the red tape X under Milo at tx. */
+const BRoom: React.FC<{ dim?: number; tx?: number }> = ({ dim = 0, tx = 380 }) => {
+  const f = useCurrentFrame();
+  const sway = Math.sin(f / 22) * 1.2;
+  return (
+    <g>
+      <rect width={1080} height={1920} fill={BZ.wall} />
+      {[120, 380, 640, 900].map((x) => <rect key={x} x={x} y={640} width={200} height={600} fill={BZ.wallDk} opacity={0.55} filter="url(#torn)" />)}
+      <rect x={-20} y={1220} width={1120} height={22} fill={BZ.wallDk} />
+      <rect x={-30} y={1236} width={1140} height={760} fill={BZ.floor} filter="url(#torn)" />
+      {[1330, 1450, 1610, 1800].map((y) => <rect key={y} x={-30} y={y} width={1140} height={6} fill={BZ.floorDk} opacity={0.6} />)}
+      {/* the lamp, hanging into frame below the hook card */}
+      <g transform={`rotate(${sway} 540 600)`}>
+        <rect x={536} y={600} width={8} height={130} fill={BZ.cord} />
+        <path d="M470 760 L540 718 L610 760 z" fill={BZ.cord} filter="url(#tornS)" />
+        <ellipse cx={540} cy={764} rx={30} ry={14} fill={BZ.lamp} opacity={1 - 0.6 * dim} />
+      </g>
+      <path d="M540 770 L180 1500 L900 1500 z" fill={BZ.lamp} opacity={0.1 * (1 - dim)} />
+      {/* the red tape X */}
+      <g filter="url(#tornS)" opacity={0.95}>
+        <rect x={tx - 70} y={BFOOT + 4} width={140} height={18} fill={CP.red} transform={`rotate(14 ${tx} ${BFOOT + 13})`} />
+        <rect x={tx - 70} y={BFOOT + 4} width={140} height={18} fill={CP.red} transform={`rotate(-14 ${tx} ${BFOOT + 13})`} />
+      </g>
+    </g>
+  );
+};
+/** The casting director behind her table; pen: "write" (wiggling on the pad) or "stop" (frozen in mid air, she looks up). */
+const BCasting: React.FC<{ pen: "write" | "stop"; nod?: number; stop?: number }> = ({ pen, nod = 0, stop = 0 }) => {
+  const f = useCurrentFrame();
+  const CX = 850, CY = 1440, CS = 0.76;
+  const wig = pen === "write" ? 10 * Math.sin(f / 1.7) : 0;
+  const ang = pen === "write" ? -152 + wig : -152 + 60 * stop;
+  const len = pen === "write" ? 92 : 92 + 30 * stop;
+  const bow = pen === "write" ? 3 + 3 * Math.abs(Math.sin(f / 6)) * nod : -4 * stop;
+  return (
+    <g transform="translate(-90 0)">
+      <g transform={`rotate(${bow} ${CX} ${CY - 200})`}>
+        <CPerson x={CX} y={CY} s={CS} outfit="trousers" top={BZ.cd} hairStyle="bun" hair={CP.hair} skin={CP.skin2} arms="down" seed={4} />
+        {/* glasses */}
+        <g transform={`translate(${CX} ${CY - 498 * CS})`}>
+          <circle cx={-22} cy={0} r={17} fill="none" stroke={CP.ink} strokeWidth={5} />
+          <circle cx={22} cy={0} r={17} fill="none" stroke={CP.ink} strokeWidth={5} />
+          <rect x={-6} y={-3} width={12} height={5} fill={CP.ink} />
+        </g>
+      </g>
+      {/* the table: top, front panel, legs; a pad, the cup, a stack of headshots */}
+      <g filter="url(#torn)">
+        <rect x={620} y={1196} width={470} height={30} fill={BZ.table} />
+        <rect x={640} y={1226} width={430} height={150} fill={BZ.tableDk} />
+        <rect x={660} y={1376} width={26} height={150} fill={BZ.tableDk} />
+        <rect x={1030} y={1376} width={26} height={150} fill={BZ.tableDk} />
+      </g>
+      <g filter="url(#tornS)">
+        <rect x={700} y={1176} width={130} height={22} fill={CP.white} transform="rotate(-4 765 1187)" />
+        <path d="M940 1196 l8 -64 l52 0 l8 64 z" fill={BZ.cup} />
+        <rect x={944} y={1150} width={60} height={10} fill={CP.red} />
+        {[0, 1, 2].map((k) => <rect key={k} x={1010 + k * 3} y={1184 - k * 7} width={74} height={10} fill={BZ.shot} />)}
+      </g>
+      {/* her pen arm */}
+      <DArm sx={CX - 52} sy={CY - 395 * CS} ang={ang} c={BZ.cd} skin={CP.skin2} len={len}>
+        <g filter="url(#tornS)"><rect x={-5} y={-46} width={10} height={52} fill={CP.ink} /><rect x={-5} y={-50} width={10} height={8} fill={CP.red} /></g>
+      </DArm>
+    </g>
+  );
+};
+/** One giant script page, the wall folding in: side -1 hinged on the left edge, 1 on the right; close 0..1. */
+const BPage: React.FC<{ side: -1 | 1; close: number }> = ({ side, close }) => {
+  const w = 548 * close;
+  if (w < 2) return null;
+  const lift = (1 - close) * 160;
+  const x0 = side < 0 ? -10 : 1090, x1 = side < 0 ? -10 + w : 1090 - w;
+  const top0 = 120, bot0 = 1820;
+  const shade = 0.35 * (1 - close);
+  const lines = Array.from({ length: 22 }).map((_, k) => {
+    const y = 220 + k * 70;
+    const t = 0.12 + ((k * 37) % 40) / 100;
+    const a = side < 0 ? x0 + 40 : x0 - 40, b = side < 0 ? x1 - w * t : x1 + w * t;
+    const ya = y, yb = y + (y < 970 ? 1 : -1) * lift * Math.abs(y - 970) / 850;
+    return <path key={k} d={`M${a} ${ya} L${b} ${yb}`} stroke={BZ.rule} strokeWidth={10} strokeLinecap="round" />;
+  });
+  return (
+    <g filter="url(#torn)">
+      <path d={`M${x0} ${top0} L${x1} ${top0 + lift} L${x1} ${bot0 - lift} L${x0} ${bot0} z`} fill={BZ.page} />
+      <path d={`M${x0} ${top0} L${x1} ${top0 + lift} L${x1} ${bot0 - lift} L${x0} ${bot0} z`} fill={CP.ink} opacity={shade} />
+      {lines}
+      <path d={`M${x1} ${top0 + lift} L${x1} ${bot0 - lift}`} stroke={BZ.pageDk} strokeWidth={14} />
+    </g>
+  );
+};
+const BlankScene: React.FC<{ s: Blank }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const dur = Math.max(1, Math.round(s.seconds * FPS));
+  const sfx: React.ReactNode[] = [];
+  let zoom = 1, zx = 540, zy = 1180;
+  const MX = 380, S = 0.95;
+  let body: React.ReactNode = null;
+  let dimOverlay = 0;
+  if (s.beat === "hook") {
+    body = (<g>
+      <BRoom />
+      <BCasting pen="write" nod={0} />
+      <CMilo x={MX} y={BFOOT} s={S} tote={false} panic={0} />
+    </g>);
+  } else if (s.beat === "first") {
+    // the first line: a big flourish, she nods and writes, a mustard spark
+    const up = cease(f, 2, 10);
+    const spark = cease(f, 8, 14) - cease(f, dur - 10, dur - 2);
+    sfx.push(<Sfx key="p" name="pop" at={9} vol={0.24} />);
+    zoom = 1.06; zx = 560; zy = 1200;
+    body = (<g>
+      <BRoom />
+      <BCasting pen="write" nod={1} />
+      <g transform={`rotate(${-3 * up} ${MX} ${BFOOT})`}><CMilo x={MX} y={BFOOT} s={S} tote={false} panic={0} talk={0.35 + 0.35 * Math.abs(Math.sin(f / 2.6))} /></g>
+      {spark > 0.01 && <g transform={`translate(${MX - 220} ${BFOOT - 720}) scale(${spark}) rotate(${f * 3})`} filter="url(#tornS)">
+        <path d="M0 -50 L12 -12 L50 0 L12 12 L0 50 L-12 12 L-50 0 L-12 -12 z" fill={CP.mustard} />
+      </g>}
+    </g>);
+  } else if (s.beat === "second") {
+    // the second line is gone: mouth open, the pen stops, she looks up, the room dims, a slow push in
+    const stop = cease(f, 3, 9);
+    sfx.push(<Sfx key="p" name="pop" at={6} vol={0.2} />);
+    zoom = 1 + 0.22 * cease(f, 0, dur); zx = MX; zy = BFOOT - 420;
+    dimOverlay = 0.3 * cease(f, 2, 14);
+    const drop = ((f - 14) % 28) / 28;
+    body = (<g>
+      <BRoom dim={cease(f, 2, 14)} />
+      <BCasting pen="stop" stop={stop} />
+      {/* mouth held open on the line that never comes */}
+      <CMilo x={MX} y={BFOOT} s={S} tote={false} panic={0.75 * cease(f, 4, 16)} talk={0.7} />
+      {f > 14 && <ellipse cx={MX - 62 * S} cy={BFOOT - 560 * S + drop * 70} rx={9} ry={14} fill={BZ.sweat} opacity={1 - drop} filter="url(#tornS)" />}
+    </g>);
+  } else {
+    // louder, the first line again; the walls fold in like a closing book; only his scarf sticks out
+    const MXW = 540;
+    const hit = Math.round(dur * 0.8);
+    const close = cease(f, Math.round(dur * 0.18), hit);
+    sfx.push(<Sfx key="w" name="whoosh" at={Math.round(dur * 0.2)} vol={0.2} />, <Sfx key="h" name="punch" at={hit} vol={0.55} />);
+    zoom = 1 + 0.05 * cease(f, hit - 2, hit + 3) - 0.05 * cease(f, hit + 6, hit + 20);
+    const shake = f > hit && f < hit + 8 ? Math.sin(f * 3) * 8 : 0;
+    const neckY = BFOOT - 380 * S;
+    const flap = Math.sin(f / 3) * 10;
+    body = (<g transform={`translate(${shake} 0)`}>
+      <BRoom tx={MXW} />
+      <CMilo x={MXW} y={BFOOT} s={S} tote={false} panic={0.9} talk={0.55 + 0.45 * Math.abs(Math.sin(f / 2))} />
+      <BPage side={-1} close={close} />
+      <BPage side={1} close={close} />
+      {/* the scarf tail, out of the seam once the book is shut */}
+      {close > 0.97 && <g filter="url(#tornS)">
+        <path d={`M${MXW} ${neckY} q 90 ${flap} 180 ${-flap * 0.5} q 50 ${flap} 90 ${14 + flap}`} stroke={CP.mustard} strokeWidth={58} fill="none" strokeLinecap="round" />
+        {[0, 1, 2].map((k) => <rect key={k} x={MXW + 282 + k * 14} y={neckY + 10 + flap} width={8} height={40} fill={CP.mustard} />)}
+      </g>}
+    </g>);
+  }
+  return (
+    <AbsoluteFill>
+      {sfx}
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        <g transform={`translate(${zx} ${zy}) scale(${zoom}) translate(${-zx} ${-zy})`}>{body}</g>
+        {dimOverlay > 0 && <rect width={1080} height={1920} fill={CP.ink} opacity={dimOverlay} />}
+      </svg>
+      {s.beat === "hook" && <CHook lines={s.hook ?? [s.line]} red={s.red} y={250} size={100} />}
+    </AbsoluteFill>
+  );
+};
+
 // ---------- freeze: one second before disaster, theatre edition, collage (2026-12-28, "One second before disaster, theatre edition.") ----------
 /** Freeze frame in the sixteen bars design, in the wings during a show (blue backstage light, a costume rack, the
  *  pin rail with its fly ropes, a cue light on the wall, tall flats seen from the back). Each beat stops dead on a
@@ -10556,6 +10735,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "strike" ? <StrikeScene s={sc} /> :
       sc.type === "freeze" ? <FreezeScene s={sc} /> :
       sc.type === "resolve" ? <ResolveScene s={sc} /> :
+      sc.type === "blank" ? <BlankScene s={sc} /> :
       <EndScene s={sc} />;
   };
 

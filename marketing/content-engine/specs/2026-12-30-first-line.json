@@ -1,0 +1,428 @@
+{
+  "id": "2026-12-30-first-line",
+  "look": "collage",
+  "music": {
+    "style": "beat",
+    "volume": 0.2,
+    "drop": 4
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "The only line I know is the first one.",
+        "voice": "narrator",
+        "at": 0.3,
+        "words": [
+          {
+            "w": "The",
+            "s": 0.0,
+            "e": 0.089
+          },
+          {
+            "w": "only",
+            "s": 0.089,
+            "e": 0.389
+          },
+          {
+            "w": "line",
+            "s": 0.389,
+            "e": 0.714
+          },
+          {
+            "w": "I",
+            "s": 0.714,
+            "e": 0.864
+          },
+          {
+            "w": "know",
+            "s": 0.864,
+            "e": 1.364
+          },
+          {
+            "w": "is",
+            "s": 1.364,
+            "e": 1.527
+          },
+          {
+            "w": "the",
+            "s": 1.527,
+            "e": 1.652
+          },
+          {
+            "w": "first",
+            "s": 1.652,
+            "e": 1.989
+          },
+          {
+            "w": "one.",
+            "s": 1.989,
+            "e": 2.664
+          }
+        ],
+        "dur": 2.744
+      },
+      {
+        "text": "My first line? Perfect. Every time.",
+        "voice": "narrator",
+        "at": 3.544,
+        "words": [
+          {
+            "w": "My",
+            "s": 0.0,
+            "e": 0.136
+          },
+          {
+            "w": "first",
+            "s": 0.136,
+            "e": 0.448
+          },
+          {
+            "w": "line?",
+            "s": 0.448,
+            "e": 0.948
+          },
+          {
+            "w": "Perfect.",
+            "s": 0.948,
+            "e": 1.673
+          },
+          {
+            "w": "Every",
+            "s": 1.673,
+            "e": 1.998
+          },
+          {
+            "w": "time.",
+            "s": 1.998,
+            "e": 2.773
+          }
+        ],
+        "dur": 2.853
+      },
+      {
+        "text": "The second line? Never met her.",
+        "voice": "narrator",
+        "at": 6.897,
+        "words": [
+          {
+            "w": "The",
+            "s": 0.0,
+            "e": 0.103
+          },
+          {
+            "w": "second",
+            "s": 0.103,
+            "e": 0.466
+          },
+          {
+            "w": "line?",
+            "s": 0.466,
+            "e": 1.041
+          },
+          {
+            "w": "Never",
+            "s": 1.041,
+            "e": 1.316
+          },
+          {
+            "w": "met",
+            "s": 1.316,
+            "e": 1.504
+          },
+          {
+            "w": "her.",
+            "s": 1.504,
+            "e": 2.091
+          }
+        ],
+        "dur": 2.171
+      },
+      {
+        "text": "So I said the first one again. Louder.",
+        "voice": "narrator",
+        "at": 10.017,
+        "words": [
+          {
+            "w": "So",
+            "s": 0.0,
+            "e": 0.137
+          },
+          {
+            "w": "I",
+            "s": 0.137,
+            "e": 0.275
+          },
+          {
+            "w": "said",
+            "s": 0.275,
+            "e": 0.487
+          },
+          {
+            "w": "the",
+            "s": 0.487,
+            "e": 0.587
+          },
+          {
+            "w": "first",
+            "s": 0.587,
+            "e": 0.912
+          },
+          {
+            "w": "one",
+            "s": 0.912,
+            "e": 1.05
+          },
+          {
+            "w": "again.",
+            "s": 1.05,
+            "e": 1.738
+          },
+          {
+            "w": "Louder.",
+            "s": 1.738,
+            "e": 2.55
+          }
+        ],
+        "dur": 2.63
+      },
+      {
+        "text": "Now I run it in Ghost Light with the lines hidden, till I really know them.",
+        "voice": "narrator",
+        "at": 13.397,
+        "words": [
+          {
+            "w": "Now",
+            "s": 0.0,
+            "e": 0.207
+          },
+          {
+            "w": "I",
+            "s": 0.207,
+            "e": 0.357
+          },
+          {
+            "w": "run",
+            "s": 0.357,
+            "e": 0.52
+          },
+          {
+            "w": "it",
+            "s": 0.52,
+            "e": 0.632
+          },
+          {
+            "w": "in",
+            "s": 0.632,
+            "e": 0.794
+          },
+          {
+            "w": "Ghost",
+            "s": 0.794,
+            "e": 1.157
+          },
+          {
+            "w": "Light",
+            "s": 1.157,
+            "e": 1.482
+          },
+          {
+            "w": "with",
+            "s": 1.482,
+            "e": 1.619
+          },
+          {
+            "w": "the",
+            "s": 1.619,
+            "e": 1.707
+          },
+          {
+            "w": "lines",
+            "s": 1.707,
+            "e": 2.082
+          },
+          {
+            "w": "hidden,",
+            "s": 2.082,
+            "e": 2.682
+          },
+          {
+            "w": "till",
+            "s": 2.682,
+            "e": 2.82
+          },
+          {
+            "w": "I",
+            "s": 2.82,
+            "e": 2.97
+          },
+          {
+            "w": "really",
+            "s": 2.97,
+            "e": 3.282
+          },
+          {
+            "w": "know",
+            "s": 3.282,
+            "e": 3.532
+          },
+          {
+            "w": "them.",
+            "s": 3.532,
+            "e": 4.182
+          }
+        ],
+        "dur": 4.262
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "voice": "narrator",
+        "at": 18.109,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.224
+          },
+          {
+            "w": "Ghost",
+            "s": 0.224,
+            "e": 0.574
+          },
+          {
+            "w": "Light.",
+            "s": 0.574,
+            "e": 1.074
+          },
+          {
+            "w": "Built",
+            "s": 1.074,
+            "e": 1.349
+          },
+          {
+            "w": "by",
+            "s": 1.349,
+            "e": 1.524
+          },
+          {
+            "w": "a",
+            "s": 1.524,
+            "e": 1.624
+          },
+          {
+            "w": "working",
+            "s": 1.624,
+            "e": 1.999
+          },
+          {
+            "w": "actor.",
+            "s": 1.999,
+            "e": 2.824
+          }
+        ],
+        "dur": 2.904
+      }
+    ],
+    "take_at": 0.3,
+    "speed": 1.2,
+    "lines_voiced": true,
+    "pauses": [
+      0.5,
+      0.5,
+      0.95,
+      0.75
+    ],
+    "takes": [
+      {
+        "audio": "voice/2026-12-30-first-line/take00.mp3",
+        "at": 0.0,
+        "voice": "narrator"
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "type": "blank",
+      "beat": "hook",
+      "seconds": 3.444,
+      "line": "The only line I know is the first one.",
+      "hook": [
+        "The only line",
+        "I know is the",
+        "first one."
+      ],
+      "red": [
+        2
+      ]
+    },
+    {
+      "type": "blank",
+      "beat": "first",
+      "seconds": 3.353,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "blank",
+      "beat": "second",
+      "seconds": 3.12,
+      "line": "",
+      "in": "cut"
+    },
+    {
+      "type": "blank",
+      "beat": "walls",
+      "seconds": 3.38,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "screens",
+      "seconds": 4.812,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2026-12-30-first-line/run.png",
+          "at": 0,
+          "tap": {
+            "x": 0.287,
+            "y": 0.912,
+            "at": 28
+          }
+        },
+        {
+          "src": "story/2026-12-30-first-line/hidden.png",
+          "at": 36,
+          "fade": true
+        },
+        {
+          "src": "story/2026-12-30-first-line/said1.png",
+          "at": 63,
+          "fade": true
+        },
+        {
+          "src": "story/2026-12-30-first-line/said2.png",
+          "at": 91,
+          "fade": true
+        },
+        {
+          "src": "story/2026-12-30-first-line/said3.png",
+          "at": 118,
+          "fade": true
+        }
+      ]
+    }
+  ],
+  "source": {
+    "plan": "Callboard row 2026-12-30 (three beats, backstage, inbox i121, sixteen bars design, collage), the earliest planned row dated today or later on 2026-12-26 Istanbul (12-26 to 12-29 were already made by earlier runs).",
+    "app": "real Ghost Light run screens reused from the 2026-11-23 web preview capture (demo account), same as 12-28: Orlando, As You Like It (public domain), tap Hide the lines, the lines come back as they are said. No new capture this run.",
+    "voice": "Kokoro bm_george via scripts/voice.py, each line read whole, AI voice"
+  },
+  "cover_ms": 600,
+  "captions": {
+    "tiktok": "(see Buffer draft 6b2f67222b0a87107425232b)",
+    "instagram": "(see Buffer draft 6b2f67299150bd720a925325)",
+    "youtube_title": "The only line I know is the first one."
+  }
+}
