@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | Juggle | Duel | Strike | FreezeS | Resolve | Blank | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | Juggle | Duel | Strike | FreezeS | Resolve | Blank | Closing | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -10429,6 +10429,159 @@ const BlankScene: React.FC<{ s: Blank }> = ({ s }) => {
   );
 };
 
+// ---------- closing: closing night, what I pictured vs what happened, collage (2026-12-31, "Closing night: what I pictured vs what happened.") ----------
+/** Expectation vs reality in the sixteen bars design, on stage on closing night (deep red curtains at both sides, a
+ *  warm wash from above, the dark house with rows of paper heads along the bottom). "hook": Milo centre stage in the
+ *  light, chin up. "picture": the pictured version, softer and golden: a slow paper bow, roses float down, one
+ *  perfect tear. "crying": reality, scene two, he is sobbing mid line beside his scene partner, the tears fly, the
+ *  paper audience leans back. "chat": after the bow, the stage goes dark, the cast group chat on his phone shrinks
+ *  bubble by bubble to one, then the phone folds into a paper airplane and drifts off, the lights go out and only
+ *  his mustard scarf glows. No words after the hook. */
+type Closing = { type: "closing"; beat: "hook" | "picture" | "crying" | "chat"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  hook?: string[]; red?: number[] };
+const CN = { back: "#2a1418", curtain: "#8e1f26", curtainDk: "#6a161c", floor: "#6b4a34", floorDk: "#523826", warm: "#f6d49a",
+  house: "#140c0e", head: "#2b1d1f", rose: "#c8361b", stem: "#3f7a52", tear: "#9fc4d6", gold: "#f3d08a", phone: "#1f2a2a",
+  bubble: "#fbf7ee", bubble2: "#7fb4ff", partner: "#5f8f5a" };
+const CNFOOT = 1400;
+/** The stage: back wall, two red curtains, a floor, a warm wash (light 0..1), the house of paper heads (lean in px). */
+const CNStage: React.FC<{ light?: number; lean?: number; gold?: number }> = ({ light = 1, lean = 0, gold = 0 }) => {
+  const f = useCurrentFrame();
+  return (
+    <g>
+      <rect width={1080} height={1920} fill={CN.back} />
+      <rect x={-30} y={1180} width={1140} height={420} fill={CN.floor} filter="url(#torn)" />
+      {[1260, 1360, 1480].map((y) => <rect key={y} x={-30} y={y} width={1140} height={6} fill={CN.floorDk} opacity={0.6} />)}
+      <path d="M540 560 L 160 1480 L 920 1480 z" fill={CN.warm} opacity={(0.16 + 0.1 * gold) * light} />
+      <ellipse cx={540} cy={1420} rx={330} ry={46} fill={CN.warm} opacity={0.2 * light} />
+      {/* curtains, gently swaying, folds as darker strips */}
+      {[-1, 1].map((side) => {
+        const x0 = side < 0 ? -20 : 860;
+        const sw = Math.sin((f + side * 30) / 26) * 4;
+        return (<g key={side} transform={`translate(${sw} 0)`} filter="url(#torn)">
+          <path d={side < 0 ? "M-20 0 L240 0 Q200 700 150 1600 L-20 1600 z" : "M840 0 L1100 0 L1100 1600 L930 1600 Q880 700 840 0 z"} fill={CN.curtain} />
+          {[0, 1, 2].map((k) => <rect key={k} x={x0 + 40 + k * 60} y={0} width={14} height={1600} fill={CN.curtainDk} opacity={0.7} />)}
+        </g>);
+      })}
+      <rect x={-20} y={0} width={1120} height={120} fill={CN.curtainDk} filter="url(#torn)" />
+      {/* the dark house: rows of paper heads */}
+      <rect x={-30} y={1580} width={1140} height={400} fill={CN.house} />
+      {[0, 1].map((row) => Array.from({ length: 9 }).map((_, k) => {
+        const x = 60 + k * 120 + row * 60;
+        const y = 1660 + row * 110;
+        return <g key={`${row}-${k}`} transform={`translate(${-lean * (1 - row * 0.3)} ${-lean * 0.3})`} filter="url(#tornS)">
+          <circle cx={x} cy={y} r={44} fill={CN.head} /><rect x={x - 60} y={y + 34} width={120} height={80} rx={30} fill={CN.head} />
+        </g>;
+      }))}
+    </g>
+  );
+};
+/** A paper rose falling from the flies. */
+const CNRose: React.FC<{ x: number; y: number; r: number }> = ({ x, y, r }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r})`} filter="url(#tornS)">
+    <rect x={-4} y={0} width={8} height={90} fill={CN.stem} />
+    <path d="M4 40 q30 -16 40 6 q-26 10 -40 -6 z" fill={CN.stem} />
+    <circle cx={0} cy={-6} r={24} fill={CN.rose} /><circle cx={-8} cy={-12} r={12} fill="#a52a16" />
+  </g>
+);
+const ClosingScene: React.FC<{ s: Closing }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const dur = Math.max(1, Math.round(s.seconds * FPS));
+  const sfx: React.ReactNode[] = [];
+  let zoom = 1, zx = 540, zy = 1100;
+  const MX = 520, S = 0.95;
+  let body: React.ReactNode = null;
+  let dark = 0;
+  if (s.beat === "hook") {
+    body = (<g>
+      <CNStage />
+      <CMilo x={MX} y={CNFOOT} s={S} tote={false} />
+    </g>);
+  } else if (s.beat === "picture") {
+    // the pictured version: a slow bow, roses float down, one perfect tear
+    const bow = cease(f, 4, 30) - cease(f, dur - 18, dur - 4);
+    const tear = cease(f, 20, dur - 6);
+    sfx.push(<Sfx key="p" name="pop" at={22} vol={0.2} />);
+    zoom = 1 + 0.08 * cease(f, 0, dur); zx = MX; zy = CNFOOT - 500;
+    const roses = [0, 1, 2, 3, 4, 5].map((k) => {
+      const y = -120 + ((f * (5 + k % 3) + k * 260) % 1500);
+      const x = 270 + k * 100 + Math.sin((f + k * 40) / 18) * 30;
+      return <CNRose key={k} x={x} y={y} r={Math.sin((f + k * 20) / 12) * 40} />;
+    });
+    const tx = MX - 30 * S, ty = CNFOOT - 490 * S + tear * 90;
+    body = (<g>
+      <CNStage gold={1} />
+      <g transform={`rotate(${bow * 16} ${MX} ${CNFOOT})`}><CMilo x={MX} y={CNFOOT} s={S} tote={false} /></g>
+      {roses}
+      {tear > 0.02 && tear < 0.98 && <ellipse cx={tx} cy={ty} rx={9} ry={14} fill={CN.tear} filter="url(#tornS)" />}
+      {/* the golden haze of the picture */}
+      <rect width={1080} height={1920} fill={CN.gold} opacity={0.1} />
+    </g>);
+  } else if (s.beat === "crying") {
+    // reality: scene two, sobbing mid line, tears flying, the audience leans back
+    const sob = Math.abs(Math.sin(f / 2.4));
+    const lean = 40 * cease(f, 6, 22);
+    sfx.push(<Sfx key="p" name="punch" at={2} vol={0.4} />);
+    zoom = 1.08; zx = 560; zy = CNFOOT - 420;
+    const drops = Array.from({ length: 8 }).map((_, k) => {
+      const t = ((f + k * 5) % 22) / 22;
+      const side = k % 2 ? 1 : -1;
+      const x = MX + side * (40 + t * 170);
+      const y = CNFOOT - 500 * S - 60 * t + 220 * t * t;
+      return <ellipse key={k} cx={x} cy={y} rx={10} ry={15} fill={CN.tear} opacity={1 - t} filter="url(#tornS)" />;
+    });
+    body = (<g>
+      <CNStage lean={lean} />
+      <CPerson x={300} y={CNFOOT - 10} s={0.82} outfit="dress" dress={CN.partner} hairStyle="curly" hair={CP.hair2} skin={CP.skin3} arms="hip" seed={3} />
+      <g transform={`translate(0 ${sob * 6})`}><CMilo x={MX + 80} y={CNFOOT} s={S} tote={false} panic={0.9} talk={0.4 + 0.5 * sob} /></g>
+      <g transform="translate(80 0)">{drops}</g>
+    </g>);
+  } else {
+    // after: dark, the group chat shrinks to one bubble, the phone folds into an airplane and drifts off, scarf glows
+    const shrink = cease(f, 4, Math.round(dur * 0.45));
+    const fold = cease(f, Math.round(dur * 0.45), Math.round(dur * 0.58));
+    const fly = cease(f, Math.round(dur * 0.58), dur - 2);
+    dark = 0.35 + 0.55 * cease(f, Math.round(dur * 0.6), dur - 4);
+    sfx.push(<Sfx key="w" name="whoosh" at={Math.round(dur * 0.56)} vol={0.22} />);
+    const PX = 620, PY = 900;
+    const bubbles = [0, 1, 2, 3, 4];
+    const left = Math.max(1, Math.round(5 - 4 * shrink));
+    body = (<g>
+      <CNStage light={0.4} />
+      <CMilo x={MX - 120} y={CNFOOT} s={S} tote={false} panic={0.4} />
+      {fold < 0.99 && <g transform={`translate(${PX} ${PY}) scale(${1 - 0.6 * fold} ${1 - 0.85 * fold})`} filter="url(#torn)">
+        <rect x={-150} y={-260} width={300} height={520} rx={34} fill={CN.phone} />
+        <rect x={-128} y={-226} width={256} height={452} rx={14} fill="#f3ead8" />
+        {bubbles.slice(0, left).map((k) => (
+          <rect key={k} x={k % 2 ? -110 : -20} y={-200 + k * 84} width={130} height={56} rx={22} fill={k % 2 ? CN.bubble2 : "#d8ccb4"} />
+        ))}
+      </g>}
+      {fold >= 0.99 && <g transform={`translate(${PX + fly * 700} ${PY - fly * 520}) rotate(${-18 + Math.sin(f / 6) * 6})`} filter="url(#tornS)">
+        <path d="M-90 0 L90 -20 L-40 40 z" fill={CN.bubble} /><path d="M-90 0 L90 -20 L-20 10 z" fill="#d8ccb4" />
+      </g>}
+    </g>);
+  }
+  // the scarf glow, drawn over the dark in the last beat
+  const glow = s.beat === "chat" ? cease(f, Math.round(dur * 0.7), dur - 2) : 0;
+  const neckY = CNFOOT - 420 * S + Math.sin(f / 9) * 3;
+  return (
+    <AbsoluteFill>
+      {sfx}
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        <g transform={`translate(${zx} ${zy}) scale(${zoom}) translate(${-zx} ${-zy})`}>{body}</g>
+        {dark > 0 && <rect width={1080} height={1920} fill={CP.ink} opacity={dark} />}
+        {glow > 0.01 && <g opacity={glow}>
+          <ellipse cx={MX - 120} cy={neckY + 60} rx={160} ry={130} fill={CP.mustard} opacity={0.18} />
+          <g transform={`translate(${MX - 120} ${CNFOOT}) scale(${S})`} filter="url(#torn)">
+            <path d="M-100 -420 q100 44 200 0 l0 46 q-100 44 -200 0 z" fill={CP.mustard} />
+            <rect x={42} y={-394} width={44} height={210} fill={CP.mustard} />
+          </g>
+        </g>}
+      </svg>
+      {s.beat === "hook" && <CHook lines={s.hook ?? [s.line]} red={s.red} y={250} size={92} />}
+    </AbsoluteFill>
+  );
+};
+
 // ---------- freeze: one second before disaster, theatre edition, collage (2026-12-28, "One second before disaster, theatre edition.") ----------
 /** Freeze frame in the sixteen bars design, in the wings during a show (blue backstage light, a costume rack, the
  *  pin rail with its fly ropes, a cue light on the wall, tall flats seen from the back). Each beat stops dead on a
@@ -10736,6 +10889,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "freeze" ? <FreezeScene s={sc} /> :
       sc.type === "resolve" ? <ResolveScene s={sc} /> :
       sc.type === "blank" ? <BlankScene s={sc} /> :
+      sc.type === "closing" ? <ClosingScene s={sc} /> :
       <EndScene s={sc} />;
   };
 

@@ -1,0 +1,408 @@
+{
+  "id": "2026-12-31-closing-night",
+  "look": "collage",
+  "music": {
+    "style": "beat",
+    "volume": 0.2,
+    "drop": 4
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "Closing night. What I pictured, versus what happened.",
+        "voice": "narrator",
+        "at": 0.3,
+        "words": [
+          {
+            "w": "Closing",
+            "s": 0.0,
+            "e": 0.387
+          },
+          {
+            "w": "night.",
+            "s": 0.387,
+            "e": 0.962
+          },
+          {
+            "w": "What",
+            "s": 0.962,
+            "e": 1.1
+          },
+          {
+            "w": "I",
+            "s": 1.1,
+            "e": 1.25
+          },
+          {
+            "w": "pictured,",
+            "s": 1.25,
+            "e": 1.837
+          },
+          {
+            "w": "versus",
+            "s": 1.837,
+            "e": 2.262
+          },
+          {
+            "w": "what",
+            "s": 2.262,
+            "e": 2.412
+          },
+          {
+            "w": "happened.",
+            "s": 2.412,
+            "e": 3.262
+          }
+        ],
+        "dur": 3.342
+      },
+      {
+        "text": "I pictured roses, a slow bow, and one perfect tear.",
+        "voice": "narrator",
+        "at": 4.092,
+        "words": [
+          {
+            "w": "I",
+            "s": 0.0,
+            "e": 0.088
+          },
+          {
+            "w": "pictured",
+            "s": 0.088,
+            "e": 0.463
+          },
+          {
+            "w": "roses,",
+            "s": 0.463,
+            "e": 1.138
+          },
+          {
+            "w": "a",
+            "s": 1.138,
+            "e": 1.25
+          },
+          {
+            "w": "slow",
+            "s": 1.25,
+            "e": 1.538
+          },
+          {
+            "w": "bow,",
+            "s": 1.538,
+            "e": 1.963
+          },
+          {
+            "w": "and",
+            "s": 1.963,
+            "e": 2.088
+          },
+          {
+            "w": "one",
+            "s": 2.088,
+            "e": 2.313
+          },
+          {
+            "w": "perfect",
+            "s": 2.313,
+            "e": 2.738
+          },
+          {
+            "w": "tear.",
+            "s": 2.738,
+            "e": 3.463
+          }
+        ],
+        "dur": 3.543
+      },
+      {
+        "text": "I was crying by scene two.",
+        "voice": "narrator",
+        "at": 8.035,
+        "words": [
+          {
+            "w": "I",
+            "s": 0.0,
+            "e": 0.055
+          },
+          {
+            "w": "was",
+            "s": 0.055,
+            "e": 0.192
+          },
+          {
+            "w": "crying",
+            "s": 0.192,
+            "e": 0.717
+          },
+          {
+            "w": "by",
+            "s": 0.717,
+            "e": 0.905
+          },
+          {
+            "w": "scene",
+            "s": 0.905,
+            "e": 1.23
+          },
+          {
+            "w": "two.",
+            "s": 1.23,
+            "e": 1.992
+          }
+        ],
+        "dur": 2.072
+      },
+      {
+        "text": "And by Tuesday, the group chat was silent forever.",
+        "voice": "narrator",
+        "at": 10.707,
+        "words": [
+          {
+            "w": "And",
+            "s": 0.0,
+            "e": 0.075
+          },
+          {
+            "w": "by",
+            "s": 0.075,
+            "e": 0.251
+          },
+          {
+            "w": "Tuesday,",
+            "s": 0.251,
+            "e": 0.988
+          },
+          {
+            "w": "the",
+            "s": 0.988,
+            "e": 1.088
+          },
+          {
+            "w": "group",
+            "s": 1.088,
+            "e": 1.375
+          },
+          {
+            "w": "chat",
+            "s": 1.375,
+            "e": 1.663
+          },
+          {
+            "w": "was",
+            "s": 1.663,
+            "e": 1.801
+          },
+          {
+            "w": "silent",
+            "s": 1.801,
+            "e": 2.163
+          },
+          {
+            "w": "forever.",
+            "s": 2.163,
+            "e": 2.988
+          }
+        ],
+        "dur": 3.068
+      },
+      {
+        "text": "So the next piece is already waiting in Ghost Light.",
+        "voice": "narrator",
+        "at": 14.375,
+        "words": [
+          {
+            "w": "So",
+            "s": 0.005,
+            "e": 0.167
+          },
+          {
+            "w": "the",
+            "s": 0.167,
+            "e": 0.255
+          },
+          {
+            "w": "next",
+            "s": 0.255,
+            "e": 0.53
+          },
+          {
+            "w": "piece",
+            "s": 0.53,
+            "e": 0.955
+          },
+          {
+            "w": "is",
+            "s": 0.955,
+            "e": 1.105
+          },
+          {
+            "w": "already",
+            "s": 1.105,
+            "e": 1.455
+          },
+          {
+            "w": "waiting",
+            "s": 1.455,
+            "e": 2.068
+          },
+          {
+            "w": "in",
+            "s": 2.068,
+            "e": 2.23
+          },
+          {
+            "w": "Ghost",
+            "s": 2.23,
+            "e": 2.58
+          },
+          {
+            "w": "Light.",
+            "s": 2.58,
+            "e": 3.33
+          }
+        ],
+        "dur": 3.41
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "voice": "narrator",
+        "at": 18.235,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.225
+          },
+          {
+            "w": "Ghost",
+            "s": 0.225,
+            "e": 0.575
+          },
+          {
+            "w": "Light.",
+            "s": 0.575,
+            "e": 1.075
+          },
+          {
+            "w": "Built",
+            "s": 1.075,
+            "e": 1.35
+          },
+          {
+            "w": "by",
+            "s": 1.35,
+            "e": 1.525
+          },
+          {
+            "w": "a",
+            "s": 1.525,
+            "e": 1.625
+          },
+          {
+            "w": "working",
+            "s": 1.625,
+            "e": 2.0
+          },
+          {
+            "w": "actor.",
+            "s": 2.0,
+            "e": 2.825
+          }
+        ],
+        "dur": 2.905
+      }
+    ],
+    "speed": 1.2,
+    "pauses": [
+      0.45,
+      0.4,
+      0.6,
+      0.6
+    ],
+    "takes": [
+      {
+        "audio": "voice/2026-12-31-closing-night/take00.mp3",
+        "at": 0.0,
+        "voice": "narrator"
+      }
+    ],
+    "take_at": 0.3,
+    "lines_voiced": true
+  },
+  "scenes": [
+    {
+      "type": "closing",
+      "beat": "hook",
+      "seconds": 3.992,
+      "line": "Closing night. What I pictured, versus what happened.",
+      "hook": [
+        "Closing night:",
+        "what I pictured",
+        "vs what happened."
+      ],
+      "red": [
+        2
+      ]
+    },
+    {
+      "type": "closing",
+      "beat": "picture",
+      "seconds": 3.943,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "closing",
+      "beat": "crying",
+      "seconds": 2.672,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "closing",
+      "beat": "chat",
+      "seconds": 3.668,
+      "line": "",
+      "in": "cut"
+    },
+    {
+      "type": "screens",
+      "seconds": 3.96,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2026-12-31-closing-night/sides.png",
+          "at": 0,
+          "tap": {
+            "x": 0.32,
+            "y": 0.7,
+            "at": 34
+          }
+        },
+        {
+          "src": "story/2026-12-31-closing-night/cast.png",
+          "at": 50,
+          "fade": true,
+          "tap": {
+            "x": 0.45,
+            "y": 0.955,
+            "at": 96
+          }
+        }
+      ]
+    }
+  ],
+  "source": {
+    "plan": "Callboard row 2026-12-31 (expectation vs reality, backstage, inbox i93, sixteen bars design, collage), the earliest planned row dated today or later on 2026-12-27 Istanbul (12-27 to 12-30 were already made by earlier runs).",
+    "app": "real Ghost Light screens reused from earlier captures (demo account): the Scene tab's Your sides shelf (2026-12-25 capture), tap The Bear, its cast screen ready to begin (2026-12-26 capture). The Bear is Chekhov, public domain. No new capture this run.",
+    "voice": "Kokoro bm_george via scripts/voice.py, each line read whole, AI voice"
+  },
+  "cover_ms": 600,
+  "captions": {
+    "tiktok": "(see Buffer draft 6b30b7b9eecc05c0d3d97aa3)",
+    "instagram": "(see Buffer draft 6b30b7bb37f76de5f0ce2cee)",
+    "youtube_title": "Closing night: what I pictured vs what happened."
+  }
+}
