@@ -1,0 +1,377 @@
+{
+  "id": "2027-01-01-have-fun",
+  "look": "collage",
+  "music": {
+    "style": "beat",
+    "volume": 0.2,
+    "drop": 3
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "The director said, just have fun with it.",
+        "voice": "narrator",
+        "at": 0.3,
+        "dur": 2.587,
+        "words": [
+          {
+            "w": "The",
+            "s": 0.0,
+            "e": 0.057
+          },
+          {
+            "w": "director",
+            "s": 0.057,
+            "e": 0.52
+          },
+          {
+            "w": "said,",
+            "s": 0.52,
+            "e": 1.082
+          },
+          {
+            "w": "just",
+            "s": 1.082,
+            "e": 1.257
+          },
+          {
+            "w": "have",
+            "s": 1.257,
+            "e": 1.47
+          },
+          {
+            "w": "fun",
+            "s": 1.47,
+            "e": 1.732
+          },
+          {
+            "w": "with",
+            "s": 1.732,
+            "e": 1.945
+          },
+          {
+            "w": "it.",
+            "s": 1.945,
+            "e": 2.507
+          }
+        ]
+      },
+      {
+        "text": "So I did a cartwheel. And a new accent.",
+        "voice": "narrator",
+        "at": 3.387,
+        "dur": 2.704,
+        "words": [
+          {
+            "w": "So",
+            "s": 0.024,
+            "e": 0.162
+          },
+          {
+            "w": "I",
+            "s": 0.162,
+            "e": 0.274
+          },
+          {
+            "w": "did",
+            "s": 0.274,
+            "e": 0.412
+          },
+          {
+            "w": "a",
+            "s": 0.412,
+            "e": 0.512
+          },
+          {
+            "w": "cartwheel.",
+            "s": 0.512,
+            "e": 1.299
+          },
+          {
+            "w": "And",
+            "s": 1.299,
+            "e": 1.437
+          },
+          {
+            "w": "a",
+            "s": 1.437,
+            "e": 1.499
+          },
+          {
+            "w": "new",
+            "s": 1.499,
+            "e": 1.737
+          },
+          {
+            "w": "accent.",
+            "s": 1.737,
+            "e": 2.624
+          }
+        ]
+      },
+      {
+        "text": "And then the set came down. On everyone.",
+        "voice": "narrator",
+        "at": 6.541,
+        "dur": 2.67,
+        "words": [
+          {
+            "w": "And",
+            "s": 0.0,
+            "e": 0.077
+          },
+          {
+            "w": "then",
+            "s": 0.077,
+            "e": 0.202
+          },
+          {
+            "w": "the",
+            "s": 0.202,
+            "e": 0.327
+          },
+          {
+            "w": "set",
+            "s": 0.327,
+            "e": 0.59
+          },
+          {
+            "w": "came",
+            "s": 0.59,
+            "e": 0.865
+          },
+          {
+            "w": "down.",
+            "s": 0.865,
+            "e": 1.415
+          },
+          {
+            "w": "On",
+            "s": 1.415,
+            "e": 1.627
+          },
+          {
+            "w": "everyone.",
+            "s": 1.627,
+            "e": 2.59
+          }
+        ]
+      },
+      {
+        "text": "So now I run it in Ghost Light first, and save the fun for the stage.",
+        "voice": "narrator",
+        "at": 9.911,
+        "dur": 4.354,
+        "words": [
+          {
+            "w": "So",
+            "s": 0.0,
+            "e": 0.174
+          },
+          {
+            "w": "now",
+            "s": 0.174,
+            "e": 0.474
+          },
+          {
+            "w": "I",
+            "s": 0.474,
+            "e": 0.624
+          },
+          {
+            "w": "run",
+            "s": 0.624,
+            "e": 0.811
+          },
+          {
+            "w": "it",
+            "s": 0.811,
+            "e": 0.924
+          },
+          {
+            "w": "in",
+            "s": 0.924,
+            "e": 1.074
+          },
+          {
+            "w": "Ghost",
+            "s": 1.074,
+            "e": 1.424
+          },
+          {
+            "w": "Light",
+            "s": 1.424,
+            "e": 1.649
+          },
+          {
+            "w": "first,",
+            "s": 1.649,
+            "e": 2.324
+          },
+          {
+            "w": "and",
+            "s": 2.324,
+            "e": 2.462
+          },
+          {
+            "w": "save",
+            "s": 2.462,
+            "e": 2.737
+          },
+          {
+            "w": "the",
+            "s": 2.737,
+            "e": 2.861
+          },
+          {
+            "w": "fun",
+            "s": 2.861,
+            "e": 3.174
+          },
+          {
+            "w": "for",
+            "s": 3.174,
+            "e": 3.286
+          },
+          {
+            "w": "the",
+            "s": 3.286,
+            "e": 3.399
+          },
+          {
+            "w": "stage.",
+            "s": 3.399,
+            "e": 4.274
+          }
+        ]
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "voice": "narrator",
+        "at": 14.715,
+        "dur": 2.905,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.225
+          },
+          {
+            "w": "Ghost",
+            "s": 0.225,
+            "e": 0.575
+          },
+          {
+            "w": "Light.",
+            "s": 0.575,
+            "e": 1.075
+          },
+          {
+            "w": "Built",
+            "s": 1.075,
+            "e": 1.35
+          },
+          {
+            "w": "by",
+            "s": 1.35,
+            "e": 1.525
+          },
+          {
+            "w": "a",
+            "s": 1.525,
+            "e": 1.625
+          },
+          {
+            "w": "working",
+            "s": 1.625,
+            "e": 2.0
+          },
+          {
+            "w": "actor.",
+            "s": 2.0,
+            "e": 2.825
+          }
+        ]
+      }
+    ],
+    "speed": 1.2,
+    "pauses": [
+      0.5,
+      0.45,
+      0.7
+    ],
+    "take_at": 0.3,
+    "takes": [
+      {
+        "audio": "voice/2027-01-01-have-fun/take00.mp3",
+        "at": 0.0,
+        "voice": "narrator"
+      }
+    ],
+    "lines_voiced": true
+  },
+  "scenes": [
+    {
+      "type": "havefun",
+      "beat": "hook",
+      "seconds": 3.287,
+      "line": "The director said, just have fun with it.",
+      "hook": [
+        "The director said:",
+        "just have fun",
+        "with it."
+      ],
+      "red": [
+        1
+      ]
+    },
+    {
+      "type": "havefun",
+      "beat": "cartwheel",
+      "seconds": 3.154,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "havefun",
+      "beat": "collapse",
+      "seconds": 3.37,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "screens",
+      "seconds": 4.904,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2027-01-01-have-fun/run.png",
+          "at": 0,
+          "tap": {
+            "x": 0.287,
+            "y": 0.912,
+            "at": 40
+          }
+        },
+        {
+          "src": "story/2027-01-01-have-fun/hidden.png",
+          "at": 50,
+          "fade": true
+        }
+      ]
+    }
+  ],
+  "source": {
+    "plan": "Callboard row 2027-01-01 (says vs means, backstage, inbox i122, sixteen bars design, collage), the earliest planned row dated today or later on 2026-12-28 Istanbul (12-28 to 12-31 already made by earlier runs).",
+    "app": "real Ghost Light run screens reused from the 2026-11-28 web preview capture (demo account), first shown 2026-12-03: Joan, Saint Joan (Bernard Shaw, public domain), the line waiting with Listening on, tap Hide the lines. No new capture this run.",
+    "voice": "Kokoro bm_george via scripts/voice.py, each line read whole, AI voice"
+  },
+  "cover_ms": 600,
+  "captions": {
+    "tiktok": "(see Buffer draft 6b32098dcd21efd262f0a3ab)",
+    "instagram": "(see Buffer draft 6b32098ecd21efd262f0a423)",
+    "youtube_title": "The director said: just have fun with it."
+  }
+}

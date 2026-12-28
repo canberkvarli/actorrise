@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | Juggle | Duel | Strike | FreezeS | Resolve | Blank | Closing | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | Juggle | Duel | Strike | FreezeS | Resolve | Blank | Closing | HaveFun | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -10429,6 +10429,178 @@ const BlankScene: React.FC<{ s: Blank }> = ({ s }) => {
   );
 };
 
+// ---------- havefun: the director said just have fun with it, collage (2027-01-01, "The director said: just have fun with it.") ----------
+/** Says vs means in the sixteen bars design, at a rehearsal (a bare stage with a warm work light, a wooden floor, one
+ *  tall painted set wall with a window flat behind the actors, a dark house of empty seats along the bottom, the
+ *  director as a paper person in the front row with a coffee). "hook": the note, the director lifts one finger, Milo
+ *  centre stage nods hard. "cartwheel": he has fun, a full paper cartwheel across the stage, then a wild accent (a
+ *  speech bubble of squiggles and a tiny top hat pops onto his head) while his scene partner backs away. "collapse":
+ *  he spins, his scarf tail catches the flat, the whole set wall tips over onto the cast with a punch and a puff of
+ *  dust, only the mustard scarf sticks out from under it, and the director's coffee goes up. No words after the hook. */
+type HaveFun = { type: "havefun"; beat: "hook" | "cartwheel" | "collapse"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  hook?: string[]; red?: number[] };
+const HF = { back: "#3a2a2e", wall: "#d9c6a0", wallDk: "#b9a27a", frame: "#7a4f32", sky: "#8fb6d8", floor: "#8a5e3c", floorDk: "#6e4a2e",
+  warm: "#f6d49a", house: "#160e10", seat: "#5a1f24", seatDk: "#3f1519", dir: "#2f3e4f", cup: "#f3ead8", dust: "#e8dcc4",
+  partner: "#5f8f5a", hat: "#1c1a1a", bubble: "#fbf7ee" };
+const HFFOOT = 1330;
+/** The rehearsal stage: back wall, floor, work light, and the dark house with the front row of seats. */
+const HFStage: React.FC = () => (
+  <g>
+    <rect width={1080} height={1920} fill={HF.back} />
+    <rect x={-30} y={1180} width={1140} height={430} fill={HF.floor} filter="url(#torn)" />
+    {[1240, 1320, 1430, 1540].map((y) => <rect key={y} x={-30} y={y} width={1140} height={6} fill={HF.floorDk} opacity={0.6} />)}
+    {/* the work light: a bare lamp on a stand, upstage left, and its warm wash */}
+    <path d="M200 360 L -60 1500 L 760 1500 z" fill={HF.warm} opacity={0.13} />
+    <g filter="url(#tornS)"><rect x={192} y={360} width={10} height={830} fill="#2a2a2a" /><path d="M160 330 h76 l-14 46 h-48 z" fill="#2a2a2a" /><circle cx={198} cy={384} r={16} fill={HF.warm} /></g>
+  </g>
+);
+/** The dark house along the bottom, the front row of seats, the director in the middle seat (finger 0..1 lifts one
+ *  finger, up 0..1 stands up with both arms high and the coffee flying). */
+const HFHouse: React.FC<{ finger?: number; up?: number }> = ({ finger = 0, up = 0 }) => {
+  const f = useCurrentFrame();
+  const DX = 300, DY = 1590 - up * 50;
+  return (
+    <g>
+      <rect x={-30} y={1480} width={1140} height={520} fill={HF.house} />
+      {/* director: back of a paper person in a seat, head, shoulders, one arm */}
+      <g filter="url(#torn)">
+        <circle cx={DX} cy={DY - 130} r={50} fill="#c99a76" />
+        <path d={`M${DX - 58} ${DY - 186} q58 -36 116 0 l-6 24 q-52 -20 -104 0 z`} fill="#3a2a22" />
+        <rect x={DX - 80} y={DY - 92} width={160} height={150} rx={40} fill={HF.dir} />
+        {/* right arm: the finger goes up for the note, both arms up when the set falls */}
+        <g transform={`rotate(${-20 - finger * 140 - up * 150} ${DX + 64} ${DY - 70})`}>
+          <rect x={DX + 48} y={DY - 76} width={34} height={120} rx={16} fill={HF.dir} />
+          <circle cx={DX + 65} cy={DY + 50} r={18} fill="#c99a76" />
+          {finger > 0.3 && up < 0.2 && <rect x={DX + 60} y={DY + 58} width={10} height={30} rx={5} fill="#c99a76" />}
+        </g>
+        {up > 0.05 && <g transform={`rotate(${20 + up * 150} ${DX - 64} ${DY - 70})`}>
+          <rect x={DX - 82} y={DY - 76} width={34} height={120} rx={16} fill={HF.dir} />
+          <circle cx={DX - 65} cy={DY + 50} r={18} fill="#c99a76" />
+        </g>}
+      </g>
+      {/* the coffee: on the armrest, then up in the air */}
+      <g transform={`translate(${DX + 130 + up * 40} ${1530 - up * 200 - Math.sin(up * Math.PI) * 60}) rotate(${up * 200})`} filter="url(#tornS)">
+        <path d="M-22 -30 h44 l-6 56 h-32 z" fill={HF.cup} /><rect x={-24} y={-38} width={48} height={10} fill="#8a5a3c" />
+        {up > 0.3 && [0, 1, 2].map((k) => <circle key={k} cx={-10 + k * 12} cy={-60 - k * 14 - (f % 6)} r={7} fill="#6b3f22" />)}
+      </g>
+      {/* the front row: seat backs in front of everyone */}
+      {Array.from({ length: 6 }).map((_, k) => (
+        <g key={k} filter="url(#tornS)">
+          <rect x={-20 + k * 190} y={1620} width={170} height={320} rx={30} fill={k % 2 ? HF.seat : HF.seatDk} />
+        </g>
+      ))}
+    </g>
+  );
+};
+/** The painted set wall: a tall flat with a window, standing on the floor with its base at (x0..x0+W, HFFOOT). */
+const HFFlat: React.FC<{ x0: number; W: number; H: number }> = ({ x0, W, H }) => (
+  <g filter="url(#torn)">
+    <rect x={x0} y={HFFOOT - H} width={W} height={H} fill={HF.wall} />
+    <rect x={x0} y={HFFOOT - 70} width={W} height={70} fill={HF.wallDk} />
+    <rect x={x0 + W * 0.22} y={HFFOOT - H + 130} width={W * 0.56} height={H * 0.36} fill={HF.frame} />
+    <rect x={x0 + W * 0.22 + 16} y={HFFOOT - H + 146} width={W * 0.56 - 32} height={H * 0.36 - 32} fill={HF.sky} />
+    <rect x={x0 + W * 0.5 - 6} y={HFFOOT - H + 146} width={12} height={H * 0.36 - 32} fill={HF.frame} />
+    <rect x={x0 + W * 0.22 + 16} y={HFFOOT - H + 130 + H * 0.18 - 6} width={W * 0.56 - 32} height={12} fill={HF.frame} />
+  </g>
+);
+const HaveFunScene: React.FC<{ s: HaveFun }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const dur = Math.max(1, Math.round(s.seconds * FPS));
+  const sfx: React.ReactNode[] = [];
+  let zoom = 1, zx = 540, zy = 1100;
+  const MX = 600, S = 0.86, PX = 260;
+  const FX = 430, FW = 420, FH = 860; // the set wall behind them, pivot at its bottom right corner
+  let body: React.ReactNode = null;
+  if (s.beat === "hook") {
+    // the note: the director lifts one finger, Milo nods hard, twice
+    const finger = cease(f, 10, 22);
+    const nod = Math.max(0, Math.sin(Math.max(0, f - 26) / 3.2)) * (f > 26 && f < 26 + 3.2 * Math.PI * 4 ? 1 : 0);
+    sfx.push(<Sfx key="p" name="pop" at={14} vol={0.18} />);
+    body = (<g>
+      <HFStage />
+      <HFFlat x0={FX} W={FW} H={FH} />
+      <CPerson x={PX} y={HFFOOT + 10} s={0.8} outfit="dress" dress={HF.partner} hairStyle="bun" hair={CP.hair2} skin={CP.skin3} arms="script" seed={4} />
+      <g transform={`translate(0 ${nod * 14})`}><CMilo x={MX} y={HFFOOT} s={S} tote={false} talk={0} /></g>
+      <HFHouse finger={finger} />
+    </g>);
+  } else if (s.beat === "cartwheel") {
+    // having fun: a full cartwheel across the stage, then the accent (a squiggle bubble, a tiny top hat), the partner backs away
+    const half = Math.round(dur * 0.5);
+    const wheel = cease(f, 2, half);
+    const hat = cease(f, half, half + 6);
+    const back = cease(f, half - 6, dur - 4);
+    sfx.push(<Sfx key="w" name="whoosh" at={3} vol={0.22} />);
+    sfx.push(<Sfx key="p" name="pop" at={half + 1} vol={0.22} />);
+    const x = MX - 160 + wheel * 160;
+    const lift = Math.sin(wheel * Math.PI) * 120;
+    const talk = f > half ? 0.4 + 0.5 * Math.abs(Math.sin(f / 2.6)) : 0;
+    zoom = 1.06; zx = 520; zy = HFFOOT - 420;
+    body = (<g>
+      <HFStage />
+      <HFFlat x0={FX} W={FW} H={FH} />
+      <CPerson x={PX - back * 150} y={HFFOOT + 10} s={0.8} outfit="dress" dress={HF.partner} hairStyle="bun" hair={CP.hair2} skin={CP.skin3} arms={back > 0.3 ? "hip" : "script"} seed={4} />
+      <g transform={`rotate(${wheel * 360} ${x} ${HFFOOT - 300 * S - lift})`}>
+        <CMilo x={x} y={HFFOOT - lift} s={S} tote={false} panic={f < half ? 0.5 : 0} talk={talk} />
+        {hat > 0.01 && <g transform={`translate(${x} ${HFFOOT - lift - 590 * S - (1 - hat) * 120}) scale(${hat})`} filter="url(#tornS)">
+          <rect x={-46} y={-8} width={92} height={14} fill={HF.hat} /><rect x={-30} y={-80} width={60} height={76} fill={HF.hat} /><rect x={-30} y={-26} width={60} height={10} fill={CP.red} />
+        </g>}
+      </g>
+      {f > half && <g transform={`translate(${x + 150} ${HFFOOT - 720}) scale(${cease(f, half, half + 5)})`} filter="url(#tornS)">
+        <path d="M-110 -70 h240 q20 0 20 20 v90 q0 20 -20 20 h-150 l-40 40 l6 -40 h-56 q-20 0 -20 -20 v-90 q0 -20 20 -20 z" fill={HF.bubble} />
+        {[0, 1].map((k) => <path key={k} d={`M-80 ${-30 + k * 44} q20 -22 40 0 t40 0 t40 0 t40 0`} stroke={CP.ink} strokeWidth={9} fill="none" strokeLinecap="round" />)}
+      </g>}
+      <HFHouse />
+    </g>);
+  } else {
+    // the disaster: a spin, the scarf catches the flat, the set wall tips over onto the cast, only the scarf sticks out
+    const spinEnd = Math.round(dur * 0.34), fallEnd = Math.round(dur * 0.56);
+    const spin = cease(f, 0, spinEnd);
+    const tipRaw = Math.min(1, Math.max(0, (f - spinEnd) / Math.max(1, fallEnd - spinEnd)));
+    const tip = tipRaw * tipRaw; // gravity: slow, then fast
+    const down = f >= fallEnd;
+    const shake = down ? Math.max(0, 1 - (f - fallEnd) / 10) * Math.sin(f * 2.2) * 12 : 0;
+    const up = cease(f, fallEnd, fallEnd + 8);
+    sfx.push(<Sfx key="w" name="whoosh" at={spinEnd - 2} vol={0.2} />);
+    sfx.push(<Sfx key="p" name="punch" at={fallEnd} vol={0.45} />);
+    zoom = 1.02 + (down ? 0.04 : 0); zx = 520; zy = HFFOOT - 300;
+    const ang = -90 * tip;
+    const CX = 300; // under where the wall will land
+    const neckX = CX, neckY = HFFOOT - 410 * S;
+    const catchX = FX + 14, catchY = HFFOOT - 520;
+    body = (<g transform={`translate(${shake} 0)`}>
+      <HFStage />
+      {!down && <CPerson x={PX - 150} y={HFFOOT + 10} s={0.8} outfit="dress" dress={HF.partner} hairStyle="bun" hair={CP.hair2} skin={CP.skin3} arms="hip" seed={4} />}
+      {!down && <g transform={`rotate(${spin * 540} ${CX} ${HFFOOT - 300 * S})`}><CMilo x={CX} y={HFFOOT} s={S} tote={false} panic={0.3 + 0.6 * tipRaw} /></g>}
+      {/* the scarf tail stretched to the flat: caught */}
+      {!down && spin > 0.55 && <path d={`M${neckX} ${neckY} Q ${(neckX + catchX) / 2} ${neckY - 40} ${catchX} ${catchY}`} stroke={CP.mustard} strokeWidth={34} fill="none" filter="url(#tornS)" />}
+      <g transform={`rotate(${ang} ${FX} ${HFFOOT})`}><HFFlat x0={FX} W={FW} H={FH} /></g>
+      {down && <g>
+        {/* the scarf end, the only thing left sticking out from under the wall, and the partner's shoe */}
+        <g transform={`translate(${CX - 20} ${HFFOOT - FW + 14}) rotate(${-24 + Math.sin(f / 5) * 6})`} filter="url(#torn)">
+          <rect x={-22} y={-150} width={44} height={150} fill={CP.mustard} />
+          {[0, 1, 2].map((k) => <rect key={k} x={-22 + k * 16} y={-168} width={10} height={22} fill={CP.mustard} />)}
+        </g>
+        <path d={`M${FX + 6} ${HFFOOT - 4} q20 -34 64 -22 l16 26 z`} fill={CP.ink} filter="url(#tornS)" />
+        {/* dust puffs */}
+        {Array.from({ length: 7 }).map((_, k) => {
+          const t = Math.min(1, (f - fallEnd) / 16);
+          return <circle key={k} cx={60 + k * 140 + (k - 3) * 30 * t} cy={HFFOOT - 30 - 90 * t * ((k % 3) + 1) / 2} r={30 + 50 * t} fill={HF.dust} opacity={0.7 * (1 - t)} filter="url(#tornS)" />;
+        })}
+      </g>}
+      <HFHouse up={up} />
+    </g>);
+  }
+  return (
+    <AbsoluteFill>
+      {sfx}
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        <g transform={`translate(${zx} ${zy}) scale(${zoom}) translate(${-zx} ${-zy})`}>{body}</g>
+      </svg>
+      {s.beat === "hook" && <CHook lines={s.hook ?? [s.line]} red={s.red} y={250} size={92} />}
+    </AbsoluteFill>
+  );
+};
+
 // ---------- closing: closing night, what I pictured vs what happened, collage (2026-12-31, "Closing night: what I pictured vs what happened.") ----------
 /** Expectation vs reality in the sixteen bars design, on stage on closing night (deep red curtains at both sides, a
  *  warm wash from above, the dark house with rows of paper heads along the bottom). "hook": Milo centre stage in the
@@ -10890,6 +11062,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "resolve" ? <ResolveScene s={sc} /> :
       sc.type === "blank" ? <BlankScene s={sc} /> :
       sc.type === "closing" ? <ClosingScene s={sc} /> :
+      sc.type === "havefun" ? <HaveFunScene s={sc} /> :
       <EndScene s={sc} />;
   };
 
