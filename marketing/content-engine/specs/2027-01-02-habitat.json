@@ -1,0 +1,447 @@
+{
+  "id": "2027-01-02-habitat",
+  "look": "collage",
+  "music": {
+    "style": "beat",
+    "volume": 0.2,
+    "drop": 3
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "The stage manager, in her natural habitat.",
+        "voice": "narrator",
+        "at": 0.3,
+        "words": [
+          {
+            "w": "The",
+            "s": 0.0,
+            "e": 0.082
+          },
+          {
+            "w": "stage",
+            "s": 0.082,
+            "e": 0.508
+          },
+          {
+            "w": "manager,",
+            "s": 0.508,
+            "e": 1.245
+          },
+          {
+            "w": "in",
+            "s": 1.245,
+            "e": 1.333
+          },
+          {
+            "w": "her",
+            "s": 1.333,
+            "e": 1.445
+          },
+          {
+            "w": "natural",
+            "s": 1.445,
+            "e": 1.92
+          },
+          {
+            "w": "habitat.",
+            "s": 1.92,
+            "e": 2.895
+          }
+        ],
+        "dur": 2.975
+      },
+      {
+        "text": "She survives on cold coffee. She can hear a missing prop from three rooms away. One word. Holding.",
+        "voice": "narrator",
+        "at": 3.775,
+        "words": [
+          {
+            "w": "She",
+            "s": 0.003,
+            "e": 0.128
+          },
+          {
+            "w": "survives",
+            "s": 0.128,
+            "e": 0.59
+          },
+          {
+            "w": "on",
+            "s": 0.59,
+            "e": 0.766
+          },
+          {
+            "w": "cold",
+            "s": 0.766,
+            "e": 1.128
+          },
+          {
+            "w": "coffee.",
+            "s": 1.128,
+            "e": 1.828
+          },
+          {
+            "w": "She",
+            "s": 1.828,
+            "e": 1.965
+          },
+          {
+            "w": "can",
+            "s": 1.965,
+            "e": 2.077
+          },
+          {
+            "w": "hear",
+            "s": 2.077,
+            "e": 2.302
+          },
+          {
+            "w": "a",
+            "s": 2.302,
+            "e": 2.378
+          },
+          {
+            "w": "missing",
+            "s": 2.378,
+            "e": 2.702
+          },
+          {
+            "w": "prop",
+            "s": 2.702,
+            "e": 2.978
+          },
+          {
+            "w": "from",
+            "s": 2.978,
+            "e": 3.19
+          },
+          {
+            "w": "three",
+            "s": 3.19,
+            "e": 3.452
+          },
+          {
+            "w": "rooms",
+            "s": 3.452,
+            "e": 3.728
+          },
+          {
+            "w": "away.",
+            "s": 3.728,
+            "e": 4.352
+          },
+          {
+            "w": "One",
+            "s": 4.352,
+            "e": 4.578
+          },
+          {
+            "w": "word.",
+            "s": 4.578,
+            "e": 5.002
+          },
+          {
+            "w": "Holding.",
+            "s": 5.002,
+            "e": 5.828
+          }
+        ],
+        "dur": 5.907
+      },
+      {
+        "text": "And when the young actor wanders into the light, she does not need to speak.",
+        "voice": "narrator",
+        "at": 10.133,
+        "words": [
+          {
+            "w": "And",
+            "s": 0.0,
+            "e": 0.072
+          },
+          {
+            "w": "when",
+            "s": 0.072,
+            "e": 0.197
+          },
+          {
+            "w": "the",
+            "s": 0.197,
+            "e": 0.285
+          },
+          {
+            "w": "young",
+            "s": 0.285,
+            "e": 0.623
+          },
+          {
+            "w": "actor",
+            "s": 0.623,
+            "e": 0.997
+          },
+          {
+            "w": "wanders",
+            "s": 0.997,
+            "e": 1.41
+          },
+          {
+            "w": "into",
+            "s": 1.41,
+            "e": 1.622
+          },
+          {
+            "w": "the",
+            "s": 1.622,
+            "e": 1.735
+          },
+          {
+            "w": "light,",
+            "s": 1.735,
+            "e": 2.335
+          },
+          {
+            "w": "she",
+            "s": 2.335,
+            "e": 2.448
+          },
+          {
+            "w": "does",
+            "s": 2.448,
+            "e": 2.585
+          },
+          {
+            "w": "not",
+            "s": 2.585,
+            "e": 2.81
+          },
+          {
+            "w": "need",
+            "s": 2.81,
+            "e": 3.085
+          },
+          {
+            "w": "to",
+            "s": 3.085,
+            "e": 3.21
+          },
+          {
+            "w": "speak.",
+            "s": 3.21,
+            "e": 4.01
+          }
+        ],
+        "dur": 4.09
+      },
+      {
+        "text": "So now I log every rehearsal in Ghost Light. She tracks everything. So do I.",
+        "voice": "narrator",
+        "at": 14.823,
+        "words": [
+          {
+            "w": "So",
+            "s": 0.005,
+            "e": 0.18
+          },
+          {
+            "w": "now",
+            "s": 0.18,
+            "e": 0.405
+          },
+          {
+            "w": "I",
+            "s": 0.405,
+            "e": 0.555
+          },
+          {
+            "w": "log",
+            "s": 0.555,
+            "e": 0.88
+          },
+          {
+            "w": "every",
+            "s": 0.88,
+            "e": 1.18
+          },
+          {
+            "w": "rehearsal",
+            "s": 1.18,
+            "e": 1.68
+          },
+          {
+            "w": "in",
+            "s": 1.68,
+            "e": 1.83
+          },
+          {
+            "w": "Ghost",
+            "s": 1.83,
+            "e": 2.155
+          },
+          {
+            "w": "Light.",
+            "s": 2.155,
+            "e": 2.68
+          },
+          {
+            "w": "She",
+            "s": 2.68,
+            "e": 2.83
+          },
+          {
+            "w": "tracks",
+            "s": 2.83,
+            "e": 3.218
+          },
+          {
+            "w": "everything.",
+            "s": 3.218,
+            "e": 4.018
+          },
+          {
+            "w": "So",
+            "s": 4.018,
+            "e": 4.23
+          },
+          {
+            "w": "do",
+            "s": 4.23,
+            "e": 4.405
+          },
+          {
+            "w": "I.",
+            "s": 4.405,
+            "e": 4.955
+          }
+        ],
+        "dur": 5.035
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "voice": "narrator",
+        "at": 20.308,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.224
+          },
+          {
+            "w": "Ghost",
+            "s": 0.224,
+            "e": 0.574
+          },
+          {
+            "w": "Light.",
+            "s": 0.574,
+            "e": 1.074
+          },
+          {
+            "w": "Built",
+            "s": 1.074,
+            "e": 1.349
+          },
+          {
+            "w": "by",
+            "s": 1.349,
+            "e": 1.524
+          },
+          {
+            "w": "a",
+            "s": 1.524,
+            "e": 1.624
+          },
+          {
+            "w": "working",
+            "s": 1.624,
+            "e": 1.999
+          },
+          {
+            "w": "actor.",
+            "s": 1.999,
+            "e": 2.824
+          }
+        ],
+        "dur": 2.904
+      }
+    ],
+    "pauses": [
+      0.5,
+      0.45,
+      0.6
+    ],
+    "takes": [
+      {
+        "audio": "voice/2027-01-02-habitat/take00.mp3",
+        "at": 0.0,
+        "voice": "narrator"
+      }
+    ],
+    "take_at": 0.3,
+    "speed": 1.2,
+    "lines_voiced": true
+  },
+  "scenes": [
+    {
+      "type": "habitat",
+      "beat": "hook",
+      "seconds": 3.675,
+      "line": "The stage manager, in her natural habitat.",
+      "hook": [
+        "The stage manager",
+        "in her natural",
+        "habitat."
+      ],
+      "red": [
+        2
+      ]
+    },
+    {
+      "type": "habitat",
+      "beat": "prop",
+      "seconds": 6.358,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "habitat",
+      "beat": "pin",
+      "seconds": 4.69,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "screens",
+      "seconds": 5.585,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2027-01-02-habitat/sheet.png",
+          "at": 0,
+          "tap": {
+            "x": 0.86,
+            "y": 0.921,
+            "at": 70
+          }
+        },
+        {
+          "src": "story/2027-01-02-habitat/stamped.png",
+          "at": 80,
+          "fade": true
+        }
+      ]
+    }
+  ],
+  "source": {
+    "plan": "Callboard row 2027-01-02 (nature documentary, backstage, inbox i90, sixteen bars design, collage), the earliest planned row dated today or later on 2026-12-29 Istanbul (12-29 to 01-01 already made by earlier runs).",
+    "app": "Ghost Light check-in sheet (apps/mobile/src/components/CheckInSheet.tsx, WeekMarks, PrimaryPill on main, dark scheme tokens) rebuilt as a phone size page from that code with the app's own fonts (Instrument Serif, Bricolage Grotesque) and captured at 1170x2532: Rehearsal for a show picked, a line typed, then the stamped state (Night 4, Tonight is in). Not a live capture: the web preview build is not set up for apps/mobile, and a real check-in would write to the prod database.",
+    "voice": "Kokoro bm_george via scripts/voice.py, each line read whole, AI voice"
+  },
+  "cover_ms": 600,
+  "captions": {
+    "tiktok": "(see Buffer draft 6b335ae928d8733306ee3d89)",
+    "instagram": "(see Buffer draft 6b335aea13c76ae0622772d7)",
+    "youtube_title": "The stage manager in her natural habitat. #shorts"
+  }
+}

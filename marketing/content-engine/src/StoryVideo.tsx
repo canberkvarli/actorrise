@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | Juggle | Duel | Strike | FreezeS | Resolve | Blank | Closing | HaveFun | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | Juggle | Duel | Strike | FreezeS | Resolve | Blank | Closing | HaveFun | Habitat | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -10429,6 +10429,157 @@ const BlankScene: React.FC<{ s: Blank }> = ({ s }) => {
   );
 };
 
+// ---------- habitat: the stage manager in her natural habitat, collage (2027-01-02, "The stage manager in her natural habitat.") ----------
+/** Nature documentary in the sixteen bars design, in the wings during tech week (a dark blue backstage, black legs at
+ *  both sides, the lit stage to the right, a pipe of lights overhead, the prompt desk at the left with a blue desk
+ *  lamp). The stage manager is a paper person at the desk in a headset, a pencil behind each ear, a cold coffee.
+ *  "hook": the slow documentary push in on her at the desk. "prop": she sips the cold coffee, then her head snaps to
+ *  the far doorway where the props table shows a taped outline with nothing in it (punch), she lifts one hand: holding.
+ *  "pin": Milo wanders into the light from the right; she does not move, she only raises one finger, the lamp on the
+ *  pipe swings round, its beam lands on him and shoves him up the back wall, pinned by his scarf (punch). No words
+ *  after the hook. */
+type Habitat = { type: "habitat"; beat: "hook" | "prop" | "pin"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  hook?: string[]; red?: number[] };
+const HB = { back: "#1b2232", backDk: "#141a27", leg: "#0d0f15", floor: "#3b302b", floorDk: "#2c2420", stage: "#f3d9a2", desk: "#5b4636",
+  deskDk: "#433326", lamp: "#7fb4ff", pipe: "#2b2b2f", beam: "#fff1c4", sm: "#3c3c46", cup: "#efe6d4", tape: "#e9e3d2", wall: "#2a3247" };
+const HBFOOT = 1430;
+/** The wings: back wall, floor, a black leg at each side, the lit stage opening on the right, the pipe overhead. */
+const HBWings: React.FC<{ lit?: number }> = ({ lit = 0.55 }) => (
+  <g>
+    <rect width={1080} height={1920} fill={HB.back} />
+    <rect x={560} y={560} width={420} height={HBFOOT - 560} fill={HB.wall} filter="url(#torn)" />
+    <path d={`M600 600 L 520 ${HBFOOT} L 1040 ${HBFOOT} L 960 600 z`} fill={HB.stage} opacity={0.1 * lit + 0.06} />
+    <rect x={-30} y={HBFOOT - 40} width={1140} height={600} fill={HB.floor} filter="url(#torn)" />
+    {[HBFOOT + 40, HBFOOT + 140, HBFOOT + 260].map((y) => <rect key={y} x={-30} y={y} width={1140} height={6} fill={HB.floorDk} opacity={0.6} />)}
+    <rect x={-40} y={0} width={110} height={HBFOOT + 20} fill={HB.leg} filter="url(#torn)" />
+    <rect x={990} y={0} width={130} height={HBFOOT + 20} fill={HB.leg} filter="url(#torn)" />
+    <rect x={-30} y={520} width={1140} height={18} fill={HB.pipe} filter="url(#tornS)" />
+    {[180, 340].map((x) => <g key={x} filter="url(#tornS)"><rect x={x - 6} y={530} width={12} height={30} fill={HB.pipe} /><path d={`M${x - 30} 556 h60 l-8 62 h-44 z`} fill={HB.pipe} /></g>)}
+  </g>
+);
+/** The doorway far off, the props table with a taped outline of a sword and nothing in it. */
+const HBDoor: React.FC<{ show: number }> = ({ show }) => show <= 0 ? null : (
+  <g opacity={show} filter="url(#tornS)">
+    <rect x={640} y={700} width={240} height={380} fill="#e8d7b0" />
+    <rect x={660} y={720} width={200} height={340} fill="#c9b48a" />
+    <rect x={672} y={940} width={176} height={22} fill={HB.desk} />
+    <rect x={684} y={962} width={14} height={98} fill={HB.deskDk} /><rect x={822} y={962} width={14} height={98} fill={HB.deskDk} />
+    <path d="M700 930 l110 -96 M790 820 l34 34" stroke={HB.tape} strokeWidth={6} strokeDasharray="10 8" fill="none" strokeLinecap="round" />
+  </g>
+);
+/** The prompt desk with the stage manager behind it: headset, a pencil behind each ear, the desk lamp, the coffee.
+ *  turn 0..1 snaps her head toward the doorway; sip 0..1 lifts the cup to her mouth; hand 0..1 raises one hand
+ *  (holding); finger 0..1 raises one finger. */
+const HBDesk: React.FC<{ turn?: number; sip?: number; hand?: number; finger?: number }> = ({ turn = 0, sip = 0, hand = 0, finger = 0 }) => {
+  const SX = 330, HX = SX + turn * 14, HY = HBFOOT - 70 - 420 * 0.95;
+  const cupX = 470 - sip * 110, cupY = 1180 - sip * 170;
+  return (
+    <g>
+      <path d={`M250 940 L 80 1280 L 560 1280 z`} fill={HB.lamp} opacity={0.12} />
+      <g transform={`translate(${turn * 14} 0)`}>
+        <CPerson x={SX} y={HBFOOT - 70} s={0.95} outfit="trousers" dress={HB.sm} top={HB.sm} hairStyle="bun" hair={CP.hair} skin={CP.skin2} arms="down" seed={7} />
+      </g>
+      {/* headset band, ear cups, the mic boom */}
+      <g filter="url(#tornS)">
+        <path d={`M${HX - 66} ${HY + 4} Q ${HX} ${HY - 110} ${HX + 66} ${HY + 4}`} stroke="#222" strokeWidth={12} fill="none" />
+        <rect x={HX - 84} y={HY - 14} width={26} height={52} rx={10} fill="#222" />
+        <rect x={HX + 58} y={HY - 14} width={26} height={52} rx={10} fill="#222" />
+        <path d={`M${HX - 72} ${HY + 30} q 10 52 56 58`} stroke="#222" strokeWidth={7} fill="none" />
+        <circle cx={HX - 12} cy={HY + 88} r={9} fill="#222" />
+        {/* a pencil behind each ear */}
+        <rect x={HX - 112} y={HY - 40} width={12} height={84} fill="#f2c230" transform={`rotate(-28 ${HX - 106} ${HY})`} />
+        <rect x={HX + 100} y={HY - 40} width={12} height={84} fill="#f2c230" transform={`rotate(28 ${HX + 106} ${HY})`} />
+      </g>
+      {/* the snap: three short lines at her head */}
+      {turn > 0.5 && [0, 1, 2].map((k) => <rect key={k} x={HX + 100} y={HY - 70 + k * 40} width={40 * turn} height={8} rx={4} fill={CP.mustard} transform={`rotate(${-20 + k * 20} ${HX + 100} ${HY - 66 + k * 40})`} />)}
+      {/* raised hand (holding) or one finger */}
+      {(hand > 0.02 || finger > 0.02) && <g transform={`rotate(${-160 * Math.max(hand, finger)} ${SX + 70} ${HY + 130})`} filter="url(#torn)">
+        <rect x={SX + 54} y={HY + 126} width={36} height={150} rx={16} fill={HB.sm} />
+        <circle cx={SX + 72} cy={HY + 286} r={20} fill={CP.skin2} />
+        {finger > 0.5 && <rect x={SX + 66} y={HY + 296} width={11} height={34} rx={5} fill={CP.skin2} />}
+      </g>}
+      {/* the desk */}
+      <g filter="url(#torn)">
+        <rect x={110} y={1200} width={460} height={34} fill={HB.desk} />
+        <rect x={130} y={1234} width={420} height={HBFOOT - 1234 + 40} fill={HB.deskDk} />
+        <rect x={160} y={1150} width={150} height={52} fill="#e9e3d2" />
+        <rect x={172} y={1162} width={126} height={6} fill="#b9b2a0" /><rect x={172} y={1178} width={100} height={6} fill="#b9b2a0" />
+        <rect x={140} y={1080} width={10} height={122} fill="#2a2a2a" /><path d="M120 1060 h70 l-12 34 h-46 z" fill="#2a2a2a" /><circle cx={155} cy={1092} r={10} fill={HB.lamp} />
+      </g>
+      {/* the cold coffee: no steam */}
+      <g transform={`translate(${cupX} ${cupY})`} filter="url(#tornS)">
+        <path d="M-24 -40 h48 l-6 58 h-36 z" fill={HB.cup} /><rect x={-26} y={-46} width={52} height={10} fill="#8a5a3c" />
+      </g>
+    </g>
+  );
+};
+const HabitatScene: React.FC<{ s: Habitat }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const dur = Math.max(1, Math.round(s.seconds * FPS));
+  const sfx: React.ReactNode[] = [];
+  let zoom = 1, zx = 360, zy = 1100;
+  let body: React.ReactNode = null;
+  if (s.beat === "hook") {
+    // the documentary push in: slow, steady, onto her at the desk
+    zoom = 1.12 + 0.1 * Math.min(1, f / dur); zx = 340; zy = 1060;
+    body = (<g><HBWings /><HBDesk /></g>);
+  } else if (s.beat === "prop") {
+    // a sip of cold coffee, then the head snaps to the far doorway: the taped outline, nothing in it; one hand up
+    const snapAt = Math.round(dur * 0.42);
+    const sip = f < snapAt ? Math.sin(Math.min(1, f / Math.max(1, snapAt - 4)) * Math.PI) : 0;
+    const turn = cease(f, snapAt, snapAt + 3);
+    const door = cease(f, snapAt + 2, snapAt + 8);
+    const hand = cease(f, Math.round(dur * 0.72), Math.round(dur * 0.72) + 6);
+    sfx.push(<Sfx key="p" name="punch" at={snapAt} vol={0.32} />);
+    sfx.push(<Sfx key="o" name="pop" at={Math.round(dur * 0.72)} vol={0.18} />);
+    zoom = 1.18 + (f >= snapAt ? 0.05 : 0); zx = 470; zy = 1040;
+    body = (<g><HBWings /><HBDoor show={door} /><HBDesk sip={sip} turn={turn} hand={hand} /></g>);
+  } else {
+    // Milo wanders into the light; one finger; the lamp swings, the beam shoves him up the back wall, pinned by the scarf
+    const swingAt = Math.round(dur * 0.42), pinAt = Math.round(dur * 0.6);
+    const walk = cease(f, 0, swingAt);
+    const finger = cease(f, Math.round(dur * 0.3), Math.round(dur * 0.3) + 5);
+    const swing = cease(f, swingAt, pinAt);
+    const pinned = f >= pinAt;
+    const lift = cease(f, pinAt, pinAt + 6);
+    sfx.push(<Sfx key="w" name="whoosh" at={swingAt} vol={0.22} />);
+    sfx.push(<Sfx key="p" name="punch" at={pinAt} vol={0.45} />);
+    const shake = pinned ? Math.max(0, 1 - (f - pinAt) / 10) * Math.sin(f * 2.3) * 10 : 0;
+    const MX = 940 - walk * 170, MY = HBFOOT - lift * 260;
+    const LX = 820, LY = 540; // the lamp on the pipe
+    const ang = 60 - swing * 60; // aims away, then straight down onto him
+    zoom = 1.12; zx = 560; zy = 1040;
+    body = (<g transform={`translate(${shake} 0)`}>
+      <HBWings lit={swing} />
+      {/* the beam */}
+      {swing > 0.05 && <path d={`M${LX} ${LY + 40} L ${MX - 150} ${HBFOOT - 40} L ${MX + 150} ${HBFOOT - 40} z`} fill={HB.beam} opacity={0.35 * swing} transform={`rotate(${ang} ${LX} ${LY})`} />}
+      <g transform={`rotate(${ang} ${LX} ${LY})`} filter="url(#tornS)">
+        <rect x={LX - 6} y={LY} width={12} height={20} fill={HB.pipe} />
+        <path d={`M${LX - 40} ${LY + 14} h80 l-10 74 h-60 z`} fill="#3a3a40" />
+        <ellipse cx={LX} cy={LY + 88} rx={30} ry={8} fill={HB.beam} />
+      </g>
+      <g transform={`rotate(${pinned ? -4 : 0} ${MX} ${MY})`}>
+        <CMilo x={MX} y={MY} s={0.62} tote={false} panic={swing > 0.3 ? 0.9 : 0} flip />
+      </g>
+      {/* pinned: the scarf end stretched up to the wall with a push pin through it */}
+      {pinned && <g filter="url(#tornS)">
+        <path d={`M${MX - 30} ${MY - 250} Q ${MX - 90} ${MY - 300} ${MX - 120} ${MY - 360}`} stroke={CP.mustard} strokeWidth={26} fill="none" />
+        <circle cx={MX - 122} cy={MY - 364} r={18} fill={CP.red} /><rect x={MX - 126} y={MY - 364} width={8} height={22} fill="#bbb" />
+      </g>}
+      <HBDesk finger={finger} />
+    </g>);
+  }
+  return (
+    <AbsoluteFill>
+      {sfx}
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        <g transform={`translate(${zx} ${zy}) scale(${zoom}) translate(${-zx} ${-zy})`}>{body}</g>
+      </svg>
+      {s.beat === "hook" && <CHook lines={s.hook ?? [s.line]} red={s.red} y={250} size={92} />}
+    </AbsoluteFill>
+  );
+};
+
 // ---------- havefun: the director said just have fun with it, collage (2027-01-01, "The director said: just have fun with it.") ----------
 /** Says vs means in the sixteen bars design, at a rehearsal (a bare stage with a warm work light, a wooden floor, one
  *  tall painted set wall with a window flat behind the actors, a dark house of empty seats along the bottom, the
@@ -11063,6 +11214,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "blank" ? <BlankScene s={sc} /> :
       sc.type === "closing" ? <ClosingScene s={sc} /> :
       sc.type === "havefun" ? <HaveFunScene s={sc} /> :
+      sc.type === "habitat" ? <HabitatScene s={sc} /> :
       <EndScene s={sc} />;
   };
 
