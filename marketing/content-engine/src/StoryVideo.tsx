@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | Juggle | Duel | Strike | FreezeS | Resolve | Blank | Closing | HaveFun | Habitat | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | Juggle | Duel | Strike | FreezeS | Resolve | Blank | Closing | HaveFun | Habitat | LateText | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -10429,6 +10429,187 @@ const BlankScene: React.FC<{ s: Blank }> = ({ s }) => {
   );
 };
 
+// ---------- latetext: the director texts at 11pm, collage (2027-01-03, "Director texts at 11pm: quick thing about tomorrow.") ----------
+/** Fake text chat in the sixteen bars design. Milo in bed at night (a dark blue bedroom, a window with the moon, a
+ *  headboard and pillow, a plum blanket), holding up a big paper phone on the right. The chat is the picture: torn
+ *  paper bubbles, the director's in white, his in red.
+ *  "hook": the director's bubble "hey, quick thing about tomorrow" and the paper typing dots, the hook card on top.
+ *  "dots": the dots type, stop, type again; a slow push in on the phone, his eyes go wide.
+ *  "pile": his replies stack up faster than he can stop his thumbs, the chat climbs out of the top of the phone
+ *  into a leaning tower (a pop on each, at `at` frames).
+ *  "topple": the reply lands at the bottom ("can you bring the blue scarf from home?", at `hitAt`), then the tower of
+ *  his own bubbles topples onto him in bed (punch, at `fallAt`), only the mustard scarf sticks out of the heap.
+ *  No words after the hook except the bubbles. */
+type LateText = { type: "latetext"; beat: "hook" | "dots" | "pile" | "topple"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  hook?: string[]; red?: number[]; /** pile: scene frame each reply lands */ at?: number[]; /** topple: the reply lands */ hitAt?: number;
+  /** topple: the tower falls */ fallAt?: number };
+const LT = { wall: "#1c2540", wallDk: "#151c33", moon: "#f3e6b8", win: "#2c3a63", head: "#6a4a33", headDk: "#4e3524", pillow: "#efe6d4",
+  blanket: "#6b3a5a", blanketDk: "#552c47", phone: "#17181c", screen: "#f6efe1", me: "#c8361b", them: "#ffffff", glow: "#fff1c4" };
+const LT_SIZE = 38, LT_GAP = 16, LT_TOP = 768, LT_BOTTOM = 1262;
+type LTMsg = { lines: string[]; me?: boolean };
+const LT_DIR: LTMsg = { lines: ["hey, quick thing", "about tomorrow"] };
+const LT_MINE: LTMsg[] = [
+  { lines: ["of course!"], me: true }, { lines: ["is everything ok?"], me: true }, { lines: ["am I recast?"], me: true },
+  { lines: ["I can do", "an accent"], me: true }, { lines: ["by thursday!"], me: true },
+];
+const LT_REPLY: LTMsg = { lines: ["can you bring", "the blue scarf", "from home?"] };
+const ltH = (m: LTMsg) => 34 + m.lines.length * LT_SIZE * 1.16;
+const ltW = (m: LTMsg) => Math.min(480, Math.max(...m.lines.map((l) => l.length)) * LT_SIZE * 0.62 + 56);
+/** One torn paper bubble; (x, y) is its top left corner. */
+const LTBubble: React.FC<{ m: LTMsg; x: number; y: number; pop?: number }> = ({ m, x, y, pop = 1 }) => {
+  const w = ltW(m), h = ltH(m);
+  const ox = m.me ? x + w : x, oy = y + h;
+  return (
+    <g transform={`translate(${ox} ${oy}) scale(${0.55 + 0.45 * pop}) translate(${-ox} ${-oy})`} opacity={Math.min(1, pop * 1.6)}>
+      <g filter="url(#tornS)">
+        <rect x={x} y={y} width={w} height={h} rx={26} fill={m.me ? LT.me : LT.them} />
+        <path d={m.me ? `M${x + w - 34} ${y + h - 4} l 30 18 l -6 -30 z` : `M${x + 34} ${y + h - 4} l -30 18 l 6 -30 z`} fill={m.me ? LT.me : LT.them} />
+      </g>
+      {m.lines.map((l, k) => (
+        <text key={k} x={x + 28} y={y + 17 + LT_SIZE * (k + 0.86) * 1.16} fontFamily="ArchivoBlack" fontSize={LT_SIZE} fill={m.me ? CP.white : CP.ink}>{l}</text>
+      ))}
+    </g>
+  );
+};
+/** The typing dots, in a small white bubble. */
+const LTDots: React.FC<{ x: number; y: number; show: number }> = ({ x, y, show }) => {
+  const f = useCurrentFrame();
+  if (show <= 0.02) return null;
+  return (
+    <g opacity={show} filter="url(#tornS)">
+      <rect x={x} y={y} width={150} height={74} rx={30} fill={LT.them} />
+      {[0, 1, 2].map((k) => <circle key={k} cx={x + 42 + k * 33} cy={y + 37 - 7 * Math.max(0, Math.sin((f - k * 4) / 3))} r={11} fill={CP.ink} opacity={0.45 + 0.55 * Math.max(0, Math.sin((f - k * 4) / 3))} />)}
+    </g>
+  );
+};
+/** The bedroom: wall, the window with the moon, the headboard and pillow. Drawn wider than the frame for zooms. */
+const LTRoom: React.FC = () => (
+  <g>
+    <rect x={-300} y={-200} width={1680} height={2400} fill={LT.wall} />
+    <g filter="url(#torn)">
+      <rect x={110} y={560} width={280} height={250} fill={LT.wallDk} />
+      <rect x={126} y={576} width={248} height={218} fill={LT.win} />
+      <circle cx={300} cy={640} r={38} fill={LT.moon} />
+      <circle cx={286} cy={630} r={34} fill={LT.win} />
+      <rect x={246} y={576} width={8} height={218} fill={LT.wallDk} /><rect x={126} y={682} width={248} height={8} fill={LT.wallDk} />
+    </g>
+    {[[170, 610], [210, 740], [340, 760]].map(([x, y]) => <circle key={x} cx={x} cy={y} r={4} fill={LT.moon} opacity={0.8} />)}
+    <g filter="url(#torn)">
+      <path d="M110 1240 L 110 930 Q 110 870 170 870 L 400 870 Q 460 870 460 930 L 460 1240 z" fill={LT.head} />
+      <rect x={140} y={900} width={290} height={14} fill={LT.headDk} opacity={0.7} />
+      <rect x={160} y={952} width={230} height={130} rx={30} fill={LT.pillow} />
+    </g>
+  </g>
+);
+/** The blanket over his lap and the foot of the bed (drawn over Milo). */
+const LTBlanket: React.FC = () => (
+  <g filter="url(#torn)">
+    <rect x={-200} y={1480} width={1480} height={500} fill={LT.headDk} />
+    <path d="M90 1200 Q 300 1160 560 1190 Q 820 1220 1100 1180 L 1100 1500 L 90 1500 z" fill={LT.blanket} />
+    <path d="M120 1260 Q 420 1230 700 1262 Q 900 1284 1100 1250" stroke={LT.blanketDk} strokeWidth={14} fill="none" />
+  </g>
+);
+/** The paper phone: body and screen, a round avatar in the header. Bubbles are drawn by the scene, unclipped. */
+const LTPhone: React.FC = () => (
+  <g>
+    <g filter="url(#torn)">
+      <rect x={430} y={660} width={470} height={632} rx={52} fill={LT.phone} />
+      <rect x={450} y={684} width={430} height={588} rx={34} fill={LT.screen} />
+    </g>
+    <g filter="url(#tornS)">
+      <rect x={450} y={684} width={430} height={66} fill="#e6dcc8" />
+      <circle cx={494} cy={717} r={22} fill={CP.navy} />
+      <rect x={530} y={708} width={120} height={18} rx={9} fill="#b9ad96" />
+    </g>
+  </g>
+);
+/** Where each bubble sits: the chat flows down from the top of the screen; when it is taller than the screen it
+ *  is pushed up, out of the top of the phone. p[i] is how far message i has arrived (0..1). */
+const ltLayout = (msgs: LTMsg[], p: number[]) => {
+  const ys: number[] = [];
+  let y = LT_TOP;
+  msgs.forEach((m, i) => { ys.push(y); y += (ltH(m) + LT_GAP) * (p[i] ?? 0); });
+  const shift = Math.max(0, y - LT_GAP - LT_BOTTOM);
+  return ys.map((v) => v - shift);
+};
+const ltX = (m: LTMsg) => (m.me ? 864 - ltW(m) : 466);
+const LateTextScene: React.FC<{ s: LateText }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const dur = Math.max(1, Math.round(s.seconds * FPS));
+  const sfx: React.ReactNode[] = [];
+  let zoom = 1, zx = 540, zy = 1000, shake = 0, panic = 0.35;
+  let chat: React.ReactNode = null, heap: React.ReactNode = null, buried = false;
+  const arr = (at: number) => (f < at ? 0 : spring({ frame: f - at, fps, config: { damping: 12, mass: 0.5 } }));
+  if (s.beat === "hook" || s.beat === "dots") {
+    let dots = 1;
+    if (s.beat === "dots") {
+      const a = Math.round(dur * 0.38), b = Math.round(dur * 0.62);
+      dots = f < a ? 1 : f < b ? 1 - cease(f, a, a + 3) : cease(f, b, b + 3);
+      zoom = 1 + 0.12 * cease(f, 0, dur); zx = 660; zy = 900; panic = 0.35 + 0.6 * cease(f, a, b);
+    }
+    const y0 = LT_TOP;
+    chat = (<g><LTBubble m={LT_DIR} x={ltX(LT_DIR)} y={y0} /><LTDots x={466} y={y0 + ltH(LT_DIR) + LT_GAP} show={dots} /></g>);
+  } else if (s.beat === "pile") {
+    const at = s.at ?? LT_MINE.map((_, i) => Math.round(dur * (0.06 + i * 0.18)));
+    const p = [1, ...at.map(arr)];
+    const msgs = [LT_DIR, ...LT_MINE];
+    const ys = ltLayout(msgs, p);
+    at.forEach((a, i) => sfx.push(<Sfx key={`p${i}`} name="pop" at={a} vol={0.16} />));
+    const n = p.reduce((t, v) => t + v, 0);
+    const lean = -Math.max(0, n - 3) * 1.4 + Math.sin(f / 5) * Math.max(0, n - 4) * 0.8;
+    panic = Math.min(1, 0.5 + n * 0.1);
+    zoom = 1 - 0.06 * cease(f, at[2] ?? 0, dur); zx = 600; zy = 1100;
+    chat = (<g transform={`rotate(${lean} 864 ${LT_BOTTOM})`}>{msgs.map((m, i) => p[i] > 0 && <LTBubble key={i} m={m} x={ltX(m)} y={ys[i]} pop={p[i]} />)}</g>);
+  } else {
+    const hitAt = s.hitAt ?? Math.round(dur * 0.12), fallAt = s.fallAt ?? Math.round(dur * 0.62);
+    const msgs = [LT_DIR, ...LT_MINE, LT_REPLY];
+    const pr = arr(hitAt);
+    const ys = ltLayout(msgs, [1, 1, 1, 1, 1, 1, pr]);
+    sfx.push(<Sfx key="r" name="pop" at={hitAt} vol={0.22} />);
+    sfx.push(<Sfx key="f" name="punch" at={fallAt + 8} vol={0.45} />);
+    const lean = -7 + Math.sin(f / 5) * 0.8 - (f >= hitAt ? 2 * pr : 0);
+    // where each falling bubble lands, over Milo in bed (centre x, y, rotation)
+    const H: [number, number, number][] = [[250, 1000, -24], [330, 1090, 16], [190, 1130, -38], [400, 1170, 28], [280, 1190, -8], [170, 1040, 34]];
+    const tower = msgs.slice(0, 6);
+    panic = f < fallAt ? 0.9 : 1;
+    zoom = 0.94; zx = 560; zy = 1100;
+    if (f >= fallAt + 8) shake = Math.max(0, 1 - (f - fallAt - 8) / 10) * Math.sin(f * 2.3) * 12;
+    buried = f >= fallAt + 8;
+    chat = (<g>
+      {tower.map((m, i) => {
+        const k = cease(f, fallAt + (5 - i) * 1.2, fallAt + (5 - i) * 1.2 + 9);
+        const sx = ltX(m) + ltW(m) / 2, sy = ys[i] + ltH(m) / 2;
+        const [ex, ey, er] = H[i];
+        const cx = sx + (ex - sx) * k, cy = sy + (ey - sy) * k - Math.sin(k * Math.PI) * 60;
+        const rot = (1 - k) * lean + k * er;
+        return (<g key={i} transform={`translate(${cx - sx} ${cy - sy}) rotate(${rot} ${sx} ${sy})`}><LTBubble m={m} x={ltX(m)} y={ys[i]} /></g>);
+      })}
+      {pr > 0 && <LTBubble m={LT_REPLY} x={ltX(LT_REPLY)} y={ys[6]} pop={pr} />}
+    </g>);
+    // the scarf end sticking out of the heap
+    if (buried) heap = (<g filter="url(#tornS)" transform={`rotate(${32 + Math.sin(f / 4) * 4} 380 1110)`}><rect x={366} y={980} width={30} height={140} fill={CP.mustard} /></g>);
+  }
+  // in the topple the heap is in `chat` (drawn after Milo); before the fall Milo is in front of nothing
+  return (
+    <AbsoluteFill>
+      {sfx}
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        <g transform="translate(620 1060) scale(1.08) translate(-620 -1060)"><g transform={`translate(${shake} 0) translate(${zx} ${zy}) scale(${zoom}) translate(${-zx} ${-zy})`}>
+          <LTRoom />
+          {!buried && <path d="M440 820 L 300 1000 L 300 1060 L 440 1160 z" fill={LT.glow} opacity={0.12} />}
+          <CMilo x={275} y={1335} s={0.6} tote={false} panic={panic} />
+          <LTBlanket />
+          <LTPhone />
+          {chat}
+          {heap}
+        </g></g>
+      </svg>
+      {s.beat === "hook" && <CHook lines={s.hook ?? [s.line]} red={s.red} y={240} size={84} />}
+    </AbsoluteFill>
+  );
+};
+
 // ---------- habitat: the stage manager in her natural habitat, collage (2027-01-02, "The stage manager in her natural habitat.") ----------
 /** Nature documentary in the sixteen bars design, in the wings during tech week (a dark blue backstage, black legs at
  *  both sides, the lit stage to the right, a pipe of lights overhead, the prompt desk at the left with a blue desk
@@ -11215,6 +11396,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "closing" ? <ClosingScene s={sc} /> :
       sc.type === "havefun" ? <HaveFunScene s={sc} /> :
       sc.type === "habitat" ? <HabitatScene s={sc} /> :
+      sc.type === "latetext" ? <LateTextScene s={sc} /> :
       <EndScene s={sc} />;
   };
 

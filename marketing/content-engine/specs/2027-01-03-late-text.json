@@ -1,0 +1,559 @@
+{
+  "id": "2027-01-03-late-text",
+  "look": "collage",
+  "music": {
+    "style": "beat",
+    "volume": 0.2,
+    "drop": 4
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "Director texts at 11pm: quick thing about tomorrow.",
+        "say": "Director texts at eleven P M. Quick thing about tomorrow.",
+        "voice": "narrator",
+        "at": 0.3,
+        "words": [
+          {
+            "w": "Director",
+            "s": 0.0,
+            "e": 0.394
+          },
+          {
+            "w": "texts",
+            "s": 0.394,
+            "e": 0.982
+          },
+          {
+            "w": "at",
+            "s": 0.982,
+            "e": 1.119
+          },
+          {
+            "w": "eleven",
+            "s": 1.119,
+            "e": 1.519
+          },
+          {
+            "w": "P",
+            "s": 1.519,
+            "e": 1.769
+          },
+          {
+            "w": "M.",
+            "s": 1.769,
+            "e": 1.969
+          },
+          {
+            "w": "Quick",
+            "s": 1.969,
+            "e": 2.219
+          },
+          {
+            "w": "thing",
+            "s": 2.219,
+            "e": 2.606
+          },
+          {
+            "w": "about",
+            "s": 2.606,
+            "e": 2.894
+          },
+          {
+            "w": "tomorrow.",
+            "s": 2.894,
+            "e": 3.794
+          }
+        ],
+        "dur": 3.874
+      },
+      {
+        "text": "Eleven at night. Then the dots. Typing. Stopping. Typing again.",
+        "voice": "narrator",
+        "at": 4.594,
+        "words": [
+          {
+            "w": "Eleven",
+            "s": 0.0,
+            "e": 0.366
+          },
+          {
+            "w": "at",
+            "s": 0.366,
+            "e": 0.491
+          },
+          {
+            "w": "night.",
+            "s": 0.491,
+            "e": 1.066
+          },
+          {
+            "w": "Then",
+            "s": 1.066,
+            "e": 1.253
+          },
+          {
+            "w": "the",
+            "s": 1.253,
+            "e": 1.341
+          },
+          {
+            "w": "dots.",
+            "s": 1.341,
+            "e": 1.891
+          },
+          {
+            "w": "Typing.",
+            "s": 1.891,
+            "e": 2.366
+          },
+          {
+            "w": "Stopping.",
+            "s": 2.366,
+            "e": 2.891
+          },
+          {
+            "w": "Typing",
+            "s": 2.891,
+            "e": 3.216
+          },
+          {
+            "w": "again.",
+            "s": 3.216,
+            "e": 3.991
+          }
+        ],
+        "dur": 4.071
+      },
+      {
+        "text": "I said of course. Then I asked if I was recast. Then I offered to learn an accent by Thursday.",
+        "voice": "narrator",
+        "at": 9.015,
+        "words": [
+          {
+            "w": "I",
+            "s": 0.0,
+            "e": 0.088
+          },
+          {
+            "w": "said",
+            "s": 0.088,
+            "e": 0.275
+          },
+          {
+            "w": "of",
+            "s": 0.275,
+            "e": 0.388
+          },
+          {
+            "w": "course.",
+            "s": 0.388,
+            "e": 1.013
+          },
+          {
+            "w": "Then",
+            "s": 1.013,
+            "e": 1.151
+          },
+          {
+            "w": "I",
+            "s": 1.151,
+            "e": 1.3
+          },
+          {
+            "w": "asked",
+            "s": 1.3,
+            "e": 1.688
+          },
+          {
+            "w": "if",
+            "s": 1.688,
+            "e": 1.801
+          },
+          {
+            "w": "I",
+            "s": 1.801,
+            "e": 1.938
+          },
+          {
+            "w": "was",
+            "s": 1.938,
+            "e": 2.113
+          },
+          {
+            "w": "recast.",
+            "s": 2.113,
+            "e": 3.038
+          },
+          {
+            "w": "Then",
+            "s": 3.038,
+            "e": 3.176
+          },
+          {
+            "w": "I",
+            "s": 3.176,
+            "e": 3.288
+          },
+          {
+            "w": "offered",
+            "s": 3.288,
+            "e": 3.563
+          },
+          {
+            "w": "to",
+            "s": 3.563,
+            "e": 3.688
+          },
+          {
+            "w": "learn",
+            "s": 3.688,
+            "e": 3.926
+          },
+          {
+            "w": "an",
+            "s": 3.926,
+            "e": 4.051
+          },
+          {
+            "w": "accent",
+            "s": 4.051,
+            "e": 4.463
+          },
+          {
+            "w": "by",
+            "s": 4.463,
+            "e": 4.65
+          },
+          {
+            "w": "Thursday.",
+            "s": 4.65,
+            "e": 5.563
+          }
+        ],
+        "dur": 5.643
+      },
+      {
+        "text": "Then she replied. Can you bring the blue scarf from home? She wanted a scarf.",
+        "voice": "narrator",
+        "at": 15.107,
+        "words": [
+          {
+            "w": "Then",
+            "s": 0.0,
+            "e": 0.139
+          },
+          {
+            "w": "she",
+            "s": 0.139,
+            "e": 0.289
+          },
+          {
+            "w": "replied.",
+            "s": 0.289,
+            "e": 1.039
+          },
+          {
+            "w": "Can",
+            "s": 1.039,
+            "e": 1.176
+          },
+          {
+            "w": "you",
+            "s": 1.176,
+            "e": 1.289
+          },
+          {
+            "w": "bring",
+            "s": 1.289,
+            "e": 1.501
+          },
+          {
+            "w": "the",
+            "s": 1.501,
+            "e": 1.589
+          },
+          {
+            "w": "blue",
+            "s": 1.589,
+            "e": 1.851
+          },
+          {
+            "w": "scarf",
+            "s": 1.851,
+            "e": 2.239
+          },
+          {
+            "w": "from",
+            "s": 2.239,
+            "e": 2.414
+          },
+          {
+            "w": "home?",
+            "s": 2.414,
+            "e": 3.014
+          },
+          {
+            "w": "She",
+            "s": 3.014,
+            "e": 3.164
+          },
+          {
+            "w": "wanted",
+            "s": 3.164,
+            "e": 3.477
+          },
+          {
+            "w": "a",
+            "s": 3.477,
+            "e": 3.577
+          },
+          {
+            "w": "scarf.",
+            "s": 3.577,
+            "e": 4.439
+          }
+        ],
+        "dur": 4.519
+      },
+      {
+        "text": "So I ran tomorrow's scene in Ghost Light instead. It read the other part. I slept.",
+        "voice": "narrator",
+        "at": 20.426,
+        "words": [
+          {
+            "w": "So",
+            "s": 0.0,
+            "e": 0.086
+          },
+          {
+            "w": "I",
+            "s": 0.086,
+            "e": 0.224
+          },
+          {
+            "w": "ran",
+            "s": 0.224,
+            "e": 0.499
+          },
+          {
+            "w": "tomorrow's",
+            "s": 0.499,
+            "e": 1.011
+          },
+          {
+            "w": "scene",
+            "s": 1.011,
+            "e": 1.299
+          },
+          {
+            "w": "in",
+            "s": 1.299,
+            "e": 1.449
+          },
+          {
+            "w": "Ghost",
+            "s": 1.449,
+            "e": 1.799
+          },
+          {
+            "w": "Light",
+            "s": 1.799,
+            "e": 2.099
+          },
+          {
+            "w": "instead.",
+            "s": 2.099,
+            "e": 2.924
+          },
+          {
+            "w": "It",
+            "s": 2.924,
+            "e": 3.074
+          },
+          {
+            "w": "read",
+            "s": 3.074,
+            "e": 3.261
+          },
+          {
+            "w": "the",
+            "s": 3.261,
+            "e": 3.337
+          },
+          {
+            "w": "other",
+            "s": 3.337,
+            "e": 3.549
+          },
+          {
+            "w": "part.",
+            "s": 3.549,
+            "e": 4.074
+          },
+          {
+            "w": "I",
+            "s": 4.074,
+            "e": 4.249
+          },
+          {
+            "w": "slept.",
+            "s": 4.249,
+            "e": 5.099
+          }
+        ],
+        "dur": 5.179
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "voice": "narrator",
+        "at": 26.055,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.224
+          },
+          {
+            "w": "Ghost",
+            "s": 0.224,
+            "e": 0.574
+          },
+          {
+            "w": "Light.",
+            "s": 0.574,
+            "e": 1.074
+          },
+          {
+            "w": "Built",
+            "s": 1.074,
+            "e": 1.349
+          },
+          {
+            "w": "by",
+            "s": 1.349,
+            "e": 1.524
+          },
+          {
+            "w": "a",
+            "s": 1.524,
+            "e": 1.624
+          },
+          {
+            "w": "working",
+            "s": 1.624,
+            "e": 1.999
+          },
+          {
+            "w": "actor.",
+            "s": 1.999,
+            "e": 2.824
+          }
+        ],
+        "dur": 2.904
+      }
+    ],
+    "pauses": [
+      0.42,
+      0.35,
+      0.45,
+      0.8
+    ],
+    "takes": [
+      {
+        "audio": "voice/2027-01-03-late-text/take00.mp3",
+        "at": 0.0,
+        "voice": "narrator"
+      }
+    ],
+    "take_at": 0.3,
+    "speed": 1.2,
+    "lines_voiced": true
+  },
+  "scenes": [
+    {
+      "type": "latetext",
+      "beat": "hook",
+      "seconds": 4.494,
+      "line": "Director texts at 11pm: quick thing about tomorrow.",
+      "hook": [
+        "Director texts",
+        "at 11pm:",
+        "quick thing",
+        "about tomorrow."
+      ],
+      "red": [
+        1
+      ]
+    },
+    {
+      "type": "latetext",
+      "beat": "dots",
+      "seconds": 4.421,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "latetext",
+      "beat": "pile",
+      "seconds": 6.092,
+      "line": "",
+      "in": "cut",
+      "at": [
+        15,
+        42,
+        66,
+        125,
+        142
+      ]
+    },
+    {
+      "type": "latetext",
+      "beat": "topple",
+      "seconds": 5.319,
+      "line": "",
+      "in": "cut",
+      "hitAt": 34,
+      "fallAt": 98
+    },
+    {
+      "type": "screens",
+      "seconds": 5.729,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2027-01-03-late-text/scene.png",
+          "at": 0,
+          "tap": {
+            "x": 0.32,
+            "y": 0.29,
+            "at": 40
+          }
+        },
+        {
+          "src": "story/2027-01-03-late-text/cast.png",
+          "at": 56,
+          "fade": true,
+          "tap": {
+            "x": 0.45,
+            "y": 0.81,
+            "at": 100
+          }
+        }
+      ]
+    }
+  ],
+  "source": {
+    "plan": "Callboard row 2027-01-03 (fake text chat, backstage, inbox i89, sixteen bars design, collage), the earliest planned row dated today or later on 2026-12-30 Istanbul (12-30 to 01-02 already made by earlier runs).",
+    "app": "Ghost Light Scene partner tab (Your sides, The Bear) and its cast screen (SMIRNOV read by the partner voice, Begin), the real app screens captured 2026-12-26 and reused (also shown 12-26 and 12-31). The cast screen's 'read by' partner voice is still on main (apps/mobile/app/edit/[id].tsx).",
+    "voice": "Kokoro bm_george via scripts/voice.py, each line read whole, AI voice"
+  },
+  "cover_ms": 600,
+  "captions": {
+    "tiktok": "(see Buffer draft 6b34ac9b131484acae5f3cb6)",
+    "instagram": "(see Buffer draft 6b34ac9b929979eff7a6567c)",
+    "youtube_title": "Director texts at 11pm: quick thing about tomorrow. #shorts"
+  }
+}
