@@ -1,0 +1,470 @@
+{
+  "id": "2027-01-04-quick-change",
+  "look": "collage",
+  "music": {
+    "style": "beat",
+    "volume": 0.2,
+    "drop": 4
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "Quick change in forty seconds. Any percent.",
+        "voice": "narrator",
+        "at": 0.3,
+        "words": [
+          {
+            "w": "Quick",
+            "s": 0.0,
+            "e": 0.202
+          },
+          {
+            "w": "change",
+            "s": 0.202,
+            "e": 0.602
+          },
+          {
+            "w": "in",
+            "s": 0.602,
+            "e": 0.765
+          },
+          {
+            "w": "forty",
+            "s": 0.765,
+            "e": 1.077
+          },
+          {
+            "w": "seconds.",
+            "s": 1.077,
+            "e": 1.777
+          },
+          {
+            "w": "Any",
+            "s": 1.777,
+            "e": 2.027
+          },
+          {
+            "w": "percent.",
+            "s": 2.027,
+            "e": 2.927
+          }
+        ],
+        "dur": 3.007
+      },
+      {
+        "text": "Forty seconds. Soldier to party guest. My dresser is ready. I am not.",
+        "voice": "narrator",
+        "at": 3.727,
+        "words": [
+          {
+            "w": "Forty",
+            "s": 0.0,
+            "e": 0.277
+          },
+          {
+            "w": "seconds.",
+            "s": 0.277,
+            "e": 0.978
+          },
+          {
+            "w": "Soldier",
+            "s": 0.978,
+            "e": 1.39
+          },
+          {
+            "w": "to",
+            "s": 1.39,
+            "e": 1.515
+          },
+          {
+            "w": "party",
+            "s": 1.515,
+            "e": 1.89
+          },
+          {
+            "w": "guest.",
+            "s": 1.89,
+            "e": 2.44
+          },
+          {
+            "w": "My",
+            "s": 2.44,
+            "e": 2.615
+          },
+          {
+            "w": "dresser",
+            "s": 2.615,
+            "e": 2.965
+          },
+          {
+            "w": "is",
+            "s": 2.965,
+            "e": 3.115
+          },
+          {
+            "w": "ready.",
+            "s": 3.115,
+            "e": 3.54
+          },
+          {
+            "w": "I",
+            "s": 3.54,
+            "e": 3.69
+          },
+          {
+            "w": "am",
+            "s": 3.69,
+            "e": 3.84
+          },
+          {
+            "w": "not.",
+            "s": 3.84,
+            "e": 4.54
+          }
+        ],
+        "dur": 4.62
+      },
+      {
+        "text": "The boot would not come off. The jacket was upside down. We kept going.",
+        "voice": "narrator",
+        "at": 8.697,
+        "words": [
+          {
+            "w": "The",
+            "s": 0.0,
+            "e": 0.078
+          },
+          {
+            "w": "boot",
+            "s": 0.078,
+            "e": 0.378
+          },
+          {
+            "w": "would",
+            "s": 0.378,
+            "e": 0.528
+          },
+          {
+            "w": "not",
+            "s": 0.528,
+            "e": 0.753
+          },
+          {
+            "w": "come",
+            "s": 0.753,
+            "e": 1.003
+          },
+          {
+            "w": "off.",
+            "s": 1.003,
+            "e": 1.528
+          },
+          {
+            "w": "The",
+            "s": 1.528,
+            "e": 1.653
+          },
+          {
+            "w": "jacket",
+            "s": 1.653,
+            "e": 1.966
+          },
+          {
+            "w": "was",
+            "s": 1.966,
+            "e": 2.128
+          },
+          {
+            "w": "upside",
+            "s": 2.128,
+            "e": 2.578
+          },
+          {
+            "w": "down.",
+            "s": 2.578,
+            "e": 3.103
+          },
+          {
+            "w": "We",
+            "s": 3.103,
+            "e": 3.253
+          },
+          {
+            "w": "kept",
+            "s": 3.253,
+            "e": 3.528
+          },
+          {
+            "w": "going.",
+            "s": 3.528,
+            "e": 4.353
+          }
+        ],
+        "dur": 4.433
+      },
+      {
+        "text": "I made the entrance. With my wig on backwards.",
+        "voice": "narrator",
+        "at": 13.58,
+        "words": [
+          {
+            "w": "I",
+            "s": 0.0,
+            "e": 0.089
+          },
+          {
+            "w": "made",
+            "s": 0.089,
+            "e": 0.276
+          },
+          {
+            "w": "the",
+            "s": 0.276,
+            "e": 0.414
+          },
+          {
+            "w": "entrance.",
+            "s": 0.414,
+            "e": 1.139
+          },
+          {
+            "w": "With",
+            "s": 1.139,
+            "e": 1.339
+          },
+          {
+            "w": "my",
+            "s": 1.339,
+            "e": 1.551
+          },
+          {
+            "w": "wig",
+            "s": 1.551,
+            "e": 1.889
+          },
+          {
+            "w": "on",
+            "s": 1.889,
+            "e": 2.089
+          },
+          {
+            "w": "backwards.",
+            "s": 2.089,
+            "e": 3.014
+          }
+        ],
+        "dur": 3.094
+      },
+      {
+        "text": "After the bows I read tonight's speech in Ghost Light. No costume needed.",
+        "voice": "narrator",
+        "at": 17.274,
+        "words": [
+          {
+            "w": "After",
+            "s": 0.0,
+            "e": 0.179
+          },
+          {
+            "w": "the",
+            "s": 0.179,
+            "e": 0.266
+          },
+          {
+            "w": "bows",
+            "s": 0.266,
+            "e": 0.716
+          },
+          {
+            "w": "I",
+            "s": 0.716,
+            "e": 0.878
+          },
+          {
+            "w": "read",
+            "s": 0.878,
+            "e": 1.166
+          },
+          {
+            "w": "tonight's",
+            "s": 1.166,
+            "e": 1.553
+          },
+          {
+            "w": "speech",
+            "s": 1.553,
+            "e": 1.966
+          },
+          {
+            "w": "in",
+            "s": 1.966,
+            "e": 2.116
+          },
+          {
+            "w": "Ghost",
+            "s": 2.116,
+            "e": 2.466
+          },
+          {
+            "w": "Light.",
+            "s": 2.466,
+            "e": 3.116
+          },
+          {
+            "w": "No",
+            "s": 3.116,
+            "e": 3.316
+          },
+          {
+            "w": "costume",
+            "s": 3.316,
+            "e": 3.791
+          },
+          {
+            "w": "needed.",
+            "s": 3.791,
+            "e": 4.591
+          }
+        ],
+        "dur": 4.671
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "voice": "narrator",
+        "at": 22.395,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.224
+          },
+          {
+            "w": "Ghost",
+            "s": 0.224,
+            "e": 0.574
+          },
+          {
+            "w": "Light.",
+            "s": 0.574,
+            "e": 1.074
+          },
+          {
+            "w": "Built",
+            "s": 1.074,
+            "e": 1.349
+          },
+          {
+            "w": "by",
+            "s": 1.349,
+            "e": 1.524
+          },
+          {
+            "w": "a",
+            "s": 1.524,
+            "e": 1.624
+          },
+          {
+            "w": "working",
+            "s": 1.624,
+            "e": 1.999
+          },
+          {
+            "w": "actor.",
+            "s": 1.999,
+            "e": 2.824
+          }
+        ],
+        "dur": 2.904
+      }
+    ],
+    "pauses": [
+      0.42,
+      0.35,
+      0.45,
+      0.6
+    ],
+    "takes": [
+      {
+        "audio": "voice/2027-01-04-quick-change/take00.mp3",
+        "at": 0.0,
+        "voice": "narrator"
+      }
+    ],
+    "take_at": 0.3,
+    "speed": 1.2,
+    "lines_voiced": true
+  },
+  "scenes": [
+    {
+      "type": "quickchange",
+      "beat": "hook",
+      "seconds": 3.627,
+      "line": "Quick change in forty seconds. Any percent.",
+      "hook": [
+        "Quick change in",
+        "forty",
+        "seconds.",
+        "Any percent."
+      ],
+      "red": [
+        1
+      ]
+    },
+    {
+      "type": "quickchange",
+      "beat": "exit",
+      "seconds": 4.97,
+      "line": "",
+      "in": "whip"
+    },
+    {
+      "type": "quickchange",
+      "beat": "boot",
+      "seconds": 4.883,
+      "line": "",
+      "in": "cut"
+    },
+    {
+      "type": "quickchange",
+      "beat": "wig",
+      "seconds": 3.694,
+      "line": "",
+      "in": "punch"
+    },
+    {
+      "type": "screens",
+      "seconds": 5.221,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2026-12-29-resolution/home.png",
+          "at": 0,
+          "tap": {
+            "x": 0.163,
+            "y": 0.65,
+            "at": 50
+          }
+        },
+        {
+          "src": "story/2026-12-29-resolution/open.png",
+          "at": 66,
+          "fade": true
+        }
+      ]
+    }
+  ],
+  "source": {
+    "plan": "Callboard row 2027-01-04 (speedrun, backstage, inbox i92, sixteen bars design, collage), the earliest planned row dated today or later on 2026-12-31 Istanbul (12-31 to 01-03 already made by earlier runs).",
+    "app": "real Ghost Light screens reused from the 2026-11-28 web preview capture (demo account): Tonight's speech card on the Search tab, tap Read it, the piece opens. Same capture as 2026-12-27 and 2026-12-29; TonightCard ('Tonight's speech, the actor's own: read it free, keep it, or pass') is still on main in apps/mobile/app/(tabs)/(search)/search.tsx.",
+    "voice": "Kokoro bm_george via scripts/voice.py, each line read whole, AI voice",
+    "timer": "the row's optional paper game timer was dropped: the hook already says forty seconds and DIRECTION 12-11 says no counters or timers"
+  },
+  "captions": {
+    "tiktok": "(see Buffer draft 6b35fdec6fcef7f14c64f49f)",
+    "instagram": "(see Buffer draft 6b35fded2d966fc1e30ad8b8)",
+    "youtube_title": "Quick change in forty seconds. Any percent. #shorts"
+  },
+  "cover_ms": 600
+}

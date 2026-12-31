@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | Juggle | Duel | Strike | FreezeS | Resolve | Blank | Closing | HaveFun | Habitat | LateText | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | Juggle | Duel | Strike | FreezeS | Resolve | Blank | Closing | HaveFun | Habitat | LateText | QuickChange | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -10610,6 +10610,187 @@ const LateTextScene: React.FC<{ s: LateText }> = ({ s }) => {
   );
 };
 
+// ---------- quickchange: quick change in forty seconds, any percent, collage (2027-01-04, "Quick change in forty seconds. Any percent.") ----------
+/** Speedrun in the sixteen bars design. The dark offstage wing (black legs, a blue work light, the lit stage opening
+ *  on the right); Milo comes off as a soldier and has forty seconds to become a party guest.
+ *  "hook": his face close up, wide eyed, the soldier's helmet sliding down over one eye, the hook card on top.
+ *  "exit": the wing, wide; Milo runs off the stage into the dark (whoosh at `at`), the dresser waits with the party
+ *  jacket held open.
+ *  "boot": Milo hops on one foot tugging at the boot that will not come off; the dresser hops after him holding the
+ *  jacket upside down.
+ *  "wig": the party on stage (warm wall, bunting, two guests with glasses, a row of audience heads); Milo walks on,
+ *  bows (punch at `bowAt`), comes up into the spotlight with the wig on backwards, the curls over his face (pop at
+ *  `wigAt`), the audience heads pop up. No words after the hook. */
+type QuickChange = { type: "quickchange"; beat: "hook" | "exit" | "boot" | "wig"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  hook?: string[]; red?: number[]; at?: number; bowAt?: number; wigAt?: number };
+const QC = { wing: "#1b1f2b", wingDk: "#12151e", leg: "#0b0c11", glow: "#f6d48a", work: "#8fb3d9", floor: "#2b2521", floorLt: "#3a322c",
+  olive: "#5d6b3a", oliveDk: "#45512b", boot: "#2a1d14", jacket: "#c8361b", jacketDk: "#9a2814", lapel: "#f3ead8",
+  stage: "#6d2a3a", stageDk: "#55202e", board: "#9b6a3f", boardDk: "#7c5230", wig: "#b0703a", wigDk: "#8a5426", glass: "#e6f0f2", head: "#14161d" };
+/** The soldier's helmet, in Milo's own coordinates (his head is centred on 0, -500). */
+const QCHelmet: React.FC<{ tilt?: number; slide?: number }> = ({ tilt = 0, slide = 0 }) => (
+  <g transform={`translate(0 ${slide}) rotate(${tilt} 0 -520)`} filter="url(#torn)">
+    <path d="M-116 -505 Q -116 -648 0 -648 Q 116 -648 116 -505 z" fill={QC.olive} />
+    <rect x={-134} y={-517} width={268} height={28} rx={13} fill={QC.oliveDk} />
+    <path d="M-74 -604 Q 0 -630 74 -604" stroke={QC.oliveDk} strokeWidth={9} fill="none" />
+  </g>
+);
+/** The party wig on backwards, in Milo's coordinates: the curls hang over his whole face, a little bow on the front. */
+const QCWig: React.FC = () => (
+  <g filter="url(#torn)">
+    {[[-84, -566], [-30, -600], [30, -600], [84, -566], [-100, -506], [100, -506], [-52, -532], [0, -552], [52, -532],
+      [-80, -452], [0, -476], [80, -452], [-40, -424], [40, -424], [-104, -400], [104, -400]].map(([cx, cy], i) =>
+      <circle key={i} cx={cx} cy={cy} r={46} fill={i % 3 === 0 ? QC.wigDk : QC.wig} />)}
+    <path d="M-34 -560 L 0 -544 L 34 -560 L 34 -528 L 0 -544 L -34 -528 z" fill={CP.ink} />
+  </g>
+);
+/** The party jacket with tails; (x, y) is its middle, r turns it (180 = upside down). */
+const QCJacket: React.FC<{ x: number; y: number; r?: number; s?: number }> = ({ x, y, r = 0, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`} filter="url(#torn)">
+    <rect x={-152} y={-112} width={52} height={176} rx={22} fill={QC.jacketDk} transform="rotate(16 -126 -112)" />
+    <rect x={100} y={-112} width={52} height={176} rx={22} fill={QC.jacketDk} transform="rotate(-16 126 -112)" />
+    <path d="M-96 -112 L 96 -112 L 122 112 L 22 150 L 0 64 L -22 150 L -122 112 z" fill={QC.jacket} />
+    <path d="M-44 -112 L 0 -18 L 44 -112 z" fill={QC.lapel} />
+    {[-2, 30].map((dy) => <circle key={dy} cx={0} cy={dy} r={8} fill={CP.mustard} />)}
+  </g>
+);
+/** The offstage wing: dark walls, black legs, the lit stage opening on the right, a blue work light top left. */
+const QCWing: React.FC = () => (
+  <g>
+    <rect x={-300} y={-200} width={1680} height={2400} fill={QC.wing} />
+    <rect x={-300} y={1400} width={1680} height={800} fill={QC.floor} filter="url(#torn)" />
+    <path d="M800 380 L 1300 380 L 1300 1400 L 800 1400 z" fill={QC.glow} opacity={0.85} filter="url(#torn)" />
+    <path d="M800 1400 L 1300 1400 L 1400 1560 L 640 1560 z" fill={QC.glow} opacity={0.25} />
+    <g filter="url(#torn)">
+      <rect x={720} y={300} width={110} height={1120} fill={QC.leg} />
+      <rect x={1010} y={300} width={140} height={1120} fill={QC.leg} />
+      <rect x={-300} y={260} width={1680} height={90} fill={QC.leg} />
+    </g>
+    <g filter="url(#tornS)">
+      <rect x={150} y={350} width={10} height={110} fill={CP.ink} />
+      <path d="M110 460 L 200 460 L 186 520 L 124 520 z" fill="#3b4256" />
+    </g>
+    <path d="M128 520 L 182 520 L 360 1400 L -60 1400 z" fill={QC.work} opacity={0.13} />
+  </g>
+);
+/** The party on stage: a warm wall, a strip of bunting, the boards. */
+const QCParty: React.FC<{ lit: number }> = ({ lit }) => (
+  <g>
+    <rect x={-300} y={-200} width={1680} height={2400} fill={QC.stage} />
+    <g filter="url(#torn)">
+      <rect x={140} y={560} width={260} height={330} fill={QC.stageDk} />
+      <rect x={160} y={580} width={220} height={290} fill="#2d3b5e" />
+      <rect x={680} y={600} width={220} height={260} fill={QC.stageDk} />
+      <circle cx={790} cy={730} r={70} fill={CP.mustard} opacity={0.6} />
+    </g>
+    <path d="M-60 520 Q 540 640 1140 520" stroke={CP.ink} strokeWidth={4} fill="none" />
+    {Array.from({ length: 11 }).map((_, k) => {
+      const x = -20 + k * 106, y = 520 + Math.sin((k + 0.5) / 11 * Math.PI) * 96;
+      return <path key={k} d={`M${x} ${y} L ${x + 72} ${y + 6} L ${x + 38} ${y + 80} z`} fill={[CP.red, CP.mustard, CP.cream, CP.green][k % 4]} filter="url(#tornS)" />;
+    })}
+    <rect x={-300} y={1380} width={1680} height={800} fill={QC.board} filter="url(#torn)" />
+    {[1440, 1500].map((y) => <rect key={y} x={-300} y={y} width={1680} height={6} fill={QC.boardDk} opacity={0.6} />)}
+    <rect x={-300} y={-200} width={1680} height={2400} fill="#000" opacity={0.32 * (1 - lit)} />
+  </g>
+);
+/** A paper guest holding a glass up. */
+const QCGlass: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+  <g filter="url(#tornS)"><path d={`M${x - 16} ${y - 40} L ${x + 16} ${y - 40} L ${x + 6} ${y} L ${x - 6} ${y} z`} fill={QC.glass} opacity={0.9} />
+    <rect x={x - 3} y={y} width={6} height={26} fill={QC.glass} /></g>
+);
+const QuickChangeScene: React.FC<{ s: QuickChange }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const dur = Math.max(1, Math.round(s.seconds * FPS));
+  const sfx: React.ReactNode[] = [];
+  let body: React.ReactNode = null;
+  let zoom = 1, zx = 540, zy = 1000, shake = 0;
+  if (s.beat === "hook") {
+    // close up: his face fills the lower half, the helmet slides down over one eye
+    const slide = -26 + 10 * cease(f, 0, dur);
+    zoom = 1 + 0.04 * cease(f, 0, dur); zx = 540; zy = 1060;
+    body = (<g>
+      <QCWing />
+      <rect x={-300} y={-200} width={1680} height={2400} fill={QC.wingDk} opacity={0.35} />
+      <g transform="translate(540 2250) scale(2.3)">
+        <g transform="translate(-540 -2250)"><CMilo x={540} y={2250} s={1} tote={false} panic={1} /></g>
+        <g transform="translate(0 0)"><QCHelmet tilt={15 + 3 * cease(f, 0, dur)} slide={slide} /></g>
+      </g>
+    </g>);
+  } else if (s.beat === "exit") {
+    const at = s.at ?? 2;
+    const run = cease(f, at, at + Math.round(dur * 0.32));
+    const mx = 960 - 330 * run, bob = run < 1 ? -Math.abs(Math.sin(f / 2.6)) * 22 : 0;
+    sfx.push(<Sfx key="w" name="whoosh" at={at} vol={0.3} />);
+    zoom = 1 + 0.05 * cease(f, 0, dur); zx = 540; zy = 1050;
+    body = (<g>
+      <QCWing />
+      <CPerson x={290} y={1420} s={0.95} outfit="trousers" top="#2b2b33" hairStyle="bun" hair={CP.hair2} skin={CP.skin2} arms="script" seed={3} />
+      <QCJacket x={290} y={1130} s={0.62} />
+      <g transform={`translate(0 ${bob})`}>
+        <CMilo x={mx} y={1420} s={0.8} tote={false} panic={0.5 + 0.5 * run} />
+        <g transform={`translate(${mx} ${1420}) scale(0.8)`}><QCHelmet tilt={-8 + 14 * run} /></g>
+      </g>
+    </g>);
+  } else if (s.beat === "boot") {
+    // he hops on one foot tugging at the boot; she hops after him with the jacket upside down
+    const hopM = -Math.abs(Math.sin(f / 4)) * 54, hopD = -Math.abs(Math.sin((f + 3) / 4)) * 40;
+    const mx = 560 + 140 * cease(f, 0, dur), dx = 210 + 150 * cease(f, 6, dur);
+    zoom = 1.06; zx = 520; zy = 1080;
+    body = (<g>
+      <QCWing />
+      <g transform={`translate(0 ${hopD})`}>
+        <CPerson x={dx} y={1420} s={0.95} outfit="trousers" top="#2b2b33" hairStyle="bun" hair={CP.hair2} skin={CP.skin2} arms="script" seed={3} />
+        <QCJacket x={dx + 70} y={1250} s={0.58} r={180 + Math.sin(f / 5) * 6} />
+      </g>
+      <g transform={`translate(0 ${hopM}) rotate(${Math.sin(f / 4) * 5} ${mx} 1420)`}>
+        <CMilo x={mx} y={1420} s={0.8} tote={false} panic={0.75} />
+        {/* the soldier's boot, pulled up in both hands; it will not come off */}
+        <g transform={`translate(${mx - 150} ${1210}) rotate(${-30 + Math.sin(f / 3) * 10})`} filter="url(#torn)">
+          <rect x={-34} y={-90} width={68} height={150} rx={10} fill={QC.boot} />
+          <path d="M-34 40 L 76 40 Q 96 60 76 80 L -34 80 z" fill={QC.boot} />
+          <rect x={-34} y={-90} width={68} height={16} fill="#4a3426" />
+        </g>
+      </g>
+    </g>);
+  } else {
+    const bowAt = s.bowAt ?? Math.round(dur * 0.3), wigAt = s.wigAt ?? Math.round(dur * 0.5);
+    const walk = cease(f, 0, bowAt - 2);
+    const mx = -120 + 520 * walk;
+    const bow = f < bowAt ? 0 : 28 * Math.sin(Math.min(1, (f - bowAt) / Math.max(4, wigAt - bowAt)) * Math.PI);
+    const lit = cease(f, wigAt, wigAt + 4);
+    sfx.push(<Sfx key="b" name="punch" at={bowAt} vol={0.4} />);
+    sfx.push(<Sfx key="p" name="pop" at={wigAt} vol={0.26} />);
+    if (f >= bowAt && f < bowAt + 8) shake = (1 - (f - bowAt) / 8) * Math.sin(f * 2.4) * 8;
+    zoom = 1 + 0.22 * cease(f, wigAt, wigAt + 14); zx = 420; zy = 1000;
+    const heads = [80, 210, 340, 470, 600, 730, 860, 990];
+    body = (<g>
+      <QCParty lit={lit} />
+      <CPerson x={690} y={1400} s={0.8} dress={CP.green} hairStyle="long" hair={CP.hair} skin={CP.skin3} seed={5} />
+      <QCGlass x={742} y={1262} />
+      <CPerson x={840} y={1400} s={0.8} outfit="trousers" top={CP.navy} hairStyle="short" hair={CP.hair2} skin={CP.skin} seed={8} />
+      <QCGlass x={788} y={1262} />
+      {lit > 0 && <path d={`M${400 - 60} 300 L ${400 + 60} 300 L ${400 + 250} 1420 L ${400 - 250} 1420 z`} fill={QC.glow} opacity={0.32 * lit} />}
+      <g transform={`rotate(${bow} ${mx} 1400)`}>
+        <CMilo x={mx} y={1400} s={0.85} tote={false} panic={0.3} />
+        <QCJacket x={mx} y={1400 - 300 * 0.85} s={0.58} />
+        <g transform={`translate(${mx} 1400) scale(0.85)`}><QCWig /></g>
+      </g>
+      {heads.map((hx, k) => {
+        const up = f >= wigAt ? Math.max(0, Math.sin(Math.min(1, (f - wigAt - k) / 6) * Math.PI / 2)) * 40 : 0;
+        return <g key={k} filter="url(#torn)"><circle cx={hx} cy={1640 - up} r={78} fill={QC.head} /><rect x={hx - 100} y={1690 - up} width={200} height={260} rx={60} fill={QC.head} /></g>;
+      })}
+    </g>);
+  }
+  return (
+    <AbsoluteFill>
+      {sfx}
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        <g transform={`translate(${shake} 0) translate(${zx} ${zy}) scale(${zoom}) translate(${-zx} ${-zy})`}>{body}</g>
+      </svg>
+      {s.beat === "hook" && <CHook lines={s.hook ?? [s.line]} red={s.red} y={230} size={84} />}
+    </AbsoluteFill>
+  );
+};
+
 // ---------- habitat: the stage manager in her natural habitat, collage (2027-01-02, "The stage manager in her natural habitat.") ----------
 /** Nature documentary in the sixteen bars design, in the wings during tech week (a dark blue backstage, black legs at
  *  both sides, the lit stage to the right, a pipe of lights overhead, the prompt desk at the left with a blue desk
@@ -11397,6 +11578,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "havefun" ? <HaveFunScene s={sc} /> :
       sc.type === "habitat" ? <HabitatScene s={sc} /> :
       sc.type === "latetext" ? <LateTextScene s={sc} /> :
+      sc.type === "quickchange" ? <QuickChangeScene s={sc} /> :
       <EndScene s={sc} />;
   };
 
