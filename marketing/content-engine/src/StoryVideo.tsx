@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | Juggle | Duel | Strike | FreezeS | Resolve | Blank | Closing | HaveFun | Habitat | LateText | QuickChange | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | Juggle | Duel | Strike | FreezeS | Resolve | Blank | Closing | HaveFun | Habitat | LateText | QuickChange | FirstBack | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -10610,6 +10610,216 @@ const LateTextScene: React.FC<{ s: LateText }> = ({ s }) => {
   );
 };
 
+// ---------- firstback: types of actors at the first rehearsal back, collage (2027-01-05, "Types of actors at the first rehearsal back.") ----------
+/** Types of, in the sixteen bars design. The rehearsal room after the holidays: a January blue wall, a tall window with
+ *  snow falling, warm boards with spike tape marks, a ring of orange folding chairs.
+ *  "hook": Milo's face close up, a guilty smile, a closed script under his arm, the snowy window behind; the hook card.
+ *  "types": the ring of chairs; one actor holds her script upside down (pop as she turns it the wrong way), then a second
+ *  one pops in eating leftovers out of a plastic tub, the fork going up and down (pop at `at`).
+ *  "accent": a third one arrives with a suitcase covered in stickers and a beret, a wavy speech bubble with no words
+ *  (pop), the other two lean away from him.
+ *  "blank": the director with a clipboard; Milo's hand shoots up alone (punch at `at`), then his script drops open and
+ *  the pages are blank, still in their shiny shop wrap with a price sticker (pop at `openAt`); the push in lands on
+ *  the blank pages. No words after the hook. */
+type FirstBack = { type: "firstback"; beat: "hook" | "types" | "accent" | "blank"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  hook?: string[]; red?: number[]; at?: number; openAt?: number };
+const FB = { wall: "#3f5a72", wallDk: "#334a5f", win: "#cfe0ee", frame: "#f3ead8", floor: "#b07a4a", floorDk: "#936239", tape: "#e2a72a",
+  chair: "#d4622b", chairDk: "#a94a1c", tub: "#e9f1f3", lid: "#4d9bb8", food: "#d98b3a", case: "#2f6f68", beret: "#2a2a35", wrap: "#ffffff" };
+/** The room: wall, the snowy window, the boards, a few spike tape marks. */
+const FBRoom: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <g>
+      <rect x={-300} y={-200} width={1680} height={2400} fill={FB.wall} />
+      <rect x={-300} y={1000} width={1680} height={60} fill={FB.wallDk} />
+      <g filter="url(#torn)">
+        <rect x={600} y={360} width={360} height={520} fill={FB.frame} />
+        <rect x={624} y={384} width={312} height={472} fill={FB.win} />
+        <rect x={774} y={384} width={12} height={472} fill={FB.frame} />
+        <rect x={624} y={614} width={312} height={12} fill={FB.frame} />
+        <rect x={624} y={800} width={312} height={56} fill="#ffffff" />
+      </g>
+      {Array.from({ length: 14 }).map((_, k) => {
+        const x = 634 + ((k * 73) % 296), y = 390 + ((f * (1.4 + (k % 3) * 0.5) + k * 61) % 420);
+        return <circle key={k} cx={x + Math.sin((f + k * 9) / 12) * 6} cy={y} r={5 + (k % 3)} fill="#ffffff" opacity={0.9} />;
+      })}
+      <rect x={-300} y={1060} width={1680} height={1200} fill={FB.floor} filter="url(#torn)" />
+      {[1180, 1320, 1480].map((y) => <rect key={y} x={-300} y={y} width={1680} height={6} fill={FB.floorDk} opacity={0.6} />)}
+      <g filter="url(#tornS)">
+        <rect x={120} y={1540} width={90} height={16} fill={FB.tape} transform="rotate(8 165 1548)" />
+        <rect x={860} y={1500} width={90} height={16} fill={FB.tape} transform="rotate(-10 905 1508)" />
+        <rect x={470} y={1620} width={16} height={80} fill={FB.tape} />
+      </g>
+    </g>
+  );
+};
+/** An orange folding chair, seen from the front; (x, y) = middle of its feet. */
+const FBChair: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} filter="url(#torn)">
+    <rect x={-70} y={-330} width={140} height={120} rx={14} fill={FB.chair} />
+    <rect x={-66} y={-210} width={14} height={210} fill={FB.chairDk} />
+    <rect x={52} y={-210} width={14} height={210} fill={FB.chairDk} />
+    <rect x={-84} y={-190} width={168} height={34} rx={10} fill={FB.chair} />
+  </g>
+);
+/** A closed script; with `open` it lies open and blank under a shiny shop wrap with a price sticker. */
+const FBScript: React.FC<{ x: number; y: number; r?: number; s?: number; open?: number }> = ({ x, y, r = 0, s = 1, open = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
+    {open < 0.5 ? (
+      <g filter="url(#tornS)"><rect x={-60} y={-80} width={120} height={160} fill={CP.white} /><rect x={-60} y={-80} width={14} height={160} fill={CP.ink} opacity={0.75} />
+        <rect x={-30} y={-46} width={70} height={10} fill={CP.ink} opacity={0.3} /></g>
+    ) : (
+      <g>
+        <g filter="url(#tornS)">
+          <rect x={-130} y={-90} width={128} height={180} fill={CP.white} />
+          <rect x={2} y={-90} width={128} height={180} fill={CP.white} />
+          <rect x={-3} y={-90} width={6} height={180} fill={CP.ink} opacity={0.35} />
+        </g>
+        {/* the shop wrap: a translucent sheet with two glints, and the price sticker */}
+        <rect x={-140} y={-100} width={280} height={200} rx={10} fill={FB.wrap} opacity={0.28 * open} />
+        <path d="M-110 -80 L -60 -80 L -120 40 L -140 40 z" fill={FB.wrap} opacity={0.55 * open} />
+        <path d="M60 -90 L 90 -90 L 40 10 L 20 10 z" fill={FB.wrap} opacity={0.45 * open} />
+        <circle cx={92} cy={58} r={26} fill={CP.red} opacity={open} filter="url(#tornS)" />
+      </g>
+    )}
+  </g>
+);
+/** A plastic tub of leftovers with a fork. */
+const FBTub: React.FC<{ x: number; y: number; fork: number }> = ({ x, y, fork }) => (
+  <g transform={`translate(${x} ${y})`} filter="url(#tornS)">
+    <path d="M-46 -20 L 46 -20 L 38 34 L -38 34 z" fill={FB.tub} />
+    <path d="M-40 -20 Q 0 -44 40 -20 z" fill={FB.food} />
+    <rect x={-50} y={30} width={100} height={10} fill={FB.lid} transform="rotate(-10 0 35)" />
+    <g transform={`translate(10 ${-30 - fork * 70})`}><rect x={-3} y={-60} width={6} height={80} fill="#9aa7ad" /><rect x={-10} y={-70} width={20} height={14} fill="#9aa7ad" /></g>
+  </g>
+);
+/** The suitcase covered in stickers. */
+const FBCase: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+  <g transform={`translate(${x} ${y})`} filter="url(#torn)">
+    <rect x={-80} y={-150} width={160} height={150} rx={14} fill={FB.case} />
+    <rect x={-26} y={-176} width={52} height={30} rx={10} fill="none" stroke={CP.ink} strokeWidth={10} />
+    <circle cx={-40} cy={-100} r={22} fill={CP.mustard} /><rect x={6} y={-120} width={50} height={34} fill={CP.red} transform="rotate(12 31 -103)" />
+    <rect x={-50} y={-56} width={60} height={28} fill={CP.cream} transform="rotate(-8 -20 -42)" /><circle cx={44} cy={-44} r={18} fill={CP.pink} />
+  </g>
+);
+/** A wavy speech bubble with no words: the new accent. */
+const FBBubble: React.FC<{ x: number; y: number; k: number }> = ({ x, y, k }) => (
+  <g transform={`translate(${x} ${y}) scale(${k})`} filter="url(#tornS)">
+    <ellipse cx={0} cy={0} rx={150} ry={92} fill={CP.cream} />
+    <path d="M-60 70 L -90 130 L -20 84 z" fill={CP.cream} />
+    <path d="M-100 0 q 25 -40 50 0 t 50 0 t 50 0 t 50 0" stroke={CP.red} strokeWidth={12} fill="none" strokeLinecap="round" />
+  </g>
+);
+const FirstBackScene: React.FC<{ s: FirstBack }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const dur = Math.max(1, Math.round(s.seconds * FPS));
+  const sfx: React.ReactNode[] = [];
+  let body: React.ReactNode = null;
+  let zoom = 1, zx = 540, zy = 1000, shake = 0;
+  const FOOT = 1300;
+  // the cast, used in three beats
+  const upside = (turn: number) => (
+    <g>
+      <CPerson x={170} y={FOOT} s={0.82} dress={CP.green} hairStyle="bun" hair={CP.hair} skin={CP.skin2} arms="script" seed={2} />
+      {/* her script, turned upside down: the spine on the wrong side, the title strip at the bottom */}
+      <g transform={`translate(170 ${FOOT - 222}) rotate(${180 * turn})`} filter="url(#tornS)">
+        <rect x={-56} y={-46} width={112} height={92} fill={CP.white} /><rect x={-56} y={-46} width={12} height={92} fill={CP.ink} opacity={0.7} />
+        <rect x={-30} y={-30} width={70} height={9} fill={CP.ink} opacity={0.3} />
+      </g>
+    </g>
+  );
+  const leftovers = (fork: number) => (
+    <g>
+      <CPerson x={760} y={FOOT} s={0.82} outfit="trousers" top={CP.rust} hairStyle="curly" hair={CP.hair2} skin={CP.skin3} arms="down" talk={fork} seed={6} />
+      <FBTub x={760} y={FOOT - 200} fork={fork} />
+    </g>
+  );
+  if (s.beat === "hook") {
+    zoom = 1 + 0.04 * cease(f, 0, dur); zx = 540; zy = 1080;
+    body = (<g>
+      <FBRoom />
+      <g transform="translate(540 2250) scale(2.3)">
+        <g transform="translate(-540 -2250)"><CMilo x={540} y={2250} s={1} tote={false} panic={0.15} /></g>
+      </g>
+      {/* the closed script tucked under his arm, held a little too proudly */}
+      <FBScript x={700} y={1460} r={-14} s={1.5} />
+    </g>);
+  } else if (s.beat === "types") {
+    const at = s.at ?? Math.round(dur * 0.5);
+    const turn = cease(f, 4, 16);
+    const inn = cease(f, at, at + 8);
+    const fork = f > at ? Math.abs(Math.sin((f - at) / 5)) : 0;
+    sfx.push(<Sfx key="p1" name="pop" at={6} vol={0.24} />);
+    sfx.push(<Sfx key="p2" name="pop" at={at} vol={0.24} />);
+    zoom = 1.28 + 0.05 * cease(f, 0, dur); zx = 520; zy = 1130;
+    body = (<g>
+      <FBRoom />
+      {[170, 370, 570, 760].map((x) => <FBChair key={x} x={x} y={FOOT - 40} s={0.9} />)}
+      {upside(turn)}
+      <g transform={`translate(0 ${(1 - inn) * 900})`}>{leftovers(fork)}</g>
+    </g>);
+  } else if (s.beat === "accent") {
+    const at = s.at ?? 4;
+    const walk = cease(f, 0, at);
+    const bub = cease(f, at, at + 7);
+    const lean = 8 * cease(f, at + 2, at + 12);
+    sfx.push(<Sfx key="p" name="pop" at={at} vol={0.26} />);
+    zoom = 1.28 + 0.06 * cease(f, at, dur); zx = 540; zy = 1130;
+    const ax = 1200 - 700 * walk;
+    body = (<g>
+      <FBRoom />
+      {[170, 370, 570, 760].map((x) => <FBChair key={x} x={x} y={FOOT - 40} s={0.9} />)}
+      <g transform={`rotate(${-lean} 170 ${FOOT})`}>{upside(1)}</g>
+      <g transform={`rotate(${lean} 760 ${FOOT})`}>{leftovers(Math.abs(Math.sin(f / 5)) * 0.6)}</g>
+      <g transform={`translate(0 ${walk < 1 ? -Math.abs(Math.sin(f / 3)) * 14 : 0})`}>
+        <FBCase x={ax + 130} y={FOOT} />
+        <CPerson x={ax} y={FOOT} s={0.86} outfit="trousers" top={CP.navy} hairStyle="short" hair={CP.hair} skin={CP.skin} arms={bub > 0.5 ? "wave" : "down"} talk={bub > 0 ? Math.abs(Math.sin(f / 3)) : 0} seed={9} />
+        {/* the beret, at a very deliberate angle */}
+        <g transform={`translate(${ax} ${FOOT - 0.86 * 470}) rotate(-18)`} filter="url(#torn)">
+          <ellipse cx={0} cy={0} rx={66} ry={24} fill={FB.beret} /><rect x={-4} y={-34} width={8} height={16} fill={FB.beret} />
+        </g>
+      </g>
+      {bub > 0 && <FBBubble x={ax + 60} y={FOOT - 700} k={0.4 + 0.6 * bub} />}
+    </g>);
+  } else {
+    const at = s.at ?? Math.round(dur * 0.22), openAt = s.openAt ?? Math.round(dur * 0.55);
+    const arm = cease(f, at, at + 4);
+    const open = cease(f, openAt, openAt + 6);
+    const drop = cease(f, openAt - 6, openAt);
+    sfx.push(<Sfx key="u" name="punch" at={at} vol={0.38} />);
+    sfx.push(<Sfx key="o" name="pop" at={openAt} vol={0.28} />);
+    if (f >= at && f < at + 7) shake = (1 - (f - at) / 7) * Math.sin(f * 2.6) * 7;
+    zoom = 1.15 + 0.45 * cease(f, openAt + 2, openAt + 18); zx = 540; zy = 1040;
+    const MX = 560, MS = 0.86;
+    body = (<g>
+      <FBRoom />
+      {[170, 880].map((x) => <FBChair key={x} x={x} y={FOOT - 40} s={0.9} />)}
+      {/* the director at the left with a clipboard, one eyebrow up */}
+      <CPerson x={190} y={FOOT} s={0.86} outfit="trousers" top={CP.ink} hairStyle="long" hair={CP.hair2} skin={CP.skin3} arms="script" talk={f < at ? Math.abs(Math.sin(f / 3)) : 0} seed={4} />
+      {/* the others with their hands firmly down */}
+      {upside(1)}
+      <g transform="translate(60 0)">{leftovers(0)}</g>
+      <CMilo x={MX} y={FOOT} s={MS} tote={false} panic={0.2 + 0.6 * open} />
+      {/* his hand shoots up, alone */}
+      <g transform={`translate(${MX + 92 * MS} ${FOOT - 400 * MS}) rotate(${-170 * arm + 10})`} filter="url(#torn)">
+        <rect x={-17} y={0} width={34} height={170} rx={16} fill={CP.navy} /><circle cx={0} cy={176} r={20} fill={CP.skin} />
+      </g>
+      {/* the script: under the other arm, then it drops open on the floor in front of him */}
+      {open <= 0 && drop <= 0 && <FBScript x={MX - 110} y={FOOT - 250} r={-10} s={0.9} />}
+      {(drop > 0 || open > 0) && <FBScript x={MX - 40 + 40 * drop} y={FOOT - 250 + 20 * drop} r={-10 + 10 * drop} s={0.9 + 0.5 * drop} open={open} />}
+    </g>);
+  }
+  return (
+    <AbsoluteFill>
+      {sfx}
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        <g transform={`translate(${shake} 0) translate(${zx} ${zy}) scale(${zoom}) translate(${-zx} ${-zy})`}>{body}</g>
+      </svg>
+      {s.beat === "hook" && <CHook lines={s.hook ?? [s.line]} red={s.red} y={260} size={86} />}
+    </AbsoluteFill>
+  );
+};
+
 // ---------- quickchange: quick change in forty seconds, any percent, collage (2027-01-04, "Quick change in forty seconds. Any percent.") ----------
 /** Speedrun in the sixteen bars design. The dark offstage wing (black legs, a blue work light, the lit stage opening
  *  on the right); Milo comes off as a soldier and has forty seconds to become a party guest.
@@ -11579,6 +11789,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "habitat" ? <HabitatScene s={sc} /> :
       sc.type === "latetext" ? <LateTextScene s={sc} /> :
       sc.type === "quickchange" ? <QuickChangeScene s={sc} /> :
+      sc.type === "firstback" ? <FirstBackScene s={sc} /> :
       <EndScene s={sc} />;
   };
 
