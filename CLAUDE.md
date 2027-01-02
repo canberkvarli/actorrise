@@ -207,6 +207,7 @@ they are here. When he gives a new standing rule, add it here, not to a memory f
   `docs/metrics/user-voice.md` gets quotes with no name and no address.
 - Never write to `ActorRise_Outreach_Tracker.xlsx`; reading it is fine.
 - Students are 13 and up. No middle-school outreach.
+- **No email until they reply (Canberk, 2027-01-02).** If the last message on a thread is his, nothing new is drafted to that person: no price ask, no check-in, no "before your access ends". This overrides the checkup's comp-ending check-in. The one exception is the single chase after a first cold email to an organization. (A third email back to back to the Gilroy teacher: "why am I sending emails to ppl if they haven't replied".)
 - No social posts and no drafted X or Instagram copy unless he asks. Videos go through
   TryPost, which he schedules himself: never post or schedule there. The daily video routine
   is fed only through `CONTEXT.md` on the `content-engine` branch; do not edit the routine.
