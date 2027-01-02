@@ -48,7 +48,7 @@ export default function FirstNight() {
   const router = useRouter();
   const { colors: c } = useTheme();
   const { tiltX, tiltY } = useStageMotion();
-  const { room: raw } = useLocalSearchParams<{ room?: string }>();
+  const { room: raw, pre } = useLocalSearchParams<{ room?: string; pre?: string }>();
   const room: FirstRoom = raw === 'audition' || raw === 'script' ? raw : 'tonight';
 
   useEffect(() => { track('first_night_shown', { room }); }, [room]);
@@ -72,7 +72,7 @@ export default function FirstNight() {
           </Pressable>
         </View>
         <Animated.View entering={FadeIn.duration(360)} style={{ flex: 1, paddingHorizontal: 24, paddingTop: 10 }}>
-          {room === 'audition' ? <AuditionRoom go={go} past={past} />
+          {room === 'audition' ? <AuditionRoom go={go} past={past} pre={pre === 'week' ? 'week' : null} />
             : room === 'script' ? <ScriptRoom go={go} past={past} />
             : <TonightRoom go={go} past={past} />}
         </Animated.View>
@@ -128,14 +128,15 @@ function nextWeekday(weekday: number, minDays: number): Date {
   return d;
 }
 
-function AuditionRoom({ go, past }: RoomProps) {
+/** `pre`: the first visit already heard "this week" (app/begin.tsx), so it is picked on arrival. */
+function AuditionRoom({ go, past, pre }: RoomProps & { pre?: string | null }) {
   const { colors: c } = useTheme();
   const options = useMemo(() => [
     { key: 'tomorrow', label: 'Tomorrow', when: dayAt(1) },
     { key: 'week', label: 'This week', when: nextWeekday(5, 2) },
     { key: 'next', label: 'Next week', when: nextWeekday(2, 6) },
   ], []);
-  const [picked, setPicked] = useState<string | null>(null);
+  const [picked, setPicked] = useState<string | null>(pre ?? null);
   const when = options.find(o => o.key === picked)?.when;
 
   return (

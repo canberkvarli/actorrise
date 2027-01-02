@@ -58,10 +58,11 @@ export function PrimaryPill({
   const disc = Math.round(height * 0.73); // 38 at 52, 34 at 46
   const outline = variant === 'outline';
 
-  // The whole pill takes the press, the disc takes a little more — so the gap
-  // between word and arrow opens rather than the button simply getting bigger.
+  // The whole pill gives under the thumb (to 0.97: a button that grows on press
+  // reads as dated) and the disc slides a little, so the gap between word and
+  // arrow opens.
   const pillStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: 1 + press.value * 0.03 }],
+    transform: [{ scale: 1 - press.value * 0.03 }],
   }));
   const discStyle = useAnimatedStyle(() => ({
     transform: [{ translateX: press.value * 4 }],
@@ -69,7 +70,7 @@ export function PrimaryPill({
 
   const fire = (v: number) => {
     if (reduce) return;
-    press.value = withTiming(v, { duration: v ? 110 : 280 });
+    press.value = withTiming(v, { duration: v ? 110 : 200 });
   };
 
   /**

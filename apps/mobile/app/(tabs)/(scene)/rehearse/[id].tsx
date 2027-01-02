@@ -190,7 +190,7 @@ function Run({ payload, guided, picked, cast, castVoices, demoN, demoKey, guided
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     track('app_rehearse_ended', { source, how: 'completed', lines: payload.lines.length, seconds: begunAt.current ? Math.round((Date.now() - begunAt.current) / 1000) : 0 });
     // A scene they brought, run to the end: a rating moment. The first scenes and the guided run are the lesson, not the habit.
-    if (!guided && !picked && !demoN) void recordFinishedRun();
+    if (!guided && !picked && !demoN && from !== 'begin') void recordFinishedRun();
   }, [ended, source, payload.lines.length, guided, picked, demoN]);
 
   const leave = () => {
@@ -264,6 +264,15 @@ function Run({ payload, guided, picked, cast, castVoices, demoN, demoKey, guided
     if (ended && demoN && demoKey) { void markDemoDone(demoKey); track('demo_curtain', { key: demoKey, which: demoN, heard: heardCount, of: mine.length }); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ended, demoN, demoKey]);
+  // The first visit's scene (app/begin.tsx): no curtain call of its own. The
+  // lights go down and the visit carries on, with what was heard.
+  const beginFlow = from === 'begin';
+  useEffect(() => {
+    if (!ended || !curtain || !beginFlow) return;
+    try { router.dismissAll(); } catch { /* nothing under it */ }
+    router.replace({ pathname: '/begin', params: { stage: 'win', heard: String(heardCount), of: String(mine.length) } });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ended, curtain, beginFlow]);
   const leaveDemo = (to: 'curtain' | 'week' | 'another', key?: string) => {
     track('demo_left', { key: demoKey ?? '', which: demoN ?? 0, to });
     if (to === 'another' && key) { router.replace({ pathname: '/demo', params: { key, after: String(demoN ?? 1) } }); return; }
@@ -279,7 +288,9 @@ function Run({ payload, guided, picked, cast, castVoices, demoN, demoKey, guided
       <TopBar title={running || ended ? sceneLine : ''} onLeave={leave} progress={running ? progressOf(r.snapshot?.lineIndex ?? 0, payload.lines.length) : null}
         counter={running ? `${(r.snapshot?.lineIndex ?? 0) + 1}/${payload.lines.length}` : null}
         onEdit={editable && !running && !ended && !armed ? editScene : undefined} editState={editState} />
-      {ended && curtain && demoN ? (
+      {ended && curtain && beginFlow ? (
+        <View style={{ flex: 1 }} />
+      ) : ended && curtain && demoN ? (
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 32 }}>
           <DemoCurtain
             title={payload.scene.title}
@@ -338,7 +349,7 @@ function Run({ payload, guided, picked, cast, castVoices, demoN, demoKey, guided
             <StageDirection numberOfLines={2} style={{ textAlign: 'center', paddingHorizontal: 24 }}>({lower(phoneError(r.readiness.error))})</StageDirection>
           ) : null}
           {/* A first scene says, once, what is about to happen, until the first word of yours is heard. */}
-          {demoN && !(r.snapshot && r.snapshot.heard.size > 0) && !(r.snapshot?.read.matched.size) ? (
+          {(demoN || beginFlow) && !(r.snapshot && r.snapshot.heard.size > 0) && !(r.snapshot?.read.matched.size) ? (
             <Animated.View entering={FadeIn.duration(260)} exiting={FadeOut.duration(200)} style={{ paddingHorizontal: 24, paddingBottom: 6 }}>
               <StageDirection numberOfLines={2} style={{ textAlign: 'center' }}>
                 {state === 'actor' ? L('(your line. say it; the words light as you go.)', '(senin repliğin. söyle; kelimeler sen söyledikçe yanar.)') : L(`(it reads ${payload.characters.filter(ch => !sameCharacter(ch, actor)).join(' and ').toLowerCase() || 'the others'}. your line is lit when it is yours.)`, `(okuyan o: ${payload.characters.filter(ch => !sameCharacter(ch, actor)).join(' ve ').toLocaleLowerCase('tr-TR') || 'diğerleri'}. sıra sende olunca repliğin yanar.)`)}

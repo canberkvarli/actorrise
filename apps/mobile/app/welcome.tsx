@@ -11,6 +11,7 @@ import { GhostLight } from '../src/components/GhostLight';
 import { PrimaryPill } from '../src/components/PrimaryPill';
 import { useStageMotion } from '../src/hooks/useStageMotion';
 import { isNewAccount, markDemoSeen, markWelcomed } from '../src/lib/demo';
+import { loadBegin } from '../src/lib/beginStore';
 import { useSession } from '../src/lib/useSession';
 import { useEntitlement } from '../src/hooks/useEntitlement';
 import { roomFor } from './first-night';
@@ -87,18 +88,39 @@ export default function Welcome() {
   const { session, loading } = useSession();
   const { isPaid } = useEntitlement();
   const [gate, setGate] = useState<'wait' | 'ask'>('wait');
+  // The first visit (app/begin.tsx) already asked the first two questions and
+  // made the offer, before the account existed. Its answers are handed to the
+  // account here, and only the third question, which is ours, is left to ask.
+  const [begun, setBegun] = useState<{ pre: string | null } | null>(null);
   useEffect(() => {
     if (gate !== 'wait' || loading || !session) return;
-    if (isNewAccount(session.user)) { setGate('ask'); void markWelcomed(session.user.id); return; }
+    if (isNewAccount(session.user)) {
+      const id = session.user.id;
+      void loadBegin().then((b) => {
+        if (b.done || b.step === 'keep') {
+          const data: Record<string, string> = {};
+          if (b.goal) data.working_on = b.goal;
+          if (b.house) data.plays_house = b.house;
+          if (Object.keys(data).length) void supabase.auth.updateUser({ data }).catch(() => {});
+          setWorkingOn(b.goal);
+          setBegun({ pre: b.when === 'week' ? 'week' : null });
+          setStep(3);
+        }
+        setGate('ask');
+        void markWelcomed(id);
+      });
+      return;
+    }
     void markDemoSeen();
     router.replace(monologueRoomsShown(locale) ? '/search' : '/rehearse');
   }, [gate, loading, session, locale, router]);
   const finish = () => {
     void markDemoSeen();
     void supabase.auth.updateUser({ data: { welcomed: '1' } }).catch(() => {});
-    const room = monologueRoomsShown(locale) ? `/first-night?room=${roomFor(workingOn)}` : '/rehearse';
-    // The offer comes once, at the end of the questions, then the room. Anyone who already pays goes straight in.
-    if (isPaid) { router.replace(room as Href); return; }
+    const room = monologueRoomsShown(locale) ? `/first-night?room=${roomFor(workingOn)}${begun?.pre ? `&pre=${begun.pre}` : ''}` : '/rehearse';
+    // The offer comes once, at the end of the questions, then the room. Anyone who already pays,
+    // or who met the offer on the first visit, goes straight in.
+    if (isPaid || begun) { router.replace(room as Href); return; }
     router.replace({ pathname: '/paywall', params: { why: 'welcome', next: room } });
   };
   const skip = () => {
@@ -160,7 +182,7 @@ export default function Welcome() {
       <StageBackdrop tiltX={tiltX} tiltY={tiltY} />
       <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
         <View style={{ height: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 24 }}>
-          <Text style={{ width: 60, fontFamily: SANS_B, fontSize: 13, color: c.mutedForeground }}>{L(`${step} of 3`, `${step} / 3`)}</Text>
+          <Text style={{ width: 60, fontFamily: SANS_B, fontSize: 13, color: c.mutedForeground }}>{begun ? '' : L(`${step} of 3`, `${step} / 3`)}</Text>
           <GhostLight size={18} />
           <Pressable onPress={skip} hitSlop={12} accessibilityRole="button" accessibilityLabel={L('Skip this question', 'Bu soruyu geç')} style={{ width: 60, alignItems: 'flex-end' }}>
             <Text style={{ fontFamily: SANS_B, fontSize: 14, color: c.foreground }}>{L('Skip', 'Geç')}</Text>

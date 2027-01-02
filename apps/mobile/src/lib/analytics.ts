@@ -235,6 +235,12 @@ export type Event =
   | { name: 'first_night_shown'; props: { room: string } }
   | { name: 'first_night_action'; props: { room: string; action: string } }
   | { name: 'onboarding_question_skipped'; props: { step: number } }
+  // The first visit (app/begin.tsx): each step shown, each answer, how the first scene went, the call, and where it ended.
+  | { name: 'begin_step'; props: { step: string; goal: string } }
+  | { name: 'begin_answer'; props: { step: string; answer: string } }
+  | { name: 'begin_scene'; props: { how: 'begun' | 'skipped' | 'failed' | 'ended'; heard: number; of: number } }
+  | { name: 'begin_call'; props: { yes: boolean; granted: boolean; hour: number } }
+  | { name: 'begin_done'; props: { to: 'account' | 'look' | 'room'; goal: string; ran: boolean } }
   | { name: 'app_rehearse_begun'; props: { source: 'library' | 'script' | 'guided'; lines: number; resumed: boolean } }
   | { name: 'app_rehearse_ended'; props: { source: 'library' | 'script' | 'guided'; how: 'completed' | 'left'; lines: number; seconds: number } }
   /** The gate stopped a run: the wall, and whether the paywall was opened from it. */

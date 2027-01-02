@@ -12,7 +12,8 @@ import { pick } from '../i18n/pick';
  * asking for it (the curtain's "the week", Account, Settings) or a quiet lock
  * they tapped (copying, a filter). `save_limit` is the fourth save on a free
  * account (FREE_SAVES_LIMIT on the server). `welcome` is the end of the three questions,
- * before the first night's room.
+ * before the first night's room. `begin` is the end of the first visit (app/begin.tsx),
+ * after the first scene and the plan: there the paywall shows the trial's days, not a list.
  */
 export type PaywallTrigger =
   | 'read_limit'
@@ -26,7 +27,8 @@ export type PaywallTrigger =
   | 'filter'
   | 'save_limit'
   | 'tape_mark'
-  | 'welcome';
+  | 'welcome'
+  | 'begin';
 
 /** The paywall, opened for a reason. */
 export function paywallHref(trigger: PaywallTrigger): Href {
@@ -52,7 +54,7 @@ export const WHY_LINE: Partial<Record<PaywallTrigger, string>> = {
 
 export function asTrigger(value: unknown): PaywallTrigger | null {
   const v = typeof value === 'string' ? value : null;
-  return v && ['read_limit', 'run_limit', 'script_limit', 'scene_limit', 'run_it', 'curtain', 'account', 'copy', 'filter', 'save_limit', 'tape_mark', 'welcome'].includes(v)
+  return v && ['read_limit', 'run_limit', 'script_limit', 'scene_limit', 'run_it', 'curtain', 'account', 'copy', 'filter', 'save_limit', 'tape_mark', 'welcome', 'begin'].includes(v)
     ? (v as PaywallTrigger)
     : null;
 }

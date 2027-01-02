@@ -41,7 +41,7 @@ export function mayAsk(s: AskState, today: string): boolean {
 }
 
 /** Rooms the card never lands in. After a read it also stays off the next piece and out of the work. */
-const NEVER = ['/curtain', '/paywall', '/auth', '/note'];
+const NEVER = ['/curtain', '/paywall', '/auth', '/note', '/begin'];
 const NOT_AFTER_READ = ['/read', '/run', '/tape', '/rehearse', '/prep', '/audition'];
 
 export function roomForAsk(pathname: string, reason: 'read' | 'save' | 'curtain'): boolean {

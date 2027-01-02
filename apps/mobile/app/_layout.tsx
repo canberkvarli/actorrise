@@ -380,6 +380,8 @@ function Shell() {
         <Stack.Screen name="curtain" options={{ animation: 'fade', animationDuration: 320 }} />
         {/* The first scenes: what a stranger meets at the stage door, and a door on the curtain after. */}
         <Stack.Screen name="demo" options={{ animation: 'fade', animationDuration: 320 }} />
+        {/* The first visit: the questions, the first scene, the plan. No swipe back out of it. */}
+        <Stack.Screen name="begin" options={{ animation: 'fade', animationDuration: 320, gestureEnabled: false }} />
         {/* The rehearsal room for a monologue: a sheet over the page; pull it down to come back to the words. */}
         <Stack.Screen name="run/[id]" options={{ presentation: 'modal' }} />
         <Stack.Screen name="callboard" options={{ presentation: 'modal' }} />

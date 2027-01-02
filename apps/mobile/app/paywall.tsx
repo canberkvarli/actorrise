@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
@@ -10,6 +10,7 @@ import { PrimaryPill } from '../src/components/PrimaryPill';
 import { SpotlightHero } from '../src/components/SpotlightHero';
 import { StageBackdrop } from '../src/components/StageBackdrop';
 import { useStageMotion } from '../src/hooks/useStageMotion';
+import { hasNotificationPermission } from '../src/lib/notifications';
 import { useCatalogueSize } from '../src/hooks/useCatalogueSize';
 import { PRIVACY_URL, TERMS_URL, useTrialOffer } from '../src/hooks/useTrialOffer';
 import { asTrigger, WHY_LINE } from '../src/lib/paywall';
@@ -55,7 +56,15 @@ export default function Paywall() {
     if (next && next.startsWith('/')) { router.replace(next as Href); return; }
     if (router.canGoBack()) router.back(); else router.replace('/');
   }, [router, next]);
-  const offer = useTrialOffer({ from: 'paywall', trigger, onDone: close, onSignIn: () => router.replace('/auth') });
+  // At the end of the first visit (app/begin.tsx) this is a step, not a sheet:
+  // no X, one quiet way on at the foot, there from the first frame. And in
+  // place of the list, the trial's own days, with the reminder that is really
+  // sent (scheduleTrialReminder, two days before it ends).
+  const inFlow = trigger === 'begin';
+  // The reminder is promised only on a phone that will let it through.
+  const [canRemind, setCanRemind] = useState(false);
+  useEffect(() => { if (inFlow) void hasNotificationPermission().then(setCanRemind).catch(() => {}); }, [inFlow]);
+  const offer = useTrialOffer({ from: 'paywall', trigger, onDone: close, onSignIn: () => router.replace(inFlow ? { pathname: '/auth', params: { next: '/welcome', create: '1' } } : '/auth') });
   const { plan, setPlan, busy, restoring, note, storeDown, retry, trialLabel, trialDays, buy, onRestore } = offer;
 
   const cta = trialLabel ? L(`Start my free ${trialDays === 7 ? 'week' : trialLabel}`, `${trialLabel} ücretsiz dene`) : L('Unlock everything', 'Her şeyi aç');
@@ -85,9 +94,9 @@ export default function Paywall() {
               <Text style={{ fontFamily: SANS_B, fontSize: 13, color: c.chevron }}>{L('Restore', 'Geri yükle')}</Text>
             )}
           </Pressable>
-          <Pressable onPress={close} hitSlop={14} accessibilityRole="button" accessibilityLabel={L('Close', 'Kapat')} style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: c.isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.08)', alignItems: 'center', justifyContent: 'center' }}>
+          {inFlow ? <View style={{ width: 32 }} /> : <Pressable onPress={close} hitSlop={14} accessibilityRole="button" accessibilityLabel={L('Close', 'Kapat')} style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: c.isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.08)', alignItems: 'center', justifyContent: 'center' }}>
             <Ionicons name="close" size={19} color={c.mutedForeground} />
-          </Pressable>
+          </Pressable>}
         </View>
 
         <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 12, flexGrow: 1 }} showsVerticalScrollIndicator={false}>
@@ -107,6 +116,14 @@ export default function Paywall() {
               </Text>
             ) : null}
 
+            {inFlow && trialDays && trialDays > 2 ? (
+              <View style={{ marginTop: 20, alignSelf: 'center' }}>
+                <View pointerEvents="none" style={{ position: 'absolute', left: 4, top: 18, bottom: 18, width: 1, backgroundColor: c.border }} />
+                <Day mark="now" label="TODAY" text="Everything opens. No payment." />
+                {canRemind ? <Day mark="open" label={`DAY ${trialDays - 2}`} text="I remind you." /> : null}
+                <Day mark="end" label={`DAY ${trialDays}`} text="The year starts, unless you cancel." />
+              </View>
+            ) : (
             <View style={{ marginTop: 18, gap: 11, alignSelf: 'center' }}>
               <Perk text={L('A scene partner for every side', 'Her metin için bir sahne partneri')} />
               {/* The Turkish app has no monologue rooms (src/i18n): it sells what it has. */}
@@ -119,6 +136,7 @@ export default function Paywall() {
                 <Perk text="Kendi metnini getir, Türkçe prova et" />
               )}
             </View>
+            )}
 
             {storeDown ? (
               <Text style={{ marginTop: 24, textAlign: 'center', fontFamily: SANS, fontSize: 14, lineHeight: 21, color: c.mutedForeground }}>
@@ -160,7 +178,14 @@ export default function Paywall() {
             <PrimaryPill label={cta} onPress={buy} block haptic="medium" height={56} />
           )}
 
-          {!storeDown ? (
+          {inFlow && !busy ? (
+            <Pressable onPress={() => { Haptics.selectionAsync().catch(() => {}); close(); }} hitSlop={6} accessibilityRole="button"
+              style={({ pressed }) => ({ minHeight: 44, marginTop: 4, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}>
+              <Text style={{ fontFamily: SANS_B, fontSize: 15, color: c.mutedForeground }}>Continue without Plus</Text>
+            </Pressable>
+          ) : null}
+
+          {!storeDown && !inFlow ? (
             <Text style={{ marginTop: 10, textAlign: 'center', fontFamily: SANS_B, fontSize: 13, lineHeight: 18, color: c.mutedForeground }}>
               {trialLabel ? L('No payment today. Cancel anytime.', 'Bugün ödeme yok. İstediğin zaman iptal et.') : L('Cancel anytime.', 'İstediğin zaman iptal et.')}
             </Text>
@@ -186,6 +211,19 @@ export default function Paywall() {
           </View>
         </View>
       </SafeAreaView>
+    </View>
+  );
+}
+
+/** One day of the trial: a square on the rule, which day, and what happens on it. */
+function Day({ mark, label, text }: { mark: 'now' | 'open' | 'end'; label: string; text: string }) {
+  const { colors: c } = useTheme();
+  const square = mark === 'now' ? { backgroundColor: c.yellow } : { backgroundColor: c.background, borderWidth: 1.5, borderColor: mark === 'end' ? c.accentText : c.mutedForeground };
+  return (
+    <View style={{ height: 36, flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+      <View style={[{ width: 9, height: 9 }, square]} />
+      <Text style={{ width: 52, fontFamily: CAP, fontSize: 11, letterSpacing: 1.1, color: c.mutedForeground }}>{label}</Text>
+      <Text style={{ fontFamily: SANS_B, fontSize: 15.5, lineHeight: 20, color: c.foreground }}>{text}</Text>
     </View>
   );
 }

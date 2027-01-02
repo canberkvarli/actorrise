@@ -5,7 +5,7 @@ import type { Session } from '@supabase/supabase-js';
 import { isNewAccount, welcomedHere } from '../lib/demo';
 
 /** Pages the welcome never lands on top of: a sign-in, a sale, a run, the welcome itself. */
-const QUIET = ['/welcome', '/first-night', '/auth', '/paywall', '/demo', '/curtain', '/run', '/tape', '/sides', '/audition', '/note'];
+const QUIET = ['/welcome', '/begin', '/play', '/first-night', '/auth', '/paywall', '/demo', '/curtain', '/run', '/tape', '/sides', '/audition', '/note'];
 
 /**
  * The welcome, once per account, wherever the account was made.
