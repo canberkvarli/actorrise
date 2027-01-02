@@ -129,7 +129,7 @@ type Screens = {
   /** big spoken cue words under the sideways phone: what the actor says ("action", "cut") */
   cues?: { text: string; at: number; until?: number }[];
 };
-export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | Juggle | Duel | Strike | FreezeS | Resolve | Blank | Closing | HaveFun | Habitat | LateText | QuickChange | FirstBack | End;
+export type StoryScene = Screens | Night | Books | Thinking | Email | Phone | Notify | Stage | Lobby | Panel | Inbox | Bring | Runs | Kitchen | BookMode | Ten | Callback | Folder | Floor | Ready | Spiral | Rewind | Cafe | Train | Chair | Hall | Fumble | Gone | Thud | Dry | Scatter | Tally | Snap | Fresh | Notice | Tower | Buried | Cards | OneAm | Peeks | Pillow | SelfTape | Ophelias | Cutout | BusStop | LibDesk | Sofa | Scroll | Piano | Tier | Types | Says | Wild | Stages | Chat | Under | Opening | Speedrun | Quiz | Swipe | Casting | Trailer | Roll | Cue | Whisper | Dinner | Spotlight | Carol | Places | Wrapped | Tech | Rate | Holiday | Juggle | Duel | Strike | FreezeS | Resolve | Blank | Closing | HaveFun | Habitat | LateText | QuickChange | FirstBack | Flood | End;
 /** Music bed made by scripts/make_music.py into public/music/<id>.wav (render.sh runs it). */
 export type StoryMusic = { style: "sunny" | "pizzicato" | "build" | "festive" | "bed" | "wood" | "beat" | "pulse"; drop?: string | number; volume?: number; seed?: string };
 /** Narration (scripts/voice.py fills audio + words); `at` is seconds from the start of the video. */
@@ -10610,6 +10610,223 @@ const LateTextScene: React.FC<{ s: LateText }> = ({ s }) => {
   );
 };
 
+// ---------- flood: January, every audition notice drops at once, collage (2027-01-06, "January. Every audition notice drops at once.") ----------
+/** Three beats in the sixteen bars design. Milo's kitchen on a January morning: a butter yellow wall, a window
+ *  with low sun and a bare branch, a wooden table with a mug of coffee and his phone lying flat.
+ *  "hook": Milo's face close up, calm, the mug raised under his chin, morning light; the hook card.
+ *  "one": Milo at the table; the phone lights up and ONE paper notice pops out of it (pop at `at`), he sips, pleased.
+ *  "ten": the phone buzzes itself across the table (shakes, slides), ten notices pop out in a fan (pops at `at`
+ *  and `at2`), the mug wobbles, Milo's eyebrows go up.
+ *  "avalanche": notices pour out of the phone in a fountain (punch at `at`), the mug tips and spills, the pile
+ *  climbs over the table and buries him until only the end of his scarf sticks out, waving. No words after the hook;
+ *  the notices are blank paper with ink bars and a red corner, never readable text. */
+type Flood = { type: "flood"; beat: "hook" | "one" | "ten" | "avalanche"; seconds: number; line: string; accent?: string; in?: StoryTransition;
+  hook?: string[]; red?: number[]; at?: number; at2?: number };
+const FL = { wall: "#f1cf7a", wallDk: "#e3b95c", sun: "#fff3c4", win: "#bfe0ef", frame: "#fbf7ee", branch: "#5a3a22",
+  table: "#a86a3c", tableDk: "#7f4d29", tableLt: "#c08250", mug: "#2f6f68", coffee: "#4a2c1a", phone: "#1f2a2a", lit: "#f6d9a0",
+  paper: "#fbf7ee", paper2: "#f3ead8", tile: "#e9dcc0" };
+/** The kitchen: yellow wall, a window with low sun and a bare branch, a strip of tiles. */
+const FLKitchen: React.FC = () => (
+  <g>
+    <rect x={-300} y={-200} width={1680} height={2400} fill={FL.wall} />
+    <g filter="url(#torn)">
+      <rect x={560} y={330} width={380} height={470} fill={FL.frame} />
+      <rect x={584} y={354} width={332} height={422} fill={FL.win} />
+      <circle cx={820} cy={470} r={70} fill={FL.sun} />
+      <path d="M584 640 Q 700 600 760 520 L 770 530 Q 716 618 584 662 z" fill={FL.branch} />
+      <path d="M690 590 L 650 520 L 662 514 L 702 584 z" fill={FL.branch} />
+      <rect x={744} y={354} width={12} height={422} fill={FL.frame} />
+      <rect x={584} y={560} width={332} height={12} fill={FL.frame} />
+    </g>
+    {/* the low sun falling across the wall */}
+    <path d="M584 776 L 916 776 L 700 1300 L 250 1300 z" fill={FL.sun} opacity={0.35} />
+    <g filter="url(#tornS)">
+      {Array.from({ length: 12 }).map((_, k) => <rect key={k} x={-40 + k * 96} y={1120} width={88} height={60} fill={FL.tile} opacity={0.9} />)}
+    </g>
+  </g>
+);
+/** The table, front edge at y = top; covers everything below it. */
+const FLTable: React.FC<{ top?: number }> = ({ top = 1290 }) => (
+  <g filter="url(#torn)">
+    <rect x={-300} y={top} width={1680} height={44} fill={FL.tableLt} />
+    <rect x={-300} y={top + 44} width={1680} height={1200} fill={FL.table} />
+    <rect x={-300} y={top + 44} width={1680} height={18} fill={FL.tableDk} />
+  </g>
+);
+/** A mug of coffee; (x, y) = middle of its base; r tips it (degrees, around the base corner). */
+const FLMug: React.FC<{ x: number; y: number; s?: number; r?: number; steam?: boolean }> = ({ x, y, s = 1, r = 0, steam = true }) => {
+  const f = useCurrentFrame();
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s}) rotate(${r} 50 0)`}>
+      {steam && r < 10 && [-18, 14].map((dx, k) => (
+        <path key={k} d={`M${dx} -140 q 14 -24 0 -48 t 0 -48`} stroke="#ffffff" strokeWidth={8} fill="none" strokeLinecap="round"
+          opacity={0.55 + 0.25 * Math.sin((f + k * 20) / 8)} transform={`translate(${Math.sin((f + k * 13) / 10) * 6} 0)`} />
+      ))}
+      <g filter="url(#torn)">
+        <rect x={44} y={-100} width={40} height={64} rx={20} fill="none" stroke={FL.mug} strokeWidth={14} />
+        <rect x={-50} y={-120} width={100} height={120} rx={12} fill={FL.mug} />
+        <ellipse cx={0} cy={-118} rx={44} ry={10} fill={FL.coffee} />
+      </g>
+    </g>
+  );
+};
+/** A blank audition notice: paper, ink bars, a red corner. No readable words. */
+const FLNotice: React.FC<{ x: number; y: number; r?: number; s?: number; k?: number }> = ({ x, y, r = 0, s = 1, k = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`} filter="url(#tornS)">
+    <rect x={-60} y={-78} width={120} height={156} fill={k % 3 === 1 ? FL.paper2 : FL.paper} />
+    <rect x={-42} y={-58} width={60} height={12} fill={CP.ink} opacity={0.75} />
+    <rect x={-42} y={-32} width={84} height={7} fill={CP.ink} opacity={0.3} />
+    <rect x={-42} y={-16} width={74} height={7} fill={CP.ink} opacity={0.3} />
+    <rect x={-42} y={0} width={80} height={7} fill={CP.ink} opacity={0.3} />
+    <path d="M38 -78 L 60 -78 L 60 -56 z" fill={CP.red} />
+  </g>
+);
+/** The phone lying flat on the table; lit > 0 lights the screen. */
+const FLPhone: React.FC<{ x: number; y: number; lit?: number; r?: number }> = ({ x, y, lit = 0, r = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r})`} filter="url(#tornS)">
+    <path d="M-86 -12 L 86 -12 L 100 18 L -100 18 z" fill={FL.phone} />
+    <path d="M-76 -8 L 76 -8 L 86 12 L -86 12 z" fill={FL.lit} opacity={0.15 + 0.85 * lit} />
+    {lit > 0 && <ellipse cx={0} cy={-6} rx={120 * lit} ry={28 * lit} fill={FL.lit} opacity={0.25 * lit} />}
+  </g>
+);
+const FloodScene: React.FC<{ s: Flood }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const dur = Math.max(1, Math.round(s.seconds * FPS));
+  const sfx: React.ReactNode[] = [];
+  let body: React.ReactNode = null;
+  let zoom = 1, zx = 540, zy = 1000, shake = 0;
+  const TOP = 1290; // the table's front edge
+  const MX = 560;   // Milo sits behind the table
+  const milo = (panic: number, talk = 0) => <CMilo x={MX} y={TOP + 250} s={1} tote={false} panic={panic} talk={talk} />;
+  /** his hand bringing the mug up to sip (sip 0..1) */
+  const sipMug = (sip: number) => {
+    const hx = MX - 150 + 70 * sip, hy = TOP - 30 - 200 * sip;
+    return (
+      <g>
+        <FLMug x={hx + 10} y={hy + 40} s={0.9} />
+        <g filter="url(#torn)">
+          <path d={`M${MX - 92} ${TOP - 150 + 250 - 250} L ${hx - 20} ${hy + 10}`} stroke={CP.navy} strokeWidth={40} strokeLinecap="round" />
+          <circle cx={hx - 18} cy={hy + 8} r={22} fill={CP.skin} />
+        </g>
+      </g>
+    );
+  };
+  if (s.beat === "hook") {
+    zoom = 1 + 0.04 * cease(f, 0, dur); zx = 540; zy = 1080;
+    body = (<g>
+      <FLKitchen />
+      <g transform="translate(540 2250) scale(2.3)">
+        <g transform="translate(-540 -2250)"><CMilo x={540} y={2250} s={1} tote={false} panic={0} /></g>
+      </g>
+      {/* the mug raised under his chin, steam curling, a hand round it */}
+      <FLMug x={770} y={1430} s={2.1} />
+      <g filter="url(#torn)"><circle cx={660} cy={1310} r={46} fill={CP.skin} /></g>
+    </g>);
+  } else if (s.beat === "one") {
+    const at = s.at ?? Math.round(dur * 0.22);
+    const lit = f >= at ? Math.max(0.35, 1 - (f - at) / 40) : 0;
+    const out = cease(f, at, at + 10);
+    const sip = cease(f, at + 18, at + 34) * (1 - cease(f, dur - 14, dur - 2));
+    sfx.push(<Sfx key="p" name="pop" at={at} vol={0.26} />);
+    zoom = 1.12 + 0.04 * cease(f, 0, dur); zx = 520; zy = 1150;
+    body = (<g>
+      <FLKitchen />
+      {milo(0, 0)}
+      {sipMug(sip)}
+      <FLTable top={TOP} />
+      <FLPhone x={300} y={TOP + 20} lit={lit} />
+      {out > 0 && <FLNotice x={300} y={TOP - 20 - 150 * out} r={-6 * out} s={0.4 + 0.6 * out} />}
+    </g>);
+  } else if (s.beat === "ten") {
+    const at = s.at ?? 6, at2 = s.at2 ?? Math.round(dur * 0.45);
+    const buzz = f >= at ? Math.sin(f * 2.4) * 7 : 0;
+    const slide = 260 * cease(f, at, dur - 4);
+    const px = 300 + slide;
+    const wob = f >= at ? Math.sin(f / 2.2) * 9 * cease(f, at, at + 8) : 0;
+    sfx.push(<Sfx key="p1" name="pop" at={at} vol={0.24} />);
+    sfx.push(<Sfx key="p2" name="pop" at={at2} vol={0.24} />);
+    zoom = 1.12 + 0.06 * cease(f, 0, dur); zx = 540; zy = 1150;
+    // ten notices fan out of the phone, the first five at `at`, the rest at `at2`, and settle on the table around it
+    const notes = Array.from({ length: 10 }).map((_, k) => {
+      const t0 = k < 5 ? at + k * 2 : at2 + (k - 5) * 2;
+      const p = cease(f, t0, t0 + 9);
+      if (p <= 0) return null;
+      const ang = -70 + k * 15;
+      // they land on the table around the phone, below his face, in a spreading heap
+      const side = k % 2 === 0 ? -1 : 1;
+      const tx = px + side * (110 + ((k * 37) % 5) * 55);
+      const ty = TOP - 30 - ((k * 13) % 4) * 38;
+      return <FLNotice key={k} k={k} x={px + (tx - px) * p} y={TOP + (ty - TOP) * p} r={ang * 0.5 * p} s={0.35 + 0.5 * p} />;
+    });
+    body = (<g>
+      <FLKitchen />
+      {milo(0.55, 0)}
+      <FLTable top={TOP} />
+      <FLMug x={760} y={TOP + 14} s={0.9} r={wob} />
+      <g transform={`translate(${buzz} 0)`}><FLPhone x={px} y={TOP + 20} lit={f >= at ? 1 : 0.2} r={buzz * 0.6} /></g>
+      {notes}
+    </g>);
+  } else {
+    const at = s.at ?? 4;
+    const pour = cease(f, at, at + 6);
+    const rise = cease(f, at + 4, Math.min(dur - 10, at + 40));
+    const tip = cease(f, at + 6, at + 14);
+    sfx.push(<Sfx key="u" name="punch" at={at} vol={0.38} />);
+    if (f >= at && f < at + 8) shake = (1 - (f - at) / 8) * Math.sin(f * 2.6) * 9;
+    zoom = 1.12 + 0.4 * cease(f, Math.min(dur - 16, at + 34), dur - 2); zx = 600; zy = 1000;
+    const PX = 420;
+    // the fountain: notices flying out of the phone on arcs and landing on the pile
+    const fly = f >= at ? Array.from({ length: 34 }).map((_, k) => {
+      const t0 = at + (k * 37) % 30, life = 14;
+      const p = (f - t0) / life;
+      if (p < 0 || p > 1) return null;
+      const dx = ((k * 53) % 11 - 5) * 60;
+      const x = PX + dx * p, y = TOP - 40 - 520 * p * (1 - p) * 2 + 140 * p * p - 160 * rise;
+      return <FLNotice key={k} k={k} x={x} y={y} r={(k * 47) % 60 - 30 + 180 * p} s={0.7} />;
+    }) : null;
+    // the pile: a mound of paper that climbs from the table to over his head
+    const pileTop = TOP + 40 - 470 * rise;
+    const pile = (
+      <g>
+        <path d={`M-300 ${TOP + 200} L -300 ${pileTop + 240} Q 200 ${pileTop + 40} ${MX} ${pileTop} Q 920 ${pileTop + 40} 1380 ${pileTop + 260} L 1380 ${TOP + 200} z`} fill={FL.paper2} filter="url(#torn)" />
+        {Array.from({ length: 40 }).map((_, k) => {
+          const x = -120 + (k * 97) % 1320, band = (k * 31) % 5;
+          const edge = pileTop + 30 + Math.pow((x - MX) / 900, 2) * 260;
+          const y = edge + band * 60;
+          return y < TOP + 240 ? <FLNotice key={k} k={k} x={x} y={y} r={(k * 41) % 70 - 35} s={0.8} /> : null;
+        })}
+      </g>
+    );
+    const buried = rise > 0.92;
+    body = (<g>
+      <FLKitchen />
+      {milo(0.9, 0)}
+      <FLTable top={TOP} />
+      <FLMug x={780} y={TOP + 14} s={0.9} r={100 * tip} steam={false} />
+      {tip > 0.5 && <ellipse cx={900} cy={TOP + 22} rx={90 * tip} ry={12} fill={FL.coffee} filter="url(#tornS)" />}
+      <FLPhone x={PX} y={TOP + 20} lit={1} />
+      {pour > 0 && pile}
+      {fly}
+      {/* only the end of his scarf sticks out of the top, waving */}
+      {buried && (
+        <g transform={`translate(${MX + 60} ${pileTop + 20}) rotate(${Math.sin(f / 4) * 12})`} filter="url(#torn)">
+          <rect x={-22} y={-150} width={44} height={170} fill={CP.mustard} />
+          <rect x={-22} y={-150} width={44} height={14} fill="#c98f1f" />
+        </g>
+      )}
+    </g>);
+  }
+  return (
+    <AbsoluteFill>
+      {sfx}
+      <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        <g transform={`translate(${shake} 0) translate(${zx} ${zy}) scale(${zoom}) translate(${-zx} ${-zy})`}>{body}</g>
+      </svg>
+      {s.beat === "hook" && <CHook lines={s.hook ?? [s.line]} red={s.red} y={260} size={86} />}
+    </AbsoluteFill>
+  );
+};
+
 // ---------- firstback: types of actors at the first rehearsal back, collage (2027-01-05, "Types of actors at the first rehearsal back.") ----------
 /** Types of, in the sixteen bars design. The rehearsal room after the holidays: a January blue wall, a tall window with
  *  snow falling, warm boards with spike tape marks, a ring of orange folding chairs.
@@ -11790,6 +12007,7 @@ export const StoryVideo: React.FC<{ spec: StorySpec }> = ({ spec }) => {
       sc.type === "latetext" ? <LateTextScene s={sc} /> :
       sc.type === "quickchange" ? <QuickChangeScene s={sc} /> :
       sc.type === "firstback" ? <FirstBackScene s={sc} /> :
+      sc.type === "flood" ? <FloodScene s={sc} /> :
       <EndScene s={sc} />;
   };
 

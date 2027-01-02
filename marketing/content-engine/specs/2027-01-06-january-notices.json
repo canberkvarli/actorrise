@@ -1,0 +1,435 @@
+{
+  "id": "2027-01-06-january-notices",
+  "look": "collage",
+  "music": {
+    "style": "beat",
+    "volume": 0.2,
+    "drop": 4
+  },
+  "voice": {
+    "lines": [
+      {
+        "text": "January. Every audition notice drops at once.",
+        "voice": "narrator",
+        "at": 0.3,
+        "words": [
+          {
+            "w": "January.",
+            "s": 0.0,
+            "e": 0.744
+          },
+          {
+            "w": "Every",
+            "s": 0.744,
+            "e": 1.106
+          },
+          {
+            "w": "audition",
+            "s": 1.106,
+            "e": 1.569
+          },
+          {
+            "w": "notice",
+            "s": 1.569,
+            "e": 2.006
+          },
+          {
+            "w": "drops",
+            "s": 2.006,
+            "e": 2.344
+          },
+          {
+            "w": "at",
+            "s": 2.344,
+            "e": 2.444
+          },
+          {
+            "w": "once.",
+            "s": 2.444,
+            "e": 3.244
+          }
+        ],
+        "dur": 3.324
+      },
+      {
+        "text": "First week of January. One notice. Lovely.",
+        "voice": "narrator",
+        "at": 4.044,
+        "words": [
+          {
+            "w": "First",
+            "s": 0.0,
+            "e": 0.275
+          },
+          {
+            "w": "week",
+            "s": 0.275,
+            "e": 0.488
+          },
+          {
+            "w": "of",
+            "s": 0.488,
+            "e": 0.6
+          },
+          {
+            "w": "January.",
+            "s": 0.6,
+            "e": 1.375
+          },
+          {
+            "w": "One",
+            "s": 1.375,
+            "e": 1.625
+          },
+          {
+            "w": "notice.",
+            "s": 1.625,
+            "e": 2.313
+          },
+          {
+            "w": "Lovely.",
+            "s": 2.313,
+            "e": 3.15
+          }
+        ],
+        "dur": 3.23
+      },
+      {
+        "text": "Then ten. They all want a monologue. By Friday.",
+        "voice": "narrator",
+        "at": 7.624,
+        "words": [
+          {
+            "w": "Then",
+            "s": 0.0,
+            "e": 0.182
+          },
+          {
+            "w": "ten.",
+            "s": 0.182,
+            "e": 0.644
+          },
+          {
+            "w": "They",
+            "s": 0.644,
+            "e": 0.819
+          },
+          {
+            "w": "all",
+            "s": 0.819,
+            "e": 1.044
+          },
+          {
+            "w": "want",
+            "s": 1.044,
+            "e": 1.232
+          },
+          {
+            "w": "a",
+            "s": 1.232,
+            "e": 1.319
+          },
+          {
+            "w": "monologue.",
+            "s": 1.319,
+            "e": 2.044
+          },
+          {
+            "w": "By",
+            "s": 2.044,
+            "e": 2.232
+          },
+          {
+            "w": "Friday.",
+            "s": 2.232,
+            "e": 3.169
+          }
+        ],
+        "dur": 3.249
+      },
+      {
+        "text": "Then all of them. And I own one monologue.",
+        "voice": "narrator",
+        "at": 11.323,
+        "words": [
+          {
+            "w": "Then",
+            "s": 0.0,
+            "e": 0.158
+          },
+          {
+            "w": "all",
+            "s": 0.158,
+            "e": 0.384
+          },
+          {
+            "w": "of",
+            "s": 0.384,
+            "e": 0.496
+          },
+          {
+            "w": "them.",
+            "s": 0.496,
+            "e": 0.946
+          },
+          {
+            "w": "And",
+            "s": 0.946,
+            "e": 1.084
+          },
+          {
+            "w": "I",
+            "s": 1.084,
+            "e": 1.234
+          },
+          {
+            "w": "own",
+            "s": 1.234,
+            "e": 1.508
+          },
+          {
+            "w": "one",
+            "s": 1.508,
+            "e": 1.809
+          },
+          {
+            "w": "monologue.",
+            "s": 1.809,
+            "e": 2.771
+          }
+        ],
+        "dur": 2.851
+      },
+      {
+        "text": "So I typed exactly what they asked for. Found one in under a minute.",
+        "voice": "narrator",
+        "at": 14.773,
+        "words": [
+          {
+            "w": "So",
+            "s": 0.006,
+            "e": 0.093
+          },
+          {
+            "w": "I",
+            "s": 0.093,
+            "e": 0.231
+          },
+          {
+            "w": "typed",
+            "s": 0.231,
+            "e": 0.506
+          },
+          {
+            "w": "exactly",
+            "s": 0.506,
+            "e": 1.056
+          },
+          {
+            "w": "what",
+            "s": 1.056,
+            "e": 1.206
+          },
+          {
+            "w": "they",
+            "s": 1.206,
+            "e": 1.368
+          },
+          {
+            "w": "asked",
+            "s": 1.368,
+            "e": 1.731
+          },
+          {
+            "w": "for.",
+            "s": 1.731,
+            "e": 2.256
+          },
+          {
+            "w": "Found",
+            "s": 2.256,
+            "e": 2.581
+          },
+          {
+            "w": "one",
+            "s": 2.581,
+            "e": 2.893
+          },
+          {
+            "w": "in",
+            "s": 2.893,
+            "e": 3.056
+          },
+          {
+            "w": "under",
+            "s": 3.056,
+            "e": 3.268
+          },
+          {
+            "w": "a",
+            "s": 3.268,
+            "e": 3.331
+          },
+          {
+            "w": "minute.",
+            "s": 3.331,
+            "e": 4.056
+          }
+        ],
+        "dur": 4.136
+      },
+      {
+        "text": "That's Ghost Light. Built by a working actor.",
+        "say": "[warmly] That's Ghost Light. Built by a working actor.",
+        "voice": "narrator",
+        "at": 19.359,
+        "words": [
+          {
+            "w": "That's",
+            "s": 0.0,
+            "e": 0.224
+          },
+          {
+            "w": "Ghost",
+            "s": 0.224,
+            "e": 0.574
+          },
+          {
+            "w": "Light.",
+            "s": 0.574,
+            "e": 1.074
+          },
+          {
+            "w": "Built",
+            "s": 1.074,
+            "e": 1.349
+          },
+          {
+            "w": "by",
+            "s": 1.349,
+            "e": 1.524
+          },
+          {
+            "w": "a",
+            "s": 1.524,
+            "e": 1.624
+          },
+          {
+            "w": "working",
+            "s": 1.624,
+            "e": 1.999
+          },
+          {
+            "w": "actor.",
+            "s": 1.999,
+            "e": 2.824
+          }
+        ],
+        "dur": 2.904
+      }
+    ],
+    "pauses": [
+      0.42,
+      0.35,
+      0.45,
+      0.6
+    ],
+    "takes": [
+      {
+        "audio": "voice/2027-01-06-january-notices/take00.mp3",
+        "at": 0.0,
+        "voice": "narrator"
+      }
+    ],
+    "take_at": 0.3,
+    "speed": 1.2,
+    "lines_voiced": true
+  },
+  "scenes": [
+    {
+      "type": "flood",
+      "beat": "hook",
+      "seconds": 3.944,
+      "line": "January. Every audition notice drops at once.",
+      "hook": [
+        "January. Every",
+        "audition notice",
+        "drops at",
+        "once."
+      ],
+      "red": [
+        3
+      ]
+    },
+    {
+      "type": "flood",
+      "beat": "one",
+      "seconds": 3.58,
+      "line": "",
+      "in": "whip",
+      "at": 14
+    },
+    {
+      "type": "flood",
+      "beat": "ten",
+      "seconds": 3.699,
+      "line": "",
+      "in": "cut",
+      "at": 10,
+      "at2": 40
+    },
+    {
+      "type": "flood",
+      "beat": "avalanche",
+      "seconds": 3.45,
+      "line": "",
+      "in": "punch",
+      "at": 6
+    },
+    {
+      "type": "screens",
+      "seconds": 4.686,
+      "in": "whip",
+      "line": "",
+      "accent": "",
+      "shots": [
+        {
+          "src": "story/2027-01-06-january-notices/typed.png",
+          "at": 0,
+          "tap": {
+            "x": 0.856,
+            "y": 0.312,
+            "at": 30
+          }
+        },
+        {
+          "src": "story/2027-01-06-january-notices/results.png",
+          "at": 40,
+          "fade": true,
+          "tap": {
+            "x": 0.5,
+            "y": 0.62,
+            "at": 84
+          }
+        },
+        {
+          "src": "story/2027-01-06-january-notices/open.png",
+          "at": 96,
+          "fade": true
+        }
+      ]
+    }
+  ],
+  "source": {
+    "plan": "Callboard row 2027-01-06 (three beats, audition, inbox i140, sixteen bars design, collage), the earliest planned row dated today or later on 2027-01-02 Istanbul (01-02 to 01-05 already made by earlier runs).",
+    "app": "fresh live capture 2027-01-02 of the real Ghost Light app (apps/mobile on main as a web preview, ghostlight-web/web-preview.patch applied with app.json's platforms line fixed for version 1.1.6; demo account, dark), flows/search-january-notices.json: typed 'a comedic classical speech for a man, under a minute', 30 monologues (Harry, Knock, King), opened Knock's speech from Bartholomew Fair (Ben Jonson, public domain), 0:59. First showing of this piece.",
+    "tried": "'a comedic piece for a man, under a minute' put a broken row second (a title page, 'Nothing But The Truth'); 'something funny for a guy, under a minute' ranked film pieces with posters first on the Plays tab. Neither shown.",
+    "voice": "Kokoro bm_george via scripts/voice.py, each line read whole at 1.2x, pauses 0.42/0.35/0.45/0.6, AI voice"
+  },
+  "cover_ms": 600,
+  "captions": {
+    "tiktok": "(see Buffer draft 6b38a2134ded4d9c9160c34b)",
+    "instagram": "(see Buffer draft 6b38a21485d68a419ca3e396)",
+    "youtube_title": "January. Every audition notice drops at once."
+  }
+}

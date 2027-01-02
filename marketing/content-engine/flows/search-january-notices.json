@@ -1,0 +1,78 @@
+{
+  "start": "/saves",
+  "lead": 600,
+  "note": "2027-01-06 January, every audition notice at once: the notice asks for a comedic piece, Milo types exactly that. Real app (web preview of apps/mobile on main, demo account, dark).",
+  "steps": [
+    {
+      "wait": 3000
+    },
+    {
+      "click": {
+        "css": "a[href='/search']"
+      }
+    },
+    {
+      "waitFor": "under 2 min"
+    },
+    {
+      "mark": "search"
+    },
+    {
+      "shot": "search"
+    },
+    {
+      "click": {
+        "css": "input"
+      }
+    },
+    {
+      "type": "a comedic classical speech for a man, under a minute",
+      "into": {
+        "css": "input"
+      },
+      "delay": 90
+    },
+    {
+      "blur": true
+    },
+    {
+      "mark": "typed"
+    },
+    {
+      "shot": "typed"
+    },
+    {
+      "click": {
+        "css": "[aria-label='Search']"
+      }
+    },
+    {
+      "waitFor": "monologues."
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "mark": "results"
+    },
+    {
+      "shot": "results"
+    },
+    {
+      "click": "Knock"
+    },
+    {
+      "waitFor": "RUN IT"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "mark": "open"
+    },
+    {
+      "shot": "open"
+    }
+  ],
+  "tail": 300
+}
